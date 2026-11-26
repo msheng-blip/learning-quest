@@ -30,9 +30,24 @@ K.engine = (function () {
     return B().has(subject, grade) || K.ai.ready();
   }
 
+  /* The kid's current level: highest grade passed (test ≥ 80%, 8+ questions), never below the
+     check-up grade set by the parent; drops back one grade after a check-up below 60%. */
+  function kidLevel(kd, kidId, subject) {
+    const cfg = kidCfg(kidId).subjects[subject];
+    let level = cfg.start;
+    const sessions = kd.sessions.filter(s => s.subject === subject && !s.training).sort((a, b) => a.startedAt - b.startedAt);
+    for (const s of sessions) for (const r of s.rounds) {
+      const sc = score({ responses: r.responses.filter(x => x.phase === "test") });
+      if (sc.n < 8 || r.phase === "quiz") continue;
+      if (sc.pct >= S().keepClimbingAt) level = Math.max(level, r.grade);
+      else if (r.kind === "check" && sc.pct < 0.6 && r.grade === level) level = Math.max(cfg.start, level - 1);
+    }
+    return Math.min(level, Math.max(cfg.start, cfg.max));
+  }
+
   function newSession(kd, kidId, subject) {
     const cfg = kidCfg(kidId).subjects[subject];
-    let base = cfg.start;
+    let base = S().autoLevel === false ? cfg.start : kidLevel(kd, kidId, subject);
     if (!B().has(subject, base)) {
       // fall back to nearest bank grade if start grade has no bank and no AI
       const gs = B().grades(subject);
@@ -107,21 +122,28 @@ K.engine = (function () {
     return best;
   }
 
+  /* Math: one question per FAST benchmark, cycling through every benchmark of the grade
+     (benchmarks the kid has seen least come first), then focus benchmarks get a second turn. */
   function nextMath(sess, round, kd) {
     const subject = sess.subject;
     const used = new Set(sess.usedItems);
-    if (!round.order) {
-      // every skill once, plus a second pass over focus skills so they come up more often
-      const ids = B().skillsFor(subject, round.grade).map(s => s.id);
-      round.order = K.shuffle(ids).concat(K.shuffle(ids.filter(id => isFocusSkill(sess, id))));
+    const items = B().itemsForGrade(subject, round.grade);
+    // (re)build when missing, or when an older round still holds topic-level ids (4 parts) instead of benchmarks (5 parts)
+    if (!round.order || !round.order.length || round.order.some(x => String(x).split(".").length < 5)) {
+      const stds = [...new Set(items.map(i => i.standard))];
+      const seenCount = std => items.filter(i => i.standard === std && kd.seen[i.id]).length;
+      const fresh = K.shuffle(stds).sort((a, b) => seenCount(a) - seenCount(b));
+      round.order = fresh.concat(K.shuffle(stds.filter(s2 => isFocusStd(sess, s2) || isFocusSkill(sess, s2))));
+      round.ptr = 0;
     }
     for (let tries = 0; tries < round.order.length; tries++) {
-      const sk = round.order[round.ptr % round.order.length];
+      const std = round.order[round.ptr % round.order.length];
       round.ptr++;
-      const it = pickFrom(B().itemsForSkill(subject, sk), round.target, kd, used, sess);
+      const it = pickFrom(items.filter(i => i.standard === std), round.target, kd, used, sess);
       if (it) return it.id;
     }
-    return null;
+    const any = pickFrom(items, round.target, kd, used, sess);
+    return any ? any.id : null;
   }
 
   function nextEla(sess, round, kd) {
@@ -254,8 +276,14 @@ K.engine = (function () {
     const want = S().practiceCount;
     const picked = [];
     const cands = B().itemsForSkill(sess.subject, skill).concat(Object.values(kd.aiItems).filter(i => i.skill === skill));
+    // pass 0: the exact benchmarks that were missed, never seen
+    const missedStds = new Set(missedHere.map(r => r.standard).filter(Boolean));
+    for (let i = 0; i < want - 1; i++) {
+      const it = pickFrom(cands.filter(c => missedStds.has(c.standard) && !kd.seen[c.id] && !used.has(c.id)), targets[i], kd, used, sess);
+      if (it) { picked.push(it.id); used.add(it.id); }
+    }
     // pass 1: never seen
-    for (let i = 0; i < want; i++) {
+    for (let i = picked.length; i < want; i++) {
       const it = pickFrom(cands.filter(c => !kd.seen[c.id]), targets[i], kd, used, sess);
       if (it) { picked.push(it.id); used.add(it.id); }
     }
@@ -335,7 +363,8 @@ K.engine = (function () {
     if (!gradeAvailable(sess.subject, g)) return null;
     const stretchDone = sess.rounds.filter(r => r.kind === "climb").length;
     // Always offer the first two stretch grades; after that keep climbing only while scoring well.
-    if (stretchDone < 2 || score(round).pct >= S().keepClimbingAt) return g;
+    const testScore = score({ responses: round.responses.filter(x => x.phase === "test") });
+    if (stretchDone < 2 || testScore.pct >= S().keepClimbingAt) return g;
     return null;
   }
 
@@ -353,7 +382,7 @@ K.engine = (function () {
   }
 
   return {
-    getItem, getPassage, newSession, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
+    getItem, getPassage, newSession, kidLevel, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,
   };
 })();

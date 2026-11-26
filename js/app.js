@@ -122,7 +122,7 @@
       return `<button class="subject-card" data-subject="${sid}" style="--c:${s.color}">
         <span class="icon">${s.icon}</span><span class="title">${s.name}</span>
         <span class="meta">${act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
-        <span class="meta small">${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span></button>
+        <span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span></button>
         ${!act && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">🎯 Train my weak spots</button>` : ""}`;
     }).join("");
     render(`<div class="page">
@@ -154,12 +154,13 @@
     if (act) return run(act);
     const cfg = kid().subjects[subject];
     if (!KIDS_BANK.grades(subject).length && !K.ai.ready()) return errorScreen("No questions are loaded for this subject yet.", home);
+    const level = K.state.settings.autoLevel === false ? cfg.start : E.kidLevel(d, UI.kidId, subject);
     render(`<div class="page narrow">
       <div class="card mission">
         <div class="big-emoji">${K.SUBJECTS[subject].icon}</div>
         <h2>Today's ${K.SUBJECTS[subject].name} Mission</h2>
         <ol class="steps">
-          <li><b>Check-up:</b> about ${K.state.settings.testLength} questions at ${gradeName(cfg.start)}. Do your best — no hints in this part!</li>
+          <li><b>Check-up:</b> about ${K.state.settings.testLength} questions at ${gradeName(level)}${level > cfg.start ? " — your level! ⭐" : ""}. Do your best — no hints in this part!</li>
           <li><b>Learn:</b> we'll look at anything you missed and learn it together.</li>
           <li><b>Practice:</b> a few questions to lock it in.</li>
           <li><b>Level up:</b> try harder questions from the next grades! ⬆️</li>
@@ -359,7 +360,7 @@
       <header class="topbar"><span class="rtitle">Reviewing mistakes</span>
         <div class="progress"><div style="width:${((i + 1) / wrong.length) * 100}%"></div></div>
         <span class="count">${i + 1} / ${wrong.length}</span>${pauseBtn()}</header>
-      <p class="skill-tag">${K.esc(skillName(sess.subject, r.skill))}</p>
+      <p class="skill-tag">${K.esc(skillName(sess.subject, r.skill))}${KIDS_BANK.benchmark(sess.subject, r.standard) && KIDS_BANK.benchmark(sess.subject, r.standard) !== skillName(sess.subject, r.skill) ? " · " + K.esc(KIDS_BANK.benchmark(sess.subject, r.standard)) : ""}</p>
       ${questionHTML(item, { review: true })}
       ${whyBlock(item, r.given)}
       ${explainBlock(item)}
@@ -575,13 +576,36 @@
       ${fastFocusCard(k, d, subject, sessions)}
       <div class="card"><h3>🎯 Focus list — needs improvement</h3>${focus.length ? `<ul class="focus">${focus.map(s => `<li><b>${K.esc(skillName(subject, s.skill))}</b> <span class="muted">${gradeName(s.grade)} · ${s.skill} · ${s.c}/${s.n} correct</span></li>`).join("")}</ul>` : `<p class="muted">Nothing flagged yet.</p>`}</div>
       <div class="card"><h3>Skills</h3>
-        <div class="legend">${Object.entries(K.STATUS).map(([key, v]) => `<button class="badge ${v.cls} ${filt === key ? "sel" : ""}" data-filter="${key}">${v.icon} ${v.label}: ${counts[key]}</button>`).join("")}<button class="badge ${filt === "all" ? "sel" : ""}" data-filter="all">All: ${stats.length}</button></div>
+        <div class="subj-toggle noprint"><button class="tab ${UI.parentView !== "bench" ? "on" : ""}" data-view="topic">By topic</button><button class="tab ${UI.parentView === "bench" ? "on" : ""}" data-view="bench">By FAST benchmark</button></div>
+        ${UI.parentView === "bench" ? benchmarkTable(subject, sessions) : `<div class="legend">${Object.entries(K.STATUS).map(([key, v]) => `<button class="badge ${v.cls} ${filt === key ? "sel" : ""}" data-filter="${key}">${v.icon} ${v.label}: ${counts[key]}</button>`).join("")}<button class="badge ${filt === "all" ? "sel" : ""}" data-filter="all">All: ${stats.length}</button></div>
         ${rows.length ? `<table class="data wide"><thead><tr><th>Grade</th><th>Skill</th><th>Tried</th><th>Right</th><th>Status</th><th>Last</th></tr></thead><tbody>
         ${rows.map(s => { const st = K.STATUS[s.status]; const sk = KIDS_BANK.skill(subject, s.skill); return `<tr><td>${s.grade}</td><td><b>${K.esc(sk ? sk.name : s.skill)}</b><br><span class="muted small">${s.skill}${sk ? " · " + K.esc(sk.strand) : ""}</span></td><td>${s.n}</td><td>${Math.round(s.acc * 100)}%</td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td class="small">${fmtDate(s.last)}</td></tr>`; }).join("")}
-        </tbody></table>` : `<p class="muted">No skills yet.</p>`}</div>
+        </tbody></table>` : `<p class="muted">No skills yet.</p>`}`}</div>
       <div class="card"><h3>Session log</h3>${sessions.length ? sessions.map(s => sessionLog(d, s)).join("") : `<p class="muted">No sessions yet.</p>`}</div>`;
     app.querySelectorAll("[data-subj]").forEach(b => b.addEventListener("click", e => { UI.parentSubject = e.currentTarget.dataset.subj; kidReport(kidId); }));
+    app.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", e => { UI.parentView = e.currentTarget.dataset.view; kidReport(kidId); }));
     app.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", e => { UI.parentFilter = e.currentTarget.dataset.filter; kidReport(kidId); }));
+  }
+
+  /* Every benchmark of each grade the kid has been tested on, including ones not tried yet. */
+  function benchmarkTable(subject, sessions) {
+    const resp = sessions.flatMap(s => s.rounds.flatMap(r => r.responses));
+    const grades = [...new Set(resp.map(r => r.grade))].sort((a, b) => a - b);
+    if (!grades.length) return `<p class="muted">No questions answered yet.</p>`;
+    return grades.map(g => {
+      const codes = KIDS_BANK.benchmarksFor(subject, g);
+      let tried = 0;
+      const rows = codes.map(code => {
+        const rs = resp.filter(r => r.standard === code);
+        const c = rs.filter(r => r.correct).length;
+        if (rs.length) tried++;
+        const pct = rs.length ? c / rs.length : null;
+        const badge = pct == null ? `<span class="badge">not tried yet</span>` : pct >= 0.8 ? `<span class="badge ok">✅ Strong</span>` : pct >= 0.6 ? `<span class="badge warn">🟡 Learning</span>` : `<span class="badge bad">🔴 Needs work</span>`;
+        return `<tr><td><b>${code.replace(/^(MA|ELA)\.\d+\./, "")}</b></td><td>${K.esc(KIDS_BANK.benchmark(subject, code) || "")}</td><td>${rs.length ? `${c}/${rs.length}` : "—"}</td><td>${badge}</td></tr>`;
+      }).join("");
+      return `<details class="session" ${g === grades[grades.length - 1] ? "open" : ""}><summary><b>${gradeName(g)}</b> — ${tried} of ${codes.length} benchmarks tried</summary>
+        <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Benchmark</th><th>What it is</th><th>Right</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+    }).join("");
   }
 
   function fastFocusCard(k, d, subject, sessions) {
@@ -641,7 +665,8 @@
       <div class="card"><h3>Test settings</h3>
         <label>Parent PIN <input id="ppin" value="${K.esc(st.parentPin)}" maxlength="4" inputmode="numeric"></label>
         <label>Check-up length (questions) <input id="tlen" type="number" min="10" max="30" value="${st.testLength}"></label>
-        <label>Challenge round length <input id="clen" type="number" min="5" max="20" value="${st.climbLength}"></label>
+        <label>Challenge round length <input id="clen" type="number" min="5" max="25" value="${st.climbLength}"></label>
+        <label><input type="checkbox" id="autolvl" ${st.autoLevel !== false ? "checked" : ""}> Start each mission at the kid's level (highest grade passed). Untick to always start at the check-up grade.</label>
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
@@ -731,7 +756,8 @@
       st.kids.forEach(k => Object.values(k.subjects).forEach(s => { if (s.max < s.start) s.max = s.start; }));
       st.parentPin = $("#ppin").value.trim() || st.parentPin;
       st.testLength = Math.max(10, Math.min(30, +$("#tlen").value || 24));
-      st.climbLength = Math.max(5, Math.min(20, +$("#clen").value || 10));
+      st.climbLength = Math.max(5, Math.min(25, +$("#clen").value || 15));
+      st.autoLevel = $("#autolvl").checked;
       st.practiceCount = Math.max(2, Math.min(6, +$("#plen").value || 3));
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
       st.ai.enabled = $("#aion").checked;

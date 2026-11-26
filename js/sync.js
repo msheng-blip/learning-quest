@@ -103,6 +103,7 @@ K.sync = (function () {
     const rs = await getFile("settings.json");
     if (rs && (rs.data.updatedAt || 0) > (st.settings.updatedAt || 0)) {
       Object.assign(st.settings, rs.data);
+      K.migrateSettings(st.settings);
       st.settings.kids.forEach(k => K.kidData(st, k.id));
       changed = true;
     }

@@ -58,6 +58,17 @@ def check_file(path, seen_ids):
         E("grade must be int")
 
     skills = {s["id"]: s for s in bank.get("skills", [])}
+    bmap = bank.get("benchmarks")
+    if bmap is not None:
+        if not isinstance(bmap, dict) or not all(isinstance(v, str) and v for v in bmap.values()):
+            E("benchmarks must map code -> non-empty description")
+        used_std = {i.get("standard") for i in bank.get("items", [])}
+        for code in sorted(used_std - set(bmap)):
+            W(f"standard {code} used by items but missing from benchmarks map")
+        cnt = Counter(i.get("standard") for i in bank.get("items", []))
+        for code in bmap:
+            if cnt[code] < 4:
+                W(f"benchmark {code} has {cnt[code]} items (want >= 4)")
     for s in bank.get("skills", []):
         for k in ("id", "strand", "name", "desc"):
             if not s.get(k):

@@ -7,6 +7,7 @@
   const skills = {};     // "math|MA.5.FR.2" -> skill
   const lessons = {};    // "math|MA.5.FR.2" -> lesson
   const bySkill = {};    // "math|MA.5.FR.2" -> [items]
+  const benchmarks = {}; // "math|MA.5.FR.2.1" -> short description
 
   function register(b) {
     const key = b.subject + "-" + b.grade;
@@ -16,6 +17,8 @@
       skills[b.subject + "|" + s.id] = s;
     });
     (b.lessons || []).forEach(l => { lessons[b.subject + "|" + l.skill] = l; });
+    Object.entries(b.benchmarks || {}).forEach(([code, d]) => { benchmarks[b.subject + "|" + code] = d; });
+    (b.skills || []).forEach(s => { if (!benchmarks[b.subject + "|" + s.id] && s.id.split(".").length === 5) benchmarks[b.subject + "|" + s.id] = s.name; });
     (b.passages || []).forEach(p => { p.grade = b.grade; passages[p.id] = p; });
     (b.items || []).forEach(it => {
       it.grade = b.grade; it.subject = b.subject;
@@ -37,6 +40,13 @@
     itemsForGrade: (subject, grade) => (banks[subject + "-" + grade] || { items: [] }).items,
     passagesFor: (subject, grade) => (banks[subject + "-" + grade] || { passages: [] }).passages || [],
     item: id => items[id],
+    benchmark: (subject, code) => benchmarks[subject + "|" + code] || null,
+    benchmarksFor: (subject, grade) => {
+      const b = banks[subject + "-" + grade]; if (!b) return [];
+      const codes = new Set(Object.keys(b.benchmarks || {}));
+      (b.items || []).forEach(i => i.standard && codes.add(i.standard));
+      return [...codes].sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
+    },
     passage: id => passages[id],
   };
 })();

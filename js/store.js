@@ -6,7 +6,8 @@ K.defaultState = () => ({
   settings: {
     parentPin: "0000",
     testLength: 24,      // on-grade check-up length (20-30)
-    climbLength: 10,     // each harder-grade round
+    climbLength: 15,     // each harder-grade round
+    autoLevel: true,     // start each new mission at the kid's level (highest grade passed)
     practiceCount: 3,    // practice questions per missed skill
     keepClimbingAt: 0.8, // after the 2 required stretch grades, keep climbing while score >= this
     ai: { enabled: false, apiKey: "", model: "claude-opus-5-5" },
@@ -23,6 +24,7 @@ K.loadState = function () {
   st.settings = Object.assign({}, d.settings, st.settings);
   st.settings.ai = Object.assign({}, d.settings.ai, st.settings.ai);
   if (!Array.isArray(st.settings.kids) || !st.settings.kids.length) st.settings.kids = d.settings.kids;
+  K.migrateSettings(st.settings);
   st.settings.kids.forEach(k => {
     const def = (K.DEFAULT_KIDS || []).find(d => d.id === k.id);
     if (!k.focus) k.focus = def && def.focus ? JSON.parse(JSON.stringify(def.focus)) : { math: [], ela: [] };
@@ -45,6 +47,15 @@ K.migrateStars = function (kd) {
     }
     s.stars = n;
   }
+};
+
+/* One-time upgrade of older settings (v2: longer challenge rounds + auto-level).
+   Never touches updatedAt, so an upgraded-but-stale device can't overwrite newer cloud settings. */
+K.migrateSettings = function (set) {
+  if (set.v2) return;
+  set.v2 = true;
+  if ((set.climbLength || 10) < 15) set.climbLength = 15;
+  if (set.autoLevel == null) set.autoLevel = true;
 };
 
 K.kidData = function (st, kidId) {
