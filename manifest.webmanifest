@@ -1,0 +1,9 @@
+{
+  "name": "Learning Quest",
+  "short_name": "Learning Quest",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ff",
+  "theme_color": "#5b4bdb",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

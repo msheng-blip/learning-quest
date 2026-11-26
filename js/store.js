@@ -1,0 +1,70 @@
+/* Persistence: everything lives in this browser's localStorage. Parent view can export/import a backup. */
+K.STORE_KEY = "kidsLearn.v1";
+
+K.defaultState = () => ({
+  version: 1,
+  settings: {
+    parentPin: "0000",
+    testLength: 24,      // on-grade check-up length (20-30)
+    climbLength: 10,     // each harder-grade round
+    practiceCount: 3,    // practice questions per missed skill
+    keepClimbingAt: 0.8, // after the 2 required stretch grades, keep climbing while score >= this
+    ai: { enabled: false, apiKey: "", model: "claude-opus-5-5" },
+    kids: K.DEFAULT_KIDS,
+  },
+  data: {},
+});
+
+K.loadState = function () {
+  let st;
+  try { st = JSON.parse(localStorage.getItem(K.STORE_KEY) || "null"); } catch (e) { st = null; }
+  if (!st || st.version !== 1) st = K.defaultState();
+  const d = K.defaultState();
+  st.settings = Object.assign({}, d.settings, st.settings);
+  st.settings.ai = Object.assign({}, d.settings.ai, st.settings.ai);
+  if (!Array.isArray(st.settings.kids) || !st.settings.kids.length) st.settings.kids = d.settings.kids;
+  st.settings.kids.forEach(k => {
+    const def = (K.DEFAULT_KIDS || []).find(d => d.id === k.id);
+    if (!k.focus) k.focus = def && def.focus ? JSON.parse(JSON.stringify(def.focus)) : { math: [], ela: [] };
+    K.kidData(st, k.id);
+  });
+  return st;
+};
+
+K.kidData = function (st, kidId) {
+  st.data[kidId] = Object.assign({ sessions: [], seen: {}, stars: 0, aiItems: {}, aiPassages: {}, aiLessons: {} }, st.data[kidId] || {});
+  return st.data[kidId];
+};
+
+K.save = function () {
+  try {
+    localStorage.setItem(K.STORE_KEY, JSON.stringify(K.state));
+  } catch (e) {
+    console.warn("Could not save progress", e);
+  }
+};
+
+K.exportBackup = function () {
+  const blob = new Blob([JSON.stringify(K.state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `kids-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+K.importBackup = function (file, done) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const st = JSON.parse(r.result);
+      if (st.version !== 1 || !st.settings || !st.data) throw new Error("Not a backup file");
+      localStorage.setItem(K.STORE_KEY, JSON.stringify(st));
+      K.state = K.loadState();
+      done(null);
+    } catch (e) { done(e); }
+  };
+  r.readAsText(file);
+};
+
+/* Ask the browser not to evict our storage (helps on iPad). */
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

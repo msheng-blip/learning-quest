@@ -1,0 +1,179 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Learning Quest self-test</title>
+<link rel="stylesheet" href="../css/app.css"></head>
+<body>
+<pre id="out">running…</pre>
+<main id="app"></main>
+<script>
+  window.__errors = [];
+  window.addEventListener("error", e => __errors.push("onerror: " + e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno));
+  window.addEventListener("unhandledrejection", e => __errors.push("rejection: " + (e.reason && e.reason.stack || e.reason)));
+  try { localStorage.clear(); } catch (e) {}
+</script>
+<script src="../js/bank.js"></script>
+<script src="../js/config.js"></script>
+<script src="../data/math-g3.js"></script>
+<script src="../data/math-g4.js"></script>
+<script src="../data/math-g5.js"></script>
+<script src="../data/math-g6.js"></script>
+<script src="../data/math-g7.js"></script>
+<script src="../data/ela-g3.js"></script>
+<script src="../data/ela-g4.js"></script>
+<script src="../data/ela-g5.js"></script>
+<script src="../data/ela-g6.js"></script>
+<script src="../data/ela-g7.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/ai.js"></script>
+<script src="../js/app.js"></script>
+<script>
+(async function () {
+  const log = [];
+  const ok = (c, m) => { if (!c) __errors.push("ASSERT: " + m); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const E = K.engine;
+
+  log.push("math grades: " + KIDS_BANK.grades("math").join(",") + " | ela grades: " + KIDS_BANK.grades("ela").join(","));
+
+  // ---- answer-checking unit tests ----
+  const num = a => ({ type: "numeric", answer: a });
+  ok(K.isCorrect(num("3/4"), "0.75"), "3/4 == 0.75");
+  ok(K.isCorrect(num("2 1/2"), "5/2"), "2 1/2 == 5/2");
+  ok(K.isCorrect(num("1250"), "1,250"), "commas");
+  ok(!K.isCorrect(num("4"), "5"), "4 != 5");
+  ok(K.isCorrect(num("-3"), "−3"), "unicode minus");
+  ok(K.isCorrect({ type: "multi", answer: [0, 2] }, [2, 0]), "multi order");
+  ok(!K.isCorrect({ type: "multi", answer: [0, 2] }, [0]), "multi partial");
+  ok(K.fmt("{{2 3/4}}").includes('class="whole"'), "mixed render");
+
+  // ---- simulated sessions through the engine ----
+  function answerFor(item, right) {
+    if (right) return item.type === "multi" ? [...item.answer] : item.answer;
+    if (item.type === "mc") return (item.answer + 1) % 4;
+    if (item.type === "multi") return [item.answer[0]];
+    return String((K.parseNum(item.answer) || 0) + 1);
+  }
+  for (const kid of K.state.settings.kids) {
+    for (const subject of ["math", "ela"]) {
+      if (!KIDS_BANK.grades(subject).length) { log.push(`${kid.id}/${subject}: no bank yet, skipped`); continue; }
+      const kd = K.kidData(K.state, kid.id);
+      const sess = E.newSession(kd, kid.id, subject);
+      let guard = 0;
+      while (sess.status === "active" && guard++ < 10) {
+        const round = sess.rounds[sess.roundIdx];
+        let id, q = 0;
+        while ((id = await E.nextQuestion(sess, kd)) && q++ < 60) {
+          const item = E.getItem(kd, id);
+          ok(item, "item exists " + id);
+          E.answerQuiz(sess, kd, answerFor(item, Math.random() < 0.7));
+        }
+        if (round.phase === "quiz") { round.phase = "results"; }
+        const testN = round.responses.filter(r => r.phase === "test").length;
+        ok(testN === round.length, `${kid.id}/${subject} g${round.grade}: answered ${testN} of ${round.length}`);
+        if (round.kind === "check") ok(testN >= 20, `${kid.id}/${subject} check-up has ${testN} questions (want 20-30)`);
+        const skillsHit = new Set(round.responses.map(r => r.skill)).size;
+        const focusHits = round.responses.filter(r => E.isFocusStd(sess, r.standard)).length;
+        let practiced = 0;
+        for (round.teachIdx = 0; round.teachIdx < round.missedSkills.length;) {
+          ok(KIDS_BANK.lesson(subject, round.missedSkills[round.teachIdx]), "lesson for " + round.missedSkills[round.teachIdx]);
+          const p = await E.startPractice(sess, kd);
+          ok(p.items.length >= 2, `practice items for ${p.skill}: ${p.items.length}`);
+          ok(p.items.every(i => { const sk = E.getItem(kd, i).skill; return sk === p.skill || sk.replace(/\.\d+\./, ".") === p.skill.replace(/\.\d+\./, "."); }), "practice on same benchmark");
+          while (p.idx < p.items.length) { E.answerPractice(sess, kd, answerFor(E.getItem(kd, p.items[p.idx]), Math.random() < 0.7)); p.idx++; }
+          E.finishPractice(sess, kd); practiced += p.items.length;
+          E.nextSkill(sess);
+        }
+        const sc = E.score({ responses: round.responses.filter(r => r.phase === "test") });
+        log.push(`${kid.id}/${subject} ${round.kind} g${round.grade}: ${sc.c}/${sc.n}, skills ${skillsHit}, focus-std items ${focusHits}, missed skills ${round.missedSkills.length}, practice ${practiced}`);
+        const next = E.nextGradeOffer(sess);
+        if (next) E.climb(sess); else E.finish(sess);
+      }
+      ok(sess.rounds.length >= 3 || !KIDS_BANK.has(subject, sess.baseGrade + 2), `${kid.id}/${subject} climbed ${sess.rounds.length - 1} grades`);
+      const testIds = sess.rounds.flatMap(r => r.responses.filter(x => x.phase === "test").map(x => x.itemId));
+      const dup = testIds.length - new Set(testIds).size;
+      ok(dup === 0, `${kid.id}/${subject} duplicate items in session: ${dup}`);
+      const stats = Object.values(K.skillStats(kd, subject));
+      log.push(`  skill stats: ${stats.length} skills; ` + Object.entries(stats.reduce((a, s) => (a[s.status] = (a[s.status] || 0) + 1, a), {})).map(x => x.join("=")).join(" "));
+    }
+  }
+  // ---- training mode ----
+  for (const kid of K.state.settings.kids) for (const subject of ["math", "ela"]) {
+    const kd = K.kidData(K.state, kid.id);
+    const skills = E.trainingSkills(kd, kid.id, subject);
+    ok(skills.length > 0, `${kid.id}/${subject} has training skills`);
+    if (!skills.length) continue;
+    const ts = E.newTrainSession(kd, kid.id, subject, skills);
+    const r = ts.rounds[0]; let n = 0;
+    while (r.teachIdx < r.missedSkills.length) {
+      const p = await E.startPractice(ts, kd);
+      ok(p.items.length >= 2, `train ${p.skill}: ${p.items.length} items`);
+      while (p.idx < p.items.length) { E.answerPractice(ts, kd, answerFor(E.getItem(kd, p.items[p.idx]), true)); p.idx++; n++; }
+      E.finishPractice(ts, kd); E.nextSkill(ts);
+    }
+    ok(E.nextGradeOffer(ts) === null, "training does not climb");
+    E.finish(ts);
+    log.push(`${kid.id}/${subject} training: ${skills.length} skills, ${n} practice questions`);
+  }
+  K.save();
+
+  // ---- DOM smoke test: login -> pin -> home -> mission -> quiz -> parent ----
+  const app = document.getElementById("app");
+  const click = sel => { const el = app.querySelector(sel); ok(el, "click target " + sel); if (el) el.click(); return el; };
+  const pin = async digits => { for (const d of digits) { click(`.key[data-k="${d}"]`); await sleep(5); } };
+  // fresh start for DOM test with a new kid session
+  K.state.data = {}; K.state.settings.kids.forEach(k => K.kidData(K.state, k.id)); K.save();
+  document.querySelector("#app").innerHTML = "";
+  // re-run login by clicking an existing parent exit? simplest: reload app.js boot via login screen from home
+  // app.js already rendered login on load; re-render by reloading the script
+  const s = document.createElement("script"); s.src = "../js/app.js"; document.body.appendChild(s); await sleep(300);
+  click('.kid-card[data-kid="evie"]'); await sleep(20);
+  await pin("1111"); await sleep(50);
+  ok(app.querySelector(".subject-card"), "home screen shows subjects");
+  click('.subject-card[data-subject="math"]'); await sleep(20);
+  click("#go"); await sleep(100);
+  for (let i = 0; i < 24; i++) {
+    const sub = app.querySelector("#submit");
+    if (!sub) break;
+    const ch = app.querySelector(".choice");
+    if (ch) ch.click(); else { const inp = app.querySelector("#numIn"); inp.value = "7"; inp.dispatchEvent(new Event("input")); }
+    await sleep(5);
+    ok(!sub.disabled, "submit enabled after answering (q" + (i + 1) + ")");
+    sub.click(); await sleep(260);
+  }
+  ok(app.querySelector(".results .score"), "results screen after 24 questions");
+  log.push("DOM results: " + (app.querySelector(".results .score") || {}).textContent);
+  click("#go"); await sleep(50);                     // review mistakes (or next)
+  if (app.querySelector(".review")) {
+    let n = 0; while (app.querySelector(".review") && n++ < 30) { click("#next"); await sleep(30); }
+  }
+  ok(app.querySelector(".lesson") || app.querySelector(".results"), "lesson or next-level screen after review");
+  if (app.querySelector(".lesson")) {
+    const stepBtn = app.querySelector("#step"); if (stepBtn) { stepBtn.click(); await sleep(5); }
+    click("#practice"); await sleep(100);
+    for (let i = 0; i < 3; i++) {
+      const ch = app.querySelector(".choice"); if (ch) ch.click(); else { const inp = app.querySelector("#numIn"); if (inp) { inp.value = "7"; inp.dispatchEvent(new Event("input")); } }
+      await sleep(5); click("#submit"); await sleep(20);
+      ok(app.querySelector(".feedback"), "practice feedback shown"); click("#next"); await sleep(30);
+    }
+    ok(app.querySelector(".results"), "practice result screen");
+  }
+
+  // parent view
+  location.hash = "";
+  const s2 = document.createElement("script"); s2.src = "../js/app.js"; document.body.appendChild(s2); await sleep(300);
+  click("#parent"); await sleep(20); await pin("0000"); await sleep(50);
+  ok(app.querySelector(".stat-grid"), "parent report renders");
+  ok(app.textContent.includes("FAST report focus areas"), "FAST focus card renders");
+  log.push("parent sessions log entries: " + app.querySelectorAll("details.session").length);
+  app.querySelector('[data-subj="ela"]').click(); await sleep(20);
+  ok(app.querySelector(".stat-grid"), "parent ELA report renders");
+  app.querySelector('[data-tab="settings"]').click(); await sleep(20);
+  ok(app.querySelector("#save"), "settings renders");
+  app.querySelector('[data-tab="edison"]').click(); await sleep(20);
+  ok(app.querySelector(".stat-grid"), "edison report renders");
+
+  document.getElementById("out").textContent = "RESULT\n" + log.join("\n") + "\n\nERRORS (" + __errors.length + ")\n" + __errors.slice(0, 60).join("\n") + "\nEND";
+  document.title = "done";
+})().catch(e => { document.getElementById("out").textContent = "FATAL " + e.stack + "\n" + __errors.join("\n"); });
+</script>
+</body></html>
