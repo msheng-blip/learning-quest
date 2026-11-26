@@ -91,6 +91,7 @@ K.sync = (function () {
     ["aiItems", "aiPassages", "aiLessons"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
   }
   function recomputeStars(kd) {
+    K.migrateStars(kd);
     kd.stars = kd.sessions.reduce((a, s) => a + (s.stars || 0), 0);
   }
   const kidFile = id => `progress-${id}.json`;

@@ -26,9 +26,25 @@ K.loadState = function () {
   st.settings.kids.forEach(k => {
     const def = (K.DEFAULT_KIDS || []).find(d => d.id === k.id);
     if (!k.focus) k.focus = def && def.focus ? JSON.parse(JSON.stringify(def.focus)) : { math: [], ela: [] };
-    K.kidData(st, k.id);
+    const kd = K.kidData(st, k.id);
+    K.migrateStars(kd);
   });
   return st;
+};
+
+/* Sessions saved before per-session stars existed: rebuild their stars from the answers
+   (same rules as the engine: test right +1, practice right +2, finished test +3, skill passed +5). */
+K.migrateStars = function (kd) {
+  for (const s of kd.sessions || []) {
+    if (typeof s.stars === "number") continue;
+    let n = 0;
+    for (const r of s.rounds || []) {
+      for (const x of r.responses || []) if (x.correct) n += x.phase === "practice" ? 2 : 1;
+      if (r.kind !== "train" && r.phase && r.phase !== "quiz") n += 3;
+      n += Object.values(r.teachResults || {}).filter(v => v === "passed").length * 5;
+    }
+    s.stars = n;
+  }
 };
 
 K.kidData = function (st, kidId) {
