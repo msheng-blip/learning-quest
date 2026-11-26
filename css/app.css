@@ -268,3 +268,5 @@ label:has(input[type=checkbox]) { flex-direction: row; align-items: center; }
 #app { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .sync-badge { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--info-bg); color: var(--info); white-space: nowrap; }
 .sync-badge.error { background: var(--warn-bg); color: var(--warn); }
+/* figures are drawn with dark strokes: keep them on a light card in both themes */
+.stem svg, .ex-problem svg, .lesson-body svg, .explain svg { background: #fff; border-radius: 10px; padding: 6px; width: 100%; max-width: 520px; height: auto; display: block; margin: 8px 0; }

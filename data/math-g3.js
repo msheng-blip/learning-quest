@@ -1,6 +1,42 @@
 KIDS_BANK.register({
   "subject": "math",
   "grade": 3,
+  "benchmarks": {
+    "MA.3.NSO.1.1": "Read and write numbers up to 10,000 in different forms",
+    "MA.3.NSO.1.2": "Break apart and build 4-digit numbers in many ways",
+    "MA.3.NSO.1.3": "Plot, order and compare numbers up to 10,000",
+    "MA.3.NSO.1.4": "Round numbers up to 1,000 to the nearest 10 or 100",
+    "MA.3.NSO.2.1": "Add and subtract multi-digit whole numbers",
+    "MA.3.NSO.2.2": "Explore multiplication and related division facts",
+    "MA.3.NSO.2.3": "Multiply a 1-digit number by a multiple of 10 or 100",
+    "MA.3.NSO.2.4": "Multiply and divide within 144 (facts 0-12)",
+    "MA.3.FR.1.1": "Understand unit fractions like 1/4",
+    "MA.3.FR.1.2": "Build fractions (even ones greater than 1) from unit fractions",
+    "MA.3.FR.1.3": "Read and write fractions in standard and word form",
+    "MA.3.FR.2.1": "Plot, order and compare fractions",
+    "MA.3.FR.2.2": "Find equivalent fractions and explain why",
+    "MA.3.AR.1.1": "Use the distributive and other multiplication properties",
+    "MA.3.AR.1.2": "Solve 1- and 2-step word problems with all four operations",
+    "MA.3.AR.2.1": "Rewrite a division problem as a missing-factor problem",
+    "MA.3.AR.2.2": "Decide if a multiplication or division equation is true",
+    "MA.3.AR.2.3": "Find the unknown number in a multiplication or division equation",
+    "MA.3.AR.3.1": "Tell if a number up to 1,000 is even or odd",
+    "MA.3.AR.3.2": "Decide if a number up to 144 is a multiple of a 1-digit number",
+    "MA.3.AR.3.3": "Find, make and extend number patterns",
+    "MA.3.M.1.1": "Choose and use tools to measure length, volume and temperature",
+    "MA.3.M.1.2": "Solve word problems with length, mass, weight, volume, temperature",
+    "MA.3.M.2.1": "Tell and write time to the minute with a.m. and p.m.",
+    "MA.3.M.2.2": "Solve elapsed-time word problems",
+    "MA.3.GR.1.1": "Points, lines, segments, rays, parallel and perpendicular lines",
+    "MA.3.GR.1.2": "Name and draw quadrilaterals by their attributes",
+    "MA.3.GR.1.3": "Find lines of symmetry",
+    "MA.3.GR.2.1": "Find area by covering a shape with unit squares",
+    "MA.3.GR.2.2": "Find the area of a rectangle using multiplication",
+    "MA.3.GR.2.3": "Solve area and perimeter problems with rectangles",
+    "MA.3.GR.2.4": "Area and perimeter of shapes made of rectangles",
+    "MA.3.DP.1.1": "Collect data and show it in tables, pictographs, bar graphs and plots",
+    "MA.3.DP.1.2": "Read and solve problems using tables and graphs"
+  },
   "skills": [
     {
       "id": "MA.3.NSO.1",
@@ -2487,6 +2523,1060 @@ KIDS_BANK.register({
       "answer": "36",
       "explain": "A square has 4 equal sides: 9 + 9 + 9 + 9 = 36 inches (or 4 × 9 = 36).",
       "hint": "How many sides does a square have?"
+    },
+    {
+      "id": "m3-109",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which is the word form of 6,047?",
+      "choices": [
+        "six thousand, forty-seven",
+        "six thousand, four hundred seven",
+        "six hundred forty-seven",
+        "six thousand, four hundred seventy"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is 6,407. The 4 is in the tens place, not the hundreds place.",
+        "That is 647. You left out the thousands.",
+        "That is 6,470. The digits got moved into the wrong places."
+      ],
+      "explain": "6,047 has 6 thousands, 0 hundreds, 4 tens and 7 ones. The 0 hundreds means we say no hundreds, so we read it as <b>six thousand, forty-seven</b>.",
+      "hint": "Name the value of each digit. What does the 0 tell you?"
+    },
+    {
+      "id": "m3-110",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.1",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Write this number in standard form: &nbsp; 4 + 300 + 6,000. Enter your answer as a number.",
+      "answer": "6304",
+      "explain": "Put the parts in place-value order: 6,000 + 300 + 0 tens + 4 = 6,304. There are no tens, so a 0 holds the tens place.",
+      "hint": "Start with the biggest place. Is there anything in the tens place?"
+    },
+    {
+      "id": "m3-111",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.2",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "3,450 = 3 thousands + 4 hundreds + ___ tens. How many tens go in the blank? Enter your answer as a number.",
+      "answer": "5",
+      "explain": "3 thousands = 3,000 and 4 hundreds = 400. 3,000 + 400 = 3,400. We still need 50 more, and 50 is 5 tens.",
+      "hint": "Look at the digit in the tens place of 3,450."
+    },
+    {
+      "id": "m3-112",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which is another way to make 2,736?",
+      "choices": [
+        "27 hundreds + 36 ones",
+        "2 thousands + 7 hundreds + 36 tens",
+        "273 hundreds + 6 ones",
+        "27 tens + 36 ones"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "36 tens is 360, not 36. This makes 2,000 + 700 + 360 = 3,060.",
+        "273 hundreds is 27,300, which is much too big. This makes 27,306.",
+        "27 tens is only 270, not 2,700. This makes 306."
+      ],
+      "explain": "27 hundreds = 2,700. 2,700 + 36 = 2,736. The other choices make 3,060, 27,306 and 306.",
+      "hint": "Turn each choice back into a regular number."
+    },
+    {
+      "id": "m3-113",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.2",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Owen builds a number with base-ten blocks. He uses 4 thousands blocks, 15 hundreds blocks and 12 tens blocks. What number does he build? Enter your answer as a number.",
+      "answer": "5620",
+      "explain": "4 thousands = 4,000. 15 hundreds = 1,500. 12 tens = 120. Add: 4,000 + 1,500 + 120 = 5,620.",
+      "hint": "Find the value of each group of blocks first, then add. 15 hundreds is more than 1 thousand!"
+    },
+    {
+      "id": "m3-114",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which number is the greatest? &nbsp; 6,089 &nbsp; 6,809 &nbsp; 6,098 &nbsp; 6,890",
+      "choices": [
+        "6,089",
+        "6,809",
+        "6,098",
+        "6,890"
+      ],
+      "answer": 3,
+      "why": [
+        "6,089 has 0 hundreds, so it is one of the smallest.",
+        "6,809 has 8 hundreds, but only 0 tens. 6,890 has 9 tens.",
+        "6,098 has 0 hundreds. The 9 is in the tens place, so it is small.",
+        null
+      ],
+      "explain": "All the numbers have 6 thousands. Compare hundreds: 6,809 and 6,890 have 8 hundreds. Compare tens: 6,890 has 9 tens and 6,809 has 0 tens. So 6,890 is greatest.",
+      "hint": "Compare digits from left to right, one place at a time."
+    },
+    {
+      "id": "m3-115",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A number line goes from 4,000 to 5,000. It has a tick mark every 100. Point R is at the 7th tick mark after 4,000. Point S is exactly halfway between point R and the next tick mark. What number is at point S?",
+      "choices": [
+        "4,705",
+        "4,750",
+        "4,800",
+        "4,075"
+      ],
+      "answer": 1,
+      "why": [
+        "Halfway between two marks 100 apart is 50 more, not 5 more.",
+        null,
+        "4,800 is the next tick mark, not halfway to it.",
+        "The tick marks count by 100s, not by 10s."
+      ],
+      "explain": "Each tick mark is 100 more. 7 tick marks after 4,000 is 4,700, so R = 4,700. The next tick mark is 4,800. Halfway between 4,700 and 4,800 is 4,750.",
+      "hint": "First find point R. What is halfway between two hundreds?"
+    },
+    {
+      "id": "m3-116",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.4",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "Round 438 to the nearest ten. Enter your answer as a number.",
+      "answer": "440",
+      "explain": "438 is between 430 and 440. The ones digit is 8, which is 5 or more, so round up to 440.",
+      "hint": "Which two tens is 438 between? Which one is closer?"
+    },
+    {
+      "id": "m3-117",
+      "skill": "MA.3.NSO.1",
+      "standard": "MA.3.NSO.1.4",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Which numbers round to 500 when rounded to the nearest hundred? Select ALL that apply.",
+      "choices": [
+        "451",
+        "549",
+        "550",
+        "449",
+        "505"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "why": [
+        null,
+        null,
+        "550 has 5 tens, so it rounds UP to 600.",
+        "449 has 4 tens, so it rounds DOWN to 400.",
+        null
+      ],
+      "explain": "A number rounds to 500 if it is from 450 up to 549. 451, 549 and 505 are in that range. 550 rounds up to 600, and 449 rounds down to 400.",
+      "hint": "Look at the tens digit to decide whether to round up or down."
+    },
+    {
+      "id": "m3-118",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is 608 − 245?",
+      "choices": [
+        "443",
+        "363",
+        "853",
+        "463"
+      ],
+      "answer": 1,
+      "why": [
+        "You subtracted the smaller digit from the bigger one in the tens (4 − 0). You need to regroup instead.",
+        null,
+        "You added the numbers instead of subtracting.",
+        "You regrouped a hundred into tens but forgot to take it away from the hundreds place."
+      ],
+      "explain": "Ones: 8 − 5 = 3. Tens: 0 − 4 can't be done, so regroup 1 hundred as 10 tens: 10 − 4 = 6. Hundreds: 5 − 2 = 3. The answer is 363. Check: 363 + 245 = 608.",
+      "hint": "You can't take 4 tens from 0 tens. What do you need to do first?"
+    },
+    {
+      "id": "m3-119",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "An array has 3 rows with 8 stars in each row. Which equation shows the total number of stars?",
+      "choices": [
+        "3 + 8 = 11",
+        "3 × 8 = 24",
+        "8 − 3 = 5",
+        "3 × 3 = 9"
+      ],
+      "answer": 1,
+      "why": [
+        "Adding 3 + 8 counts one row and the number of rows, not all the stars.",
+        null,
+        "Subtracting doesn't find a total.",
+        "Each row has 8 stars, not 3."
+      ],
+      "explain": "An array shows equal groups. 3 rows of 8 is 3 × 8 = 24 stars.",
+      "hint": "Rows of the same size are equal groups. Which operation is for equal groups?"
+    },
+    {
+      "id": "m3-120",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which story can be solved with 36 ÷ 4?",
+      "choices": [
+        "Ella has 36 beads and gets 4 more. How many beads does she have now?",
+        "There are 36 chairs set up in 4 equal rows. How many chairs are in each row?",
+        "There are 4 boxes with 36 crayons in each box. How many crayons are there in all?",
+        "Max has 36 stickers and gives away 4. How many stickers are left?"
+      ],
+      "answer": 1,
+      "why": [
+        "Getting more means adding: 36 + 4.",
+        null,
+        "4 groups of 36 is multiplication: 4 × 36.",
+        "Giving some away one time is subtraction: 36 − 4."
+      ],
+      "explain": "36 ÷ 4 means 36 split into 4 equal groups. 36 chairs in 4 equal rows gives 9 chairs in each row.",
+      "hint": "Division means sharing or splitting into equal groups."
+    },
+    {
+      "id": "m3-121",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.2",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "A marching band has 96 players. They march in 8 equal rows. How many players are in each row? Enter your answer as a number.",
+      "answer": "12",
+      "explain": "Think: 8 × ? = 96. 8 × 10 = 80 and 8 × 2 = 16, so 8 × 12 = 96. There are 12 players in each row.",
+      "hint": "What number times 8 equals 96? Try 8 × 10 first."
+    },
+    {
+      "id": "m3-122",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A bakery bakes 300 rolls each day. How many rolls does it bake in 6 days? Enter your answer as a number.",
+      "answer": "1800",
+      "explain": "6 × 300 = 6 × 3 hundreds = 18 hundreds = 1,800 rolls.",
+      "hint": "Think of 300 as 3 hundreds."
+    },
+    {
+      "id": "m3-123",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which is equal to 7 × 600?",
+      "choices": [
+        "42 tens",
+        "42 hundreds",
+        "42 thousands",
+        "13 hundreds"
+      ],
+      "answer": 1,
+      "why": [
+        "600 is 6 hundreds, not 6 tens. 42 tens is only 420.",
+        null,
+        "That is 42,000, which has too many zeros.",
+        "You added 7 + 6 instead of multiplying."
+      ],
+      "explain": "7 × 600 = 7 × 6 hundreds = 42 hundreds. 42 hundreds = 4,200.",
+      "hint": "600 is 6 hundreds. What is 7 groups of 6 hundreds?"
+    },
+    {
+      "id": "m3-124",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.4",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "What is 9 × 6? Enter your answer as a number.",
+      "answer": "54",
+      "explain": "9 × 6 = 54. One trick: 10 × 6 = 60, then take away one 6: 60 − 6 = 54.",
+      "hint": "Try 10 × 6, then take away one group of 6."
+    },
+    {
+      "id": "m3-125",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is 72 ÷ 8?",
+      "choices": [
+        "8",
+        "9",
+        "64",
+        "80"
+      ],
+      "answer": 1,
+      "why": [
+        "8 × 8 = 64, not 72.",
+        null,
+        "You subtracted 72 − 8 instead of dividing.",
+        "You added 72 + 8 instead of dividing."
+      ],
+      "explain": "Think of the related fact: 8 × 9 = 72, so 72 ÷ 8 = 9.",
+      "hint": "What number times 8 equals 72?"
+    },
+    {
+      "id": "m3-126",
+      "skill": "MA.3.NSO.2",
+      "standard": "MA.3.NSO.2.4",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Which have a value of 72? Select ALL that apply.",
+      "choices": [
+        "12 × 6",
+        "8 × 9",
+        "11 × 7",
+        "84 ÷ 12",
+        "9 × 7"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "11 × 7 = 77, not 72.",
+        "84 ÷ 12 = 7, because 12 × 7 = 84.",
+        "9 × 7 = 63, not 72."
+      ],
+      "explain": "12 × 6 = 72 and 8 × 9 = 72. But 11 × 7 = 77, 84 ÷ 12 = 7 and 9 × 7 = 63.",
+      "hint": "Find the value of each choice one at a time."
+    },
+    {
+      "id": "m3-127",
+      "skill": "MA.3.FR.1",
+      "standard": "MA.3.FR.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A number line from 0 to 1 is divided into 3 equal parts. What fraction is at the first tick mark after 0?",
+      "choices": [
+        "{{1/3}}",
+        "{{1/4}}",
+        "{{3/1}}",
+        "{{1/2}}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "There are 4 tick marks, but only 3 equal parts (spaces). Count the spaces.",
+        "{{3/1}} means 3 wholes. The top number tells how many parts you have.",
+        "You counted only the 2 tick marks between 0 and 1. Count the equal spaces."
+      ],
+      "explain": "The whole from 0 to 1 is split into 3 equal parts, so each part is {{1/3}}. The first tick mark after 0 is one part, or {{1/3}}.",
+      "hint": "Count the equal PARTS (spaces), not the tick marks."
+    },
+    {
+      "id": "m3-128",
+      "skill": "MA.3.FR.1",
+      "standard": "MA.3.FR.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Kim cuts a cake into 5 pieces. She says each piece is {{1/5}} of the cake. When is Kim correct?",
+      "choices": [
+        "Always, as long as there are 5 pieces",
+        "Only when the 5 pieces are all the same size",
+        "Only when the cake is round",
+        "Only when each piece is 5 inches long"
+      ],
+      "answer": 1,
+      "why": [
+        "Having 5 pieces is not enough. The pieces must be equal.",
+        null,
+        "The shape of the whole doesn't matter. Square or round cakes can both be cut into fifths.",
+        "The bottom number tells how many equal parts, not a length."
+      ],
+      "explain": "A unit fraction {{1/5}} means one of 5 EQUAL parts of a whole. If the pieces are different sizes, they are not fifths.",
+      "hint": "Fractions need the parts to be the same in what way?"
+    },
+    {
+      "id": "m3-129",
+      "skill": "MA.3.FR.1",
+      "standard": "MA.3.FR.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "How do you write \"five sixths\" in standard form?",
+      "choices": [
+        "{{6/5}}",
+        "{{5/6}}",
+        "{{1/5}}",
+        "{{1/6}}"
+      ],
+      "answer": 1,
+      "why": [
+        "The numbers are flipped. \"Sixths\" names the denominator, the bottom number.",
+        null,
+        "That is one fifth.",
+        "That is only one sixth, but we need five of them."
+      ],
+      "explain": "\"Five sixths\" means 5 parts that are each {{1/6}}. The numerator is 5 and the denominator is 6: {{5/6}}.",
+      "hint": "The first word tells how many parts. The second word tells what size parts."
+    },
+    {
+      "id": "m3-130",
+      "skill": "MA.3.FR.1",
+      "standard": "MA.3.FR.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which is the numeral-word form of {{7/4}}?",
+      "choices": [
+        "7 fourths",
+        "4 sevenths",
+        "seven fourths",
+        "7 fours"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That flips the numerator and denominator. That would be {{4/7}}.",
+        "That is word form, because the 7 is written as a word.",
+        "\"7 fours\" means 7 groups of 4, which is 28, not a fraction."
+      ],
+      "explain": "Numeral-word form uses a digit for the numerator and a word for the size of the parts: <b>7 fourths</b>. (\"Seven fourths\" is word form.)",
+      "hint": "Numeral-word form mixes a number and a word."
+    },
+    {
+      "id": "m3-131",
+      "skill": "MA.3.FR.1",
+      "standard": "MA.3.FR.1.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Which name the fraction {{8/3}}? Select ALL that apply.",
+      "choices": [
+        "eight thirds",
+        "8 thirds",
+        "three eighths",
+        "8 threes",
+        "3 eighths"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "That flips the numbers. Three eighths is {{3/8}}.",
+        "\"8 threes\" means 8 groups of 3, or 24.",
+        "That flips the numbers. 3 eighths is {{3/8}}."
+      ],
+      "explain": "{{8/3}} means 8 parts that are each one third. In word form that is \"eight thirds,\" and in numeral-word form it is \"8 thirds.\"",
+      "hint": "The numerator tells how many parts; the denominator names the part."
+    },
+    {
+      "id": "m3-132",
+      "skill": "MA.3.AR.1",
+      "standard": "MA.3.AR.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which has the same product as 3 × 7?",
+      "choices": [
+        "3 + 7",
+        "7 × 3",
+        "7 − 3",
+        "3 × 3 × 7"
+      ],
+      "answer": 1,
+      "why": [
+        "3 + 7 = 10, but 3 × 7 = 21.",
+        null,
+        "7 − 3 = 4, not 21.",
+        "There is an extra factor of 3. 3 × 3 × 7 = 63."
+      ],
+      "explain": "You can multiply numbers in any order and get the same product (commutative property). 3 × 7 = 21 and 7 × 3 = 21.",
+      "hint": "Does switching the order of the factors change the product?"
+    },
+    {
+      "id": "m3-133",
+      "skill": "MA.3.AR.1",
+      "standard": "MA.3.AR.1.1",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Leo finds 8 × 17 by breaking apart 17: &nbsp; 8 × 17 = (8 × 10) + (8 × 7). What is 8 × 17? Enter your answer as a number.",
+      "answer": "136",
+      "explain": "8 × 10 = 80 and 8 × 7 = 56. Add the parts: 80 + 56 = 136.",
+      "hint": "Find each smaller product first, then add them."
+    },
+    {
+      "id": "m3-134",
+      "skill": "MA.3.AR.2",
+      "standard": "MA.3.AR.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which multiplication equation can help you solve 35 ÷ 5 = □?",
+      "choices": [
+        "5 × □ = 35",
+        "35 × 5 = □",
+        "5 + □ = 35",
+        "□ × 35 = 5"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "35 × 5 is a much bigger number. The 35 should be the product.",
+        "Division is related to multiplication, not addition.",
+        "35 is the total, so it should be the product, not a factor."
+      ],
+      "explain": "Division asks for a missing factor. 35 ÷ 5 = □ is the same as 5 × □ = 35. Since 5 × 7 = 35, □ = 7.",
+      "hint": "Think: 5 times what equals 35?"
+    },
+    {
+      "id": "m3-135",
+      "skill": "MA.3.AR.2",
+      "standard": "MA.3.AR.2.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "Mr. Cruz writes 63 ÷ 9 = □ as the missing-factor problem 9 × □ = 63. What number goes in the box? Enter your answer as a number.",
+      "answer": "7",
+      "explain": "9 × 7 = 63, so □ = 7. That also means 63 ÷ 9 = 7.",
+      "hint": "Count by 9s until you reach 63."
+    },
+    {
+      "id": "m3-136",
+      "skill": "MA.3.AR.2",
+      "standard": "MA.3.AR.2.1",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Which equations mean the same as 48 ÷ 6 = □? Select TWO answers.",
+      "choices": [
+        "6 × □ = 48",
+        "□ × 6 = 48",
+        "48 × 6 = □",
+        "□ ÷ 6 = 48",
+        "6 ÷ 48 = □"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "48 is the product, so it can't also be a factor here.",
+        "This says some number split by 6 gives 48. That's a different problem.",
+        "This flips the numbers. 6 ÷ 48 is not the same as 48 ÷ 6."
+      ],
+      "explain": "48 ÷ 6 = □ asks: what number of 6s makes 48? That is 6 × □ = 48 or □ × 6 = 48. The answer is 8 either way.",
+      "hint": "In a division problem, the first number is the product in the matching multiplication problem."
+    },
+    {
+      "id": "m3-137",
+      "skill": "MA.3.AR.2",
+      "standard": "MA.3.AR.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Is the equation 4 × 6 = 24 true or false?",
+      "choices": [
+        "True, because 4 groups of 6 is 24",
+        "False, because 4 + 6 = 10",
+        "False, because 4 × 6 = 46",
+        "False, because 24 should be on the left side"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The sign is ×, not +. You need to multiply.",
+        "You can't just write the digits next to each other. 4 × 6 means 4 groups of 6.",
+        "An equation can have the answer on either side. The equal sign means both sides are the same."
+      ],
+      "explain": "4 × 6 means 4 groups of 6: 6, 12, 18, 24. Both sides equal 24, so the equation is true.",
+      "hint": "Skip count by 6 four times."
+    },
+    {
+      "id": "m3-138",
+      "skill": "MA.3.AR.2",
+      "standard": "MA.3.AR.2.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Mateo says the equation 36 ÷ 4 = 3 × 3 is true. Is he correct?",
+      "choices": [
+        "Yes, because both sides equal 9",
+        "No, because 36 ÷ 4 = 32",
+        "No, because an equation can only have one number after the equal sign",
+        "No, because 36 ÷ 4 = 8"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You subtracted 36 − 4. Division means splitting into equal groups.",
+        "The equal sign means \"the same as.\" Both sides can have operations.",
+        "4 × 8 = 32, not 36. So 36 ÷ 4 is not 8."
+      ],
+      "explain": "Left side: 36 ÷ 4 = 9, because 4 × 9 = 36. Right side: 3 × 3 = 9. Both sides equal 9, so the equation is true.",
+      "hint": "Find the value of each side separately. Are they the same?"
+    },
+    {
+      "id": "m3-139",
+      "skill": "MA.3.AR.3",
+      "standard": "MA.3.AR.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Is 738 even or odd?",
+      "choices": [
+        "Even, because the ones digit 8 is even",
+        "Odd, because the first digit 7 is odd",
+        "Odd, because the tens digit 3 is odd",
+        "Even, because 738 has 3 digits"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Only the ones digit matters, not the first digit.",
+        "Only the ones digit matters, not the tens digit.",
+        "738 is even, but not because of how many digits it has. Look at the ones digit."
+      ],
+      "explain": "To tell if a number is even or odd, look at the ones digit. The ones digit of 738 is 8, which is even, so 738 is even. (738 can be split into 2 equal groups of 369.)",
+      "hint": "Which digit decides if a number is even or odd?"
+    },
+    {
+      "id": "m3-140",
+      "skill": "MA.3.AR.3",
+      "standard": "MA.3.AR.3.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which number is a multiple of 5?",
+      "choices": [
+        "52",
+        "45",
+        "54",
+        "51"
+      ],
+      "answer": 1,
+      "why": [
+        "52 starts with 5, but it ends in 2. 5 × 10 = 50 and 5 × 11 = 55.",
+        null,
+        "54 has a 5 in it, but it ends in 4. Counting by 5s goes 50, 55.",
+        "51 ends in 1. Multiples of 5 end in 0 or 5."
+      ],
+      "explain": "Multiples of 5 end in 0 or 5: 5, 10, 15, ... 45. 5 × 9 = 45, so 45 is a multiple of 5.",
+      "hint": "Count by 5s. Which number do you say?"
+    },
+    {
+      "id": "m3-141",
+      "skill": "MA.3.AR.3",
+      "standard": "MA.3.AR.3.2",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Which numbers are multiples of 7? Select ALL that apply.",
+      "choices": [
+        "28",
+        "49",
+        "57",
+        "63",
+        "74"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "why": [
+        null,
+        null,
+        "57 has a 7 in it, but 7 × 8 = 56 and 7 × 9 = 63. It's not a multiple of 7.",
+        null,
+        "74 starts with 7, but 7 × 10 = 70 and 7 × 11 = 77. It's not a multiple of 7."
+      ],
+      "explain": "7 × 4 = 28, 7 × 7 = 49 and 7 × 9 = 63, so they are multiples of 7. 57 and 74 are not: 7 × 8 = 56 and 7 × 10 = 70, 7 × 11 = 77.",
+      "hint": "Count by 7s: 7, 14, 21, 28, ..."
+    },
+    {
+      "id": "m3-142",
+      "skill": "MA.3.AR.3",
+      "standard": "MA.3.AR.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Is 96 a multiple of 8? Which answer is correct?",
+      "choices": [
+        "Yes, because 8 × 12 = 96",
+        "No, because 96 does not end in 8",
+        "No, because 9 + 6 = 15, and 15 is not a multiple of 8",
+        "Yes, because every even number is a multiple of 8"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Multiples of 8 can end in 0, 2, 4, 6 or 8. 16, 24 and 32 don't end in 8 either.",
+        "Adding the digits doesn't tell you about multiples of 8.",
+        "Not every even number is a multiple of 8. For example, 10 is even but is not."
+      ],
+      "explain": "A number is a multiple of 8 if 8 times a whole number equals it. 8 × 12 = 96, so 96 is a multiple of 8.",
+      "hint": "Can you find a whole number that you multiply by 8 to get 96?"
+    },
+    {
+      "id": "m3-143",
+      "skill": "MA.3.DP.1",
+      "standard": "MA.3.DP.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Mr. Diaz's class counted the birds at their feeder: 6 on Monday, 9 on Tuesday and 4 on Wednesday. They will make a bar graph. Which is the BEST title for the graph?",
+      "choices": [
+        "Birds Seen at Our Feeder Each Day",
+        "Monday",
+        "Number of Students in Our Class",
+        "Birds Like to Eat Seeds"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Monday is only one of the days. It's a label, not a title.",
+        "The data is about birds, not students.",
+        "This is a fact about birds, but it doesn't describe the data."
+      ],
+      "explain": "A good title tells what the data is about. The data shows how many birds came to the feeder each day, so \"Birds Seen at Our Feeder Each Day\" is best.",
+      "hint": "The title should tell someone what the whole graph is about."
+    },
+    {
+      "id": "m3-144",
+      "skill": "MA.3.DP.1",
+      "standard": "MA.3.DP.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Kayla asked 20 classmates to name their favorite fruit. 8 said apple, 5 said banana and the rest said mango. Which table shows her data correctly?",
+      "choices": [
+        "Apple 8, Banana 5, Mango 7",
+        "Apple 8, Banana 5, Mango 20",
+        "Apple 8, Banana 5, Mango 13",
+        "Apple 8, Banana 5, Mango 12"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "20 is everyone in the survey, not just the mango votes.",
+        "You added 8 + 5. You need to take those away from 20.",
+        "You only subtracted the apple votes. Take away the banana votes too."
+      ],
+      "explain": "Everyone who did not say apple or banana said mango: 20 − 8 − 5 = 7. So the table is Apple 8, Banana 5, Mango 7. Check: 8 + 5 + 7 = 20.",
+      "hint": "How many of the 20 classmates are left after apple and banana?"
+    },
+    {
+      "id": "m3-145",
+      "skill": "MA.3.DP.1",
+      "standard": "MA.3.DP.1.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "Ravi is making a pictograph of books read. The key says each ★ = 5 books. Maya read 30 books. How many ★ should Ravi draw for Maya? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "Each star stands for 5 books. Count by 5s to 30: 5, 10, 15, 20, 25, 30. That's 6 stars, because 6 × 5 = 30.",
+      "hint": "How many groups of 5 are in 30?"
+    },
+    {
+      "id": "m3-146",
+      "skill": "MA.3.DP.1",
+      "standard": "MA.3.DP.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Jen is making a scaled bar graph of favorite sports: Soccer 14, Baseball 22, Tennis 8, Swimming 16. She wants every bar to end exactly on a grid line. Which scale should she use?",
+      "choices": [
+        "Count by 2s",
+        "Count by 4s",
+        "Count by 5s",
+        "Count by 10s"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "8 and 16 work, but you don't say 14 or 22 when counting by 4s.",
+        "None of these numbers end in 0 or 5, so no bar would end on a line.",
+        "None of these numbers end in 0, so the bars would end between lines."
+      ],
+      "explain": "Every value must be a number you say when you skip count. 14, 22, 8 and 16 are all even, so counting by 2s works. 14 and 22 are not multiples of 4, and none of them are multiples of 5 or 10.",
+      "hint": "Check each scale: do you say 14, 22, 8 AND 16 when you skip count?"
+    },
+    {
+      "id": "m3-147",
+      "skill": "MA.3.GR.1",
+      "standard": "MA.3.GR.1.1",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Which statements about two parallel lines are true? Select ALL that apply.",
+      "choices": [
+        "They never cross, even if they keep going",
+        "They always stay the same distance apart",
+        "They cross and make square corners",
+        "They must be the same length",
+        "They always go straight up and down"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "Lines that cross at square corners are perpendicular, not parallel.",
+        "Lines go on forever, so they don't have a length.",
+        "Parallel lines can go in any direction: sideways, slanted or up and down."
+      ],
+      "explain": "Parallel lines never cross, no matter how far they go, and they always stay the same distance apart. Lines that cross at right angles are perpendicular.",
+      "hint": "Think of the two rails of a train track."
+    },
+    {
+      "id": "m3-148",
+      "skill": "MA.3.GR.1",
+      "standard": "MA.3.GR.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Look at a rectangle. Which words describe two sides that meet at a corner?",
+      "choices": [
+        "perpendicular line segments",
+        "parallel line segments",
+        "two rays",
+        "the same line"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Parallel sides never meet. In a rectangle, the OPPOSITE sides are parallel.",
+        "A ray goes on forever in one direction. A side of a rectangle has two endpoints.",
+        "They go in different directions, so they are two different segments."
+      ],
+      "explain": "Two sides of a rectangle that meet at a corner form a right angle (square corner), so they are perpendicular line segments. The sides across from each other are the parallel ones.",
+      "hint": "Do the two sides cross or touch? What kind of corner do they make?"
+    },
+    {
+      "id": "m3-149",
+      "skill": "MA.3.GR.1",
+      "standard": "MA.3.GR.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A quadrilateral has exactly one pair of parallel sides. Which shape is it?",
+      "choices": [
+        "rhombus",
+        "trapezoid",
+        "rectangle",
+        "square"
+      ],
+      "answer": 1,
+      "why": [
+        "A rhombus has two pairs of parallel sides.",
+        null,
+        "A rectangle has two pairs of parallel sides.",
+        "A square has two pairs of parallel sides."
+      ],
+      "explain": "A trapezoid has at least one pair of parallel sides. Rhombi, rectangles and squares are parallelograms, which have TWO pairs of parallel sides. With exactly one pair, the shape is a trapezoid.",
+      "hint": "Which of these shapes are parallelograms?"
+    },
+    {
+      "id": "m3-150",
+      "skill": "MA.3.GR.1",
+      "standard": "MA.3.GR.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which shape has a line of symmetry?",
+      "choices": [
+        "a heart ♥",
+        "the letter F",
+        "the letter J",
+        "the letter G"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "If you fold an F any way, the halves don't match.",
+        "If you fold a J any way, the halves don't match.",
+        "If you fold a G any way, the halves don't match."
+      ],
+      "explain": "A line of symmetry folds a shape into two matching halves. A heart can be folded down the middle so both halves match.",
+      "hint": "Imagine folding each shape. Do the two halves match exactly?"
+    },
+    {
+      "id": "m3-151",
+      "skill": "MA.3.GR.1",
+      "standard": "MA.3.GR.1.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Which shapes have EXACTLY 1 line of symmetry? Select ALL that apply.",
+      "choices": [
+        "a heart",
+        "a square",
+        "the capital letter A",
+        "a rectangle that is not a square",
+        "the capital letter Z"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": [
+        null,
+        "A square has 4 lines of symmetry: up-down, across and both diagonals.",
+        null,
+        "This rectangle has 2 lines of symmetry: up-down and across.",
+        "The letter Z has no line of symmetry."
+      ],
+      "explain": "A heart and the capital letter A each fold into matching halves only down the middle, so they have exactly 1 line of symmetry. A square has 4, a rectangle that is not a square has 2, and the letter Z has none.",
+      "hint": "Try folding each shape every way you can. Count the folds that make matching halves."
+    },
+    {
+      "id": "m3-152",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A rectangle is 4 units long and 3 units wide. Which expression gives its area in square units?",
+      "choices": [
+        "4 + 3",
+        "4 × 3",
+        "4 + 3 + 4 + 3",
+        "4 × 4"
+      ],
+      "answer": 1,
+      "why": [
+        "Adding the length and width doesn't count the squares inside.",
+        null,
+        "Adding all the sides finds the perimeter, not the area.",
+        "The width is 3, not 4."
+      ],
+      "explain": "Area of a rectangle = length × width. The rectangle has 3 rows of 4 unit squares, so the area is 4 × 3 = 12 square units.",
+      "hint": "Picture the unit squares as rows. How many rows, and how many in each row?"
+    },
+    {
+      "id": "m3-153",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A rectangle on grid paper is 7 squares long and 5 squares wide. What is its area in square units? Enter your answer as a number.",
+      "answer": "35",
+      "explain": "There are 5 rows with 7 squares in each row: 5 × 7 = 35 square units.",
+      "hint": "Multiply the number of rows by the number of squares in each row."
+    },
+    {
+      "id": "m3-154",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Juan says the area of a rectangle that is 8 cm long and 3 cm wide is 11 square centimeters. Which statement is correct?",
+      "choices": [
+        "Juan is correct because 8 + 3 = 11.",
+        "Juan is wrong. The area is 22 square centimeters.",
+        "Juan is wrong. The area is 24 square centimeters.",
+        "Juan is wrong. The area is 83 square centimeters."
+      ],
+      "answer": 2,
+      "why": [
+        "Adding the length and width doesn't count all the unit squares.",
+        "22 cm is the perimeter (8 + 3 + 8 + 3), not the area.",
+        null,
+        "You can't just write the digits next to each other. Multiply 8 × 3."
+      ],
+      "explain": "Area means how many unit squares cover the rectangle. There are 3 rows of 8 square centimeters, so the area is 8 × 3 = 24 square centimeters. Juan added instead of multiplying.",
+      "hint": "Draw it: how many rows of squares, and how many in each row?"
+    },
+    {
+      "id": "m3-155",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A figure is made of two rectangles that do not overlap. One rectangle has an area of 12 square feet. The other has an area of 20 square feet. What is the area of the whole figure?",
+      "choices": [
+        "8 square feet",
+        "32 square feet",
+        "240 square feet",
+        "12 square feet"
+      ],
+      "answer": 1,
+      "why": [
+        "You subtracted. The pieces join together, so add their areas.",
+        null,
+        "You multiplied the two areas. Add them instead.",
+        "That is the area of only one rectangle."
+      ],
+      "explain": "When rectangles do not overlap, the total area is the sum of their areas: 12 + 20 = 32 square feet.",
+      "hint": "Put the two parts together. Which operation combines them?"
+    },
+    {
+      "id": "m3-156",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A patio is shaped like an L. It is made of two rectangles that do not overlap. One is 6 meters by 4 meters. The other is 2 meters by 3 meters. What is the area of the patio in square meters? Enter your answer as a number.",
+      "answer": "30",
+      "explain": "Area of the first rectangle: 6 × 4 = 24 square meters. Area of the second: 2 × 3 = 6 square meters. Total: 24 + 6 = 30 square meters.",
+      "hint": "Find the area of each rectangle, then add."
+    },
+    {
+      "id": "m3-157",
+      "skill": "MA.3.GR.2",
+      "standard": "MA.3.GR.2.4",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "This L-shaped room is made of two rectangles. One side length is missing.<br><svg viewBox='0 0 260 170' width='260' role='img' aria-label='L-shaped figure'><polygon points='20,20 140,20 140,80 220,80 220,140 20,140' fill='none' stroke='black' stroke-width='2'/><text x='80' y='14' text-anchor='middle' font-size='13'>?</text><text x='146' y='54' font-size='13'>3 ft</text><text x='180' y='74' text-anchor='middle' font-size='13'>4 ft</text><text x='226' y='114' font-size='13'>3 ft</text><text x='120' y='158' text-anchor='middle' font-size='13'>10 ft</text><text x='14' y='84' text-anchor='end' font-size='13'>6 ft</text></svg><br>What is the perimeter of the room in feet? Enter your answer as a number.",
+      "answer": "32",
+      "explain": "First find the missing top side. The bottom is 10 ft, and the top plus the 4 ft step must also make 10 ft, so the top is 10 − 4 = 6 ft. Now add all six sides: 6 + 3 + 4 + 3 + 10 + 6 = 32 feet.",
+      "hint": "The bottom is 10 ft. The top side and the 4 ft side together go the same distance across."
+    },
+    {
+      "id": "m3-158",
+      "skill": "MA.3.M.1",
+      "standard": "MA.3.M.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A thermometer has a mark for every 2 degrees. The red line is 3 marks above the 70°F mark. What temperature does it show?",
+      "choices": [
+        "73°F",
+        "76°F",
+        "72°F",
+        "78°F"
+      ],
+      "answer": 1,
+      "why": [
+        "You counted each mark as 1 degree, but each mark is 2 degrees.",
+        null,
+        "That is only 1 mark above 70. Count all 3 marks.",
+        "You counted 4 marks. Start counting at the mark after 70."
+      ],
+      "explain": "Each mark is 2 degrees. Count up 3 marks from 70: 72, 74, 76. The thermometer shows 76°F.",
+      "hint": "Skip count by 2s from 70, one count for each mark."
+    },
+    {
+      "id": "m3-159",
+      "skill": "MA.3.M.2",
+      "standard": "MA.3.M.2.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "It is morning. On a clock, the hour hand is just past the 10. The minute hand points to the 2nd small mark after the 3. What time is it?",
+      "choices": [
+        "10:17 a.m.",
+        "10:17 p.m.",
+        "10:32 a.m.",
+        "3:50 a.m."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "p.m. is for afternoon and night. Morning uses a.m.",
+        "The 3 stands for 15 minutes, not 30. Then add 2 more minutes.",
+        "You mixed up the hands. The short hand shows the hour."
+      ],
+      "explain": "The hour hand is just past 10, so the hour is 10. The 3 on the clock means 15 minutes, and 2 more small marks is 17 minutes. Morning times use a.m., so it is 10:17 a.m.",
+      "hint": "Each number on the clock is 5 minutes. Each small mark is 1 minute."
     }
   ]
 });
