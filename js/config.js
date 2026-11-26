@@ -25,6 +25,9 @@ K.DEFAULT_KIDS = [
   },
 ];
 
+/* Private GitHub repo used for cloud sync of progress + settings (token is entered per device in Parent → Settings). */
+K.DEFAULT_DATA_REPO = "msheng-blip/learning-quest-data";
+
 K.SUBJECTS = {
   math: { name: "Math", icon: "🔢", color: "var(--math)" },
   ela: { name: "Reading (ELA)", icon: "📚", color: "var(--ela)" },

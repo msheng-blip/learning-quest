@@ -17,6 +17,9 @@ K.engine = (function () {
   const B = () => window.KIDS_BANK;
   const S = () => K.state.settings;
 
+  /* Stars are tracked per session too, so progress from two computers can be merged. */
+  function addStars(sess, kd, n) { if (!n) return; kd.stars += n; sess.stars = (sess.stars || 0) + n; }
+
   function kidCfg(kidId) { return S().kids.find(k => k.id === kidId); }
 
   function getItem(kd, id) { return B().item(id) || kd.aiItems[id] || null; }
@@ -199,7 +202,7 @@ K.engine = (function () {
       phase, given, correct, at: Date.now(),
     };
     kd.seen[item.id] = Date.now();
-    kd.stars += correct ? (phase === "practice" ? 2 : 1) : 0;
+    addStars(sess, kd, correct ? (phase === "practice" ? 2 : 1) : 0);
     sess.updatedAt = Date.now();
     return resp;
   }
@@ -230,7 +233,7 @@ K.engine = (function () {
     const missed = [];
     round.responses.forEach(r => { if (!r.correct && !missed.includes(r.skill)) missed.push(r.skill); });
     round.missedSkills = missed;
-    kd.stars += 3;
+    addStars(sess, kd, 3);
   }
 
   function score(round) {
@@ -308,7 +311,7 @@ K.engine = (function () {
     const need = Math.ceil(p.items.length * 2 / 3);
     const passed = p.items.length > 0 && c >= need;
     round.teachResults[p.skill] = passed ? "passed" : "needs";
-    if (passed) kd.stars += 5;
+    if (passed) addStars(sess, kd, 5);
     round.teachStep = "result";
     K.save();
     return { passed, c, n: p.items.length };

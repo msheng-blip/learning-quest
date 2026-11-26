@@ -37,6 +37,11 @@ K.kidData = function (st, kidId) {
 };
 
 K.save = function () {
+  K.saveLocal();
+  if (K.sync) K.sync.schedule();
+};
+
+K.saveLocal = function () {
   try {
     localStorage.setItem(K.STORE_KEY, JSON.stringify(K.state));
   } catch (e) {

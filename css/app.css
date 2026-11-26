@@ -266,3 +266,5 @@ label:has(input[type=checkbox]) { flex-direction: row; align-items: center; }
 .modal { position: fixed; inset: 0; background: rgba(20, 16, 50, .45); display: grid; place-items: center; z-index: 40; padding: 16px; }
 .modal .card { max-width: 440px; text-align: center; }
 #app { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.sync-badge { font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--info-bg); color: var(--info); white-space: nowrap; }
+.sync-badge.error { background: var(--warn-bg); color: var(--warn); }

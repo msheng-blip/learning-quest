@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><pre id="out">running</pre>
+<script>window.K = {};</script>
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/sync.js"></script>
+<script>
+(async () => {
+  const log = [], ok = (c, m) => log.push((c ? "PASS " : "FAIL ") + m);
+  try {
+    localStorage.clear();
+    K.sync.setCfg({ repo: K.DEFAULT_DATA_REPO, token: decodeURIComponent(location.hash.slice(1)) });
+    const mk = (id, t, stars) => ({ id, subject: "math", startedAt: t, updatedAt: t, status: "done", rounds: [], usedItems: [], stars });
+    // "Computer A"
+    K.state = K.loadState();
+    K.kidData(K.state, "evie").sessions.push(mk("A1", 1000, 7));
+    K.state.settings.updatedAt = 5;
+    await K.sync.now(); ok(K.sync.status.state === "ok", "A push: " + K.sync.status.state + " " + K.sync.status.msg);
+    // "Computer B": fresh device with its own session
+    localStorage.removeItem(K.STORE_KEY);
+    K.state = K.loadState();
+    K.kidData(K.state, "evie").sessions.push(mk("B1", 2000, 5));
+    const changed = await K.sync.now();
+    const ev = K.state.data.evie;
+    ok(changed, "B pulled changes");
+    ok(ev.sessions.map(s => s.id).join(",") === "A1,B1", "B merged sessions: " + ev.sessions.map(s => s.id));
+    ok(ev.stars === 12, "stars merged = " + ev.stars);
+    // "Computer A" again: stale local copy, should receive B1
+    localStorage.removeItem(K.STORE_KEY);
+    K.state = K.loadState();
+    K.kidData(K.state, "evie").sessions.push(mk("A1", 1000, 7));
+    await K.sync.now();
+    ok(K.state.data.evie.sessions.length === 2, "A now sees both sessions");
+    // settings newest-wins
+    K.state.settings.parentPin = "9999"; K.state.settings.updatedAt = Date.now();
+    await K.sync.now();
+    localStorage.removeItem(K.STORE_KEY); K.state = K.loadState();
+    await K.sync.now();
+    ok(K.state.settings.parentPin === "9999", "settings synced to fresh device");
+  } catch (e) { log.push("FATAL " + e.stack); }
+  document.getElementById("out").textContent = log.join("\n");
+})();
+</script>

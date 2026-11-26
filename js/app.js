@@ -37,6 +37,23 @@
     on("#back", "click", back);
   }
 
+  /* ================= cloud sync badge ================= */
+  function syncBadge() {
+    if (!K.sync.enabled()) return "";
+    const s = K.sync.status;
+    const label = s.state === "ok" ? "☁️ Saved" : s.state === "syncing" ? "☁️ Saving…" : s.state === "error" ? "⚠️ Not saved to cloud" : "☁️";
+    return `<span class="sync-badge ${s.state}" id="syncbadge" title="${K.esc(s.msg || "")}">${label}</span>`;
+  }
+  K.onSyncStatus = () => { const b = document.getElementById("syncbadge"); if (b) b.outerHTML = syncBadge(); const r = document.getElementById("cloudres"); if (r) r.innerHTML = cloudStatusText(); };
+  function cloudStatusText() {
+    const s = K.sync.status;
+    if (!K.sync.enabled()) return "Cloud sync is off on this device.";
+    if (s.state === "ok") return `✅ Synced ${new Date(s.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+    if (s.state === "syncing") return "⏳ Syncing…";
+    if (s.state === "error") return "❌ " + K.esc(s.msg);
+    return "";
+  }
+
   /* ================= PIN pad ================= */
   function pinPad({ title, avatar, onOk, onCancel }) {
     let pin = "";
@@ -77,7 +94,15 @@
       const k = kids.find(x => x.id === e.currentTarget.dataset.kid);
       pinPad({
         title: `Hi ${k.name}! Enter your PIN`, avatar: k.avatar, onCancel: login,
-        onOk: p => { if (p !== String(k.pin)) return false; UI.kidId = k.id; home(); return true; },
+        onOk: p => {
+          if (p !== String(k.pin)) return false;
+          UI.kidId = k.id;
+          if (K.sync.enabled()) {
+            loading("Getting your latest progress…");
+            Promise.race([K.sync.now(), new Promise(r => setTimeout(r, 8000))]).finally(home);
+          } else home();
+          return true;
+        },
       });
     });
     on("#parent", "click", () => pinPad({
@@ -102,7 +127,7 @@
     }).join("");
     render(`<div class="page">
       <header class="kidbar"><span class="who"><span class="avatar sm">${k.avatar}</span> ${K.esc(k.name)}</span>
-        <span class="stars">⭐ ${d.stars}</span><button class="btn small ghost" id="logout">Log out</button></header>
+        <span class="stars">⭐ ${d.stars}</span>${syncBadge()}<button class="btn small ghost" id="logout">Log out</button></header>
       <h2 class="greet">What do you want to work on?</h2>
       <div class="subject-cards">${cards}</div>
     </div>`);
@@ -505,7 +530,7 @@
     const tabs = kids.map(k => `<button class="tab ${UI.parentTab === k.id ? "on" : ""}" data-tab="${k.id}">${k.avatar} ${K.esc(k.name)}</button>`).join("")
       + `<button class="tab ${UI.parentTab === "settings" ? "on" : ""}" data-tab="settings">⚙️ Settings</button>`;
     render(`<div class="page parent">
-      <header class="kidbar"><span class="who">👪 Parent view</span><span></span>
+      <header class="kidbar"><span class="who">👪 Parent view</span><span></span>${syncBadge()}
         ${FRAMED ? "" : `<button class="btn small ghost noprint" id="print">🖨 Print</button>`}<button class="btn small ghost noprint" id="logout">Exit</button></header>
       <nav class="tabs noprint">${tabs}</nav>
       <div id="pbody"></div></div>`);
@@ -620,6 +645,13 @@
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
+      <div class="card"><h3>☁️ Cloud sync</h3>
+        <p class="small muted">Saves progress and settings to your private GitHub repo so every computer shares them. Enter this once on each computer. The token stays on this device only.</p>
+        <label>Data repo <input id="cloudrepo" value="${K.esc(K.sync.cfg().repo)}" placeholder="owner/repo"></label>
+        <label>GitHub token <input id="cloudtoken" type="password" value="${K.esc(K.sync.cfg().token)}" placeholder="github_pat_..." autocomplete="off"></label>
+        <p class="small muted">Create one at github.com → Settings → Developer settings → Fine-grained tokens: Repository access “Only select repositories” → <b>${K.esc(K.sync.cfg().repo || "your data repo")}</b>; Permissions → Contents: <b>Read and write</b>.</p>
+        <button class="btn small" id="cloudsave">Save &amp; sync now</button> <span id="cloudres" class="small">${cloudStatusText()}</span>
+      </div>
       <div class="card"><h3>🤖 AI practice (optional)</h3>
         ${FRAMED ? `<p class="small"><b>Note:</b> AI practice can't connect from inside the claude.ai page. It works when the app is opened from its own web address or from the files on a computer.</p>` : ""}
         <p class="small muted">When on, the app asks Claude to write extra practice questions when the built-in bank runs out for a skill, builds rounds for grades beyond the bank, and adds an “explain my mistake another way” button. Needs an Anthropic API key (console.anthropic.com). The key is stored only on this device.</p>
@@ -644,7 +676,7 @@
       const name = st.kids.find(k => k.id === id).name;
       ask(`Erase ALL of ${name}'s progress and history? This can't be undone (make a backup first).`, "Erase").then(yes => {
         if (!yes) return;
-        delete K.state.data[id]; K.kidData(K.state, id); K.save(); toast("Progress erased."); settings();
+        delete K.state.data[id]; K.kidData(K.state, id).resetAt = Date.now(); K.save(); toast("Progress erased."); settings();
       });
     });
     on("#exp", "click", K.exportBackup);
@@ -671,8 +703,15 @@
         if (yes) K.importBackup(f, err => { toast(err ? "Restore failed: " + err.message : "Backup restored."); parent(); });
       });
     });
+    on("#cloudsave", "click", async () => {
+      K.sync.setCfg({ repo: $("#cloudrepo").value.trim(), token: $("#cloudtoken").value.trim() });
+      $("#cloudres").textContent = "⏳ Syncing…";
+      const changed = await K.sync.now();
+      $("#cloudres").innerHTML = cloudStatusText();
+      if (changed) { toast("Pulled progress from the cloud."); setTimeout(parent, 800); }
+    });
     on("#aitest", "click", async () => {
-      collect(); K.save();
+      collect(); K.state.settings.updatedAt = Date.now(); K.save();
       const out = $("#aires"); out.textContent = "Testing…";
       if (!K.ai.ready()) { out.textContent = "Turn AI on and enter a key first."; return; }
       try { const r = await K.ai.test(); out.textContent = "✅ Connected (" + r.slice(0, 20) + ")"; } catch (e) { out.textContent = "❌ " + e.message; }
@@ -702,13 +741,14 @@
     on("#save", "click", () => {
       const bad = st.kids.length && [...app.querySelectorAll('[data-f="pin"]')].some(i => !/^\d{4}$/.test(i.value)) || !/^\d{4}$/.test($("#ppin").value);
       if (bad) return toast("PINs must be exactly 4 digits.");
-      collect(); K.save(); toast("Settings saved."); parent();
+      collect(); K.state.settings.updatedAt = Date.now(); K.save(); toast("Settings saved."); parent();
     });
   }
 
   /* ================= boot ================= */
   K.state = K.loadState();
-  K.save();
+  K.saveLocal();
   login();
+  if (K.sync.enabled()) K.sync.now().then(changed => { if (changed && !UI.kidId && document.querySelector(".login")) login(); });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
