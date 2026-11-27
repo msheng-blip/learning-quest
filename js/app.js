@@ -159,12 +159,16 @@
       <div class="card mission">
         <div class="big-emoji">${K.SUBJECTS[subject].icon}</div>
         <h2>Today's ${K.SUBJECTS[subject].name} Mission</h2>
-        <ol class="steps">
+        ${K.state.settings.testMode === "classic" ? `<ol class="steps">
           <li><b>Check-up:</b> about ${K.state.settings.testLength} questions at ${gradeName(level)}${level > cfg.start ? " — your level! ⭐" : ""}. Do your best — no hints in this part!</li>
           <li><b>Learn:</b> we'll look at anything you missed and learn it together.</li>
           <li><b>Practice:</b> a few questions to lock it in.</li>
           <li><b>Level up:</b> try harder questions from the next grades! ⬆️</li>
-        </ol>
+        </ol>` : `<ol class="steps">
+          <li><b>Explorer test:</b> in each area, the questions get harder — a grade at a time — until we find what's tricky for you. There's no set number of questions. No hints in this part!</li>
+          <li><b>Learn:</b> we'll look at what you missed and learn it together.</li>
+          <li><b>Practice:</b> a few questions to lock it in.</li>
+        </ol>`}
         <p class="muted small">You can press Pause any time — your progress is saved.</p>
         <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Start! 🚀</button></div>
       </div></div>`);
@@ -186,6 +190,7 @@
 
   function roundTitle(round) {
     if (round.kind === "train") return "Training 🎯";
+    if (round.kind === "explore") return "Explorer test 🧭";
     return round.kind === "check" ? `${gradeName(round.grade)} Check-up` : `${gradeName(round.grade)} Challenge ⬆️`;
   }
 
@@ -303,15 +308,25 @@
       return errorScreen("Couldn't create questions: " + e.message, () => { round.length = round.responses.length; round.phase = "results"; if (!round.length) { sess.rounds.pop(); sess.roundIdx--; sess.rounds[sess.roundIdx].phase = "next"; } K.save(); run(sess); });
     }
     if (!id) {
-      if (round.phase === "quiz") { round.phase = "results"; round.missedSkills = [...new Set(round.responses.filter(r => !r.correct).map(r => r.skill))]; K.save(); }
+      if (round.phase === "quiz" && round.kind !== "explore") { round.phase = "results"; round.missedSkills = [...new Set(round.responses.filter(r => !r.correct).map(r => r.skill))]; K.save(); }
       return run(sess);
     }
     const item = E.getItem(d, id);
     const n = round.responses.length;
-    render(`<div class="page quiz">
-      <header class="topbar"><span class="rtitle">${roundTitle(round)}</span>
+    let header;
+    if (round.kind === "explore") {
+      const sts = round.ex.strands, cur = sts.find(x => !x.done) || sts[sts.length - 1];
+      const doneN = sts.filter(x => x.done).length;
+      header = `<header class="topbar"><span class="rtitle">🧭 ${K.esc(cur.name)} · ${gradeName(cur.grade)}</span>
+        <div class="progress" title="Areas finished"><div style="width:${(doneN / sts.length) * 100}%"></div></div>
+        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${pauseBtn()}</header>`;
+    } else {
+      header = `<header class="topbar"><span class="rtitle">${roundTitle(round)}</span>
         <div class="progress"><div style="width:${(n / round.length) * 100}%"></div></div>
-        <span class="count">${n + 1} / ${round.length}</span>${pauseBtn()}</header>
+        <span class="count">${n + 1} / ${round.length}</span>${pauseBtn()}</header>`;
+    }
+    render(`<div class="page quiz">
+      ${header}
       ${questionHTML(item)}
       <div class="actions"><button class="btn primary big" id="submit" disabled>Submit ✓</button></div>
     </div>`);
@@ -332,6 +347,7 @@
     const starsN = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
     const msg = pct >= 0.9 ? "Amazing work! 🎉" : pct >= 0.7 ? "Great job! 💪" : pct >= 0.5 ? "Nice effort! Let's make it even better." : round.kind === "climb" ? "That was tough stuff — above your grade! Let's learn it." : "Good try! Let's learn from these together.";
     const missed = round.missedSkills;
+    if (round.kind === "explore") return exploreResults(sess, round, n, c);
     render(`<div class="page narrow"><div class="card results">
       <p class="muted">${roundTitle(round)} complete</p>
       <div class="score">${c} <span>/ ${n}</span></div>
@@ -348,11 +364,45 @@
     });
   }
 
+  /* Explorer results: where each area topped out. */
+  function hasStrand(subject, g, code) {
+    return KIDS_BANK.itemsForGrade(subject, g).some(i => subject === "math" ? String(i.standard).split(".")[2] === code : (code === "READ" ? !!i.passage : !i.passage));
+  }
+  function strandRows(subject, round) {
+    return round.ex.strands.map(st => {
+      const top = st.passed.length ? Math.max(...st.passed) : null;
+      const stop = st.failedAt;
+      const verdict = st.unfinished ? "⏸ not finished" : stop ? `stopped at ${gradeName(stop)}` : top ? (hasStrand(subject, top + 1, st.code) && top + 1 <= round.ex.max ? "🏆 nothing tricky yet!" : "🏆 finished this area") : "";
+      const missed = [...new Set(st.missed)].map(code => KIDS_BANK.benchmark(subject, code) || code);
+      return `<tr><td><b>${K.esc(st.name)}</b></td><td>${top ? `✅ ${gradeName(top)}` : "—"}</td><td>${verdict}</td><td class="small">${missed.slice(0, 4).map(K.esc).join("; ")}${missed.length > 4 ? "…" : ""}</td></tr>`;
+    }).join("");
+  }
+  function exploreResults(sess, round, n, c) {
+    const missed = round.missedSkills;
+    const extra = new Set(round.responses.filter(r => r.phase === "test" && !r.correct).map(r => r.skill)).size - missed.length;
+    render(`<div class="page narrow"><div class="card results">
+      <p class="muted">Explorer test complete · ${c} of ${n} right</p>
+      <div class="big-emoji">🧭</div>
+      <h2>Here's your map!</h2>
+      <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead>
+        <tbody>${strandRows(sess.subject, round)}</tbody></table></div>
+      ${missed.length ? `<p>Next: let's learn ${missed.length} skill${missed.length > 1 ? "s" : ""}, starting with the most important:</p>
+        <ul class="skill-list">${missed.map(s2 => `<li>${K.esc(skillName(sess.subject, s2))}</li>`).join("")}</ul>
+        ${extra > 0 ? `<p class="muted small">${extra} more will be waiting in 🎯 Train my weak spots.</p>` : ""}` : `<p>You didn't miss a single one! 🏆</p>`}
+      <div class="row"><button class="btn primary big" id="go">${missed.length ? "Review my mistakes →" : "Finish →"}</button></div>
+    </div></div>`);
+    on("#go", "click", () => {
+      round.phase = missed.length ? "review" : "next";
+      round.reviewIdx = 0;
+      K.save(); run(sess);
+    });
+  }
+
   /* ================= Review missed ================= */
   function review(sess) {
     const d = kd();
     const round = sess.rounds[sess.roundIdx];
-    const wrong = round.responses.filter(r => r.phase === "test" && !r.correct);
+    const wrong = round.responses.filter(r => r.phase === "test" && !r.correct && (round.kind !== "explore" || round.missedSkills.includes(r.skill)));
     const i = Math.min(round.reviewIdx || 0, wrong.length - 1);
     const r = wrong[i];
     const item = E.getItem(d, r.itemId);
@@ -518,6 +568,7 @@
       ${starsEarned > 0 ? `<p class="bigstars">+${starsEarned} ⭐</p>` : ""}
       <table class="data wide"><tr><th>Level</th><th>Score</th></tr>
         ${sess.rounds.map(r => { const t = r.kind === "train"; const s = E.score({ responses: r.responses.filter(x => x.phase === (t ? "practice" : "test")) }); return `<tr><td>${roundTitle(r)}${t ? " (practice)" : ""}</td><td>${s.c} / ${s.n}</td></tr>`; }).join("")}</table>
+      ${sess.rounds.filter(r => r.kind === "explore" && r.ex).map(r => `<h4>🧭 Your map</h4><div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead><tbody>${strandRows(sess.subject, r)}</tbody></table></div>`).join("")}
       ${learned.length ? `<h4>📈 Skills you learned today</h4><ul class="skill-list">${learned.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : ""}
       ${needs.length ? `<h4>🌱 Still working on</h4><ul class="skill-list">${needs.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : ""}
       <div class="row"><button class="btn primary big" id="home">Back home</button></div>
@@ -573,6 +624,7 @@
       ${Object.keys(byGrade).length ? `<div class="card"><h3>Accuracy by grade level (test questions)</h3><div class="bars">${Object.entries(byGrade).sort((a, b) => a[0] - b[0]).map(([g, v]) => {
         const p = Math.round(100 * v.c / v.n); return `<div class="barrow"><span>${gradeName(+g)}</span><div class="bar"><div style="width:${p}%" class="${p >= 80 ? "ok" : p >= 60 ? "warn" : "bad"}"></div></div><span>${p}% (${v.c}/${v.n})</span></div>`;
       }).join("")}</div></div>` : ""}
+      ${levelsCard(d, subject)}
       ${fastFocusCard(k, d, subject, sessions)}
       <div class="card"><h3>🎯 Focus list — needs improvement</h3>${focus.length ? `<ul class="focus">${focus.map(s => `<li><b>${K.esc(skillName(subject, s.skill))}</b> <span class="muted">${gradeName(s.grade)} · ${s.skill} · ${s.c}/${s.n} correct</span></li>`).join("")}</ul>` : `<p class="muted">Nothing flagged yet.</p>`}</div>
       <div class="card"><h3>Skills</h3>
@@ -585,6 +637,14 @@
     app.querySelectorAll("[data-subj]").forEach(b => b.addEventListener("click", e => { UI.parentSubject = e.currentTarget.dataset.subj; kidReport(kidId); }));
     app.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", e => { UI.parentView = e.currentTarget.dataset.view; kidReport(kidId); }));
     app.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", e => { UI.parentFilter = e.currentTarget.dataset.filter; kidReport(kidId); }));
+  }
+
+  function levelsCard(d, subject) {
+    const lv = E.strandLevels(d, subject);
+    const keys = Object.keys(lv);
+    if (!keys.length) return "";
+    return `<div class="card"><h3>🧭 Level by area (latest explorer tests)</h3><div class="stat-grid">${keys.map(code => `<div class="stat"><b>${gradeName(lv[code])}</b><span>${K.esc(E.STRAND_NAMES[code] || code)}</span></div>`).join("")}</div>
+      <p class="small muted">Highest grade passed in each area. The next explorer test starts each area here.</p></div>`;
   }
 
   /* Every benchmark of each grade the kid has been tested on, including ones not tried yet. */
@@ -626,9 +686,10 @@
   }
 
   function sessionLog(d, s) {
-    const head = s.rounds.map(r => { const sc = E.score({ responses: r.responses.filter(x => x.phase === "test") }); return `${gradeName(r.grade)} ${r.kind === "check" ? "check-up" : "challenge"} ${sc.c}/${sc.n}`; }).join(" → ");
+    const head = s.rounds.map(r => { const sc = E.score({ responses: r.responses.filter(x => x.phase === "test") }); return r.kind === "explore" ? `Explorer ${sc.c}/${sc.n}` : r.kind === "train" ? "Training" : `${gradeName(r.grade)} ${r.kind === "check" ? "check-up" : "challenge"} ${sc.c}/${sc.n}`; }).join(" → ");
     return `<details class="session"><summary><b>${fmtDate(s.startedAt)}</b> ${s.status === "active" ? `<span class="badge warn">in progress</span>` : ""} — ${head}</summary>
       ${s.rounds.map(r => `<h4>${roundTitle(r)}</h4>
+        ${r.kind === "explore" && r.ex ? `<div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead><tbody>${strandRows(s.subject, r)}</tbody></table></div>` : ""}
         <table class="data wide log"><thead><tr><th>#</th><th>Part</th><th>Skill</th><th>Question</th><th>Their answer</th><th>Correct answer</th><th></th></tr></thead><tbody>
         ${r.responses.map((x, i) => {
           const it = E.getItem(d, x.itemId);
@@ -664,8 +725,11 @@
       </div>
       <div class="card"><h3>Test settings</h3>
         <label>Parent PIN <input id="ppin" value="${K.esc(st.parentPin)}" maxlength="4" inputmode="numeric"></label>
-        <label>Check-up length (questions) <input id="tlen" type="number" min="10" max="30" value="${st.testLength}"></label>
-        <label>Challenge round length <input id="clen" type="number" min="5" max="25" value="${st.climbLength}"></label>
+        <label>Test style <select id="tmode"><option value="explore" ${st.testMode !== "classic" ? "selected" : ""}>Explorer — adaptive, keeps going until it finds the tricky spots (recommended)</option><option value="classic" ${st.testMode === "classic" ? "selected" : ""}>Classic — fixed check-up, then challenge rounds</option></select></label>
+        <label>Explorer: most questions in one test <input id="xmax" type="number" min="20" max="150" value="${st.exploreMax || 80}"></label>
+        <label>Explorer: skills to teach right after the test <input id="tmax" type="number" min="1" max="15" value="${st.teachMax || 6}"></label>
+        <label>Classic: check-up length (questions) <input id="tlen" type="number" min="10" max="30" value="${st.testLength}"></label>
+        <label>Classic: challenge round length <input id="clen" type="number" min="5" max="25" value="${st.climbLength}"></label>
         <label><input type="checkbox" id="autolvl" ${st.autoLevel !== false ? "checked" : ""}> Start each mission at the kid's level (highest grade passed). Untick to always start at the check-up grade.</label>
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
@@ -758,6 +822,9 @@
       st.testLength = Math.max(10, Math.min(30, +$("#tlen").value || 24));
       st.climbLength = Math.max(5, Math.min(25, +$("#clen").value || 15));
       st.autoLevel = $("#autolvl").checked;
+      st.testMode = $("#tmode").value;
+      st.exploreMax = Math.max(20, Math.min(150, +$("#xmax").value || 80));
+      st.teachMax = Math.max(1, Math.min(15, +$("#tmax").value || 6));
       st.practiceCount = Math.max(2, Math.min(6, +$("#plen").value || 3));
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
       st.ai.enabled = $("#aion").checked;

@@ -54,6 +54,11 @@
     if (item.type === "multi") return [item.answer[0]];
     return String((K.parseNum(item.answer) || 0) + 1);
   }
+  // simulated true ability: strong at/below ABILITY, weak above it
+  const ABILITY = { evie: { math: 6, ela: 6 }, edison: { math: 6, ela: 5 } };
+  const pRight = (kidId, subject, item) => item.grade <= ABILITY[kidId][subject] ? 0.92 : 0.25;
+  for (const mode of ["explore", "classic"]) {
+  K.state.settings.testMode = mode;
   for (const kid of K.state.settings.kids) {
     for (const subject of ["math", "ela"]) {
       if (!KIDS_BANK.grades(subject).length) { log.push(`${kid.id}/${subject}: no bank yet, skipped`); continue; }
@@ -66,11 +71,16 @@
         while ((id = await E.nextQuestion(sess, kd)) && q++ < 60) {
           const item = E.getItem(kd, id);
           ok(item, "item exists " + id);
-          E.answerQuiz(sess, kd, answerFor(item, Math.random() < 0.7));
+          E.answerQuiz(sess, kd, answerFor(item, Math.random() < pRight(kid.id, subject, item)));
+          if (q > 150) break;
         }
-        if (round.phase === "quiz") { round.phase = "results"; }
+        if (round.phase === "quiz") { __errors.push("ASSERT: round still in quiz phase after questions ran out"); round.phase = "results"; }
         const testN = round.responses.filter(r => r.phase === "test").length;
         ok(testN === round.length, `${kid.id}/${subject} g${round.grade}: answered ${testN} of ${round.length}`);
+        if (round.kind === "explore") {
+          ok(round.ex.strands.every(st => st.done) || testN >= round.ex.cap, `${kid.id}/${subject} explorer finished all areas`);
+          log.push(`${mode} ${kid.id}/${subject} EXPLORER ${testN} questions (true level ${ABILITY[kid.id][subject]}): ` + round.ex.strands.map(st => `${st.code} start ${st.start} passed[${st.passed}] fail@${st.failedAt || "-"}`).join(" | "));
+        }
         if (round.kind === "check") ok(testN >= 20, `${kid.id}/${subject} check-up has ${testN} questions (want 20-30)`);
         const skillsHit = new Set(round.responses.map(r => r.skill)).size;
         const focusHits = round.responses.filter(r => E.isFocusStd(sess, r.standard)).length;
@@ -80,16 +90,16 @@
           const p = await E.startPractice(sess, kd);
           ok(p.items.length >= 2, `practice items for ${p.skill}: ${p.items.length}`);
           ok(p.items.every(i => { const sk = E.getItem(kd, i).skill; return sk === p.skill || sk.replace(/\.\d+\./, ".") === p.skill.replace(/\.\d+\./, "."); }), "practice on same benchmark");
-          while (p.idx < p.items.length) { E.answerPractice(sess, kd, answerFor(E.getItem(kd, p.items[p.idx]), Math.random() < 0.7)); p.idx++; }
+          while (p.idx < p.items.length) { E.answerPractice(sess, kd, answerFor(E.getItem(kd, p.items[p.idx]), Math.random() < 0.6)); p.idx++; }
           E.finishPractice(sess, kd); practiced += p.items.length;
           E.nextSkill(sess);
         }
         const sc = E.score({ responses: round.responses.filter(r => r.phase === "test") });
-        log.push(`${kid.id}/${subject} ${round.kind} g${round.grade}: ${sc.c}/${sc.n}, skills ${skillsHit}, focus-std items ${focusHits}, missed skills ${round.missedSkills.length}, practice ${practiced}`);
+        log.push(`${mode} ${kid.id}/${subject} ${round.kind} g${round.grade}: ${sc.c}/${sc.n}, skills ${skillsHit}, focus-std items ${focusHits}, missed skills ${round.missedSkills.length}, practice ${practiced}`);
         const next = E.nextGradeOffer(sess);
         if (next) E.climb(sess); else E.finish(sess);
       }
-      ok(sess.rounds.length >= 3 || !KIDS_BANK.has(subject, sess.baseGrade + 2), `${kid.id}/${subject} climbed ${sess.rounds.length - 1} grades`);
+      if (mode === "classic") ok(sess.rounds.length >= 3 || !KIDS_BANK.has(subject, sess.baseGrade + 2), `${kid.id}/${subject} climbed ${sess.rounds.length - 1} grades`);
       const testIds = sess.rounds.flatMap(r => r.responses.filter(x => x.phase === "test").map(x => x.itemId));
       const dup = testIds.length - new Set(testIds).size;
       ok(dup === 0, `${kid.id}/${subject} duplicate items in session: ${dup}`);
@@ -97,6 +107,12 @@
       log.push(`  skill stats: ${stats.length} skills; ` + Object.entries(stats.reduce((a, s) => (a[s.status] = (a[s.status] || 0) + 1, a), {})).map(x => x.join("=")).join(" "));
     }
   }
+  }
+  K.state.settings.testMode = "explore";
+  // second explorer session should start each area at its last level
+  { const kd = K.kidData(K.state, "edison"); const s2 = E.newSession(kd, "edison", "math");
+    log.push("2nd explorer starts: " + s2.rounds[0].ex.strands.map(st => st.code + "@" + st.start).join(" "));
+    kd.sessions.pop(); }
   // ---- training mode ----
   for (const kid of K.state.settings.kids) for (const subject of ["math", "ela"]) {
     const kd = K.kidData(K.state, kid.id);
@@ -132,7 +148,7 @@
   ok(app.querySelector(".subject-card"), "home screen shows subjects");
   click('.subject-card[data-subject="math"]'); await sleep(20);
   click("#go"); await sleep(100);
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 120; i++) {
     const sub = app.querySelector("#submit");
     if (!sub) break;
     const ch = app.querySelector(".choice");
@@ -141,8 +157,8 @@
     ok(!sub.disabled, "submit enabled after answering (q" + (i + 1) + ")");
     sub.click(); await sleep(260);
   }
-  ok(app.querySelector(".results .score"), "results screen after 24 questions");
-  log.push("DOM results: " + (app.querySelector(".results .score") || {}).textContent);
+  ok(app.querySelector(".results"), "results screen after the explorer test");
+  log.push("DOM results: " + ((app.querySelector(".results p.muted") || {}).textContent || "") + " | areas: " + app.querySelectorAll(".results tbody tr").length);
   click("#go"); await sleep(50);                     // review mistakes (or next)
   if (app.querySelector(".review")) {
     let n = 0; while (app.querySelector(".review") && n++ < 30) { click("#next"); await sleep(30); }

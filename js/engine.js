@@ -37,6 +37,12 @@ K.engine = (function () {
     let level = cfg.start;
     const sessions = kd.sessions.filter(s => s.subject === subject && !s.training).sort((a, b) => a.startedAt - b.startedAt);
     for (const s of sessions) for (const r of s.rounds) {
+      if (r.kind === "explore") {
+        if (r.phase === "quiz" || !r.ex) continue;
+        const tops = r.ex.strands.filter(st => st.passed.length).map(st => Math.max(...st.passed)).sort((a, b) => a - b);
+        if (tops.length) level = Math.max(cfg.start, tops[Math.floor((tops.length - 1) / 2)]);   // median area level
+        continue;
+      }
       const sc = score({ responses: r.responses.filter(x => x.phase === "test") });
       if (sc.n < 8 || r.phase === "quiz") continue;
       if (sc.pct >= S().keepClimbingAt) level = Math.max(level, r.grade);
@@ -58,7 +64,7 @@ K.engine = (function () {
       baseGrade: base, maxGrade: Math.max(base, cfg.max), roundIdx: 0, usedItems: [], rounds: [],
       kidId, focus: ((kidCfg(kidId).focus || {})[subject] || []).slice(),
     };
-    sess.rounds.push(newRound(base, "check"));
+    sess.rounds.push(S().testMode === "classic" ? newRound(base, "check") : newExploreRound(kd, kidId, subject, base, sess.maxGrade));
     kd.sessions.push(sess);
     return sess;
   }
@@ -190,12 +196,155 @@ K.engine = (function () {
     return any ? any.id : null;
   }
 
+
+  /* ======================= EXPLORER TEST =======================
+     No fixed length. Each area ("strand") climbs grade by grade until it finds the point of failure:
+       pass a grade:  2 right with no misses, or 3 right with 1 miss  -> move up a grade
+       fail a grade:  2 misses                                          -> failure point found
+       (if the very first grade fails, check one grade lower once to find the floor)
+     Math strands: NSO, FR, AR, M, GR, DP (one question per benchmark, least-used first).
+     Reading: passage blocks (pass >= 80%, fail < 60%, else another passage), plus a vocabulary strand. */
+  const STRAND_NAMES = {
+    NSO: "Number Sense & Operations", FR: "Fractions", AR: "Algebraic Reasoning", M: "Measurement",
+    GR: "Geometry", DP: "Data & Probability", F: "Functions", READ: "Reading passages", VOCAB: "Vocabulary & word meaning",
+  };
+  const MIN_GRADE = 3;
+  const strandOf = (subject, item) => subject === "math" ? String(item.standard || item.skill).split(".")[2] : (item.passage ? "READ" : "VOCAB");
+  function strandItems(subject, grade, code) {
+    return B().itemsForGrade(subject, grade).filter(i => strandOf(subject, i) === code);
+  }
+
+  /* Highest grade passed per strand in the most recent finished explorer rounds. */
+  function strandLevels(kd, subject) {
+    const out = {};
+    const sessions = kd.sessions.filter(s => s.subject === subject).sort((a, b) => a.startedAt - b.startedAt);
+    for (const s of sessions) for (const r of s.rounds) {
+      if (r.kind !== "explore" || !r.ex || r.phase === "quiz") continue;
+      r.ex.strands.forEach(st => {
+        if (st.passed.length) out[st.code] = Math.max(...st.passed);
+        else if (st.failedAt) out[st.code] = Math.max(MIN_GRADE, st.failedAt - 1);
+      });
+    }
+    return out;
+  }
+
+  function newExploreRound(kd, kidId, subject, level, maxGrade) {
+    const r = newRound(level, "explore");
+    r.length = 0;
+    const last = strandLevels(kd, subject);
+    const codes = subject === "math" ? ["NSO", "FR", "AR", "M", "GR", "DP"] : ["READ", "VOCAB"];
+    const strands = codes.map(code => {
+      let g = last[code] != null ? Math.max(last[code], kidCfg(kidId).subjects[subject].start) : level;
+      while (g > MIN_GRADE && !strandItems(subject, g, code).length) g--;
+      if (!strandItems(subject, g, code).length) return null;
+      return { code, name: STRAND_NAMES[code] || code, start: g, grade: g, right: 0, wrong: 0, passed: [], failedAt: null,
+               floorChecked: false, done: false, missed: [], asked: 0 };
+    }).filter(Boolean);
+    r.ex = { strands, max: maxGrade, cap: S().exploreMax || 80 };
+    return r;
+  }
+
+  function exStrand(round) { return round.ex.strands.find(st => !st.done) || null; }
+
+  function nextExplore(sess, round, kd) {
+    const ex = round.ex;
+    const used = new Set(sess.usedItems);
+    const testN = round.responses.filter(r => r.phase === "test").length;
+    if (testN >= ex.cap) return null;
+    if (round.queue.length) return round.queue.shift();
+    for (let guard = 0; guard < 30; guard++) {
+      const st = exStrand(round);
+      if (!st) return null;
+      const pool = strandItems(sess.subject, st.grade, st.code).filter(i => !used.has(i.id));
+      if (st.code === "READ") {
+        let best = null, bestScore = Infinity;
+        for (const p of B().passagesFor(sess.subject, st.grade)) {
+          const its = pool.filter(i => i.passage === p.id);
+          if (its.length < 3 || sess.usedItems.some(id => (getItem(kd, id) || {}).passage === p.id)) continue;
+          const sc = (its.some(i => kd.seen[i.id]) ? 50 : 0) + Math.random() * 5;
+          if (sc < bestScore) { bestScore = sc; best = its; }
+        }
+        if (best) {
+          round.queue = best.slice(0, 6).map(i => i.id);
+          st.block = round.queue.slice();
+          return round.queue.shift();
+        }
+      } else if (pool.length) {
+        const askedStd = {};
+        round.responses.forEach(r => { askedStd[r.standard] = (askedStd[r.standard] || 0) + 1; });
+        const weight = std => (askedStd[std] || 0) - (isFocusStd(sess, std) ? 0.5 : 0) + Math.random() * 0.4;
+        const stds = [...new Set(pool.map(i => i.standard))].map(x => [x, weight(x)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+        const target = st.right > st.wrong ? 3 : st.wrong > st.right ? 1 : 2;
+        const it = pickFrom(pool.filter(i => i.standard === stds[0]), target, kd, used, sess) || pickFrom(pool, target, kd, used, sess);
+        if (it) return it.id;
+      }
+      // ran out of questions for this strand at this grade
+      if (st.right > st.wrong && !st.passed.includes(st.grade)) st.passed.push(st.grade);
+      st.done = true;
+    }
+    return null;
+  }
+
+  function climbStrand(sess, st, ex) {
+    const g = st.grade + 1;
+    if (st.failedAt && g >= st.failedAt) { st.done = true; return; }   // was checking the floor; now confirmed
+    if (g > ex.max || !B().has(sess.subject, g) || !strandItems(sess.subject, g, st.code).length) { st.done = true; return; }
+    st.grade = g; st.right = 0; st.wrong = 0;
+  }
+
+  function failStrand(sess, st) {
+    const below = st.grade - 1;
+    if (st.grade === st.start && !st.floorChecked && below >= MIN_GRADE && strandItems(sess.subject, below, st.code).length && !st.passed.includes(below)) {
+      st.floorChecked = true; st.failedAt = st.grade; st.grade = below; st.right = 0; st.wrong = 0;
+      return;
+    }
+    if (st.failedAt == null || st.grade < st.failedAt) st.failedAt = st.grade;
+    st.done = true;
+  }
+
+  function answerExplore(sess, round, resp) {
+    const st = exStrand(round);
+    if (!st) return;
+    resp.strand = st.code;
+    st.asked++;
+    if (!resp.correct) st.missed.push(resp.standard);
+    if (st.code === "READ") {
+      if (round.queue.length) return;            // judge a passage block once it is finished
+      const block = round.responses.filter(r => (st.block || []).includes(r.itemId));
+      st.right += block.filter(r => r.correct).length;
+      st.wrong += block.filter(r => !r.correct).length;
+      st.blocks = (st.blocks || 0) + 1;
+      const acc = st.right / Math.max(1, st.right + st.wrong);
+      if (acc >= 0.8) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
+      else if (acc < 0.6) failStrand(sess, st);
+      else if (st.blocks >= 2) { if (acc >= 0.7) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); } else failStrand(sess, st); }
+      return;
+    }
+    if (resp.correct) st.right++; else st.wrong++;
+    if ((st.right >= 2 && st.wrong === 0) || (st.right >= 3 && st.wrong <= 1)) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
+    else if (st.wrong >= 2) failStrand(sess, st);
+  }
+
+  /* Skills to teach after an explorer test: misses from the lowest grades first, capped. */
+  function exploreTeachList(round) {
+    const wrong = round.responses.filter(r => r.phase === "test" && !r.correct).sort((a, b) => a.grade - b.grade);
+    const list = [];
+    wrong.forEach(r => { if (!list.includes(r.skill)) list.push(r.skill); });
+    return list.slice(0, S().teachMax || 6);
+  }
+
   /* Returns next item id for the quiz, or null when the round is complete. May call AI (async). */
   async function nextQuestion(sess, kd) {
     const round = sess.rounds[sess.roundIdx];
     if (round.current) return round.current;
-    if (round.responses.length >= round.length) return null;
     let id = null;
+    if (round.kind === "explore") {
+      id = nextExplore(sess, round, kd);
+      if (!id) { finishQuiz(sess, kd); K.save(); return null; }
+      round.current = id; sess.usedItems.push(id); sess.updatedAt = Date.now(); K.save();
+      return id;
+    }
+    if (round.responses.length >= round.length) return null;
     if (B().has(sess.subject, round.grade)) {
       id = sess.subject === "math" ? nextMath(sess, round, kd) : nextEla(sess, round, kd);
     } else {
@@ -235,6 +384,7 @@ K.engine = (function () {
     const resp = record(sess, kd, item, given, "test");
     round.responses.push(resp);
     round.current = null;
+    if (round.kind === "explore") { answerExplore(sess, round, resp); round.length = round.responses.length; K.save(); return resp; }
     // adapt difficulty
     if (sess.subject === "math") {
       round.target = Math.max(1, Math.min(3, round.target + (resp.correct ? 1 : -1)));
@@ -251,10 +401,15 @@ K.engine = (function () {
 
   function finishQuiz(sess, kd) {
     const round = sess.rounds[sess.roundIdx];
+    if (round.phase !== "quiz") return;
     round.phase = "results";
     const missed = [];
     round.responses.forEach(r => { if (!r.correct && !missed.includes(r.skill)) missed.push(r.skill); });
-    round.missedSkills = missed;
+    round.missedSkills = round.kind === "explore" ? exploreTeachList(round) : missed;
+    if (round.kind === "explore") {
+      round.length = round.responses.length;
+      round.ex.strands.forEach(st => { if (!st.done) st.unfinished = true; });
+    }
     addStars(sess, kd, 3);
   }
 
@@ -357,7 +512,7 @@ K.engine = (function () {
   /* ---------- climbing ---------- */
   function nextGradeOffer(sess) {
     const round = sess.rounds[sess.roundIdx];
-    if (round.kind === "train") return null;
+    if (round.kind === "train" || round.kind === "explore") return null;
     const g = round.grade + 1;
     if (g > sess.maxGrade) return null;
     if (!gradeAvailable(sess.subject, g)) return null;
@@ -382,7 +537,7 @@ K.engine = (function () {
   }
 
   return {
-    getItem, getPassage, newSession, kidLevel, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
+    getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,
   };
 })();

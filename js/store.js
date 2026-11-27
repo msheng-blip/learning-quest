@@ -8,6 +8,9 @@ K.defaultState = () => ({
     testLength: 24,      // on-grade check-up length (20-30)
     climbLength: 15,     // each harder-grade round
     autoLevel: true,     // start each new mission at the kid's level (highest grade passed)
+    testMode: "explore", // "explore" = adaptive, no set length; "classic" = fixed check-up + challenge rounds
+    exploreMax: 80,      // safety cap on explorer test length
+    teachMax: 6,         // skills taught after an explorer test (the rest go to "Train my weak spots")
     practiceCount: 3,    // practice questions per missed skill
     keepClimbingAt: 0.8, // after the 2 required stretch grades, keep climbing while score >= this
     ai: { enabled: false, apiKey: "", model: "claude-opus-5-5" },
@@ -52,6 +55,12 @@ K.migrateStars = function (kd) {
 /* One-time upgrade of older settings (v2: longer challenge rounds + auto-level).
    Never touches updatedAt, so an upgraded-but-stale device can't overwrite newer cloud settings. */
 K.migrateSettings = function (set) {
+  if (!set.v3) {
+    set.v3 = true;
+    if (!set.testMode) set.testMode = "explore";
+    if (!set.exploreMax) set.exploreMax = 80;
+    if (!set.teachMax) set.teachMax = 6;
+  }
   if (set.v2) return;
   set.v2 = true;
   if ((set.climbLength || 10) < 15) set.climbLength = 15;
