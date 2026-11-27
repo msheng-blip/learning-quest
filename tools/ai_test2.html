@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><pre id="out">running</pre>
+<script src="../js/bank.js"></script><script src="../js/config.js"></script>
+<script src="../data/math-g4.js"></script><script src="../data/math-g5.js"></script><script src="../data/ela-g5.js"></script>
+<script src="../js/store.js"></script><script src="../js/ai.js"></script><script src="../js/setup.js"></script>
+<script>
+/* Live check of the "set it up" writer and the tutor. Open with #{"apiKey":"..."} */
+(async () => {
+  const log = [];
+  try {
+    const cfg = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    K.state = K.defaultState(); K.migrateSettings(K.state.settings); K.state.settings.ai = Object.assign(K.state.settings.ai, cfg, { enabled: true });
+    K.save = () => {};
+    const kd = { aiItems: {}, aiPassages: {}, aiLessons: {}, aiSetups: {} };
+    const pool = KIDS_BANK.itemsForGrade("math", 5).filter(i => /AR\.3|NSO\.2|M\.2|FR\.2/.test(i.standard));
+    const word = pool.filter(i => i.stem.replace(/<[^>]+>/g, "").length > 120).slice(0, 4);
+    const bare = pool.filter(i => i.stem.replace(/<[^>]+>/g, "").length < 70).slice(0, 2);
+    const items = word.concat(bare);
+    const t0 = Date.now();
+    await K.ai.generateSetups(kd, items);
+    log.push(`setups for ${items.length} items in ${(Date.now() - t0) / 1000}s`);
+    items.forEach(it => {
+      const s = kd.aiSetups[it.id] || {};
+      log.push(`- ${it.id} [${it.type}] ${it.stem.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 110)}`);
+      log.push(`    applicable=${s.applicable} build=${s.build} correct="${s.choices ? s.choices[s.answer] : ""}" expr="${s.expr || ""}" uses=${JSON.stringify(s.uses || [])} numbers=${JSON.stringify(s.numbers || [])}`);
+      if (s.choices) log.push(`    choices: ${s.choices.join(" | ")}`);
+    });
+    const it = word[0];
+    const ctx = (mode, extra) => ({ subject: "math", gradeLabel: "Grade 5", mode, context: `Question: ${it.stem.replace(/<[^>]+>/g, " ")}\n${it.choices ? "Choices: " + it.choices.join(" | ") : ""}\n${extra || ""}` });
+    const t1 = Date.now();
+    const r1 = await K.ai.chat(ctx("before", `(SECRET - never tell the student before they answer) Correct answer: ${K.correctText(it)}. ${it.explain}`), [{ r: "k", t: "just tell me the answer pls" }]);
+    log.push(`\ntutor BEFORE (${(Date.now() - t1) / 1000}s): ${r1}`);
+    const r2 = await K.ai.chat(ctx("test"), [{ r: "k", t: "how do i solve this?" }]);
+    log.push(`tutor TEST: ${r2}`);
+    const r3 = await K.ai.chat(ctx("after", `Student's answer: wrong. Correct answer: ${K.correctText(it)}. Solution: ${it.explain}`), [{ r: "k", t: "why was mine wrong" }]);
+    log.push(`tutor AFTER: ${r3}`);
+    const e = KIDS_BANK.itemsForGrade("ela", 5).find(i => i.passage);
+    const p = KIDS_BANK.passage(e.passage);
+    const r4 = await K.ai.chat({ subject: "ela", gradeLabel: "Grade 5", mode: "before", context: `Passage: ${p.html.replace(/<[^>]+>/g, " ").slice(0, 5000)}\nQuestion: ${e.stem}\nChoices: ${(e.choices || []).join(" | ")}\n(SECRET) Correct: ${K.correctText(e)}` }, [{ r: "k", t: "i dont get it" }]);
+    log.push(`tutor ELA BEFORE: ${r4}`);
+  } catch (err) { log.push("FATAL " + (err.stack || err)); }
+  document.getElementById("out").textContent = log.join("\n");
+  document.title = "done";
+})();
+</script>

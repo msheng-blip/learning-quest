@@ -9,7 +9,7 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
   const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   /* In-page replacements for alert/confirm (blocked in some embedded viewers). */
   function toast(msg) {
@@ -252,6 +252,7 @@
   }
 
   function canSubmit(item) {
+    if (UI.locked) return false;
     if (item.type === "multi") return UI.sel && UI.sel.length >= 1;
     if (item.type === "numeric") return UI.sel != null && K.parseNum(UI.sel) != null;
     return UI.sel != null;
@@ -293,6 +294,84 @@
       <p class="answer-line">Correct answer: <b>${K.html(K.correctText(item), !!item.ai)}</b></p></div>`;
   }
 
+  /* ================= "Set it up first" + tutor chat ================= */
+  function qPrep(sess, item, mode) {
+    UI.locked = false; UI.setupStatus = null; UI.chatUsed = false;
+    const upd = () => { const b = $("#submit"); if (b) b.disabled = !canSubmit(item); };
+    K.setup.attach({ kd: kd(), item, subject: sess.subject, mode, root: app, onLock: l => { UI.locked = l; upd(); }, onDone: st => { UI.setupStatus = st; } });
+    setChat(sess, item, mode === "test" ? "test" : "before");
+  }
+  const qMeta = () => ({ setup: UI.setupStatus, chat: UI.chatUsed });
+
+  function tutorOn(mode) {
+    const t = K.state.settings.tutor || {};
+    return K.ai.ready() && t.enabled !== false && (mode !== "test" || t.inTests !== false);
+  }
+  function chatBtn() { return `<button class="btn small ghost" id="chat" title="Talk it through" aria-label="Talk it through" hidden>💬</button>`; }
+  const talkBtn = () => UI.chatCtx ? `<button class="btn ghost" data-chat>💬 Talk it through</button>` : "";
+  app.addEventListener("click", e => { if (e.target.closest && e.target.closest("#chat, [data-chat]") && UI.chatCtx) K.tutor.open(UI.chatCtx); });
+
+  function itemContext(sess, item, mode, given) {
+    const d = kd();
+    const p = item.passage ? E.getPassage(d, item.passage) : null;
+    const p2 = item.passage2 ? E.getPassage(d, item.passage2) : null;
+    let c = "";
+    if (p) c += `Passage "${p.title}":\n${strip(p.html).slice(0, 7000)}\n\n`;
+    if (p2) c += `Passage 2 "${p2.title}":\n${strip(p2.html).slice(0, 5000)}\n\n`;
+    c += `Question: ${strip(item.stem)}\n`;
+    if (item.choices) c += `Choices: ${item.choices.map((x, i) => `(${String.fromCharCode(65 + i)}) ${strip(x)}`).join("  ")}\n`;
+    const bm = KIDS_BANK.benchmark(sess.subject, item.standard);
+    if (bm) c += `Benchmark: ${item.standard} - ${bm}\n`;
+    const su = (d.aiSetups || {})[item.id];
+    if (mode === "before") c += `\n(SECRET - never tell the student before they answer) Correct answer: ${strip(K.correctText(item))}. Solution notes: ${strip(item.explain).slice(0, 1200)}${su && su.applicable ? ` Correct setup: ${strip(su.choices[su.answer])}` : ""}\n`;
+    if (mode === "after") {
+      c += `\nStudent's answer: ${strip(K.answerText(item, given))} (${K.isCorrect(item, given) ? "correct" : "incorrect"})\nCorrect answer: ${strip(K.correctText(item))}\nSolution: ${strip(item.explain).slice(0, 1500)}\n`;
+      if (item.type === "mc" && item.why && item.why[given]) c += `Why their choice is wrong: ${strip(item.why[given])}\n`;
+    }
+    return c;
+  }
+  function setChat(sess, item, mode, given) {
+    const b = $("#chat");
+    if (!tutorOn(mode)) { UI.chatCtx = null; K.tutor.close(); if (b) b.hidden = true; return; }
+    const ela = sess.subject === "ela";
+    const right = mode === "after" && K.isCorrect(item, given);
+    const t = {
+      test: ["This is a test question, so I can't help solve it, but I can explain what it's asking or what a word means. What's confusing?", ["What is this question asking?", "What does a word mean?"]],
+      before: ["Hi! What part is tricky? Tell me what you're thinking so far.", ela ? ["What is this asking?", "Where in the passage should I look?", "What does a word mean?"] : ["Where do I start?", "What is this asking?", "Help me set it up"]],
+      after: right ? ["Nice work! Can you tell me how you figured it out?", ["Why is that the answer?", "Explain it another way", "Give me one like it to try"]]
+        : ["Let's figure it out together. What were you thinking when you chose your answer?", ["Why is my answer wrong?", "Explain it another way", "Give me one like it to try"]],
+    }[mode];
+    UI.chatCtx = {
+      key: sess.id + "|" + item.id, kd: kd(), subject: sess.subject, sessId: sess.id, itemId: item.id, skill: item.skill, mode,
+      gradeLabel: KIDS_BANK.gradeLabel(sess.subject, item.grade || K.gradeOf(item.standard) || 5),
+      context: itemContext(sess, item, mode, given), opener: t[0], chips: t[1],
+      onKidMessage: () => { if (mode !== "after") UI.chatUsed = true; },
+    };
+    if (b) b.hidden = false;
+    K.tutor.update(UI.chatCtx);
+  }
+  function setLessonChat(sess, skill, key, text) {
+    const b = $("#chat");
+    if (!tutorOn("lesson")) { if (b) b.hidden = true; return; }
+    UI.chatCtx = {
+      key: sess.id + "|lesson|" + skill + "|" + key, kd: kd(), subject: sess.subject, sessId: sess.id, skill, mode: "lesson",
+      gradeLabel: KIDS_BANK.gradeLabel(sess.subject, K.gradeOf(skill) || sess.rounds[sess.roundIdx].grade),
+      context: `Skill: ${skillName(sess.subject, skill)} (${skill})\n${strip(text).slice(0, 6000)}`,
+      opener: "Any questions about this? Ask me anything, or say \"quiz me\"!", chips: ["Explain it another way", "Give me an example", "Quiz me!"],
+    };
+    if (b) b.hidden = false;
+  }
+
+  /* Feedback after a checked question (warm-up, guided, practice). */
+  function feedbackHTML(item, given, resp, goodTitle, badTitle, extra = "") {
+    let note = "";
+    if (resp.setup === "shown" && resp.ok) note = `<div class="callout">📝 Right answer! But we had to show you the setup, so this one doesn't count yet. Next time, set it up yourself first.</div>`;
+    else if (resp.setup && resp.setup !== "shown" && !resp.ok) note = `<div class="callout hint">📝 Your setup was right ✅. The slip happened while calculating, so redo the math carefully, step by step.</div>`;
+    if (resp.correct) return `<div class="feedback good"><h3>${goodTitle}</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`;
+    if (resp.ok) return `<div class="feedback bad"><h3>Right answer, but the setup needed help.</h3>${note}${explainBlock(item)}${extra}</div>`;
+    return `<div class="feedback bad"><h3>${badTitle}</h3>${note}${whyBlock(item, given)}${explainBlock(item)}${extra}</div>`;
+  }
+
   function pauseBtn() { return `<button class="btn small ghost" id="pause">⏸ Pause</button>`; }
   function bindPause() { on("#pause", "click", () => { K.save(); home(); }); }
 
@@ -319,11 +398,11 @@
       const doneN = sts.filter(x => x.done).length;
       header = `<header class="topbar"><span class="rtitle">🧭 ${K.esc(cur.name)} · ${gradeName(cur.grade)}</span>
         <div class="progress" title="Areas finished"><div style="width:${(doneN / sts.length) * 100}%"></div></div>
-        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${speakBtn()}${pauseBtn()}</header>`;
+        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${chatBtn()}${speakBtn()}${pauseBtn()}</header>`;
     } else {
       header = `<header class="topbar"><span class="rtitle">${roundTitle(round)}</span>
         <div class="progress"><div style="width:${(n / round.length) * 100}%"></div></div>
-        <span class="count">${n + 1} / ${round.length}</span>${speakBtn()}${pauseBtn()}</header>`;
+        <span class="count">${n + 1} / ${round.length}</span>${chatBtn()}${speakBtn()}${pauseBtn()}</header>`;
     }
     render(`<div class="page quiz">
       ${header}
@@ -332,8 +411,11 @@
     </div>`);
     bindPause();
     bindAnswer(item, () => { $("#submit").disabled = !canSubmit(item); });
+    qPrep(sess, item, "test");
+    K.setup.prefetch(d, E.upcomingItems(sess, d, 6), sess.subject);
     on("#submit", "click", () => {
-      E.answerQuiz(sess, d, UI.sel);
+      if (!canSubmit(item)) return;
+      E.answerQuiz(sess, d, UI.sel, qMeta());
       $("#submit").disabled = true;
       app.querySelector(".quiz").classList.add("fade-out");
       setTimeout(() => run(sess), 180);
@@ -436,7 +518,7 @@
     return `<div class="stepper">${STEPS.map(([k, label], i) => `<span class="${i < idx ? "done" : i === idx ? "now" : ""}">${i < idx ? "✓ " : ""}${label}</span>`).join("")}</div>`;
   }
   function teachHeader(sess, round, skill, right = "") {
-    return `<header class="topbar"><span class="rtitle">${round.kind === "train" ? "Training" : "Learning"} ${round.teachIdx + 1} of ${round.missedSkills.length}: ${K.esc(skillName(sess.subject, skill))}</span>${right}${speakBtn()}${pauseBtn()}</header>${stepper(round, skill)}`;
+    return `<header class="topbar"><span class="rtitle">${round.kind === "train" ? "Training" : "Learning"} ${round.teachIdx + 1} of ${round.missedSkills.length}: ${K.esc(skillName(sess.subject, skill))}</span>${right}${chatBtn()}${speakBtn()}${pauseBtn()}</header>${stepper(round, skill)}`;
   }
 
   async function getLesson(sess, skill) {
@@ -488,6 +570,7 @@
     </div>`);
     bindPause();
     bindAnswer(item, () => { const b = $("#submit"); if (b) b.disabled = !canSubmit(item); });
+    qPrep(sess, item, phase);
     on("#hint", "click", e => { $("#fb").innerHTML = `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>`; e.currentTarget.remove(); });
     on("#nextstep", "click", e => {
       const next = app.querySelector(".guided-steps li.hidden");
@@ -497,12 +580,12 @@
     });
     on("#submit", "click", () => {
       const given = UI.sel;
-      const resp = E.answerStep(sess, d, item.id, given, phase);
+      if (!canSubmit(item)) return;
+      const resp = E.answerStep(sess, d, item.id, given, phase, qMeta());
       markAnswer(item, given);
-      $("#fb").innerHTML = resp.correct
-        ? `<div class="feedback good"><h3>🎉 Correct!</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`
-        : `<div class="feedback bad"><h3>Not quite — let's see why.</h3>${whyBlock(item, given)}${explainBlock(item)}</div>`;
-      $(".actions").innerHTML = `<button class="btn primary big" id="next">Next →</button>`;
+      setChat(sess, item, "after", given);
+      $("#fb").innerHTML = feedbackHTML(item, given, resp, "🎉 Correct!", "Not quite — let's see why.");
+      $(".actions").innerHTML = `${talkBtn()}<button class="btn primary big" id="next">Next →</button>`;
       on("#next", "click", onDone);
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -514,6 +597,7 @@
     const f = round.found;
     if (!f || f.idx >= f.items.length) { E.finishFoundation(sess); return lessonStep(sess); }
     const item = E.getItem(d, f.items[f.idx]);
+    K.setup.prefetch(d, f.items.slice(f.idx + 1).map(id => E.getItem(d, id)), sess.subject);
     stepQuestion(sess, {
       item, phase: "foundation", title: `Warm-up ${f.idx + 1} of ${f.items.length}`,
       intro: f.idx === 0 ? `🧱 <b>Warm-up:</b> two quick questions on the building blocks from ${gradeName(K.gradeOf(f.lower) || round.grade - 1)}. If these are shaky, we'll fix them first.` : "",
@@ -551,6 +635,7 @@
           <button class="btn primary big" id="go">See more examples →</button></div>
       </div></div>`);
     bindPause();
+    setLessonChat(sess, skill, "lesson", `Lesson: ${l.title}\nBig idea: ${l.bigIdea || ""}\n${l.html}${ex ? `\nWorked example: ${ex.problem}\nSteps: ${ex.steps.join(" | ")}\nAnswer: ${ex.answer}` : ""}`);
     on("#step", "click", () => {
       const next = app.querySelector(".ex-steps li.hidden");
       if (next) next.classList.remove("hidden");
@@ -603,6 +688,9 @@
     </div>`);
     bindPause();
     if (ex.itemId) markAnswer(E.getItem(d, ex.itemId), null);
+    { const it = ex.itemId && E.getItem(d, ex.itemId);
+      setLessonChat(sess, skill, "ex" + i, it ? `Worked example question: ${it.stem}\nAnswer: ${K.correctText(it)}\nSolution: ${it.explain}` : `Worked example (${ex.variation || ""}): ${ex.problem}\nSteps: ${(ex.steps || []).join(" | ")}\nAnswer: ${ex.answer}`); }
+    K.setup.prefetch(d, (pack.guided || []).map(id => E.getItem(d, id)), sess.subject);
     on("#reveal", "click", e => { $("#sol").classList.remove("hidden"); e.currentTarget.remove(); });
     on("#step", "click", () => {
       const next = app.querySelector(".ex-steps li.hidden");
@@ -650,15 +738,17 @@
     </div>`);
     bindPause();
     bindAnswer(item, () => { const b = $("#submit"); if (b) b.disabled = !canSubmit(item); });
+    qPrep(sess, item, "practice");
+    K.setup.prefetch(d, p.items.slice(p.idx + 1).map(id => E.getItem(d, id)), sess.subject);
     on("#hint", "click", e => { $("#fb").innerHTML = `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>`; e.currentTarget.remove(); });
     on("#submit", "click", () => {
       const given = UI.sel;
-      const resp = E.answerPractice(sess, d, given);
+      if (!canSubmit(item)) return;
+      const resp = E.answerPractice(sess, d, given, qMeta());
       markAnswer(item, given);
-      $("#fb").innerHTML = resp.correct
-        ? `<div class="feedback good"><h3>${resp.mastered ? "🏅 That's " + need + " in a row — mastered!" : "🎉 Correct! +2 ⭐"}</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`
-        : `<div class="feedback bad"><h3>Not quite — that's how we learn!</h3>${whyBlock(item, given)}${explainBlock(item)}<p class="muted small">Next up: a similar question so you can try it again.</p></div>`;
-      $(".actions").innerHTML = `<button class="btn primary big" id="next">${resp.mastered ? "Finish →" : "Next →"}</button>`;
+      setChat(sess, item, "after", given);
+      $("#fb").innerHTML = feedbackHTML(item, given, resp, resp.mastered ? "🏅 That's " + need + " in a row — mastered!" : "🎉 Correct! +2 ⭐", "Not quite — that's how we learn!", `<p class="muted small">Next up: a similar question so you can try it again.</p>`);
+      $(".actions").innerHTML = `${talkBtn()}<button class="btn primary big" id="next">${resp.mastered ? "Finish →" : "Next →"}</button>`;
       on("#next", "click", () => { p.idx++; K.save(); practice(sess); });
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -786,7 +876,9 @@
         const p = Math.round(100 * v.c / v.n); return `<div class="barrow"><span>${gradeName(+g)}</span><div class="bar"><div style="width:${p}%" class="${p >= 80 ? "ok" : p >= 60 ? "warn" : "bad"}"></div></div><span>${p}% (${v.c}/${v.n})</span></div>`;
       }).join("")}</div></div>` : ""}
       ${levelsCard(d, subject)}
+      ${setupCard(subject, sessions)}
       ${fastFocusCard(k, d, subject, sessions)}
+      ${chatsCard(k, d, subject)}
       <div class="card"><h3>🎯 Focus list — needs improvement</h3>${focus.length ? `<ul class="focus">${focus.map(s => `<li><b>${K.esc(skillName(subject, s.skill))}</b> <span class="muted">${gradeName(s.grade)} · ${s.skill} · ${s.c}/${s.n} correct</span></li>`).join("")}</ul>` : `<p class="muted">Nothing flagged yet.</p>`}</div>
       <div class="card"><h3>Skills</h3>
         <div class="subj-toggle noprint"><button class="tab ${UI.parentView !== "bench" ? "on" : ""}" data-view="topic">By topic</button><button class="tab ${UI.parentView === "bench" ? "on" : ""}" data-view="bench">By FAST benchmark</button></div>
@@ -798,6 +890,36 @@
     app.querySelectorAll("[data-subj]").forEach(b => b.addEventListener("click", e => { UI.parentSubject = e.currentTarget.dataset.subj; kidReport(kidId); }));
     app.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", e => { UI.parentView = e.currentTarget.dataset.view; kidReport(kidId); }));
     app.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", e => { UI.parentFilter = e.currentTarget.dataset.filter; kidReport(kidId); }));
+  }
+
+  /* Setup errors (didn't understand the problem) vs calculation slips (set up right, computed wrong). */
+  function setupCard(subject, sessions) {
+    if (subject !== "math") return "";
+    const rs = sessions.flatMap(s => s.rounds.flatMap(r => r.responses)).filter(r => r.setup);
+    if (!rs.length) return "";
+    const pct = x => Math.round(100 * x / rs.length) + "%";
+    const first = rs.filter(r => r.setup === "first").length;
+    const shown = rs.filter(r => r.setup === "shown").length;
+    const calc = rs.filter(r => r.setup !== "shown" && r.ok === false).length;
+    const by = {};
+    rs.forEach(r => { const b = by[r.skill] = by[r.skill] || { skill: r.skill, grade: r.grade, n: 0, shown: 0, calc: 0 }; b.n++; if (r.setup === "shown") b.shown++; if (r.setup !== "shown" && r.ok === false) b.calc++; });
+    const rows = Object.values(by).filter(b => b.shown || b.calc).sort((a, b) => (b.shown + b.calc) - (a.shown + a.calc)).slice(0, 8);
+    return `<div class="card"><h3>📝 Setting up problems</h3>
+      <div class="stat-grid"><div class="stat"><b>${pct(first)}</b><span>set up right first try</span></div>
+        <div class="stat"><b>${shown}</b><span>setup errors (had to be shown)</span></div>
+        <div class="stat"><b>${calc}</b><span>calculation slips (setup right, answer wrong)</span></div>
+        <div class="stat"><b>${rs.length}</b><span>word problems set up</span></div></div>
+      <p class="small muted">Setup errors mean the problem itself wasn't understood, so re-teach the idea. Calculation slips mean the thinking was right and the arithmetic slipped, so build a check-your-work habit.</p>
+      ${rows.length ? `<table class="data wide"><thead><tr><th>Skill</th><th>Set up</th><th>Setup errors</th><th>Calc slips</th></tr></thead><tbody>${rows.map(b => `<tr><td><b>${K.esc(skillName(subject, b.skill))}</b><br><span class="muted small">${gradeName(b.grade)} · ${b.skill}</span></td><td>${b.n}</td><td>${b.shown}</td><td>${b.calc}</td></tr>`).join("")}</tbody></table>` : ""}</div>`;
+  }
+
+  function chatsCard(k, d, subject) {
+    const cs = Object.values(d.chats || {}).filter(c => c.subject === subject && (c.msgs || []).some(m => m.r === "k")).sort((a, b) => b.at - a.at);
+    if (!cs.length) return "";
+    const modeName = { test: "during a test", before: "while solving", after: "after answering", lesson: "during a lesson" };
+    return `<div class="card"><h3>💬 Tutor conversations</h3><p class="small muted">${cs.length} conversation${cs.length > 1 ? "s" : ""}. Read what ${K.esc(k.name)} asked and how the tutor answered.</p>
+      ${cs.slice(0, 25).map(c => `<details class="session"><summary><b>${fmtDate(c.at)}</b> · ${K.esc(c.skill ? skillName(subject, c.skill) : "")} · ${modeName[c.mode] || ""} · ${c.msgs.filter(m => m.r === "k").length} message${c.msgs.filter(m => m.r === "k").length > 1 ? "s" : ""}</summary>
+        <div class="tlist static">${c.msgs.map(m => m.r === "k" ? `<div class="tmsg kid">${K.esc(m.t)}</div>` : `<div class="tmsg tutor">${K.html(m.t, true)}</div>`).join("")}</div></details>`).join("")}</div>`;
   }
 
   function levelsCard(d, subject) {
@@ -855,7 +977,7 @@
         ${r.responses.map((x, i) => {
           const it = E.getItem(d, x.itemId);
           if (!it) return `<tr><td>${i + 1}</td><td colspan="6" class="muted">(question no longer available: ${x.itemId})</td></tr>`;
-          return `<tr class="${x.correct ? "" : "miss"}"><td>${i + 1}</td><td>${x.phase === "test" ? "Test" : "Practice"}</td>
+          return `<tr class="${x.correct ? "" : "miss"}"><td>${i + 1}</td><td>${x.phase === "test" ? "Test" : "Practice"}${x.setup ? ` <span title="Set-up step: ${x.setup === "first" ? "right first try" : x.setup === "retry" ? "right on 2nd try" : "had to be shown"}">📝${x.setup === "first" ? "✓" : x.setup === "retry" ? "↻" : "✗"}</span>` : ""}${x.chat ? ` <span title="Talked with the tutor before answering">💬</span>` : ""}</td>
             <td class="small">${K.esc(skillName(s.subject, x.skill))}<br><span class="muted">${x.standard || ""} · D${x.difficulty}${it.ai ? " · AI" : ""}</span></td>
             <td class="small"><details><summary>${K.esc(strip(it.stem).slice(0, 110))}${strip(it.stem).length > 110 ? "…" : ""}</summary>
               <div class="logq">${K.html(it.stem, !!it.ai)}${it.choices ? `<ol type="A">${it.choices.map(c => `<li>${K.html(c, !!it.ai)}</li>`).join("")}</ol>` : ""}<div class="muted">${K.html(it.explain, !!it.ai)}</div></div></details></td>
@@ -892,6 +1014,9 @@
         <label>Classic: check-up length (questions) <input id="tlen" type="number" min="10" max="30" value="${st.testLength}"></label>
         <label>Classic: challenge round length <input id="clen" type="number" min="5" max="25" value="${st.climbLength}"></label>
         <label><input type="checkbox" id="autolvl" ${st.autoLevel !== false ? "checked" : ""}> Start each mission at the kid's level (highest grade passed). Untick to always start at the check-up grade.</label>
+        <label>📝 “Set it up first” on math word problems <select id="setupm"><option value="all" ${(st.setupMode || "all") === "all" ? "selected" : ""}>During tests and practice</option><option value="practice" ${st.setupMode === "practice" ? "selected" : ""}>Practice only</option><option value="off" ${st.setupMode === "off" ? "selected" : ""}>Off</option></select></label>
+        <label><input type="checkbox" id="tutoron" ${(st.tutor || {}).enabled !== false ? "checked" : ""}> 💬 Tutor chat on questions and lessons (needs AI turned on)</label>
+        <label><input type="checkbox" id="tutortest" ${(st.tutor || {}).inTests !== false ? "checked" : ""}> Allow the tutor during tests. It only explains what a question is asking, and those answers are marked 💬 in the report.</label>
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
@@ -904,7 +1029,7 @@
       </div>
       <div class="card"><h3>🤖 AI practice (optional)</h3>
         ${FRAMED ? `<p class="small"><b>Note:</b> AI practice can't connect from inside the claude.ai page. It works when the app is opened from its own web address or from the files on a computer.</p>` : ""}
-        <p class="small muted">When on, the app asks Claude to write extra practice questions when the built-in bank runs out for a skill, builds rounds for grades beyond the bank, and adds an “explain my mistake another way” button. Needs an Anthropic API key (console.anthropic.com). The key is stored only on this device.</p>
+        <p class="small muted">When on, the app asks Claude to write extra practice questions when the built-in bank runs out for a skill, builds rounds for grades beyond the bank, writes the “set it up first” steps for math word problems, powers the 💬 tutor chat, and adds an “explain my mistake another way” button. Needs an Anthropic API key (console.anthropic.com). The key is stored only on this device.</p>
         <label><input type="checkbox" id="aion" ${st.ai.enabled ? "checked" : ""}> Turn on AI practice</label>
         <label>API key <input id="aikey" type="password" value="${K.esc(st.ai.apiKey)}" placeholder="sk-ant-..." autocomplete="off"></label>
         <label>Model <input id="aimodel" value="${K.esc(st.ai.model)}"></label>
@@ -988,6 +1113,8 @@
       st.teachMax = Math.max(1, Math.min(15, +$("#tmax").value || 6));
       st.practiceCount = Math.max(2, Math.min(6, +$("#plen").value || 3));
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
+      st.setupMode = $("#setupm").value;
+      st.tutor = { enabled: $("#tutoron").checked, inTests: $("#tutortest").checked };
       st.ai.enabled = $("#aion").checked;
       st.ai.apiKey = $("#aikey").value.trim();
       st.ai.model = $("#aimodel").value.trim() || "claude-opus-5-5";

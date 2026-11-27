@@ -1,0 +1,196 @@
+/* "Set it up first": before a math word problem can be answered, the kid picks (or builds with
+   tiles) the number sentence / formula that models it. Setups are written by Claude on first use
+   and cached per kid in kd.aiSetups[itemId]. Records how it went: "first" | "retry" | "shown". */
+K.setup = (function () {
+  const OPS = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+
+  /* ---------- tiny arithmetic evaluator over tokens {k:"n",v}|{k:"op",v}|{k:"("}|{k:")"} ---------- */
+  function tokenize(str) {
+    const out = [];
+    const s = String(str).replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-");
+    const re = /\s*(\d+(?:\.\d+)?|\.\d+|[-+*/()])/y;
+    let m, i = 0;
+    while (i < s.length) {
+      re.lastIndex = i;
+      m = re.exec(s);
+      if (!m) { if (/^\s*$/.test(s.slice(i))) break; return null; }
+      const t = m[1];
+      if (/[\d.]/.test(t[0])) out.push({ k: "n", v: +t });
+      else if (t === "(" || t === ")") out.push({ k: t });
+      else out.push({ k: "op", v: t });
+      i = re.lastIndex;
+    }
+    return out;
+  }
+  function evalTokens(toks) {
+    let i = 0;
+    const peek = () => toks[i];
+    function primary() {
+      const t = toks[i++];
+      if (!t) throw 0;
+      if (t.k === "n") return t.v;
+      if (t.k === "op" && t.v === "-") return -primary();
+      if (t.k === "(") { const v = expr(); if (!toks[i] || toks[i++].k !== ")") throw 0; return v; }
+      throw 0;
+    }
+    function term() {
+      let v = primary();
+      while (peek() && peek().k === "op" && (peek().v === "*" || peek().v === "/")) {
+        const op = toks[i++].v, r = primary();
+        if (op === "/" && r === 0) throw 0;
+        v = op === "*" ? v * r : v / r;
+      }
+      return v;
+    }
+    function expr() {
+      let v = term();
+      while (peek() && peek().k === "op" && (peek().v === "+" || peek().v === "-")) { const op = toks[i++].v; const r = term(); v = op === "+" ? v + r : v - r; }
+      return v;
+    }
+    try { const v = expr(); return i === toks.length && isFinite(v) ? v : null; } catch (e) { return null; }
+  }
+  const evalExpr = s => { const t = tokenize(s); return t && t.length ? evalTokens(t) : null; };
+  const same = (a, b) => a != null && b != null && Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b));
+  const plain = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\{\{\s*(-?\d+)?\s*(-?\d+)\/(\d+)\s*\}\}/g, (m, w, n, d) => (w ? w + " " : "") + n + "/" + d).replace(/\s+/g, " ").trim();
+
+  function target(item) {
+    if (item.type === "numeric") return K.parseNum(item.answer);
+    if (item.type === "mc") return K.parseNum(plain(item.choices[item.answer]));
+    return null;
+  }
+
+  /* Validate what the AI wrote; decide whether tile-building is safe for this item. */
+  function clean(item, st) {
+    if (!st || !st.applicable) return { applicable: false };
+    const a = st.answer | 0;
+    if (!Array.isArray(st.choices) || st.choices.length !== 4 || a < 0 || a > 3) return { applicable: false };
+    const numbers = [...new Set((st.numbers || []).map(x => String(x).trim()).filter(x => K.parseNum(x) != null))].slice(0, 8);
+    const uses = (st.uses || []).map(x => String(x).trim()).filter(x => numbers.includes(x));
+    const v = st.expr ? evalExpr(st.expr) : null;
+    const build = !!(numbers.length >= 2 && uses.length >= 2 && same(v, target(item)));
+    return {
+      applicable: true, prompt: st.prompt || "Which setup matches the problem?",
+      choices: st.choices, answer: a, why: (st.why || []).slice(0, 4), expr: st.expr || "", uses, numbers, build,
+    };
+  }
+
+  const cfgMode = () => (K.state.settings.setupMode || "all");
+  function enabledFor(subject, mode) {
+    if (subject !== "math") return false;
+    const m = cfgMode();
+    if (m === "off") return false;
+    return mode === "test" ? m === "all" : true;
+  }
+
+  function prefetch(kd, items, subject) {
+    if (!enabledFor(subject, "practice") || !K.ai.ready()) return;
+    const list = items.filter(Boolean).filter(it => !(kd.aiSetups || {})[it.id]);
+    if (list.length) K.ai.generateSetups(kd, list).catch(e => console.warn("setup prefetch", e));
+  }
+
+  /* Insert the setup step into the rendered question. Calls onLock(true/false) and onDone(status). */
+  async function attach({ kd, item, subject, mode, root, onLock, onDone }) {
+    if (!enabledFor(subject, mode) || !item || (item.type !== "mc" && item.type !== "numeric" && item.type !== "multi")) return;
+    let st = (kd.aiSetups || {})[item.id];
+    if (st && !st.applicable) return;
+    if (!st && !K.ai.ready()) return;
+    const q = root.querySelector(".question");
+    const ans = q && q.querySelector(".choices, .numeric");
+    if (!ans) return;
+    const card = document.createElement("div");
+    card.className = "setup-card";
+    ans.parentNode.insertBefore(card, ans);
+    ans.classList.add("locked");
+    onLock(true);
+    const unlock = () => { ans.classList.remove("locked"); onLock(false); };
+    if (!st) {
+      card.innerHTML = `<p class="muted small"><span class="spinner tiny"></span> Getting your “set it up” step ready…</p>`;
+      const timeout = new Promise(r => setTimeout(r, mode === "test" ? 9000 : 20000));
+      try { await Promise.race([K.ai.generateSetups(kd, [item]), timeout]); } catch (e) { console.warn(e); }
+      if (!card.isConnected) return;
+      st = (kd.aiSetups || {})[item.id];
+      if (!st || !st.applicable) { card.remove(); unlock(); return; }
+    }
+    let tries = 0;
+    const finish = status => {
+      onDone(status); unlock();
+      card.classList.add("done");
+      const note = card.querySelector(".setup-msg");
+      if (note) note.innerHTML = status === "shown"
+        ? `👉 Here's the right setup. Use it to solve the problem below.`
+        : `✅ Great setup! Now solve it below.`;
+      const inp = root.querySelector("#numIn"); if (inp && status !== "shown") inp.focus({ preventScroll: true });
+    };
+    const head = `<h4>📝 Set it up first</h4>`;
+    if (st.build && mode !== "test") return buildUI();
+    return pickUI();
+
+    function pickUI() {
+      card.innerHTML = `${head}<p>${K.html(st.prompt, true)}</p>
+        <div class="setup-choices">${st.choices.map((c, i) => `<button class="setup-choice" data-si="${i}">${K.html(c, true)}</button>`).join("")}</div>
+        <div class="setup-msg small"></div>`;
+      card.querySelectorAll(".setup-choice").forEach(b => b.addEventListener("click", () => {
+        if (card.classList.contains("done")) return;
+        const i = +b.dataset.si;
+        const msg = card.querySelector(".setup-msg");
+        if (i === st.answer) { b.classList.add("right"); lockChoices(); return finish(tries ? "retry" : "first"); }
+        tries++;
+        b.classList.add("wrong"); b.disabled = true;
+        if (tries >= 2) {
+          card.querySelector(`[data-si="${st.answer}"]`).classList.add("right");
+          lockChoices();
+          finish("shown");
+          msg.insertAdjacentHTML("afterbegin", st.why[i] ? `🤔 ${K.html(st.why[i], true)}<br>` : "");
+        } else {
+          msg.innerHTML = `🤔 ${st.why[i] ? K.html(st.why[i], true) : "That setup doesn't match the problem."} <b>Read the problem again and try once more.</b>`;
+        }
+      }));
+      function lockChoices() { card.querySelectorAll(".setup-choice").forEach(x => { x.disabled = true; }); }
+    }
+
+    function buildUI() {
+      let toks = [];
+      const tileLabel = t => t.k === "n" ? K.fmt(/\//.test(t.s) ? `{{${t.s}}}` : K.esc(t.s)) : t.k === "op" ? OPS[t.v] : t.k;
+      const nums = K.shuffle(st.numbers);
+      card.innerHTML = `${head}<p>Build the number sentence that solves the problem. Use the numbers from the problem — no calculating yet!</p>
+        <div class="build-expr" aria-live="polite"></div>
+        <div class="tiles">${nums.map(n => `<button class="tile num" data-n="${K.esc(n)}">${tileLabel({ k: "n", s: n })}</button>`).join("")}</div>
+        <div class="tiles">${["+", "-", "*", "/"].map(o => `<button class="tile op" data-o="${o}">${OPS[o]}</button>`).join("")}<button class="tile op" data-p="(">(</button><button class="tile op" data-p=")">)</button><button class="tile ctl" data-c="back">⌫</button><button class="tile ctl" data-c="clear">Clear</button></div>
+        <div class="row" style="justify-content:flex-start"><button class="btn small primary" id="buildCheck" disabled>Check my setup ✓</button></div>
+        <div class="setup-msg small"></div>`;
+      const show = () => {
+        card.querySelector(".build-expr").innerHTML = toks.length ? toks.map(t => `<span>${tileLabel(t)}</span>`).join(" ") : `<span class="muted">tap the tiles…</span>`;
+        card.querySelector("#buildCheck").disabled = !toks.length || card.classList.contains("done");
+      };
+      show();
+      card.addEventListener("click", e => {
+        const b = e.target.closest("button.tile");
+        if (!b || card.classList.contains("done")) return;
+        if (b.dataset.n) toks.push({ k: "n", v: K.parseNum(b.dataset.n), s: b.dataset.n });
+        else if (b.dataset.o) toks.push({ k: "op", v: b.dataset.o });
+        else if (b.dataset.p) toks.push({ k: b.dataset.p });
+        else if (b.dataset.c === "back") toks.pop();
+        else if (b.dataset.c === "clear") toks = [];
+        show();
+      });
+      card.querySelector("#buildCheck").addEventListener("click", () => {
+        const msg = card.querySelector(".setup-msg");
+        const v = evalTokens(toks);
+        if (v == null) { msg.innerHTML = "That isn't a complete number sentence yet — check your operations and parentheses."; return; }
+        const usedAll = st.uses.every(u => toks.some(t => t.k === "n" && t.s === u));
+        if (same(v, target(item)) && usedAll) { card.querySelector(".build-expr").classList.add("right"); return finish(tries ? "retry" : "first"); }
+        tries++;
+        if (same(v, target(item))) msg.innerHTML = "That makes the right number, but it skips some of the numbers the problem needs. Show every step!";
+        if (tries >= 2) {
+          card.querySelector(".build-expr").classList.add("wrong");
+          card.querySelector(".build-expr").insertAdjacentHTML("afterend", `<div class="build-expr right">${K.html(st.choices[st.answer], true)}</div>`);
+          finish("shown");
+        } else if (!same(v, target(item))) {
+          msg.innerHTML = "🤔 That setup doesn't match the story. Read it again: what is being combined, split or compared — and what happens first? Try once more.";
+        }
+      });
+    }
+  }
+
+  return { clean, attach, prefetch, enabledFor, evalExpr, evalTokens, tokenize };
+})();

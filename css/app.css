@@ -278,3 +278,49 @@ label:has(input[type=checkbox]) { flex-direction: row; align-items: center; }
 .stepper span.now { background: var(--brand); color: #fff; }
 .foundation-lesson { border-left: 6px solid #f6c343; }
 .guided-steps li { background: var(--info-bg); border-radius: 10px; padding: 8px 12px; margin: 6px 0; list-style-position: inside; }
+
+/* ---------- "Set it up first" ---------- */
+.setup-card { border: 2px dashed var(--brand); background: var(--soft); border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; }
+.setup-card h4 { margin: 0 0 6px; }
+.setup-card p { margin: 4px 0 10px; }
+.setup-card.done { border-style: solid; }
+.setup-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.setup-choice { font: inherit; font-size: 1.1rem; padding: 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; text-align: center; }
+.setup-choice.right { border-color: var(--ok); background: var(--ok-bg); }
+.setup-choice.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.setup-choice:disabled { cursor: default; color: inherit; }
+.setup-msg { margin-top: 8px; }
+.build-expr { min-height: 52px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.35rem; padding: 8px 12px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); margin-bottom: 8px; }
+.build-expr.right { border-color: var(--ok); background: var(--ok-bg); }
+.build-expr.wrong { border-color: var(--bad); background: var(--bad-bg); text-decoration: line-through; }
+.tiles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tile { font: inherit; font-size: 1.2rem; min-width: 48px; min-height: 48px; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.tile.num { border-color: var(--math); font-weight: 700; }
+.tile.ctl { font-size: 1rem; color: var(--muted); }
+.locked { position: relative; opacity: .35; pointer-events: none; filter: grayscale(.6); }
+.locked::before { content: "🔒 Set it up first"; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; color: var(--ink); z-index: 1; }
+.spinner.tiny { display: inline-block; width: 14px; height: 14px; border-width: 3px; vertical-align: -2px; }
+
+/* ---------- 💬 tutor chat ---------- */
+.tutor { position: fixed; right: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); height: min(560px, calc(100vh - 32px)); display: flex; flex-direction: column; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 12px 40px rgba(30, 20, 90, .28); z-index: 50; overflow: hidden; }
+@media (max-width: 600px) { .tutor { right: 0; left: 0; bottom: 0; width: 100%; height: 72vh; border-radius: var(--radius) var(--radius) 0 0; } }
+.thead { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--brand); color: #fff; }
+.thead .muted { color: rgba(255,255,255,.8); flex: 1; }
+.tclose { background: none; border: 0; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.tlist { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tlist.static { max-height: none; }
+.tmsg { max-width: 85%; padding: 9px 12px; border-radius: 14px; line-height: 1.4; }
+.tmsg.kid { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.tmsg.tutor { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 4px; }
+.tsay { background: none; border: 0; cursor: pointer; font-size: .9rem; padding: 0 2px; }
+.tmsg.typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--muted); animation: tblink 1s infinite; }
+.tmsg.typing span:nth-child(2) { animation-delay: .2s; } .tmsg.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes tblink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px; }
+.tchips:empty { display: none; }
+.tchip { font: inherit; font-size: .9rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--brand); background: var(--card); color: var(--brand); cursor: pointer; }
+.tform { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); align-items: flex-end; }
+.tform textarea { flex: 1; font: inherit; font-size: 1rem; resize: none; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); min-height: 40px; max-height: 120px; }
+.tmic { font-size: 1.2rem; border: 1px solid var(--line); background: var(--card); border-radius: 50%; width: 42px; height: 42px; cursor: pointer; }
+.tmic.on { background: var(--bad-bg); border-color: var(--bad); animation: tblink 1s infinite; }
+@media print { .tutor { display: none; } }

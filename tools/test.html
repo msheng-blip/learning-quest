@@ -27,6 +27,8 @@
 <script src="../js/sync.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/ai.js"></script>
+<script src="../js/setup.js"></script>
+<script src="../js/tutor.js"></script>
 <script src="../js/app.js"></script>
 <script>
 (async function () {
@@ -180,6 +182,89 @@
   }
   K.save();
 
+  // ---- "Set it up first": evaluator, validation, UI ----
+  const SU = K.setup;
+  ok(SU.evalExpr("(48 - 6) / 3") === 14, "eval parens");
+  ok(SU.evalExpr("3*(4+5)") === 27, "eval distributive");
+  ok(SU.evalExpr("2/0") === null, "eval div by zero");
+  ok(Math.abs(SU.evalExpr("(3/4)*12") - 9) < 1e-9, "eval fraction");
+  ok(SU.evalExpr("48 − 6 × 2") === 36, "eval unicode ops");
+  ok(SU.evalExpr("(4+") === null, "eval incomplete");
+  const suItem = { id: "t-su1", type: "numeric", answer: "14", stem: "48 stickers, gave away 6, shared the rest among 3 friends. How many each?", explain: "(48-6)/3 = 14", skill: "MA.4.NSO.2", standard: "MA.4.NSO.2.4", grade: 4, difficulty: 2 };
+  const raw = { applicable: true, prompt: "Which number sentence matches?", choices: ["48 − 6 ÷ 3", "(48 − 6) ÷ 3", "48 ÷ 3 − 6", "(48 + 6) ÷ 3"], answer: 1, why: ["Divides first", "", "Wrong order", "Adds instead"], expr: "(48 - 6) / 3", uses: ["48", "6", "3"], numbers: ["48", "6", "3", "5"] };
+  const cl = SU.clean(suItem, raw);
+  ok(cl.applicable && cl.build, "clean: build allowed when expr matches the answer");
+  ok(!SU.clean(suItem, Object.assign({}, raw, { expr: "48 - 6 / 3" })).build, "clean: build refused when expr disagrees");
+  ok(!SU.clean(suItem, Object.assign({}, raw, { choices: ["a", "b"] })).applicable, "clean: bad choices rejected");
+  ok(!SU.clean(suItem, { applicable: false }).applicable, "clean: not applicable");
+  {
+    const kdT = { aiSetups: { "t-su1": cl } };
+    const root = document.createElement("div");
+    root.innerHTML = `<div class="question"><div class="stem">x</div><div class="numeric"><input id="numIn"></div></div>`;
+    document.body.appendChild(root);
+    let locked = null, status = null;
+    K.state.settings.setupMode = "all";
+    await SU.attach({ kd: kdT, item: suItem, subject: "math", mode: "practice", root, onLock: l => { locked = l; }, onDone: st => { status = st; } });
+    ok(locked === true && root.querySelector(".numeric.locked"), "setup: answer locked until set up");
+    ok(root.querySelector(".build-expr"), "setup: build mode in practice");
+    const tap = sel => root.querySelector(sel).click();
+    tap('[data-n="48"]'); tap('[data-o="-"]'); tap('[data-n="6"]'); tap("#buildCheck");
+    ok(status === null && locked === true, "setup: wrong build keeps it locked");
+    tap('[data-c="clear"]'); tap('[data-p="("]'); tap('[data-n="48"]'); tap('[data-o="-"]'); tap('[data-n="6"]'); tap('[data-p=")"]'); tap('[data-o="/"]'); tap('[data-n="3"]'); tap("#buildCheck");
+    ok(status === "retry" && locked === false && !root.querySelector(".numeric.locked"), "setup: right build on 2nd try unlocks (" + status + ")");
+    root.innerHTML = `<div class="question"><div class="stem">x</div><div class="numeric"><input id="numIn"></div></div>`;
+    status = null;
+    await SU.attach({ kd: kdT, item: suItem, subject: "math", mode: "test", root, onLock: l => { locked = l; }, onDone: st => { status = st; } });
+    ok(root.querySelectorAll(".setup-choice").length === 4, "setup: pick mode in tests");
+    root.querySelector('[data-si="0"]').click(); ok(status === null, "setup: first wrong pick allows retry");
+    root.querySelector('[data-si="2"]').click(); ok(status === "shown" && locked === false, "setup: shown after two misses");
+    root.innerHTML = `<div class="question"><div class="stem">x</div><div class="numeric"><input id="numIn"></div></div>`; status = null;
+    await SU.attach({ kd: kdT, item: suItem, subject: "math", mode: "test", root, onLock: l => { locked = l; }, onDone: st => { status = st; } });
+    root.querySelector('[data-si="1"]').click(); ok(status === "first", "setup: right first pick");
+    K.state.settings.setupMode = "practice"; locked = null;
+    root.innerHTML = `<div class="question"><div class="stem">x</div><div class="numeric"><input id="numIn"></div></div>`;
+    await SU.attach({ kd: kdT, item: suItem, subject: "math", mode: "test", root, onLock: l => { locked = l; }, onDone: () => {} });
+    ok(locked === null && !root.querySelector(".setup-card"), "setup: practice-only mode skips tests");
+    await SU.attach({ kd: kdT, item: suItem, subject: "ela", mode: "practice", root, onLock: l => { locked = l; }, onDone: () => {} });
+    ok(locked === null, "setup: never on ELA");
+    K.state.settings.setupMode = "all";
+    root.remove();
+  }
+  // engine: right answer with the setup shown does not count as correct
+  {
+    const kdE = K.kidData(K.state, "evie");
+    kdE.aiItems["t-su1"] = Object.assign({ ai: true, subject: "math" }, suItem);
+    const sE = E.newTrainSession ? null : null;
+    const fakeSess = { id: "fs", subject: "math", rounds: [{ responses: [] }], roundIdx: 0, stars: 0, usedItems: [] };
+    const r1 = E.answerStep(fakeSess, kdE, "t-su1", "14", "guided", { setup: "shown" });
+    ok(r1.ok === true && r1.correct === false, "record: shown setup + right answer = not correct");
+    const r2 = E.answerStep(fakeSess, kdE, "t-su1", "12", "guided", { setup: "first", chat: true });
+    ok(r2.ok === false && r2.setup === "first" && r2.chat === true, "record: calc slip tagged");
+    const r3 = E.answerStep(fakeSess, kdE, "t-su1", "14", "guided", {});
+    ok(r3.correct === true && !("setup" in r3), "record: no setup -> unchanged");
+    delete kdE.aiItems["t-su1"];
+  }
+  // tutor chat with a mocked model
+  {
+    const realChat = K.ai.chat;
+    let seen = null;
+    K.ai.chat = async (ctx, hist) => { seen = { ctx, hist }; return "Good question! What does the problem give you?"; };
+    const kdC = { chats: {} };
+    K.tutor.open({ key: "k1", kd: kdC, subject: "math", sessId: "s1", itemId: "i1", skill: "MA.4.NSO.2", mode: "before", gradeLabel: "Grade 4", context: "Question: x", opener: "Hi!", chips: ["Where do I start?"] });
+    ok(document.querySelector(".tutor .tchip"), "tutor: panel with chips");
+    document.querySelector(".tutor .tchip").click();
+    await sleep(30);
+    ok(seen && seen.hist.length === 1 && seen.hist[0].t === "Where do I start?" && seen.hist[0].r === "k", "tutor: sends kid message to model");
+    ok(document.querySelectorAll(".tutor .tmsg.tutor").length === 2, "tutor: reply shown");
+    const cv = Object.values(kdC.chats)[0];
+    ok(cv && cv.msgs.length === 2 && cv.key === "k1", "tutor: conversation saved for parent");
+    K.tutor.close(); ok(!document.querySelector(".tutor"), "tutor: closes");
+    K.tutor.open({ key: "k1", kd: kdC, subject: "math", mode: "after", gradeLabel: "Grade 4", context: "", opener: "Hi again", chips: [] });
+    ok(document.querySelectorAll(".tutor .tmsg").length === 3, "tutor: reopening continues the same conversation");
+    K.tutor.close();
+    K.ai.chat = realChat;
+  }
+
   // ---- DOM smoke test: login -> pin -> home -> mission -> quiz -> parent ----
   const app = document.getElementById("app");
   const click = sel => { const el = app.querySelector(sel); ok(el, "click target " + sel); if (el) el.click(); return el; };
@@ -223,17 +308,27 @@
   }
   ok(reachedResult, "DOM: walked review + learning path to a result screen");
   log.push("DOM learning-path steps seen: " + [...sawSteps].join(", "));
-  // parent view
+  // parent view (add a set-up result and a chat so those cards render)
+  {
+    const dv = K.kidData(K.state, "evie");
+    const ms = dv.sessions.find(x => x.subject === "math");
+    if (ms) { const rr = ms.rounds[0].responses; if (rr[0]) Object.assign(rr[0], { setup: "first", ok: false, correct: false }); if (rr[1]) Object.assign(rr[1], { setup: "shown", ok: true, correct: false, chat: true }); }
+    dv.chats = { c1: { id: "c1", key: "x", subject: "math", skill: "MA.5.NSO.1", mode: "before", at: Date.now(), msgs: [{ r: "k", t: "where do i start" }, { r: "t", t: "What does it <b>ask</b>?" }] } };
+    K.save();
+  }
   location.hash = "";
   const s2 = document.createElement("script"); s2.src = "../js/app.js"; document.body.appendChild(s2); await sleep(300);
   click("#parent"); await sleep(20); await pin("0000"); await sleep(50);
   ok(app.querySelector(".stat-grid"), "parent report renders");
   ok(app.textContent.includes("FAST report focus areas"), "FAST focus card renders");
+  ok(app.textContent.includes("Setting up problems"), "parent: setup card renders");
+  ok(app.textContent.includes("Tutor conversations"), "parent: chats card renders");
   log.push("parent sessions log entries: " + app.querySelectorAll("details.session").length);
   app.querySelector('[data-subj="ela"]').click(); await sleep(20);
   ok(app.querySelector(".stat-grid"), "parent ELA report renders");
   app.querySelector('[data-tab="settings"]').click(); await sleep(20);
   ok(app.querySelector("#save"), "settings renders");
+  ok(app.querySelector("#setupm") && app.querySelector("#tutoron"), "settings: setup + tutor options");
   app.querySelector('[data-tab="edison"]').click(); await sleep(20);
   ok(app.querySelector(".stat-grid"), "edison report renders");
 

@@ -55,6 +55,11 @@ K.migrateStars = function (kd) {
 /* One-time upgrade of older settings (v2: longer challenge rounds + auto-level).
    Never touches updatedAt, so an upgraded-but-stale device can't overwrite newer cloud settings. */
 K.migrateSettings = function (set) {
+  if (!set.v5) {
+    set.v5 = true;
+    if (!set.setupMode) set.setupMode = "all";     // "Set it up first" on math word problems: all | practice | off
+    if (!set.tutor) set.tutor = { enabled: true, inTests: true };
+  }
   if (!set.v4) {
     set.v4 = true;
     if (!set.practiceMax) set.practiceMax = 6;       // up to this many practice questions per skill
@@ -74,7 +79,7 @@ K.migrateSettings = function (set) {
 };
 
 K.kidData = function (st, kidId) {
-  st.data[kidId] = Object.assign({ sessions: [], seen: {}, stars: 0, aiItems: {}, aiPassages: {}, aiLessons: {}, reviews: {} }, st.data[kidId] || {});
+  st.data[kidId] = Object.assign({ sessions: [], seen: {}, stars: 0, aiItems: {}, aiPassages: {}, aiLessons: {}, aiSetups: {}, chats: {}, reviews: {} }, st.data[kidId] || {});
   return st.data[kidId];
 };
 

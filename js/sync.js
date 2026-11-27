@@ -88,7 +88,7 @@ K.sync = (function () {
     }
     local.sessions.sort((a, b) => a.startedAt - b.startedAt);
     for (const [id, t] of Object.entries(remote.seen || {})) if (!local.seen[id] || local.seen[id] < t) local.seen[id] = t;
-    ["aiItems", "aiPassages", "aiLessons"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
+    ["aiItems", "aiPassages", "aiLessons", "aiSetups", "chats"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
     local.reviews = local.reviews || {};
     for (const [k, r] of Object.entries(remote.reviews || {})) if (!local.reviews[k] || (local.reviews[k].at || 0) < (r.at || 0)) local.reviews[k] = r;
   }

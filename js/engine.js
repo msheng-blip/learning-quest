@@ -273,6 +273,16 @@ K.engine = (function () {
 
   function exStrand(round) { return round.ex.strands.find(st => !st.done) || null; }
 
+  /* Likely next questions in the current explorer area (used to prepare "set it up" steps early). */
+  function upcomingItems(sess, kd, n) {
+    const round = cur(sess);
+    if (!round || round.kind !== "explore" || !round.ex) return [];
+    const st = exStrand(round);
+    if (!st) return [];
+    const used = new Set(sess.usedItems);
+    return strandItems(sess.subject, st.grade, st.code, kd).filter(i => !used.has(i.id) && !kd.seen[i.id]).slice(0, n || 6);
+  }
+
   async function nextExplore(sess, round, kd) {
     const ex = round.ex;
     const used = new Set(sess.usedItems);
@@ -402,22 +412,28 @@ K.engine = (function () {
     return id;
   }
 
-  function record(sess, kd, item, given, phase) {
-    const correct = K.isCorrect(item, given);
+  /* meta: { setup: "first"|"retry"|"shown"|null, chat: bool }. When the setup had to be shown,
+     a right answer still doesn't count as correct (the kid didn't model the problem themselves). */
+  function record(sess, kd, item, given, phase, meta) {
+    const ok = K.isCorrect(item, given);
+    const m = meta || {};
+    const correct = ok && m.setup !== "shown";
     const resp = {
       itemId: item.id, skill: item.skill, standard: item.standard, grade: item.grade, difficulty: item.difficulty,
       phase, given, correct, at: Date.now(),
     };
+    if (m.setup) { resp.setup = m.setup; resp.ok = ok; }
+    if (m.chat) resp.chat = true;
     kd.seen[item.id] = Date.now();
     addStars(sess, kd, correct ? (phase === "practice" ? 2 : 1) : 0);
     sess.updatedAt = Date.now();
     return resp;
   }
 
-  function answerQuiz(sess, kd, given) {
+  function answerQuiz(sess, kd, given, meta) {
     const round = sess.rounds[sess.roundIdx];
     const item = getItem(kd, round.current);
-    const resp = record(sess, kd, item, given, "test");
+    const resp = record(sess, kd, item, given, "test", meta);
     round.responses.push(resp);
     round.current = null;
     if (round.kind === "explore") { answerExplore(sess, round, resp); round.length = round.responses.length; K.save(); return resp; }
@@ -495,9 +511,9 @@ K.engine = (function () {
     return round.found;
   }
 
-  function answerStep(sess, kd, itemId, given, phase) {
+  function answerStep(sess, kd, itemId, given, phase, meta) {
     const round = cur(sess);
-    const resp = record(sess, kd, getItem(kd, itemId), given, phase);
+    const resp = record(sess, kd, getItem(kd, itemId), given, phase, meta);
     round.responses.push(resp);
     if (phase === "foundation") round.found.responses.push(resp);
     K.save();
@@ -608,11 +624,11 @@ K.engine = (function () {
     return round.practice;
   }
 
-  function answerPractice(sess, kd, given) {
+  function answerPractice(sess, kd, given, meta) {
     const round = sess.rounds[sess.roundIdx];
     const p = round.practice;
     const item = getItem(kd, p.items[p.idx]);
-    const resp = record(sess, kd, item, given, "practice");
+    const resp = record(sess, kd, item, given, "practice", meta);
     p.responses.push(resp);
     round.responses.push(resp); // keep in round log (phase marks it as practice)
     if (!resp.correct) {
@@ -687,7 +703,7 @@ K.engine = (function () {
 
   return {
     getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
-    startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
+    upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,
   };
 })();

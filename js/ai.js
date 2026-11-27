@@ -19,12 +19,12 @@ K.ai = (function () {
     return new Anthropic({ apiKey: cfg().apiKey, dangerouslyAllowBrowser: true, maxRetries: 2 });
   }
 
-  async function call({ system, prompt, schema, maxTokens = 16000, effort = "medium" }) {
+  async function call({ system, prompt, messages, schema, maxTokens = 16000, effort = "medium" }) {
     const c = await client();
     const model = cfg().model || "claude-opus-5-5";
     const params = {
       model, max_tokens: maxTokens, system,
-      messages: [{ role: "user", content: prompt }],
+      messages: messages || [{ role: "user", content: prompt }],
       output_config: Object.assign({ effort }, schema ? { format: { type: "json_schema", schema } } : {}),
     };
     if (FALLBACK_MODELS.includes(model)) {
@@ -265,10 +265,83 @@ K.ai = (function () {
     });
   }
 
+  /* ---------- "Set it up" step for math word problems ---------- */
+  const SETUP = {
+    type: "object", additionalProperties: false, required: ["setups"],
+    properties: { setups: { type: "array", items: {
+      type: "object", additionalProperties: false,
+      required: ["id", "applicable", "prompt", "choices", "answer", "why", "expr", "uses", "numbers"],
+      properties: {
+        id: { type: "string" }, applicable: { type: "boolean" }, prompt: { type: "string" },
+        choices: { type: "array", items: { type: "string" } }, answer: { type: "integer" },
+        why: { type: "array", items: { type: "string" } },
+        expr: { type: "string" }, uses: { type: "array", items: { type: "string" } }, numbers: { type: "array", items: { type: "string" } },
+      } } } },
+  };
+  const inflight = new Map();
+  /* Writes a setup for each item (cached per kid in kd.aiSetups). Resolves when all are done. */
+  function generateSetups(kd, items) {
+    kd.aiSetups = kd.aiSetups || {};
+    const todo = items.filter(it => it && !kd.aiSetups[it.id] && !inflight.has(it.id)).slice(0, 6);
+    const waits = items.filter(it => it && inflight.has(it.id)).map(it => inflight.get(it.id));
+    if (todo.length) {
+      const list = todo.map(it => `### id: ${it.id}\nQuestion: ${strip(it.stem).slice(0, 1200)}${it.choices ? "\nChoices: " + it.choices.map((c, i) => `(${String.fromCharCode(65 + i)}) ${strip(c)}`).join("  ") : ""}\nCorrect answer: ${strip(K.correctText(it))}\nWorked solution: ${strip(it.explain).slice(0, 800)}`).join("\n\n");
+      const job = call({
+        system: SYSTEM, schema: SETUP, effort: "low", maxTokens: 8000,
+        prompt: `Students tend to jump straight into calculating. Before they may answer, they must first SET UP the problem: choose the number sentence, equation or formula (with the problem's values put in) that models it. For each question below, write that "setup" step.
+
+Rules:
+- applicable = false when there is nothing to set up: a bare computation ("What is {{3/4}} + {{1/8}}?"), naming/identifying (shapes, place value, properties), reading a value off a graph, or a question that depends on a picture you cannot see. When false, fill the other fields with "" / [] / 0.
+- applicable = true for word problems, multi-step problems, formulas (area, perimeter, volume, rate, percent, unit price), and writing equations from a situation.
+- prompt: a short kid-friendly question, e.g. "Which number sentence matches the problem?" or "Which formula setup fits?"
+- choices: exactly 4 setups, written like "(48 − 6) ÷ 3", "n = 4 × 2 + 7", or "Area = 12 × 5". Use × ÷ − and {{a/b}} for fractions. Do NOT include the computed result. Exactly one is correct; the other three are real mistakes (wrong operation, wrong order/missing parentheses, using the wrong numbers, skipping a step). answer = index 0-3 of the correct one. Vary which index is correct.
+- why: one short kid-friendly sentence per choice explaining what is wrong with it ("" for the correct one).
+- expr: if the final answer equals one arithmetic expression built only from the problem's numbers, write it in plain ASCII (digits, decimals, + - * / and parentheses; write a fraction like (3/4)). Otherwise "".
+- uses: the numbers (as written in "numbers") that the correct setup needs.
+- numbers: every number given in the problem, as plain ASCII ("48", "2.5", "3/4"), including any extra numbers that are not needed.
+
+${list}
+
+Return one entry per id, same ids.`,
+      }).then(out => {
+        for (const st of out.setups || []) {
+          const it = todo.find(x => x.id === st.id);
+          if (it) kd.aiSetups[it.id] = K.setup.clean(it, st);
+        }
+        todo.forEach(it => { if (!kd.aiSetups[it.id]) kd.aiSetups[it.id] = { applicable: false }; });
+        K.save();
+      }).finally(() => todo.forEach(it => inflight.delete(it.id)));
+      todo.forEach(it => inflight.set(it.id, job));
+      waits.push(job);
+    }
+    return Promise.all(waits);
+  }
+
+  /* ---------- tutor chat ---------- */
+  function tutorSystem(ctx) {
+    const reading = ctx.subject === "ela";
+    const rules = {
+      test: `RIGHT NOW the student is taking a placement test and has NOT answered yet. You may only clarify: explain what the question is asking, what a word means, or rephrase it more simply. Do NOT hint at the method, do NOT solve any part, do NOT say or suggest which choice is right or wrong. If they ask for the answer or a hint, kindly say this is a test question so you can't help with that part, and that they will get to learn it afterwards.`,
+      before: `The student has NOT answered yet. Coach them like a great tutor: ask one guiding question at a time, help them notice what the problem gives and asks${reading ? ", and point them to look closely at a part of the passage" : ", and help them set it up before calculating"}. NEVER give the final answer and never say which choice is correct. If they tell you an answer, don't confirm or deny it; ask them to explain why, then tell them to try it in the answer box.`,
+      after: `The student has already answered (their answer and the correct answer are below). Now you may explain fully. Help them understand WHY, connect it to their own thinking, and check understanding by asking them to explain a step back to you or try a tiny similar example.`,
+      lesson: `The student is reading a lesson or worked example. Help them understand the idea. You can explain, give a tiny example, or quiz them with a quick question.`,
+    }[ctx.mode] || "";
+    return `You are a warm, patient tutor talking with a child (about 8-12 years old, ${reading ? "reading" : "math"} at a ${ctx.gradeLabel} level) inside a Florida B.E.S.T./FAST learning app.
+Style: short replies (1-4 sentences, under 70 words), simple words, encouraging but honest. Usually end with ONE question that makes them think. Never lecture. Plain text only; you may use <b> for emphasis and {{3/4}} for fractions.
+${rules}
+Stay on this schoolwork. If the child goes off-topic, gently steer back. Never ask for or repeat personal information (full name, address, school, phone). If the child seems upset or mentions something unsafe, respond kindly and suggest they talk with a parent or trusted adult. No links.
+
+${ctx.context}`;
+  }
+  async function chat(ctx, history) {
+    const messages = history.map(m => ({ role: m.r === "k" ? "user" : "assistant", content: m.t }));
+    return call({ system: tutorSystem(ctx), messages, effort: "low", maxTokens: 2000 });
+  }
+
   async function test() {
     const out = await call({ system: "Reply with the single word OK.", prompt: "Say OK.", maxTokens: 200, effort: "low" });
     return String(out).trim();
   }
 
-  return { ready, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
+  return { ready, generateSetups, chat, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
 })();
