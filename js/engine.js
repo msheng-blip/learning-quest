@@ -27,8 +27,10 @@ K.engine = (function () {
 
   /* Can we run a round at this grade? (bank, or AI enabled) */
   function gradeAvailable(subject, grade) {
-    return B().has(subject, grade) || K.ai.ready();
+    return B().has(subject, grade) || (B().known(subject, grade) && K.ai.ready());
   }
+  const kdOf = sess => K.kidData(K.state, sess.kidId);
+  const cur = sess => sess.rounds[sess.roundIdx];
 
   /* The kid's current level: highest grade passed (test ≥ 80%, 8+ questions), never below the
      check-up grade set by the parent; drops back one grade after a check-up below 60%. */
@@ -73,15 +75,17 @@ K.engine = (function () {
     return {
       grade, kind, length: kind === "check" ? S().testLength : S().climbLength, phase: "quiz",
       responses: [], current: null, target: 2, order: null, ptr: 0, queue: [], unitResults: [],
-      missedSkills: [], teachIdx: 0, teachStep: "lesson", practice: null, teachResults: {},
+      missedSkills: [], teachIdx: 0, teachStep: "start", practice: null, teachResults: {},
     };
   }
 
   /* Training-only session: lessons + practice on chosen skills, no test. */
   function newTrainSession(kd, kidId, subject, skills) {
-    const grade = +((skills[0].match(/\.(\d+)\./) || [])[1]) || kidCfg(kidId).subjects[subject].start;
+    const grade = K.gradeOf(skills[0]) || kidCfg(kidId).subjects[subject].start;
     const r = newRound(grade, "train");
-    r.length = 0; r.phase = "teach"; r.missedSkills = skills.slice();
+    r.length = 0; r.phase = "teach"; r.missedSkills = skills.slice(); r.teachStep = "start";
+    const due = new Set(dueReviews(kd, subject));
+    r.reviewSkills = skills.filter(x => due.has(x));
     const sess = {
       id: K.uid(), subject, startedAt: Date.now(), updatedAt: Date.now(), finishedAt: null, status: "active",
       baseGrade: grade, maxGrade: grade, roundIdx: 0, usedItems: [], rounds: [r], kidId, training: true,
@@ -92,9 +96,13 @@ K.engine = (function () {
   }
 
   /* Skills to train: needs-improvement first, then still-learning, then untested FAST focus skills. */
+  function dueReviews(kd, subject) {
+    const now = Date.now();
+    return Object.values(kd.reviews || {}).filter(r => r.subject === subject && r.due <= now).sort((a, b) => a.due - b.due).map(r => r.skill);
+  }
   function trainingSkills(kd, kidId, subject, max = 4) {
     const stats = Object.values(K.skillStats(kd, subject));
-    const pick = [];
+    const pick = dueReviews(kd, subject);
     stats.filter(s => s.status === "needs").sort((a, b) => a.acc - b.acc).forEach(s => pick.push(s.skill));
     stats.filter(s => s.status === "learning").sort((a, b) => a.acc - b.acc).forEach(s => pick.push(s.skill));
     const focus = (kidCfg(kidId).focus || {})[subject] || [];
@@ -210,8 +218,21 @@ K.engine = (function () {
   };
   const MIN_GRADE = 3;
   const strandOf = (subject, item) => subject === "math" ? String(item.standard || item.skill).split(".")[2] : (item.passage ? "READ" : "VOCAB");
-  function strandItems(subject, grade, code) {
-    return B().itemsForGrade(subject, grade).filter(i => strandOf(subject, i) === code);
+  /* Stored questions for an area at a grade: the bank plus any AI-made ones already saved for this kid. */
+  function strandItems(subject, grade, code, kd) {
+    const bank = B().itemsForGrade(subject, grade).filter(i => strandOf(subject, i) === code);
+    if (!kd) return bank;
+    return bank.concat(Object.values(kd.aiItems || {}).filter(i => i.subject === subject && i.grade === grade && strandOf(subject, i) === code));
+  }
+  function strandBenchmarks(subject, grade, code) {
+    return B().benchmarksFor(subject, grade).filter(c => subject === "math" ? K.strandCode(c) === code : (code === "READ" ? /\.R\./.test(c) : /\.V\./.test(c)));
+  }
+  /* A grade with a benchmark list but no question bank: questions can be written on the fly. */
+  function canGenerate(subject, grade, code) {
+    return K.ai.ready() && !B().has(subject, grade) && B().known(subject, grade) && strandBenchmarks(subject, grade, code).length > 0;
+  }
+  function hasContent(subject, grade, code, kd) {
+    return strandItems(subject, grade, code, kd).length > 0 || canGenerate(subject, grade, code);
   }
 
   /* Highest grade passed per strand in the most recent finished explorer rounds. */
@@ -232,11 +253,17 @@ K.engine = (function () {
     const r = newRound(level, "explore");
     r.length = 0;
     const last = strandLevels(kd, subject);
-    const codes = subject === "math" ? ["NSO", "FR", "AR", "M", "GR", "DP"] : ["READ", "VOCAB"];
+    const codes = subject === "math" ? ["NSO", "FR", "AR", "M", "GR", "DP", "F"] : ["READ", "VOCAB"];
     const strands = codes.map(code => {
       let g = last[code] != null ? Math.max(last[code], kidCfg(kidId).subjects[subject].start) : level;
-      while (g > MIN_GRADE && !strandItems(subject, g, code).length) g--;
-      if (!strandItems(subject, g, code).length) return null;
+      g = Math.min(g, maxGrade);
+      while (g > MIN_GRADE && !hasContent(subject, g, code, kd)) g--;
+      if (!hasContent(subject, g, code, kd)) {
+        // some areas (e.g. Functions) only begin in a later grade
+        const up = [level + 1, level + 2].find(x => x <= maxGrade && hasContent(subject, x, code, kd));
+        if (!up) return null;
+        g = up;
+      }
       return { code, name: STRAND_NAMES[code] || code, start: g, grade: g, right: 0, wrong: 0, passed: [], failedAt: null,
                floorChecked: false, done: false, missed: [], asked: 0 };
     }).filter(Boolean);
@@ -246,7 +273,7 @@ K.engine = (function () {
 
   function exStrand(round) { return round.ex.strands.find(st => !st.done) || null; }
 
-  function nextExplore(sess, round, kd) {
+  async function nextExplore(sess, round, kd) {
     const ex = round.ex;
     const used = new Set(sess.usedItems);
     const testN = round.responses.filter(r => r.phase === "test").length;
@@ -255,10 +282,11 @@ K.engine = (function () {
     for (let guard = 0; guard < 30; guard++) {
       const st = exStrand(round);
       if (!st) return null;
-      const pool = strandItems(sess.subject, st.grade, st.code).filter(i => !used.has(i.id));
+      const pool = strandItems(sess.subject, st.grade, st.code, kd).filter(i => !used.has(i.id));
       if (st.code === "READ") {
         let best = null, bestScore = Infinity;
-        for (const p of B().passagesFor(sess.subject, st.grade)) {
+        const passages = B().passagesFor(sess.subject, st.grade).concat(Object.values(kd.aiPassages || {}).filter(p => p.grade === st.grade));
+        for (const p of passages) {
           const its = pool.filter(i => i.passage === p.id);
           if (its.length < 3 || sess.usedItems.some(id => (getItem(kd, id) || {}).passage === p.id)) continue;
           const sc = (its.some(i => kd.seen[i.id]) ? 50 : 0) + Math.random() * 5;
@@ -278,6 +306,14 @@ K.engine = (function () {
         const it = pickFrom(pool.filter(i => i.standard === stds[0]), target, kd, used, sess) || pickFrom(pool, target, kd, used, sess);
         if (it) return it.id;
       }
+      // out of stored questions here: write some on the fly for benchmarks-only grades
+      ex.gen = ex.gen || {};
+      const gk = st.grade + "|" + st.code;
+      if (canGenerate(sess.subject, st.grade, st.code) && (ex.gen[gk] || 0) < 3) {
+        ex.gen[gk] = (ex.gen[gk] || 0) + 1;
+        try { await K.ai.generateStrand(kd, sess.subject, st.grade, st.code, st.code === "READ" ? 6 : 4); continue; }
+        catch (e) { console.warn("AI generation failed", e); K.lastAiError = e.message; }
+      }
       // ran out of questions for this strand at this grade
       if (st.right > st.wrong && !st.passed.includes(st.grade)) st.passed.push(st.grade);
       st.done = true;
@@ -288,13 +324,13 @@ K.engine = (function () {
   function climbStrand(sess, st, ex) {
     const g = st.grade + 1;
     if (st.failedAt && g >= st.failedAt) { st.done = true; return; }   // was checking the floor; now confirmed
-    if (g > ex.max || !B().has(sess.subject, g) || !strandItems(sess.subject, g, st.code).length) { st.done = true; return; }
+    if (g > ex.max || !hasContent(sess.subject, g, st.code, kdOf(sess))) { st.done = true; return; }
     st.grade = g; st.right = 0; st.wrong = 0;
   }
 
   function failStrand(sess, st) {
     const below = st.grade - 1;
-    if (st.grade === st.start && !st.floorChecked && below >= MIN_GRADE && strandItems(sess.subject, below, st.code).length && !st.passed.includes(below)) {
+    if (st.grade === st.start && !st.floorChecked && below >= MIN_GRADE && hasContent(sess.subject, below, st.code, kdOf(sess)) && !st.passed.includes(below)) {
       st.floorChecked = true; st.failedAt = st.grade; st.grade = below; st.right = 0; st.wrong = 0;
       return;
     }
@@ -339,7 +375,7 @@ K.engine = (function () {
     if (round.current) return round.current;
     let id = null;
     if (round.kind === "explore") {
-      id = nextExplore(sess, round, kd);
+      id = await nextExplore(sess, round, kd);
       if (!id) { finishQuiz(sess, kd); K.save(); return null; }
       round.current = id; sess.usedItems.push(id); sess.updatedAt = Date.now(); K.save();
       return id;
@@ -419,7 +455,104 @@ K.engine = (function () {
     return { n, c, pct: n ? c / n : 0 };
   }
 
-  /* ---------- teaching ---------- */
+  /* ---------- teaching: the learning path ----------
+     start -> foundation (2 warm-ups one grade lower) -> lesson -> worked examples (variations)
+     -> guided ("try it together") -> practice to mastery (N in a row) -> result -> spaced review */
+  const REVIEW_DAYS = [1, 3, 7, 21];
+  const isReview = (round, skill) => (round.reviewSkills || []).includes(skill);
+
+  function lowerSkillOf(skill) {
+    const g = K.gradeOf(skill);
+    if (!g || g <= MIN_GRADE) return null;
+    return skill.replace(/^(MA|ELA)\.(\d+)\./, (m, a) => `${a}.${g - 1}.`);
+  }
+
+  function foundationPick(sess, kd, skill) {
+    const lower = lowerSkillOf(skill);
+    if (!lower) return [];
+    const used = new Set(sess.usedItems);
+    let cands = B().itemsForSkill(sess.subject, lower);
+    if (!cands.length && sess.subject === "math") {
+      cands = B().itemsForGrade("math", K.gradeOf(lower)).filter(i => K.strandCode(i.standard) === K.strandCode(skill));
+    }
+    const out = [];
+    for (const t of [1, 2]) {
+      const it = pickFrom(cands.filter(c => !used.has(c.id)), t, kd, used, sess);
+      if (it) { out.push(it.id); used.add(it.id); }
+    }
+    return out;
+  }
+
+  function startFoundation(sess, kd) {
+    const round = cur(sess);
+    const skill = round.missedSkills[round.teachIdx];
+    const items = foundationPick(sess, kd, skill);
+    items.forEach(id => sess.usedItems.push(id));
+    round.found = { skill, items, idx: 0, responses: [], lower: lowerSkillOf(skill), weak: false };
+    round.pack = null; round.exIdx = 0; round.gIdx = 0;
+    round.teachStep = items.length ? "foundation" : "lesson";
+    K.save();
+    return round.found;
+  }
+
+  function answerStep(sess, kd, itemId, given, phase) {
+    const round = cur(sess);
+    const resp = record(sess, kd, getItem(kd, itemId), given, phase);
+    round.responses.push(resp);
+    if (phase === "foundation") round.found.responses.push(resp);
+    K.save();
+    return resp;
+  }
+
+  function finishFoundation(sess) {
+    const round = cur(sess);
+    round.found.weak = round.found.responses.some(r => !r.correct);
+    round.teachStep = "lesson";
+    K.save();
+  }
+
+  /* Worked examples + guided questions for one skill. AI-written variations when available,
+     otherwise other bank questions on the same benchmark shown as worked examples. */
+  async function teachPack(sess, kd) {
+    const round = cur(sess);
+    const skill = round.missedSkills[round.teachIdx];
+    if (round.pack && round.pack.skill === skill) return round.pack;
+    const missed = round.responses.filter(r => r.skill === skill && !r.correct && r.phase === "test");
+    const std = (missed[0] || {}).standard || skill;
+    let pack = kd.aiLessons["pack|" + std] || null;
+    if (!pack && K.ai.ready()) {
+      try { pack = await K.ai.generateTeachPack(kd, sess.subject, K.gradeOf(skill) || round.grade, skill, std, missed.map(r => getItem(kd, r.itemId)).filter(Boolean)); }
+      catch (e) { console.warn("teach pack failed", e); K.lastAiError = e.message; }
+    }
+    if (!pack) {
+      const used = new Set(sess.usedItems);
+      const same = B().itemsForSkill(sess.subject, skill).filter(i => !used.has(i.id));
+      const ordered = same.filter(i => i.standard === std).concat(same.filter(i => i.standard !== std));
+      const ex = ordered.slice(0, 2), guided = ordered.slice(2, 3);
+      ex.concat(guided).forEach(i => sess.usedItems.push(i.id));
+      pack = { examples: ex.map(i => ({ variation: "Worked example", itemId: i.id })), guided: guided.map(i => i.id), mistakes: [], bank: true };
+    }
+    round.pack = Object.assign({}, pack, { skill });
+    K.save();
+    return round.pack;
+  }
+
+  function relearn(sess) {
+    const round = cur(sess);
+    const skill = round.missedSkills[round.teachIdx];
+    round.reviewSkills = (round.reviewSkills || []).filter(x => x !== skill);
+    round.practice = null;
+    round.teachStep = "start";
+    K.save();
+  }
+
+  function practiceStreak(p) {
+    let n = 0;
+    for (let i = p.responses.length - 1; i >= 0 && p.responses[i].correct; i--) n++;
+    return n;
+  }
+  function masteryTarget(round, skill) { return isReview(round, skill) ? 2 : (S().masteryStreak || 3); }
+
   async function startPractice(sess, kd) {
     const round = sess.rounds[sess.roundIdx];
     const skill = round.missedSkills[round.teachIdx];
@@ -427,8 +560,8 @@ K.engine = (function () {
     const minD = missedHere.length ? Math.min(...missedHere.map(r => r.difficulty || 2)) : 3;
     const base = Math.max(1, minD - 1);
     const used = new Set(sess.usedItems);
-    const targets = [base, base + 1, Math.min(3, base + 1), 2, 3].map(t => Math.min(3, t));
-    const want = S().practiceCount;
+    const targets = [base, base + 1, base + 1, 2, 3, 3, 2, 3, 3, 3].map(t => Math.min(3, t));
+    const want = isReview(round, skill) ? 3 : (S().practiceMax || 6);
     const picked = [];
     const cands = B().itemsForSkill(sess.subject, skill).concat(Object.values(kd.aiItems).filter(i => i.skill === skill));
     // pass 0: the exact benchmarks that were missed, never seen
@@ -450,9 +583,8 @@ K.engine = (function () {
       } catch (e) { console.warn("AI practice failed", e); K.lastAiError = e.message; }
     }
     // pass 3: same benchmark from the grade below (an easier step back), never seen
-    const g = +((skill.match(/\.(\d+)\./) || [])[1]) || round.grade;
-    const lower = skill.replace(new RegExp(`^(MA|ELA)\\.${g}\\.`), `$1.${g - 1}.`);
-    const lowerCands = lower !== skill ? B().itemsForSkill(sess.subject, lower) : [];
+    const lower = lowerSkillOf(skill);
+    const lowerCands = lower ? B().itemsForSkill(sess.subject, lower) : [];
     for (let i = picked.length; i < want; i++) {
       const it = pickFrom(lowerCands.filter(c => !kd.seen[c.id]), 3, kd, used, sess);
       if (it) { picked.push(it.id); used.add(it.id); }
@@ -483,6 +615,14 @@ K.engine = (function () {
     const resp = record(sess, kd, item, given, "practice");
     p.responses.push(resp);
     round.responses.push(resp); // keep in round log (phase marks it as practice)
+    if (!resp.correct) {
+      // a "twin": bring the next question on the same benchmark forward
+      const rest = p.items.slice(p.idx + 1);
+      const j = rest.findIndex(id => (getItem(kd, id) || {}).standard === item.standard);
+      if (j > 0) { const [t] = rest.splice(j, 1); rest.unshift(t); p.items = p.items.slice(0, p.idx + 1).concat(rest); }
+    }
+    resp.streak = practiceStreak(p);
+    resp.mastered = resp.streak >= masteryTarget(round, p.skill);
     K.save();
     return resp;
   }
@@ -490,21 +630,30 @@ K.engine = (function () {
   function finishPractice(sess, kd) {
     const round = sess.rounds[sess.roundIdx];
     const p = round.practice;
-    const c = p.responses.filter(r => r.correct).length;
-    const need = Math.ceil(p.items.length * 2 / 3);
-    const passed = p.items.length > 0 && c >= need;
+    const c = p.responses.filter(r => r.correct).length, n = p.responses.length;
+    const review = isReview(round, p.skill);
+    const passed = n > 0 && (practiceStreak(p) >= masteryTarget(round, p.skill) || (n >= 3 && c / n >= 0.8));
     round.teachResults[p.skill] = passed ? "passed" : "needs";
-    if (passed) addStars(sess, kd, 5);
+    if (passed) addStars(sess, kd, review ? 3 : 5);
+    // spaced review schedule
+    kd.reviews = kd.reviews || {};
+    const key = sess.subject + "|" + p.skill;
+    const prev = kd.reviews[key];
+    let stage = passed ? (review && prev ? prev.stage + 1 : 0) : 0;
+    if (passed && stage >= REVIEW_DAYS.length) delete kd.reviews[key];
+    else kd.reviews[key] = { subject: sess.subject, skill: p.skill, stage, due: Date.now() + REVIEW_DAYS[stage] * 864e5, at: Date.now() };
+    p.review = review; p.nextReviewDays = kd.reviews[key] ? REVIEW_DAYS[stage] : null;
     round.teachStep = "result";
     K.save();
-    return { passed, c, n: p.items.length };
+    return { passed, c, n };
   }
 
   function nextSkill(sess) {
     const round = sess.rounds[sess.roundIdx];
     round.teachIdx++;
     round.practice = null;
-    round.teachStep = "lesson";
+    round.found = null; round.pack = null; round.exIdx = 0; round.gIdx = 0;
+    round.teachStep = "start";
     if (round.teachIdx >= round.missedSkills.length) round.phase = "next";
     K.save();
   }
@@ -537,7 +686,8 @@ K.engine = (function () {
   }
 
   return {
-    getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
+    getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
+    startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,
   };
 })();

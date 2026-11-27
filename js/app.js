@@ -9,7 +9,7 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} app.innerHTML = html; window.scrollTo(0, 0); }
   const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   /* In-page replacements for alert/confirm (blocked in some embedded viewers). */
   function toast(msg) {
@@ -123,7 +123,7 @@
         <span class="icon">${s.icon}</span><span class="title">${s.name}</span>
         <span class="meta">${act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
         <span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span></button>
-        ${!act && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">🎯 Train my weak spots</button>` : ""}`;
+        ${!act && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${E.dueReviews(d, sid).length ? `🔁 ${E.dueReviews(d, sid).length} review${E.dueReviews(d, sid).length > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}`;
     }).join("");
     render(`<div class="page">
       <header class="kidbar"><span class="who"><span class="avatar sm">${k.avatar}</span> ${K.esc(k.name)}</span>
@@ -140,7 +140,7 @@
         <div class="big-emoji">🎯</div><h2>Training time!</h2>
         <p>Let's practice ${skills.length} skill${skills.length > 1 ? "s" : ""} you're still working on:</p>
         <ul class="skill-list">${skills.map(s2 => `<li>${K.esc(skillName(subject, s2))}</li>`).join("")}</ul>
-        <p class="muted small">For each one: a quick lesson, then ${K.state.settings.practiceCount} practice questions with hints.</p>
+        <p class="muted small">Reviews are a quick check. New skills get the full path: warm-up, lesson, worked examples, try it together, then practice until you get ${K.state.settings.masteryStreak || 3} in a row.</p>
         <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Let's train! 💪</button></div>
       </div></div>`);
       on("#back", "click", home);
@@ -319,11 +319,11 @@
       const doneN = sts.filter(x => x.done).length;
       header = `<header class="topbar"><span class="rtitle">🧭 ${K.esc(cur.name)} · ${gradeName(cur.grade)}</span>
         <div class="progress" title="Areas finished"><div style="width:${(doneN / sts.length) * 100}%"></div></div>
-        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${pauseBtn()}</header>`;
+        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${speakBtn()}${pauseBtn()}</header>`;
     } else {
       header = `<header class="topbar"><span class="rtitle">${roundTitle(round)}</span>
         <div class="progress"><div style="width:${(n / round.length) * 100}%"></div></div>
-        <span class="count">${n + 1} / ${round.length}</span>${pauseBtn()}</header>`;
+        <span class="count">${n + 1} / ${round.length}</span>${speakBtn()}${pauseBtn()}</header>`;
     }
     render(`<div class="page quiz">
       ${header}
@@ -409,7 +409,7 @@
     render(`<div class="page review">
       <header class="topbar"><span class="rtitle">Reviewing mistakes</span>
         <div class="progress"><div style="width:${((i + 1) / wrong.length) * 100}%"></div></div>
-        <span class="count">${i + 1} / ${wrong.length}</span>${pauseBtn()}</header>
+        <span class="count">${i + 1} / ${wrong.length}</span>${speakBtn()}${pauseBtn()}</header>
       <p class="skill-tag">${K.esc(skillName(sess.subject, r.skill))}${KIDS_BANK.benchmark(sess.subject, r.standard) && KIDS_BANK.benchmark(sess.subject, r.standard) !== skillName(sess.subject, r.skill) ? " · " + K.esc(KIDS_BANK.benchmark(sess.subject, r.standard)) : ""}</p>
       ${questionHTML(item, { review: true })}
       ${whyBlock(item, r.given)}
@@ -426,17 +426,28 @@
     });
   }
 
-  /* ================= Teach ================= */
+  /* ================= Teach: the learning path =================
+     start -> Foundation warm-up -> Lesson -> Worked examples -> Try it together -> Practice to mastery -> result */
+  const STEPS = [["foundation", "Warm-up"], ["lesson", "Lesson"], ["examples", "Examples"], ["guided", "Try it together"], ["practice", "Practice"]];
+  function stepper(round, skill) {
+    if (E.isReview(round, skill) && (round.teachStep === "practice" || round.teachStep === "result")) return `<div class="stepper"><span class="now">🔁 Quick review</span></div>`;
+    const curStep = round.teachStep === "result" ? "practice" : round.teachStep;
+    const idx = STEPS.findIndex(x => x[0] === curStep);
+    return `<div class="stepper">${STEPS.map(([k, label], i) => `<span class="${i < idx ? "done" : i === idx ? "now" : ""}">${i < idx ? "✓ " : ""}${label}</span>`).join("")}</div>`;
+  }
+  function teachHeader(sess, round, skill, right = "") {
+    return `<header class="topbar"><span class="rtitle">${round.kind === "train" ? "Training" : "Learning"} ${round.teachIdx + 1} of ${round.missedSkills.length}: ${K.esc(skillName(sess.subject, skill))}</span>${right}${speakBtn()}${pauseBtn()}</header>${stepper(round, skill)}`;
+  }
+
   async function getLesson(sess, skill) {
     const d = kd();
     let l = KIDS_BANK.lesson(sess.subject, skill) || d.aiLessons[skill];
     if (!l && K.ai.ready()) {
-      try { loading("Getting your lesson ready…"); l = await K.ai.generateLesson(d, sess.subject, sess.rounds[sess.roundIdx].grade, skill); } catch (e) { console.warn(e); }
+      try { loading("Getting your lesson ready…"); l = await K.ai.generateLesson(d, sess.subject, K.gradeOf(skill) || sess.rounds[sess.roundIdx].grade, skill); } catch (e) { console.warn(e); }
     }
     if (!l) {
-      // fallback: build a mini-lesson from the explanations of the missed items
       const round = sess.rounds[sess.roundIdx];
-      const its = round.responses.filter(r => r.skill === skill && !r.correct).map(r => E.getItem(d, r.itemId));
+      const its = round.responses.filter(r => r.skill === skill && !r.correct).map(r => E.getItem(d, r.itemId)).filter(Boolean);
       l = { title: skillName(sess.subject, skill), bigIdea: (KIDS_BANK.skill(sess.subject, skill) || {}).desc || "", html: its.map(it => `<div class="mini">${K.html(it.explain, !!it.ai)}</div>`).join(""), example: null, tips: [], ai: true };
     }
     return l;
@@ -445,28 +456,99 @@
   async function teach(sess) {
     const round = sess.rounds[sess.roundIdx];
     if (round.teachIdx >= round.missedSkills.length) { round.phase = "next"; K.save(); return run(sess); }
-    if (round.teachStep === "practice") return practice(sess);
-    if (round.teachStep === "result") return practiceResult(sess);
+    const skill = round.missedSkills[round.teachIdx];
+    switch (round.teachStep) {
+      case "foundation": return foundationStep(sess);
+      case "lesson": return lessonStep(sess);
+      case "examples": return examplesStep(sess);
+      case "guided": return guidedStep(sess);
+      case "practice": return practice(sess);
+      case "result": return practiceResult(sess);
+      default:
+        if (E.isReview(round, skill)) { loading("Getting your review ready…"); await E.startPractice(sess, kd()); return practice(sess); }
+        E.startFoundation(sess, kd());
+        return teach(sess);
+    }
+  }
+
+  /* --- one question with instant feedback (used by warm-up and guided steps) --- */
+  function stepQuestion(sess, { item, title, intro, phase, showHint, onDone }) {
+    const d = kd();
+    const round = sess.rounds[sess.roundIdx];
+    const skill = round.missedSkills[round.teachIdx];
+    const steps = item.steps || [];
+    render(`<div class="page practice">
+      ${teachHeader(sess, round, skill, `<span class="count">${K.esc(title)}</span>`)}
+      ${intro ? `<div class="callout">${intro}</div>` : ""}
+      ${questionHTML(item)}
+      ${showHint && item.hint ? `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>` : ""}
+      ${showHint ? `<ol class="ex-steps guided-steps">${steps.map(s2 => `<li class="hidden">${K.html(s2, !!item.ai)}</li>`).join("")}</ol>` : ""}
+      <div id="fb"></div>
+      <div class="actions">${showHint ? `<button class="btn ghost" id="nextstep">🪜 Show me ${steps.length ? "the next step" : "how"}</button>` : item.hint ? `<button class="btn ghost" id="hint">💭 Hint</button>` : ""}<button class="btn primary big" id="submit" disabled>Check ✓</button></div>
+    </div>`);
+    bindPause();
+    bindAnswer(item, () => { const b = $("#submit"); if (b) b.disabled = !canSubmit(item); });
+    on("#hint", "click", e => { $("#fb").innerHTML = `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>`; e.currentTarget.remove(); });
+    on("#nextstep", "click", e => {
+      const next = app.querySelector(".guided-steps li.hidden");
+      if (next) next.classList.remove("hidden");
+      else { $("#fb").innerHTML = `<div class="explain"><h4>💡 How to solve it</h4>${K.html(item.explain, !!item.ai)}</div>`; }
+      if (!app.querySelector(".guided-steps li.hidden") && steps.length) e.currentTarget.textContent = "💡 Show the full explanation";
+    });
+    on("#submit", "click", () => {
+      const given = UI.sel;
+      const resp = E.answerStep(sess, d, item.id, given, phase);
+      markAnswer(item, given);
+      $("#fb").innerHTML = resp.correct
+        ? `<div class="feedback good"><h3>🎉 Correct!</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`
+        : `<div class="feedback bad"><h3>Not quite — let's see why.</h3>${whyBlock(item, given)}${explainBlock(item)}</div>`;
+      $(".actions").innerHTML = `<button class="btn primary big" id="next">Next →</button>`;
+      on("#next", "click", onDone);
+      $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function foundationStep(sess) {
+    const d = kd();
+    const round = sess.rounds[sess.roundIdx];
+    const f = round.found;
+    if (!f || f.idx >= f.items.length) { E.finishFoundation(sess); return lessonStep(sess); }
+    const item = E.getItem(d, f.items[f.idx]);
+    stepQuestion(sess, {
+      item, phase: "foundation", title: `Warm-up ${f.idx + 1} of ${f.items.length}`,
+      intro: f.idx === 0 ? `🧱 <b>Warm-up:</b> two quick questions on the building blocks from ${gradeName(K.gradeOf(f.lower) || round.grade - 1)}. If these are shaky, we'll fix them first.` : "",
+      onDone: () => { f.idx++; K.save(); foundationStep(sess); },
+    });
+  }
+
+  async function lessonStep(sess) {
+    const d = kd();
+    const round = sess.rounds[sess.roundIdx];
     const skill = round.missedSkills[round.teachIdx];
     const l = await getLesson(sess, skill);
     const u = !!l.ai;
     const ex = l.example;
+    const f = round.found;
+    const base = f && f.weak && f.lower ? (KIDS_BANK.lesson(sess.subject, f.lower) || null) : null;
     render(`<div class="page narrow teach">
-      <header class="topbar"><span class="rtitle">Learning ${round.teachIdx + 1} of ${round.missedSkills.length}</span><span></span>${pauseBtn()}</header>
+      ${teachHeader(sess, round, skill)}
+      ${f && f.items.length ? `<div class="callout ${f.weak ? "" : "hint"}">${f.weak ? "🧱 The warm-up showed a shaky building block, so we'll start there." : "✅ Warm-up done — your building blocks are solid!"}</div>` : ""}
+      ${base ? `<div class="card lesson foundation-lesson"><p class="skill-tag">Building block · ${gradeName(K.gradeOf(f.lower))}</p>
+        <h2>${K.html(base.title)}</h2>${base.bigIdea ? `<div class="callout big-idea">💡 ${K.html(base.bigIdea)}</div>` : ""}<div class="lesson-body">${K.html(base.html)}</div></div>` : ""}
       <div class="card lesson">
-        <p class="skill-tag">${K.esc(skillName(sess.subject, skill))} · ${gradeName(round.grade)}</p>
+        <p class="skill-tag">${K.esc(skillName(sess.subject, skill))} · ${gradeName(K.gradeOf(skill) || round.grade)}</p>
         <h2>${K.html(l.title, u)}</h2>
         ${l.bigIdea ? `<div class="callout big-idea">💡 ${K.html(l.bigIdea, u)}</div>` : ""}
         <div class="lesson-body">${K.html(l.html, u)}</div>
         ${ex ? `<div class="example"><h4>👀 Watch how it's done</h4><div class="ex-problem">${K.html(ex.problem, u)}</div>
-          <ol class="ex-steps">${ex.steps.map((s, i) => `<li class="${i === 0 ? "" : "hidden"}">${K.html(s, u)}</li>`).join("")}</ol>
+          <ol class="ex-steps">${ex.steps.map((s2, i) => `<li class="${i === 0 ? "" : "hidden"}">${K.html(s2, u)}</li>`).join("")}</ol>
           <div class="ex-answer hidden">✅ ${K.html(ex.answer, u)}</div>
           <button class="btn small" id="step">Show next step ▶</button></div>` : ""}
         ${l.tips && l.tips.length ? `<div class="tips"><h4>⭐ Tips</h4><ul>${l.tips.map(t => `<li>${K.html(t, u)}</li>`).join("")}</ul></div>` : ""}
         <div id="ai-out"></div>
         <div class="row">
           ${K.ai.ready() && round.responses.some(x => x.skill === skill && !x.correct) ? `<button class="btn ghost" id="again">🤖 Explain my mistake another way</button>` : ""}
-          <button class="btn primary big" id="practice">I'm ready to practice →</button></div>
+          <button class="btn primary big" id="go">See more examples →</button></div>
       </div></div>`);
     bindPause();
     on("#step", "click", () => {
@@ -476,7 +558,6 @@
     });
     on("#again", "click", async e => {
       const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Thinking…";
-      const d = kd();
       const r = round.responses.find(x => x.skill === skill && !x.correct);
       const item = E.getItem(d, r.itemId);
       const p = item.passage ? E.getPassage(d, item.passage) : null;
@@ -486,10 +567,67 @@
         btn.remove();
       } catch (err) { $("#ai-out").innerHTML = `<p class="muted">${K.esc(err.message)}</p>`; btn.disabled = false; btn.textContent = "🤖 Try again"; }
     });
-    on("#practice", "click", async () => {
+    on("#go", "click", () => { round.teachStep = "examples"; round.exIdx = 0; K.save(); examplesStep(sess); });
+  }
+
+  async function examplesStep(sess) {
+    const d = kd();
+    const round = sess.rounds[sess.roundIdx];
+    const skill = round.missedSkills[round.teachIdx];
+    if (!round.pack || round.pack.skill !== skill) loading("Making worked examples for you…");
+    const pack = await E.teachPack(sess, d);
+    const exs = pack.examples || [];
+    const i = round.exIdx || 0;
+    if (i >= exs.length) { round.teachStep = "guided"; round.gIdx = 0; K.save(); return guidedStep(sess); }
+    const ex = exs[i];
+    const last = i + 1 >= exs.length;
+    let body;
+    if (ex.itemId) {
+      const item = E.getItem(d, ex.itemId);
+      body = `${questionHTML(item, { review: true })}
+        <div class="explain hidden" id="sol"><h4>💡 How to solve it</h4>${K.html(item.explain, !!item.ai)}<p class="answer-line">Answer: <b>${K.html(K.correctText(item), !!item.ai)}</b></p></div>
+        <div class="row"><button class="btn small" id="reveal">Show the solution ▶</button></div>`;
+    } else {
+      body = `<div class="question"><div class="ex-problem">${K.html(ex.problem, true)}</div>
+        <ol class="ex-steps">${(ex.steps || []).map((s2, k) => `<li class="${k === 0 ? "" : "hidden"}">${K.html(s2, true)}</li>`).join("")}</ol>
+        <div class="ex-answer hidden">✅ ${K.html(ex.answer, true)}</div>
+        <div class="row" style="justify-content:flex-start"><button class="btn small" id="step">Show next step ▶</button></div></div>`;
+    }
+    render(`<div class="page narrow teach">
+      ${teachHeader(sess, round, skill, `<span class="count">Example ${i + 1} of ${exs.length}</span>`)}
+      <p class="skill-tag">🔀 ${K.esc(ex.variation || "Worked example")}</p>
+      ${body}
+      ${last && pack.mistakes && pack.mistakes.length ? `<div class="callout"><h4>⚠️ Watch out for</h4><ul>${pack.mistakes.map(m => `<li>${K.html(m, true)}</li>`).join("")}</ul></div>` : ""}
+      <div class="actions"><button class="btn ghost" id="prev" ${i === 0 ? "disabled" : ""}>← Back</button>
+        <button class="btn primary big" id="next">${last ? "Try one together →" : "Next example →"}</button></div>
+    </div>`);
+    bindPause();
+    if (ex.itemId) markAnswer(E.getItem(d, ex.itemId), null);
+    on("#reveal", "click", e => { $("#sol").classList.remove("hidden"); e.currentTarget.remove(); });
+    on("#step", "click", () => {
+      const next = app.querySelector(".ex-steps li.hidden");
+      if (next) next.classList.remove("hidden");
+      if (!app.querySelector(".ex-steps li.hidden")) { $(".ex-answer").classList.remove("hidden"); $("#step").remove(); }
+    });
+    on("#prev", "click", () => { round.exIdx = i - 1; K.save(); examplesStep(sess); });
+    on("#next", "click", () => { round.exIdx = i + 1; K.save(); examplesStep(sess); });
+  }
+
+  async function guidedStep(sess) {
+    const d = kd();
+    const round = sess.rounds[sess.roundIdx];
+    const pack = await E.teachPack(sess, d);
+    const ids = (pack.guided || []).filter(id => E.getItem(d, id));
+    const i = round.gIdx || 0;
+    if (i >= ids.length) {
       loading("Picking practice questions…");
-      await E.startPractice(sess, kd());
-      practice(sess);
+      await E.startPractice(sess, d);
+      return practice(sess);
+    }
+    stepQuestion(sess, {
+      item: E.getItem(d, ids[i]), phase: "guided", showHint: true, title: `Together ${i + 1} of ${ids.length}`,
+      intro: i === 0 ? "🤝 <b>Let's try it together.</b> Use the hint and the step-by-step help as much as you like — these don't count against you." : "",
+      onDone: () => { round.gIdx = i + 1; K.save(); guidedStep(sess); },
     });
   }
 
@@ -497,27 +635,30 @@
     const d = kd();
     const round = sess.rounds[sess.roundIdx];
     const p = round.practice;
-    if (!p || p.idx >= p.items.length) { E.finishPractice(sess, d); return practiceResult(sess); }
+    const need = E.masteryTarget(round, p && p.skill);
+    const done = p && (p.idx >= p.items.length || (p.responses.length && p.responses[p.responses.length - 1].mastered && p.idx >= p.responses.length));
+    if (!p || done) { E.finishPractice(sess, d); return practiceResult(sess); }
     const item = E.getItem(d, p.items[p.idx]);
+    const streak = E.practiceStreak(p);
+    const meter = Array.from({ length: need }, (_, k) => k < streak ? "🔥" : "⚪").join("");
     render(`<div class="page practice">
-      <header class="topbar"><span class="rtitle">Practice: ${K.esc(skillName(sess.subject, p.skill))}</span>
-        <div class="progress"><div style="width:${(p.idx / p.items.length) * 100}%"></div></div>
-        <span class="count">${p.idx + 1} / ${p.items.length}</span>${pauseBtn()}</header>
+      ${teachHeader(sess, round, p.skill, `<span class="count" title="Get ${need} in a row">${meter}</span>`)}
+      <p class="muted small">${E.isReview(round, p.skill) ? `Quick check: get ${need} in a row.` : `Get ${need} in a row to master it · question ${p.idx + 1} of up to ${p.items.length}`}</p>
       ${questionHTML(item)}
       <div id="fb"></div>
       <div class="actions">${item.hint ? `<button class="btn ghost" id="hint">💭 Hint</button>` : ""}<button class="btn primary big" id="submit" disabled>Check ✓</button></div>
     </div>`);
     bindPause();
-    bindAnswer(item, () => { const s = $("#submit"); if (s) s.disabled = !canSubmit(item); });
+    bindAnswer(item, () => { const b = $("#submit"); if (b) b.disabled = !canSubmit(item); });
     on("#hint", "click", e => { $("#fb").innerHTML = `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>`; e.currentTarget.remove(); });
     on("#submit", "click", () => {
       const given = UI.sel;
       const resp = E.answerPractice(sess, d, given);
       markAnswer(item, given);
       $("#fb").innerHTML = resp.correct
-        ? `<div class="feedback good"><h3>🎉 Correct! +2 ⭐</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`
-        : `<div class="feedback bad"><h3>Not quite — that's how we learn!</h3>${whyBlock(item, given)}${explainBlock(item)}</div>`;
-      $(".actions").innerHTML = `<button class="btn primary big" id="next">Next →</button>`;
+        ? `<div class="feedback good"><h3>${resp.mastered ? "🏅 That's " + need + " in a row — mastered!" : "🎉 Correct! +2 ⭐"}</h3><details><summary>See the explanation</summary>${K.html(item.explain, !!item.ai)}</details></div>`
+        : `<div class="feedback bad"><h3>Not quite — that's how we learn!</h3>${whyBlock(item, given)}${explainBlock(item)}<p class="muted small">Next up: a similar question so you can try it again.</p></div>`;
+      $(".actions").innerHTML = `<button class="btn primary big" id="next">${resp.mastered ? "Finish →" : "Next →"}</button>`;
       on("#next", "click", () => { p.idx++; K.save(); practice(sess); });
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -526,20 +667,40 @@
   function practiceResult(sess) {
     const round = sess.rounds[sess.roundIdx];
     const p = round.practice;
-    const c = p ? p.responses.filter(r => r.correct).length : 0, n = p ? p.items.length : 0;
+    const c = p ? p.responses.filter(r => r.correct).length : 0, n = p ? p.responses.length : 0;
     const passed = round.teachResults[p && p.skill] === "passed";
+    const review = p && p.review;
     const last = round.teachIdx + 1 >= round.missedSkills.length;
+    const days = p && p.nextReviewDays;
     render(`<div class="page narrow"><div class="card results">
       <div class="big-emoji">${passed ? "🏅" : "🌱"}</div>
-      <h2>${passed ? "You've got it! +5 ⭐" : n ? "Good work — keep practicing this one." : "No more practice questions for this skill right now."}</h2>
-      ${n ? `<p>You got <b>${c} of ${n}</b> practice questions right.</p>` : ""}
-      ${!passed ? `<p class="muted">This skill will show up again next time so you can master it.</p>` : ""}
-      <div class="row">${!passed && n ? `<button class="btn ghost" id="relearn">📖 See the lesson again</button>` : ""}
-        <button class="btn primary big" id="next">${last ? "Finish this level →" : "Next skill →"}</button></div>
+      <h2>${passed ? (review ? "Still got it! +3 ⭐" : "Mastered! +5 ⭐") : n ? "Good work — this one needs a bit more practice." : "No more practice questions for this skill right now."}</h2>
+      ${n ? `<p>You got <b>${c} of ${n}</b> right.</p>` : ""}
+      ${days ? `<p class="muted">🔁 We'll check this skill again in ${days} day${days > 1 ? "s" : ""} to make sure it sticks.</p>` : passed ? `<p class="muted">🎓 You've kept this one through every review — it's yours for good!</p>` : ""}
+      <div class="row">
+        ${!passed && review ? `<button class="btn ghost" id="relearn">📖 Learn it again step by step</button>` : ""}
+        ${!passed && !review && n ? `<button class="btn ghost" id="again">📖 Go through the lesson again</button>` : ""}
+        <button class="btn primary big" id="next">${last ? "Finish →" : "Next skill →"}</button></div>
     </div></div>`);
-    on("#relearn", "click", () => { round.teachStep = "lesson"; K.save(); teach(sess); });
+    on("#relearn", "click", () => { E.relearn(sess); teach(sess); });
+    on("#again", "click", () => { round.teachStep = "lesson"; K.save(); teach(sess); });
     on("#next", "click", () => { E.nextSkill(sess); run(sess); });
   }
+
+  /* ================= Read aloud ================= */
+  function speakBtn() { return "speechSynthesis" in window ? `<button class="btn small ghost" id="speak" title="Read aloud" aria-label="Read aloud">🔊</button>` : ""; }
+  function speakPage() {
+    const ss = window.speechSynthesis;
+    if (!ss) return;
+    if (ss.speaking) { ss.cancel(); return; }
+    const parts = [...app.querySelectorAll(".passage, .stem, .choices, .lesson, .ex-problem, .ex-steps li:not(.hidden), .ex-answer:not(.hidden), .feedback, .why, .explain:not(.hidden), .callout")]
+      .filter(el => !el.closest(".hidden") && !(el.parentElement && el.parentElement.closest(".lesson, .feedback")))
+      .map(el => el.innerText.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const u = new SpeechSynthesisUtterance(parts.join(". "));
+    u.rate = 0.95;
+    ss.speak(u);
+  }
+  app.addEventListener("click", e => { if (e.target.closest && e.target.closest("#speak")) speakPage(); });
 
   /* ================= Climb / finish ================= */
   function nextLevel(sess) {

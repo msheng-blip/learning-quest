@@ -22,6 +22,7 @@
 <script src="../data/ela-g5.js"></script>
 <script src="../data/ela-g6.js"></script>
 <script src="../data/ela-g7.js"></script>
+<script src="../data/benchmarks-ext.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
 <script src="../js/engine.js"></script>
@@ -113,6 +114,52 @@
   { const kd = K.kidData(K.state, "edison"); const s2 = E.newSession(kd, "edison", "math");
     log.push("2nd explorer starts: " + s2.rounds[0].ex.strands.map(st => st.code + "@" + st.start).join(" "));
     kd.sessions.pop(); }
+  // ---- learning path (bank fallback, AI off) ----
+  { const kd = K.kidData(K.state, "evie");
+    const sess = E.newSession(kd, "evie", "math"); const round = sess.rounds[0];
+    let id; while ((id = await E.nextQuestion(sess, kd))) E.answerQuiz(sess, kd, answerFor(E.getItem(kd, id), Math.random() < 0.5));
+    ok(round.missedSkills.length > 0, "path: has skills to teach");
+    round.phase = "teach"; round.teachIdx = 0; round.teachStep = "start";
+    const f = E.startFoundation(sess, kd);
+    ok(Array.isArray(f.items), "path: foundation picked " + f.items.length);
+    f.items.forEach(i => E.answerStep(sess, kd, i, answerFor(E.getItem(kd, i), false), "foundation"));
+    E.finishFoundation(sess); ok(round.found.weak === (f.items.length > 0), "path: weak foundation detected");
+    const pack = await E.teachPack(sess, kd);
+    ok(pack.examples.length >= 1, "path: worked examples " + pack.examples.length);
+    const p = await E.startPractice(sess, kd);
+    ok(p.items.length >= 3, "path: practice pool " + p.items.length);
+    let k = 0; while (p.idx < p.items.length) { const r = E.answerPractice(sess, kd, answerFor(E.getItem(kd, p.items[p.idx]), true)); p.idx++; k++; if (r.mastered) break; }
+    ok(k === K.state.settings.masteryStreak, "path: stops at mastery after " + k);
+    E.finishPractice(sess, kd);
+    const rv = kd.reviews["math|" + p.skill];
+    ok(rv && rv.stage === 0 && rv.due > Date.now(), "path: review scheduled");
+    rv.due = Date.now() - 1;
+    ok(E.dueReviews(kd, "math").includes(p.skill), "path: review due");
+    const ts = E.newTrainSession(kd, "evie", "math", E.trainingSkills(kd, "evie", "math"));
+    ok(ts.rounds[0].reviewSkills.includes(p.skill), "path: training starts with the due review");
+    E.finish(ts); E.finish(sess);
+    log.push(`learning path: foundation ${f.items.length}, examples ${pack.examples.length}, guided ${pack.guided.length}, mastery in ${k}`);
+  }
+
+  // ---- grades 8-9 via mocked AI ----
+  { const realReady = K.ai.ready, realGen = K.ai.generateStrand; let made = 0;
+    ok(KIDS_BANK.known("math", 9) && KIDS_BANK.benchmarksFor("math", 9).length > 20, "grade 9 math benchmarks loaded: " + KIDS_BANK.benchmarksFor("math", 9).length);
+    ok(KIDS_BANK.benchmarksFor("ela", 8).length >= 10, "grade 8 ela benchmarks loaded");
+    K.ai.ready = () => true;
+    K.ai.generateStrand = async (kd, subject, grade, code, n) => {
+      const codes = KIDS_BANK.benchmarksFor(subject, grade).filter(c => K.strandCode(c) === code).slice(0, n);
+      return codes.map(c => { const it = { id: "ai-t" + (made++), ai: true, subject, grade, skill: c.split(".").slice(0, 4).join("."), standard: c, difficulty: 2, type: "numeric", stem: "1+0=?", answer: "1", explain: "1" }; kd.aiItems[it.id] = it; return it.id; });
+    };
+    const kd = K.kidData(K.state, "edison"); kd.sessions = []; kd.aiItems = {};
+    const sess = E.newSession(kd, "edison", "math"); const round = sess.rounds[0];
+    let id, q = 0; while ((id = await E.nextQuestion(sess, kd)) && q++ < 200) { const it = E.getItem(kd, id); E.answerQuiz(sess, kd, answerFor(it, it.grade <= 8 ? Math.random() < 0.95 : false)); }
+    const top = Math.max(...round.ex.strands.flatMap(st => st.passed));
+    ok(top >= 8, "explorer climbed into generated grade 8, top=" + top);
+    ok(made > 0, "questions generated on the fly: " + made);
+    log.push("grade 8-9 explorer: " + round.ex.strands.map(st => `${st.code} passed[${st.passed}] fail@${st.failedAt || "-"}`).join(" | ") + ` (${made} generated)`);
+    K.ai.ready = realReady; K.ai.generateStrand = realGen; kd.sessions = []; kd.aiItems = {};
+  }
+
   // ---- training mode ----
   for (const kid of K.state.settings.kids) for (const subject of ["math", "ela"]) {
     const kd = K.kidData(K.state, kid.id);
@@ -159,22 +206,23 @@
   }
   ok(app.querySelector(".results"), "results screen after the explorer test");
   log.push("DOM results: " + ((app.querySelector(".results p.muted") || {}).textContent || "") + " | areas: " + app.querySelectorAll(".results tbody tr").length);
-  click("#go"); await sleep(50);                     // review mistakes (or next)
-  if (app.querySelector(".review")) {
-    let n = 0; while (app.querySelector(".review") && n++ < 30) { click("#next"); await sleep(30); }
-  }
-  ok(app.querySelector(".lesson") || app.querySelector(".results"), "lesson or next-level screen after review");
-  if (app.querySelector(".lesson")) {
-    const stepBtn = app.querySelector("#step"); if (stepBtn) { stepBtn.click(); await sleep(5); }
-    click("#practice"); await sleep(100);
-    for (let i = 0; i < 3; i++) {
-      const ch = app.querySelector(".choice"); if (ch) ch.click(); else { const inp = app.querySelector("#numIn"); if (inp) { inp.value = "7"; inp.dispatchEvent(new Event("input")); } }
-      await sleep(5); click("#submit"); await sleep(20);
-      ok(app.querySelector(".feedback"), "practice feedback shown"); click("#next"); await sleep(30);
+  click("#go"); await sleep(60);
+  let sawSteps = new Set(), reachedResult = false;
+  for (let i = 0; i < 120 && !reachedResult; i++) {
+    const st = app.querySelector(".stepper .now"); if (st) sawSteps.add(st.textContent.trim());
+    if (app.querySelector(".results .big-emoji") && /🏅|🌱/.test(app.querySelector(".results .big-emoji").textContent)) { reachedResult = true; break; }
+    const sub = app.querySelector("#submit");
+    if (sub) {
+      const ch = app.querySelector(".choice:not([disabled])");
+      if (ch) ch.click(); else { const inp = app.querySelector("#numIn"); if (inp) { inp.value = "7"; inp.dispatchEvent(new Event("input")); } }
+      await sleep(5); sub.click(); await sleep(30); continue;
     }
-    ok(app.querySelector(".results"), "practice result screen");
+    const btn = app.querySelector("#reveal") || app.querySelector("#next") || app.querySelector("#go");
+    if (!btn) break;
+    btn.click(); await sleep(60);
   }
-
+  ok(reachedResult, "DOM: walked review + learning path to a result screen");
+  log.push("DOM learning-path steps seen: " + [...sawSteps].join(", "));
   // parent view
   location.hash = "";
   const s2 = document.createElement("script"); s2.src = "../js/app.js"; document.body.appendChild(s2); await sleep(300);

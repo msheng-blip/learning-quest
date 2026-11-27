@@ -8,6 +8,9 @@
   const lessons = {};    // "math|MA.5.FR.2" -> lesson
   const bySkill = {};    // "math|MA.5.FR.2" -> [items]
   const benchmarks = {}; // "math|MA.5.FR.2.1" -> short description
+  const metas = {};      // "math-9" -> { subject, grade, label, benchmarks } for grades with no stored questions
+  const STRANDS = { NSO: "Number Sense", FR: "Fractions", AR: "Algebraic Reasoning", M: "Measurement", GR: "Geometry",
+    DP: "Data & Probability", F: "Functions", FL: "Financial Literacy", LT: "Logic", T: "Trigonometry", C: "Calculus" };
 
   function register(b) {
     const key = b.subject + "-" + b.grade;
@@ -28,8 +31,31 @@
     });
   }
 
+  /* Benchmarks-only grade (questions are generated on the fly by AI). Creates topic-level skills from the codes. */
+  function registerBenchmarks(m) {
+    metas[m.subject + "-" + m.grade] = m;
+    const clusters = {};
+    Object.entries(m.benchmarks || {}).forEach(([code, d]) => {
+      benchmarks[m.subject + "|" + code] = d;
+      const parts = code.split(".");
+      const cluster = m.subject === "ela" ? code : parts.slice(0, 4).join(".");
+      (clusters[cluster] = clusters[cluster] || []).push(d);
+    });
+    Object.entries(clusters).forEach(([id, descs]) => {
+      const k = m.subject + "|" + id;
+      if (skills[k]) return;
+      const strand = id.split(".")[2];
+      const name = m.subject === "ela" ? descs[0].split(/[,.;]/)[0].slice(0, 44) : `${STRANDS[strand] || strand}: ${descs[0].split(/[,.;]/)[0].slice(0, 34)}`;
+      skills[k] = { id, subject: m.subject, grade: m.grade, strand: STRANDS[strand] || strand, name, desc: descs.join(" "), generated: true };
+    });
+  }
+
   window.KIDS_BANK = {
-    register,
+    register, registerBenchmarks,
+    /* grade has benchmarks (bank or benchmarks-only) */
+    known: (subject, grade) => !!banks[subject + "-" + grade] || !!metas[subject + "-" + grade],
+    gradeLabel: (subject, grade) => (metas[subject + "-" + grade] || {}).label || ("Grade " + grade),
+    knownGrades: subject => [...new Set(Object.values(banks).concat(Object.values(metas)).filter(b => b.subject === subject).map(b => b.grade))].sort((a, b) => a - b),
     has: (subject, grade) => !!banks[subject + "-" + grade],
     grades: subject => Object.values(banks).filter(b => b.subject === subject).map(b => b.grade).sort((a, b) => a - b),
     bank: (subject, grade) => banks[subject + "-" + grade],
@@ -42,7 +68,7 @@
     item: id => items[id],
     benchmark: (subject, code) => benchmarks[subject + "|" + code] || null,
     benchmarksFor: (subject, grade) => {
-      const b = banks[subject + "-" + grade]; if (!b) return [];
+      const b = banks[subject + "-" + grade] || metas[subject + "-" + grade]; if (!b) return [];
       const codes = new Set(Object.keys(b.benchmarks || {}));
       (b.items || []).forEach(i => i.standard && codes.add(i.standard));
       return [...codes].sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
@@ -53,6 +79,15 @@
 
 /* ---------- rendering helpers ---------- */
 window.K = window.K || {};
+
+/* Grade from a benchmark / skill code. High-school codes (MA.912.*) count as grade 9. */
+K.gradeOf = function (code) {
+  const m = String(code || "").match(/^(?:MA|ELA)\.(\d+)\./);
+  if (!m) return null;
+  return m[1] === "912" ? 9 : +m[1];
+};
+/* Strand / area code of a math benchmark, e.g. MA.912.AR.2.1 -> AR */
+K.strandCode = code => String(code || "").split(".")[2] || "";
 
 K.esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

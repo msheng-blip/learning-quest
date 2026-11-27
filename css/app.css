@@ -270,3 +270,11 @@ label:has(input[type=checkbox]) { flex-direction: row; align-items: center; }
 .sync-badge.error { background: var(--warn-bg); color: var(--warn); }
 /* figures are drawn with dark strokes: keep them on a light card in both themes */
 .stem svg, .ex-problem svg, .lesson-body svg, .explain svg { background: #fff; border-radius: 10px; padding: 6px; width: 100%; max-width: 520px; height: auto; display: block; margin: 8px 0; }
+
+/* learning path */
+.stepper { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
+.stepper span { font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.stepper span.done { background: var(--ok-bg); color: var(--ok); }
+.stepper span.now { background: var(--brand); color: #fff; }
+.foundation-lesson { border-left: 6px solid #f6c343; }
+.guided-steps li { background: var(--info-bg); border-radius: 10px; padding: 8px 12px; margin: 6px 0; list-style-position: inside; }

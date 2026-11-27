@@ -4,7 +4,7 @@ K.DEFAULT_KIDS = [
   {
     id: "evie", name: "Evie", avatar: "🦊", pin: "1111", grade: 5,
     // start = grade of the on-grade check-up; max = highest grade the app will climb to
-    subjects: { math: { start: 5, max: 8 }, ela: { start: 5, max: 8 } },
+    subjects: { math: { start: 5, max: 9 }, ela: { start: 5, max: 9 } },
     // Benchmarks missed on the FAST PM1 report (Aug/Sep 2026). The test and practice lean toward these.
     focus: {
       math: ["MA.5.AR.3.1", "MA.5.AR.3.2", "MA.5.AR.1.1", "MA.5.AR.2.3", "MA.5.AR.2.4", "MA.5.NSO.2.2", "MA.5.NSO.2.5",
@@ -16,7 +16,7 @@ K.DEFAULT_KIDS = [
   },
   {
     id: "edison", name: "Edison", avatar: "🚀", pin: "2222", grade: 3,
-    subjects: { math: { start: 3, max: 8 }, ela: { start: 3, max: 7 } },
+    subjects: { math: { start: 3, max: 9 }, ela: { start: 3, max: 9 } },
     focus: {
       math: ["MA.3.AR.3.3", "MA.3.FR.2.1", "MA.3.FR.2.2", "MA.3.GR.2.1", "MA.3.GR.2.3"],
       ela: ["ELA.3.R.3.1", "ELA.3.R.3.2", "ELA.3.R.1.4", "ELA.3.R.1.3", "ELA.3.R.1.1", "ELA.3.R.1.2", "ELA.3.R.2.1",

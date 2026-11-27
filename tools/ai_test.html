@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><pre id="out">running</pre>
+<script src="../js/bank.js"></script><script src="../js/config.js"></script>
+<script src="../data/math-g5.js"></script><script src="../data/benchmarks-ext.js"></script>
+<script src="../js/store.js"></script><script src="../js/ai.js"></script>
+<script>
+(async () => {
+  const log = [];
+  try {
+    const cfg = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    K.state = K.defaultState(); K.state.settings.ai = Object.assign(K.state.settings.ai, cfg, { enabled: true });
+    K.save = () => {};
+    const kd = { aiItems: {}, aiPassages: {}, aiLessons: {} };
+    const t0 = Date.now();
+    const a = await K.ai.generateStrand(kd, "math", 8, "AR", 4);
+    log.push(`math g8 AR: ${a.length} items in ${(Date.now()-t0)/1000}s: ` + a.map(id => kd.aiItems[id].standard + "/" + kd.aiItems[id].type).join(", "));
+    log.push("  sample: " + kd.aiItems[a[0]].stem.replace(/<[^>]+>/g, "").slice(0, 160) + " => " + JSON.stringify(kd.aiItems[a[0]].answer));
+    const t1 = Date.now();
+    const r = await K.ai.generateStrand(kd, "ela", 9, "READ", 5);
+    const pid = kd.aiItems[r[0]] && kd.aiItems[r[0]].passage;
+    log.push(`ela g9 READ: ${r.length} items in ${(Date.now()-t1)/1000}s; passage "${(kd.aiPassages[pid]||{}).title}" ${((kd.aiPassages[pid]||{}).html||"").replace(/<[^>]+>/g," ").split(/\s+/).length} words; stds ` + r.map(id => kd.aiItems[id].standard).join(", "));
+    const t2 = Date.now();
+    const item = KIDS_BANK.itemsForGrade("math", 5).find(i => i.standard === "MA.5.AR.3.1");
+    const pack = await K.ai.generateTeachPack(kd, "math", 5, "MA.5.AR.3", "MA.5.AR.3.1", [item]);
+    log.push(`teach pack MA.5.AR.3.1 in ${(Date.now()-t2)/1000}s: examples [${pack.examples.map(e => e.variation).join(" | ")}], steps ${pack.examples.map(e => e.steps.length).join("/")}, mistakes ${pack.mistakes.length}, guided ${pack.guided.length} with steps ${pack.guided.map(id => (kd.aiItems[id].steps||[]).length).join("/")}`);
+    log.push("  example 1: " + pack.examples[0].problem.replace(/<[^>]+>/g, "").slice(0, 160));
+  } catch (e) { log.push("FATAL " + (e.stack || e)); }
+  document.getElementById("out").textContent = log.join("\n");
+})();
+</script>

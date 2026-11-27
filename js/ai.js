@@ -93,13 +93,17 @@ K.ai = (function () {
   const SYSTEM = `You write practice questions and lessons for a Florida student preparing for the FAST test, aligned to Florida B.E.S.T. standards. Questions are original, accurate, age-appropriate for a 8-11 year old (even when the content is above grade), warm in tone, and FAST-style (not contest math). Return only the requested JSON.`;
 
   function convert(raw, subject, grade, passageId) {
+    const std = raw.standard || raw.skill;
+    let skill = raw.skill;
+    if (!window.KIDS_BANK.skill(subject, skill)) skill = subject === "math" ? String(std).split(".").slice(0, 4).join(".") : std;
     const it = {
       id: "ai-" + K.uid(), ai: true, subject, grade,
-      skill: raw.skill, standard: raw.standard || raw.skill,
+      skill, standard: std,
       difficulty: Math.max(1, Math.min(3, raw.difficulty | 0 || 2)),
       type: raw.type, stem: raw.stem, explain: raw.explain, hint: raw.hint,
     };
     if (passageId && raw.usesPassage !== false) it.passage = passageId;
+    if (Array.isArray(raw.steps) && raw.steps.length) it.steps = raw.steps;
     if (raw.type === "mc") {
       const a = parseInt(raw.answer, 10);
       if (!Array.isArray(raw.choices) || raw.choices.length !== 4 || !(a >= 0 && a < 4)) return null;
@@ -117,9 +121,15 @@ K.ai = (function () {
     return it;
   }
 
+  function benchList(subject, grade, filter) {
+    return window.KIDS_BANK.benchmarksFor(subject, grade).filter(filter || (() => true))
+      .map(c => `${c} — ${window.KIDS_BANK.benchmark(subject, c) || ""}`).join("\n");
+  }
   function skillList(subject, grade) {
     const sk = window.KIDS_BANK.skillsFor(subject, grade);
     if (sk.length) return sk.map(s => `${s.id} — ${s.name}: ${s.desc}`).join("\n");
+    const bl = benchList(subject, grade);
+    if (bl) return bl;
     if (subject === "math" && grade === 8) {
       return ["MA.8.NSO.1 — Real numbers, exponents, scientific notation", "MA.8.AR.1 — Expressions & polynomials", "MA.8.AR.2 — Linear equations & inequalities", "MA.8.AR.3 — Linear relationships & slope", "MA.8.AR.4 — Systems of equations", "MA.8.F.1 — Functions", "MA.8.GR.1 — Pythagorean theorem & angle relationships", "MA.8.GR.2 — Transformations", "MA.8.DP.1 — Bivariate data", "MA.8.DP.2 — Probability"].join("\n");
     }
@@ -128,6 +138,9 @@ K.ai = (function () {
     }
     return `Florida B.E.S.T. Grade ${grade} math benchmarks (use real MA.${grade}.* cluster codes)`;
   }
+
+  const strip = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const getPassage = (kd, id) => (window.KIDS_BANK.passage(id) || (kd.aiPassages || {})[id]);
 
   function store(kd, items) { items.forEach(it => { kd.aiItems[it.id] = it; }); K.save(); return items.map(i => i.id); }
 
@@ -175,6 +188,64 @@ K.ai = (function () {
     return store(kd, out.items.map(r => convert(r, subject, grade, pid)).filter(Boolean).slice(0, count));
   }
 
+  /* Questions for one area ("strand") at a benchmarks-only grade (e.g. Grade 8, Algebra 1). */
+  async function generateStrand(kd, subject, grade, code, n) {
+    const label = window.KIDS_BANK.gradeLabel(subject, grade);
+    if (subject === "math") {
+      const list = benchList(subject, grade, c => K.strandCode(c) === code);
+      const out = await call({
+        system: SYSTEM, schema: ITEMS,
+        prompt: `Create ${n} Florida B.E.S.T. ${label} math questions, each on a DIFFERENT benchmark from this list (put the exact code in "standard"; "skill" = the code without its last number):\n${list}\n\nMix difficulty 1–3 and types (mostly mc, some numeric). These are used to find the student's level, so make them clean and unambiguous.\n\n${FORMAT_RULES}`,
+      });
+      return store(kd, out.items.map(r => convert(r, subject, grade)).filter(Boolean));
+    }
+    if (code === "READ") {
+      const list = benchList(subject, grade, c => /\.R\./.test(c));
+      const out = await call({
+        system: SYSTEM, schema: PASSAGE_ITEMS,
+        prompt: `Write one ORIGINAL ${label} reading passage (550–800 words, literary or informational, grade-level text complexity, age-appropriate for a 9–12 year old reader, numbered paragraphs like <p><b>1</b> ...</p>) and ${n} FAST-style questions about it (usesPassage true), each on a different benchmark from this list (exact code in "standard" and "skill"):\n${list}\n\n${FORMAT_RULES}`,
+      });
+      const pid = storePassage(kd, grade, out.passage);
+      return store(kd, out.items.map(r => convert(r, subject, grade, pid)).filter(Boolean));
+    }
+    const list = benchList(subject, grade, c => /\.V\./.test(c));
+    const out = await call({
+      system: SYSTEM, schema: PASSAGE_ITEMS,
+      prompt: `Create ${n} standalone ${label} vocabulary questions (context clues in a sentence or two, Greek/Latin roots and affixes, word relationships), each tagged with one benchmark from this list (exact code in "standard" and "skill"):\n${list}\n\nNo passage: set passage.genre "none", passage.html "" and usesPassage false.\n\n${FORMAT_RULES}`,
+    });
+    return store(kd, out.items.map(r => convert(r, subject, grade)).filter(Boolean));
+  }
+
+  const PACK = {
+    type: "object", additionalProperties: false, required: ["examples", "mistakes", "guided"],
+    properties: {
+      examples: { type: "array", items: { type: "object", additionalProperties: false, required: ["variation", "problem", "steps", "answer"],
+        properties: { variation: { type: "string" }, problem: { type: "string" }, steps: { type: "array", items: { type: "string" } }, answer: { type: "string" } } } },
+      mistakes: { type: "array", items: { type: "string" } },
+      guided: { type: "array", items: Object.assign({}, ITEM, { required: ITEM.required.concat(["steps"]), properties: Object.assign({ steps: { type: "array", items: { type: "string" } } }, ITEM.properties) }) },
+    },
+  };
+
+  /* Teaching pack for one benchmark: worked examples across variations, common mistakes, guided questions. */
+  async function generateTeachPack(kd, subject, grade, skill, standard, missedItems) {
+    const label = window.KIDS_BANK.gradeLabel(subject, grade);
+    const desc = window.KIDS_BANK.benchmark(subject, standard) || (window.KIDS_BANK.skill(subject, skill) || {}).desc || standard;
+    const missed = (missedItems || []).slice(0, 2).map(i => {
+      const p = i.passage ? (getPassage(kd, i.passage) || {}) : null;
+      return `- ${strip(i.stem).slice(0, 400)}${i.choices ? "  Choices: " + i.choices.map(strip).join(" | ") : ""}${p && p.html ? `  (about a passage titled "${p.title}")` : ""}`;
+    }).join("\n");
+    const reading = subject === "ela";
+    const out = await call({
+      system: SYSTEM, schema: PACK, effort: "medium",
+      prompt: `A student missed ${label} ${reading ? "reading" : "math"} questions on this Florida B.E.S.T. benchmark:\n${standard} — ${desc}\n\nQuestions they missed:\n${missed || "(none recorded)"}\n\nBuild a teaching pack:\n1. "examples": 3 worked examples, each a DIFFERENT variation of the skill (e.g. ${reading ? "a story vs. an informational text vs. a poem; a stated vs. implied answer; a different question wording" : "the unknown in a different position; a word problem vs. a bare equation; whole numbers vs. fractions/decimals/negatives; a different representation such as a table or number line"}). "variation" is a short label naming what is different. ${reading ? "Each problem includes its own short excerpt (2–5 sentences) and a question." : ""} "steps" are 3–6 short think-aloud steps a child can follow; "answer" is the final answer. Start easier than the missed questions and build up.\n2. "mistakes": 2–4 common mistakes on this benchmark, each one sentence starting with what the student might do wrong.\n3. "guided": 2 practice questions on the same benchmark (skill "${skill}", standard "${standard}"), each with "steps" (2–4 scaffolded steps that lead to the answer without stating it outright), a hint, and a full explanation.${reading ? " Guided questions must be standalone (include any excerpt in the stem)." : ""}\n\n${FORMAT_RULES}`,
+    });
+    const guidedIds = store(kd, out.guided.map(r => convert(r, subject, grade)).filter(Boolean));
+    const pack = { examples: out.examples.slice(0, 4), mistakes: out.mistakes.slice(0, 4), guided: guidedIds, ai: true };
+    kd.aiLessons["pack|" + standard] = pack;
+    K.save();
+    return pack;
+  }
+
   async function generateLesson(kd, subject, grade, skill) {
     if (kd.aiLessons[skill]) return kd.aiLessons[skill];
     const s = window.KIDS_BANK.skill(subject, skill);
@@ -199,5 +270,5 @@ K.ai = (function () {
     return String(out).trim();
   }
 
-  return { ready, generateRound, generatePractice, generateLesson, explainAgain, test };
+  return { ready, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
 })();
