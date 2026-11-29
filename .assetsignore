@@ -1,0 +1,13 @@
+.git
+.gitignore
+.assetsignore
+worker
+tools
+dist
+__pycache__
+*.py
+*.pyc
+*.md
+learning-quest.html
+data/incoming
+docs

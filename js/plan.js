@@ -22,7 +22,12 @@ K.plan = (function () {
   let work = null, lastInput = Date.now(), ticks = 0;
   ["pointerdown", "keydown", "scroll", "touchstart", "mousemove", "wheel", "input"].forEach(ev =>
     window.addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true, capture: true }));
-  function setWork(w) { work = w; lastInput = Date.now(); }
+  function setWork(w) {
+    const was = work;
+    work = w; lastInput = Date.now();
+    if (!w && was) focusStop(was);
+    if (w && (!was || was.sess !== w.sess)) { focus.state = null; focusTick(); }
+  }
   function addTime(w, sec) {
     const kd = K.kidData(K.state, w.kidId);
     const day = kd.days[dayKey()] = kd.days[dayKey()] || {};
@@ -38,10 +43,88 @@ K.plan = (function () {
     if (++ticks % 12 === 0 && K.sync) K.sync.schedule(2000);   // push to the cloud about once a minute while working
   }
   setInterval(() => {
+    focusTick();
     if (!work || !K.state || document.visibilityState !== "visible") return;
     if (Date.now() - lastInput > IDLE * 1000) return;
     addTime(work, TICK);
   }, TICK * 1000);
+
+  /* ---------------- focus monitor ----------------
+     During a session: working | idle (visible, no touch/typing) | away (another tab/app).
+     The kid gets a friendly nudge when idle; the tab title calls them back when away; the server gets a
+     heartbeat every minute (and on every change) and emails the parent if they stop for too long. */
+  const focus = { state: null, since: 0, beat: 0, nudged: 0, warned: false };
+  const fcfg = () => Object.assign({ nudgeSec: 90, alertMin: 5, alerts: true }, (K.state && K.state.settings.focus) || {});
+  const TITLE = document.title;
+  let titleTimer = null;
+  function focusState() {
+    if (document.visibilityState !== "visible") return "away";
+    return Date.now() - lastInput > fcfg().nudgeSec * 1000 ? "idle" : "working";
+  }
+  function heartbeat(w, state) {
+    if (!K.sync || K.sync.mode() !== "api" || !K.sync.enabled() || !w) return;
+    const kid = (K.state.settings.kids || []).find(k => k.id === w.kidId);
+    const t = kid ? today(kid, K.kidData(K.state, w.kidId), w.subject) : null;
+    const body = { kidId: w.kidId, state, subject: w.subject, sessionId: w.sess && w.sess.id, screen: K.screenNow, goalLeft: t ? Math.max(0, t.goal - t.min) : null };
+    fetch("api/v1/presence", { method: "POST", keepalive: true, headers: { "content-type": "application/json", Authorization: "Bearer " + K.sync.devToken() }, body: JSON.stringify(body) }).catch(() => {});
+    focus.beat = Date.now();
+  }
+  function focusTick() {
+    if (!work || !K.state) return;
+    const st = focusState(), now = Date.now();
+    if (st !== focus.state) {
+      const prev = focus.state, dur = Math.round((now - focus.since) / 1000);
+      if ((prev === "away" || prev === "idle") && dur >= 20) K.logEvent(work.kidId, prev, { s: work.subject, sec: dur });
+      if (prev === "away" && dur >= 20) welcomeBack(dur);
+      if (st === "away") startTitleFlash(); else stopTitleFlash();
+      if (st !== "idle") hideNudge();
+      focus.state = st; focus.since = now; focus.nudged = 0; focus.warned = false;
+      heartbeat(work, st);
+    } else if (now - focus.beat > 60e3) heartbeat(work, st);
+    if (st === "idle") {
+      const idleSec = (now - lastInput) / 1000, c = fcfg();
+      if (!focus.nudged) { focus.nudged = now; showNudge(false); }
+      if (!focus.warned && c.alerts && idleSec > Math.max(60, c.alertMin * 60 - 60)) { focus.warned = true; showNudge(true); }
+    }
+  }
+  function focusStop(w) { stopTitleFlash(); hideNudge(); heartbeat(w, "stopped"); focus.state = null; }
+  document.addEventListener("visibilitychange", focusTick);
+  window.addEventListener("pagehide", () => { if (work) heartbeat(work, "stopped"); });
+  ["pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, () => { if (focus.state === "idle") setTimeout(focusTick, 0); }, { passive: true, capture: true }));
+
+  function startTitleFlash() {
+    stopTitleFlash();
+    let on = false;
+    titleTimer = setInterval(() => { on = !on; document.title = on ? "⏰ Come back to Learning Quest!" : TITLE; }, 1000);
+  }
+  function stopTitleFlash() { clearInterval(titleTimer); titleTimer = null; document.title = TITLE; }
+  function chime() {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      [660, 880].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + i * 0.18;
+        o.frequency.value = f; g.gain.setValueAtTime(0.08, t0); g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+        o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 0.32);
+      });
+    } catch (e) {}
+  }
+  function showNudge(warn) {
+    hideNudge();
+    const o = document.createElement("div");
+    o.className = "nudge" + (warn ? " warn" : "");
+    o.innerHTML = warn
+      ? `<div class="card"><div class="big-emoji">⏳</div><h3>Are you still working?</h3><p>If you don't come back soon, your parent will get a message.</p><button class="btn primary big">I'm back! 💪</button></div>`
+      : `<div class="card"><div class="big-emoji">👋</div><h3>Still there?</h3><p>Tap to keep going — you've got this!</p><button class="btn primary big">Keep going 💪</button></div>`;
+    o.addEventListener("click", () => { lastInput = Date.now(); hideNudge(); focusTick(); });
+    document.body.appendChild(o);
+    chime();
+  }
+  function hideNudge() { document.querySelectorAll(".nudge").forEach(n => n.remove()); }
+  function welcomeBack(sec) {
+    const t = document.createElement("div"); t.className = "toast";
+    t.textContent = `👋 Welcome back! You were away ${sec >= 90 ? Math.round(sec / 60) + " minutes" : sec + " seconds"}. Let's keep going 💪`;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
+  }
 
   /* Estimated seconds per day/subject from answer timestamps (for days before the clock existed). */
   function estimates(kd) {
@@ -185,13 +268,19 @@ K.plan = (function () {
     qt = null;
   }
   /* After `sec` seconds: "Still working?" with [15 more seconds] [Cancel]. Cancel is chosen automatically after 10 s. */
-  function startTimer(sec, onTimeout) {
+  function startTimer(sec, onTimeout, itemId) {
     clearTimer();
+    K.qShownAt = Date.now(); K.qShownItem = itemId || null;
     if (!sec || !(S().qTimer || {}).on) return;
     const me = qt = {};
     const arm = s => { me.t = setTimeout(ask, s * 1000); };
     function ask() {
       if (qt !== me) return;
+      if (document.visibilityState !== "visible") {   // never time a question out while the kid is away; 30 s after they return
+        const back = () => { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", back); if (qt === me) arm(30); } };
+        document.addEventListener("visibilitychange", back);
+        return;
+      }
       let left = 10;
       const o = document.createElement("div");
       o.className = "modal timer-modal";
@@ -218,6 +307,6 @@ K.plan = (function () {
     return s;
   }
 
-  return { dayKey, setWork, minutes, goal, today, calendarHTML, nextModule, describe, trainQueue, lastTest, wroteToday,
+  return { focusState: () => focus.state, dayKey, setWork, minutes, goal, today, calendarHTML, nextModule, describe, trainQueue, lastTest, wroteToday,
            clearTimer, startTimer, seconds, device: () => dev };
 })();

@@ -18,7 +18,7 @@ K.defaultState = () => ({
     retestDays: 14,      // in the cycle, start a new explorer test at least this often
     calendarKids: true,  // show the goal calendar on the kids' home screen
     qTimer: { on: true, math: 120, ela: 90, passage: 240, write: 10 }, // seconds per question (+ passage reading); writing in minutes
-    ai: { enabled: false, apiKey: "", model: "claude-opus-5-5" },
+    ai: { enabled: false, apiKey: "", model: "claude-sonnet-5-5", quickModel: "claude-haiku-5-5" },
     kids: K.DEFAULT_KIDS,
   },
   data: {},
@@ -75,6 +75,14 @@ K.migrateSettings = function (set) {
     if (!set.qTimer) set.qTimer = { on: true, math: 120, ela: 90, passage: 240, write: 10 };
     if ((set.exploreMax || 0) < 120) set.exploreMax = 120;   // length is now limited by time (parts), not question count
   }
+  if (!set.v7) {
+    set.v7 = true;
+    // Opus was never needed here: Sonnet for questions/grading/reports, Haiku for tutor chat + explanations.
+    set.ai = set.ai || {};
+    if (!set.ai.model || set.ai.model === "claude-opus-5-5") set.ai.model = "claude-sonnet-5-5";
+    if (!set.ai.quickModel) set.ai.quickModel = "claude-haiku-5-5";
+  }
+  if (!set.focus) set.focus = { nudgeSec: 90, alertMin: 5, alerts: true };   // focus monitor (kid nudges + parent alerts)
   (set.kids || []).forEach(k => { if (!k.goals) k.goals = K.DEFAULT_GOALS(); });
   {
     const t = (K.DEFAULT_KIDS || []).find(k => k.id === "tester");
@@ -117,6 +125,23 @@ K.logEvent = function (kidId, ev, detail) {
   if (kd.log.length > 6000) kd.log.splice(0, kd.log.length - 6000);
   K.saveLocal();
 };
+
+/* Error reporting: every crash, failed sync and failed AI call is queued here and sent to the server
+   (it survives going offline). The server's 6-hour check-up groups them and emails the parent. */
+K.APP_VER = "2026.11.29";
+K.report = function (kind, message, detail) {
+  try {
+    const q = JSON.parse(localStorage.getItem("kidsLearn.errq") || "[]");
+    const last = q[q.length - 1];
+    if (last && last.message === String(message) && Date.now() - last.at < 60e3) return;   // same error in a loop
+    q.push({ kind, message: String(message).slice(0, 500), detail: detail || null, screen: K.screenNow || null,
+             kidId: K.kidNow || null, appVer: K.APP_VER, at: Date.now() });
+    localStorage.setItem("kidsLearn.errq", JSON.stringify(q.slice(-50)));
+  } catch (e) {}
+  if (K.sync && K.sync.flushSoon) K.sync.flushSoon();
+};
+window.addEventListener("error", e => K.report("crash", e.message || "Script error", { file: String(e.filename || "").split("/").pop(), line: e.lineno, col: e.colno, stack: e.error && String(e.error.stack || "").slice(0, 1500) }));
+window.addEventListener("unhandledrejection", e => K.report("crash", "Unhandled: " + ((e.reason && e.reason.message) || e.reason), { stack: e.reason && String(e.reason.stack || "").slice(0, 1500) }));
 
 K.save = function () {
   K.saveLocal();

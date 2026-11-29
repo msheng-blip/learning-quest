@@ -1,7 +1,10 @@
-/* Cloud sync: keeps progress + settings in a PRIVATE GitHub repo so every computer shares them.
+/* Cloud sync: keeps progress + settings in the cloud so every device shares them.
 
-   - The GitHub token is stored only on this device (its own localStorage key) and is never synced or published.
-   - Files in the repo: settings.json, progress-<kidId>.json
+   Two backends:
+   - "api"    (the app served by the Learning Quest server, /api/v1): the device signs in once with the family PIN
+              plus a code emailed to the parent, and gets a device token. No keys ever live on the device.
+   - "github" (legacy GitHub Pages copy): a GitHub token typed on each device; files in a private repo.
+   - Documents: settings, progress-<kidId>
    - Merging is by session id (newest update wins), so two computers can be used at the same time.
    - Pulls on startup and when a kid logs in; pushes a few seconds after any change. */
 K.sync = (function () {
@@ -15,7 +18,43 @@ K.sync = (function () {
     catch (e) { return { repo: K.DEFAULT_DATA_REPO || "", token: "" }; }
   }
   function setCfg(c) { try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} }
-  const enabled = () => { const c = cfg(); return !!(c.token && c.repo); };
+  /* ---- which backend? ---- */
+  const DEV_KEY = "kidsLearn.deviceToken";
+  let mode = "github", health = {};
+  async function detect() {
+    if (location.protocol === "file:") return mode;
+    try {
+      const r = await fetch("api/v1/health", { cache: "no-store" });
+      if (r.ok) { health = await r.json(); if (health.api) mode = "api"; }
+    } catch (e) {}
+    return mode;
+  }
+  const devToken = () => { try { return localStorage.getItem(DEV_KEY) || ""; } catch (e) { return ""; } };
+  const setDevToken = t => { try { if (t) localStorage.setItem(DEV_KEY, t); else localStorage.removeItem(DEV_KEY); } catch (e) {} };
+  const enabled = () => mode === "api" ? !!devToken() : (() => { const c = cfg(); return !!(c.token && c.repo); })();
+
+  /* Calls to the Learning Quest server. Throws with the server's message; a revoked device is signed out. */
+  async function api(path, { method = "GET", body, auth = true } = {}) {
+    const headers = { "content-type": "application/json" };
+    if (auth) headers.Authorization = "Bearer " + devToken();
+    const r = await fetch("api/v1/" + path, { method, headers, cache: "no-store", body: body == null ? undefined : (typeof body === "string" ? body : JSON.stringify(body)) });
+    let j = {};
+    try { j = await r.json(); } catch (e) {}
+    if (r.status === 401 && j.signIn) { setDevToken(""); status.state = "off"; if (K.onSignedOut) K.onSignedOut(); }
+    if (!r.ok) throw Object.assign(new Error(j.error || `Server error (HTTP ${r.status}).`), { status: r.status, body: j });
+    return j;
+  }
+  /* Sign-in: family PIN -> emailed code -> device token. */
+  async function startSignIn(pin, device) { return api("auth/start", { method: "POST", auth: false, body: { pin, device } }); }
+  async function finishSignIn(challenge, code) {
+    const j = await api("auth/verify", { method: "POST", auth: false, body: { challenge, code } });
+    setDevToken(j.token);
+    return j;
+  }
+  async function signOut() {
+    try { const me = await api("me"); await api(`devices/${me.deviceId}/revoke`, { method: "POST", body: {} }); } catch (e) {}
+    setDevToken("");
+  }
 
   /* ---- UTF-8 safe base64 ---- */
   function enc(str) {
@@ -41,7 +80,12 @@ K.sync = (function () {
     return new Error(`${what} failed (HTTP ${r.status}).`);
   }
 
+  const docKey = path => path.replace(/\.json$/, "");
   async function getFile(path) {
+    if (mode === "api") {
+      try { const j = await api("docs/" + docKey(path)); return { data: j.data, sha: j.version }; }
+      catch (e) { if (e.status === 404) return null; throw e; }
+    }
     const r = await gh(path);
     if (r.status === 404) {
       // distinguish "file missing" from "repo missing / no access"
@@ -61,6 +105,11 @@ K.sync = (function () {
   }
 
   async function putFile(path, obj, sha) {
+    if (mode === "api") {
+      if (path === "settings.json" && obj.ai && obj.ai.apiKey) obj = Object.assign({}, obj, { ai: Object.assign({}, obj.ai, { apiKey: "" }) }); // the key lives on the server
+      try { return { sha: (await api("docs/" + docKey(path), { method: "PUT", body: JSON.stringify({ data: obj, version: sha || 0 }) })).version }; }
+      catch (e) { if (e.status === 409) return { conflict: true }; throw e; }
+    }
     const body = { message: `sync ${path} ${new Date().toISOString()}`, content: enc(JSON.stringify(obj)) };
     if (sha) body.sha = sha;
     const r = await gh(path, { init: { method: "PUT", body: JSON.stringify(body) } });
@@ -119,6 +168,8 @@ K.sync = (function () {
     const rs = await getFile("settings.json");
     if (rs && (rs.data.updatedAt || 0) > (st.settings.updatedAt || 0)) {
       Object.assign(st.settings, rs.data);
+      // re-run any upgrade the cloud copy hasn't had (its flags are missing there)
+      Object.keys(st.settings).filter(k => /^v\d+$/.test(k) && !(k in rs.data)).forEach(k => delete st.settings[k]);
       K.migrateSettings(st.settings);
       st.settings.kids.forEach(k => K.kidData(st, k.id));
       changed = true;
@@ -157,6 +208,7 @@ K.sync = (function () {
         try { changed = (await syncOnce()) || changed; status.state = "ok"; status.at = Date.now(); status.msg = ""; break; }
         catch (e) {
           if (e.conflict && attempt < 2) continue; // someone else pushed; pull again and retry
+          if (status.state !== "error" || status.msg !== (e.message || String(e))) K.report("sync", "Sync failed: " + (e.message || e), { mode });
           status.state = "error"; status.msg = e.message || String(e); break;
         }
       }
@@ -165,8 +217,47 @@ K.sync = (function () {
     try { return await running; }
     finally {
       running = null;
+      if (status.state === "ok") flushQueues();
       if (K.onSyncStatus) K.onSyncStatus(status);
       if (again) { again = false; schedule(1000); }
+    }
+  }
+
+  /* ---- queues sent to the server: error reports and one row per answer ---- */
+  let flushing = false, flushTimer = null;
+  function flushSoon() { clearTimeout(flushTimer); flushTimer = setTimeout(flushQueues, 3000); }
+  async function flushQueues() {
+    if (mode !== "api" || flushing || !navigator.onLine) return;
+    flushing = true;
+    try {
+      const q = JSON.parse(localStorage.getItem("kidsLearn.errq") || "[]");
+      if (q.length) {
+        await api("errors", { method: "POST", auth: !!devToken(), body: { errors: q } });
+        const rest = JSON.parse(localStorage.getItem("kidsLearn.errq") || "[]").slice(q.length);
+        localStorage.setItem("kidsLearn.errq", JSON.stringify(rest));
+      }
+      if (devToken()) await flushAnswers();
+    } catch (e) { /* stays queued; next sync retries */ }
+    finally { flushing = false; }
+  }
+  /* Every answer (from any device, merged in by sync) newer than what this device already sent.
+     Ids are stable (session + time), so re-sending is harmless. The first run uploads the whole history. */
+  async function flushAnswers() {
+    const KEY = "kidsLearn.ansSentAt";
+    const sentAt = +(localStorage.getItem(KEY) || 0);
+    const rows = [];
+    for (const [kidId, kd] of Object.entries(K.state.data || {})) {
+      for (const s of kd.sessions || []) for (const r of s.rounds || []) for (const x of r.responses || []) {
+        if (!(x.at > sentAt)) continue;
+        rows.push({ id: (s.id + "." + x.at + "." + x.itemId).slice(0, 80), kidId, sessionId: s.id, questionId: x.itemId, subject: s.subject, grade: x.grade, skill: x.skill,
+          standard: x.standard, difficulty: x.difficulty, phase: x.phase, given: x.given, correct: !!x.correct, timedOut: !!x.timedOut, seconds: x.secs, at: x.at });
+      }
+    }
+    rows.sort((a, b) => a.at - b.at);
+    for (let i = 0; i < rows.length; i += 200) {
+      const batch = rows.slice(i, i + 200);
+      await api("answers", { method: "POST", body: { answers: batch } });
+      localStorage.setItem(KEY, String(batch[batch.length - 1].at));
     }
   }
 
@@ -206,5 +297,6 @@ K.sync = (function () {
 
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && enabled()) now(); });
 
-  return { cfg, setCfg, enabled, now, schedule, status, setupLink, takeSetupLink, applySetup };
+  return { cfg, setCfg, enabled, now, schedule, status, setupLink, takeSetupLink, applySetup,
+           detect, mode: () => mode, health: () => health, api, startSignIn, finishSignIn, signOut, devToken, flushSoon, flushQueues };
 })();

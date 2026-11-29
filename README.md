@@ -53,7 +53,7 @@ In Settings, turn on AI practice and paste an Anthropic API key (console.anthrop
 - builds rounds for grades beyond the bank (e.g. grade 8),
 - adds an **"Explain my mistake another way"** button in lessons.
 
-The key is stored only on that device. Requests go straight from the browser to Anthropic (default model `claude-opus-5-5`, with server-side refusal fallback on). A practice set costs a few cents.
+The key is saved with the settings in the private data repo, so every connected device uses it (set a monthly spend limit for it in the Anthropic console). Requests go straight from the browser to Anthropic. Two models: the **main model** (`claude-sonnet-5-5`) writes questions, grades writing, builds lessons and reports; the **quick model** (`claude-haiku-5-5`) runs the tutor chat and "explain another way". A practice set costs a few cents.
 
 ## Putting it on the other computer / iPad
 

@@ -463,6 +463,7 @@ K.engine = (function () {
     if (m.setup) { resp.setup = m.setup; resp.ok = ok; }
     if (m.chat) resp.chat = true;
     if (m.timeout) resp.timedOut = true;
+    if (K.qShownAt && K.qShownItem === item.id) resp.secs = Math.round((Date.now() - K.qShownAt) / 1000);
     kd.seen[item.id] = Date.now();
     addStars(sess, kd, correct ? (phase === "practice" ? 2 : 1) : 0);
     sess.updatedAt = Date.now();

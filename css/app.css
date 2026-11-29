@@ -366,3 +366,9 @@ table.goals input { width: 56px; }
 .rubric .rstars { color: #f6a623; font-size: 1.2rem; letter-spacing: 2px; white-space: nowrap; }
 .ai-report { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; }
 .live h3 { margin-bottom: 4px; }
+
+/* ---------- focus monitor ---------- */
+.nudge { position: fixed; inset: 0; background: rgba(20, 16, 50, .35); display: grid; place-items: center; z-index: 55; padding: 16px; }
+.nudge .card { max-width: 380px; text-align: center; animation: pop .25s ease-out; }
+.nudge.warn .card { border: 3px solid var(--warn); }
+@keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }

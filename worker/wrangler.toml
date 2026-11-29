@@ -1,0 +1,33 @@
+# Learning Quest — one Cloudflare Worker serves the app (static files) and the private API (/api/v1/...).
+# Secrets (never in this file; set with `wrangler secret put NAME`):
+#   ANTHROPIC_API_KEY  Claude key used for every AI call (devices never see it)
+#   FAMILY_PIN         asked once on each new device, before the emailed code
+#   NOTIFY_EMAIL       where sign-in codes are sent
+#   RESEND_API_KEY     email sending (resend.com)
+name = "learning-quest"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".."
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "learning-quest"
+database_id = "03afb9e7-07e8-4f42-ad06-b379f1b8dafd"
+migrations_dir = "migrations"
+
+[vars]
+DAILY_AI_CALLS = "300"          # server-side cap on AI calls per day (on top of the Anthropic spend limit)
+ALLOWED_MODELS = "claude-sonnet-5-5,claude-haiku-5-5,claude-opus-5-5"
+
+# Every 6 hours (UTC): check-up — cleans up, checks data, emails a digest of new problems.
+# Every minute: focus alerts — emails the parent when a kid stops working mid-session.
+[triggers]
+crons = ["0 */6 * * *", "* * * * *"]
+
+# Server logs (Cloudflare dashboard → Workers → learning-quest → Logs).
+[observability]
+enabled = true

@@ -2,7 +2,8 @@
    - extra practice questions when the bank runs out for a skill
    - whole rounds for grades beyond the bank (e.g. grade 8)
    - "explain it another way" in lessons
-   The key is stored only in this browser's localStorage and requests go straight from the browser to Anthropic. */
+   On the Learning Quest server (sync mode "api") every call goes through the server, which holds the key —
+   devices never see it. The legacy GitHub Pages copy calls Anthropic from the browser with a key in Settings. */
 K.ai = (function () {
   // Official Anthropic TypeScript/JS SDK, loaded as an ES module on first use.
   const SDK_URL = "https://esm.sh/@anthropic-ai/sdk";
@@ -11,7 +12,8 @@ K.ai = (function () {
   let sdkPromise = null;
 
   const cfg = () => K.state.settings.ai;
-  const ready = () => !!(cfg().enabled && cfg().apiKey);
+  const viaServer = () => K.sync && K.sync.mode() === "api";
+  const ready = () => !!(cfg().enabled && (viaServer() ? K.sync.enabled() : cfg().apiKey));
 
   async function client() {
     if (!sdkPromise) sdkPromise = import(SDK_URL);
@@ -19,9 +21,23 @@ K.ai = (function () {
     return new Anthropic({ apiKey: cfg().apiKey, dangerouslyAllowBrowser: true, maxRetries: 2 });
   }
 
-  async function call({ system, prompt, messages, schema, maxTokens = 16000, effort = "medium" }) {
+  /* quick: true uses the cheaper "quick model" (tutor chat, explanations); everything else uses the main model. */
+  async function call(opts) {
+    try { return await callModel(opts); }
+    catch (e) { K.report("ai", e.message || String(e), { quick: !!opts.quick, schema: !!opts.schema }); throw e; }
+  }
+  async function callModel({ system, prompt, messages, schema, maxTokens = 16000, effort = "medium", quick = false }) {
+    const model = (quick && cfg().quickModel) || cfg().model || "claude-sonnet-5-5";
+    if (viaServer()) {
+      let r;
+      try {
+        r = await K.sync.api("ai/messages", { method: "POST", body: { model, system, messages: messages || [{ role: "user", content: prompt }], schema, maxTokens, effort, purpose: quick ? "quick" : "main" } });
+      } catch (e) { throw new Error(e.message || "Could not reach the AI."); }
+      if (r.stop_reason === "refusal") throw new Error("The AI declined this request.");
+      if (r.stop_reason === "max_tokens") throw new Error("The AI response was cut off.");
+      return schema ? JSON.parse(r.text) : r.text;
+    }
     const c = await client();
-    const model = cfg().model || "claude-opus-5-5";
     const params = {
       model, max_tokens: maxTokens, system,
       messages: messages || [{ role: "user", content: prompt }],
@@ -142,7 +158,33 @@ K.ai = (function () {
   const strip = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const getPassage = (kd, id) => (window.KIDS_BANK.passage(id) || (kd.aiPassages || {})[id]);
 
-  function store(kd, items) { items.forEach(it => { kd.aiItems[it.id] = it; }); K.save(); return items.map(i => i.id); }
+  function store(kd, items) { items.forEach(it => { kd.aiItems[it.id] = it; }); K.save(); share(kd, items); return items.map(i => i.id); }
+
+  /* ---------- the shared question catalog (server mode) ----------
+     Every AI-written question is saved to the server's catalog, so both kids can use it; before writing new
+     questions, the app takes unseen ones from the catalog first (saves AI cost and time). */
+  const catalogOn = () => K.sync && K.sync.mode() === "api" && K.sync.enabled();
+  function share(kd, items) {
+    if (!catalogOn() || !items.length) return;
+    const pids = [...new Set(items.map(i => i.passage).filter(Boolean))];
+    const passages = pids.map(id => kd.aiPassages[id] && Object.assign({ subject: "ela" }, kd.aiPassages[id])).filter(Boolean);
+    K.sync.api("questions", { method: "POST", body: { questions: items, passages } }).catch(e => K.report("ai", "Couldn't save AI questions to the catalog: " + e.message));
+  }
+  async function fromCatalog(kd, query, want, keep) {
+    if (!catalogOn() || want <= 0) return [];
+    try {
+      const mine = new Set(Object.keys(kd.aiItems));
+      const exclude = Object.keys(kd.seen || {}).filter(id => id.startsWith("ai-")).concat([...mine]).slice(-300);
+      const qs = new URLSearchParams(Object.assign({ source: "ai", limit: String(Math.min(60, want * 3)) }, query));
+      if (exclude.length) qs.set("exclude", exclude.join(","));
+      const j = await K.sync.api("questions?" + qs.toString());
+      (j.passages || []).forEach(p => { if (p && p.id && !kd.aiPassages[p.id]) kd.aiPassages[p.id] = p; });
+      const got = (j.questions || []).filter(q => q && q.id && !mine.has(q.id) && (!keep || keep(q))).slice(0, want);
+      got.forEach(q => { kd.aiItems[q.id] = q; });
+      if (got.length) K.save();
+      return got.map(q => q.id);
+    } catch (e) { K.report("ai", "Question catalog unavailable: " + e.message); return []; }
+  }
 
   function storePassage(kd, grade, p) {
     if (!p || p.genre === "none" || !p.html || p.html.length < 80) return null;
@@ -169,7 +211,35 @@ K.ai = (function () {
   }
 
   /* Extra practice questions for one skill. Returns item ids. */
+  /* Keep about 2 hours of unseen catalog questions on this device for each subject (the kid's level and one grade up),
+     so new questions written overnight are ready offline and the app rarely has to write questions mid-test. */
+  async function prefetchCatalog(kidId) {
+    if (!catalogOn()) return 0;
+    const kd = K.kidData(K.state, kidId);
+    const seen = new Set(Object.keys(kd.seen || {}));
+    let added = 0;
+    for (const subject of ["math", "ela"]) {
+      const level = K.engine.kidLevel(kd, kidId, subject);
+      const target = subject === "math" ? 120 : 80;
+      for (const grade of [level, level + 1].filter(g => g <= 9)) {
+        const have = Object.values(kd.aiItems).filter(i => i.subject === subject && i.grade === grade && !seen.has(i.id)).length;
+        if (have >= target / 2) continue;
+        if (subject === "ela") {
+          for (let i = 0; i < 4; i++) added += (await fromCatalog(kd, { subject, grade: String(grade), passageSet: "1" }, 8)).length;
+          added += (await fromCatalog(kd, { subject, grade: String(grade) }, 20, q => !q.passage)).length;
+        } else added += (await fromCatalog(kd, { subject, grade: String(grade) }, Math.min(60, target / 2 - have))).length;
+      }
+    }
+    return added;
+  }
+
   async function generatePractice(kd, subject, grade, skill, count, missedItems) {
+    const reused = await fromCatalog(kd, { subject, skill }, count);
+    if (reused.length >= count) return reused;
+    const fresh = await generatePracticeNew(kd, subject, grade, skill, count - reused.length, missedItems);
+    return reused.concat(fresh);
+  }
+  async function generatePracticeNew(kd, subject, grade, skill, count, missedItems) {
     const s = window.KIDS_BANK.skill(subject, skill);
     const desc = s ? `${s.id} — ${s.name}: ${s.desc}` : skill;
     const examples = (missedItems || []).filter(Boolean).slice(0, 2).map(i => `- ${i.stem.replace(/<[^>]+>/g, " ").slice(0, 300)}`).join("\n");
@@ -190,6 +260,14 @@ K.ai = (function () {
 
   /* Questions for one area ("strand") at a benchmarks-only grade (e.g. Grade 8, Algebra 1). */
   async function generateStrand(kd, subject, grade, code, n) {
+    const strandOf = q => subject === "math" ? String(q.standard || q.skill).split(".")[2] === code : (code === "READ" ? !!q.passage : !q.passage);
+    const reused = code === "READ"
+      ? await fromCatalog(kd, { subject, grade: String(grade), passageSet: "1" }, 8)          // a whole passage with its questions
+      : await fromCatalog(kd, { subject, grade: String(grade) }, n, strandOf);
+    if (reused.length >= Math.min(n, 3)) return reused;
+    return reused.concat(await generateStrandNew(kd, subject, grade, code, n));
+  }
+  async function generateStrandNew(kd, subject, grade, code, n) {
     const label = window.KIDS_BANK.gradeLabel(subject, grade);
     if (subject === "math") {
       const list = benchList(subject, grade, c => K.strandCode(c) === code);
@@ -259,7 +337,7 @@ K.ai = (function () {
   }
 
   async function explainAgain(item, given, passageText) {
-    return call({
+    return call({ quick: true,
       system: SYSTEM, effort: "low", maxTokens: 4000,
       prompt: `A student answered this question incorrectly. Explain, in a different way than a textbook would, why the correct answer is right and what thinking led to their answer. Speak directly to the student, be encouraging, use a simple analogy or picture-in-words, and keep it under 150 words. Use simple HTML (<p>, <b>, <ul>) and {{a/b}} for fractions.\n\n${passageText ? "Passage (excerpt): " + passageText.replace(/<[^>]+>/g, " ").slice(0, 2500) + "\n\n" : ""}Question: ${item.stem.replace(/<[^>]+>/g, " ")}\n${item.choices ? "Choices: " + item.choices.map((c, i) => `(${i + 1}) ${c}`).join("  ") : ""}\nStudent's answer: ${K.answerText(item, given)}\nCorrect answer: ${K.correctText(item)}\nExplanation key: ${String(item.explain).replace(/<[^>]+>/g, " ")}`,
     });
@@ -335,7 +413,7 @@ ${ctx.context}`;
   }
   async function chat(ctx, history) {
     const messages = history.map(m => ({ role: m.r === "k" ? "user" : "assistant", content: m.t }));
-    return call({ system: tutorSystem(ctx), messages, effort: "low", maxTokens: 2000 });
+    return call({ system: tutorSystem(ctx), messages, effort: "low", maxTokens: 2000, quick: true });
   }
 
   /* ---------- writing module ---------- */
@@ -420,10 +498,15 @@ Write the analysis as simple HTML (<h3>, <p>, <ul>, <li>, <b>, <table class="dat
     });
   }
 
+  /* Checks both models; returns e.g. "main ✓ · quick ✓". */
   async function test() {
-    const out = await call({ system: "Reply with the single word OK.", prompt: "Say OK.", maxTokens: 200, effort: "low" });
-    return String(out).trim();
+    const ping = quick => call({ system: "Reply with the single word OK.", prompt: "Say OK.", maxTokens: 200, effort: "low", quick });
+    await ping(false);
+    if (cfg().quickModel && cfg().quickModel !== cfg().model) {
+      try { await ping(true); } catch (e) { throw new Error("Main model works, but the quick model failed: " + e.message); }
+    }
+    return "main + quick models OK";
   }
 
-  return { ready, generateSetups, chat, analyzeKid, gradeWriting, generateWriting, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
+  return { prefetchCatalog, ready, generateSetups, chat, analyzeKid, gradeWriting, generateWriting, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
 })();

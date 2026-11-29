@@ -116,39 +116,112 @@
     }));
   }
 
-  /* ================= Cloud gate: a kid computer must save to the cloud ================= */
-  function cloudGate(cont) {
+  /* ================= Cloud gate: every device must save to the cloud =================
+     who: "start" (app opened), "kid" (kid logged in), "parent" (parent view).
+     On the Learning Quest server: family PIN -> 6-digit code emailed to the parent -> this device is approved for good.
+     On the legacy GitHub copy: paste a setup link or GitHub token. */
+  function cloudGate(cont, who = "kid") {
     idle();
-    render(`<div class="page narrow"><div class="card">
-      <div class="big-emoji">☁️⚠️</div>
-      <h2>This computer isn't saving to the cloud</h2>
-      <p>Progress made here stays only on this computer. Parents can't see it, and it can be lost if the browser is cleared.</p>
-      <p><b>Parent:</b> on a computer where sync works, open Parent view → Settings → Cloud sync → <b>Copy setup link</b>, and paste it here (a GitHub token works too).</p>
-      <label class="full">Setup link or token <input id="gatein" placeholder="https://…#cloud=…  or  github_pat_…" autocomplete="off"></label>
-      <div class="row"><button class="btn primary" id="gatego">Connect</button></div>
-      <p id="gateres" class="small"></p>
-      <hr><p class="small muted">Not now? A parent can let this session continue without the cloud.</p>
-      <div class="row"><button class="btn ghost" id="gatelogout">← Log out</button><button class="btn ghost" id="gateoff">Continue offline (parent PIN)</button></div>
-    </div></div>`);
+    const api = K.sync.mode() === "api";
+    const what = /iPad|iPhone|Android/i.test(navigator.userAgent) ? "device" : "computer";
+    const bottom = `<hr>
+      <div class="row">${who === "start" ? `<button class="btn ghost" id="gateskip">Not now</button>` : `<button class="btn ghost" id="gatelogout">← Back</button>`}
+        ${who === "kid" ? `<button class="btn ghost" id="gateoff">Continue offline (parent PIN)</button>` : who === "parent" ? `<button class="btn ghost" id="gateoff">View this device only</button>` : ""}</div>
+      ${who === "kid" ? `<p class="small muted">Offline work stays only on this device and parents can't see it.</p>` : ""}`;
+    if (api) {
+      render(`<div class="page narrow"><div class="card">
+        <div class="big-emoji">👪🔐</div>
+        <h2>Connect this ${what}</h2>
+        <p>Done once per ${what}: we email a code to your parent, and typing it here connects this ${what} for good. After that it shares the same progress and settings as every other device.</p>
+        <div id="step1">
+          ${(K.sync.health() || {}).pin ? `<label class="full">Family PIN <input id="gatepin" type="password" inputmode="numeric" autocomplete="off" placeholder="family PIN"></label>` : ""}
+          <label class="full">Name for this ${what} <input id="gatename" maxlength="40" placeholder="e.g. Evie's laptop" value="${K.esc(guessDeviceName())}"></label>
+          <div class="row"><button class="btn primary big" id="gatego">📧 Email a code to my parent</button></div>
+        </div>
+        <div id="step2" class="hidden">
+          <p>📧 We emailed an 8-character code to <b id="sentto"></b>. It works for 10 minutes.</p>
+          <label class="full">Code <input id="gatecode" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345" style="text-transform:uppercase;letter-spacing:2px"></label>
+          <div class="row"><button class="btn ghost" id="gateagain">Start over</button><button class="btn primary big" id="gateok">Connect</button></div>
+        </div>
+        <p id="gateres" class="small"></p>
+        ${bottom}
+      </div></div>`);
+      let challenge = null;
+      const res = t => { $("#gateres").textContent = t; };
+      const step1 = async () => {
+        const pin = $("#gatepin") ? $("#gatepin").value.trim() : "";
+        if ($("#gatepin") && !pin) return;
+        $("#gatego").disabled = true; res("⏳ Sending a code…");
+        try {
+          const j = await K.sync.startSignIn(pin, $("#gatename").value.trim() || guessDeviceName());
+          challenge = j.challenge;
+          $("#sentto").textContent = j.sentTo || "the parent's email";
+          $("#step1").classList.add("hidden"); $("#step2").classList.remove("hidden"); res("");
+          $("#gatecode").focus();
+        } catch (e) { res("❌ " + e.message); $("#gatego").disabled = false; }
+      };
+      const step2 = async () => {
+        const code = $("#gatecode").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (code.length !== 8) return res("Enter the 8 letters and numbers from the email.");
+        $("#gateok").disabled = true; res("⏳ Connecting…");
+        try {
+          await K.sync.finishSignIn(challenge, code);
+          res("⏳ Syncing progress…");
+          await K.sync.now();
+          toast("✅ Connected! This device now shares progress with all the others.");
+          cont();
+        } catch (e) { res("❌ " + e.message); $("#gateok").disabled = false; }
+      };
+      on("#gatego", "click", step1);
+      on("#gateok", "click", step2);
+      on("#gateagain", "click", () => cloudGate(cont, who));
+      if ($("#gatepin")) $("#gatepin").addEventListener("keydown", e => { if (e.key === "Enter") step1(); });
+      $("#gatecode").addEventListener("keydown", e => { if (e.key === "Enter") step2(); });
+      ($("#gatepin") || $("#gatego")).focus();
+    } else {
+      render(`<div class="page narrow"><div class="card">
+        <div class="big-emoji">☁️⚠️</div>
+        <h2>This ${what} isn't saving to the cloud</h2>
+        <p>Progress made here stays only on this ${what}. Parents can't see it, and it can be lost if the browser is cleared.</p>
+        <p><b>Parent:</b> paste a setup link (Parent view → Settings → Cloud sync → Copy setup link on a connected computer) or a GitHub token.</p>
+        <label class="full">Setup link or token <input id="gatein" autocomplete="off" placeholder="https://…#cloud=…  or  github_pat_…"></label>
+        <div class="row"><button class="btn primary" id="gatego">Connect</button></div>
+        <p id="gateres" class="small"></p>
+        ${bottom}
+      </div></div>`);
+      on("#gatego", "click", async () => {
+        if (!K.sync.applySetup($("#gatein").value)) { $("#gateres").textContent = "❌ That isn't a setup link or GitHub token."; return; }
+        $("#gateres").textContent = "⏳ Connecting and uploading progress…";
+        await K.sync.now();
+        if (K.sync.status.state === "ok") { toast("Connected! Progress is saved to the cloud."); cont(); }
+        else $("#gateres").textContent = "❌ " + (K.sync.status.msg || "Could not connect.");
+      });
+    }
     on("#gatelogout", "click", login);
-    on("#gatego", "click", async () => {
-      if (!K.sync.applySetup($("#gatein").value)) { $("#gateres").textContent = "❌ That isn't a setup link or GitHub token."; return; }
-      $("#gateres").textContent = "⏳ Connecting and uploading progress…";
-      await K.sync.now();
-      if (K.sync.status.state === "ok") { toast("Connected! Progress is saved to the cloud."); cont(); }
-      else $("#gateres").textContent = "❌ " + (K.sync.status.msg || "Could not connect.");
-    });
+    on("#gateskip", "click", () => { UI.skipGate = true; cont(); });
     on("#gateoff", "click", () => {
+      if (who === "parent") { UI.parentOffline = true; return cont(); }
       const kidId = UI.kidId;
-      pinPad({ title: "Parent PIN to continue offline", avatar: "👪", onCancel: () => cloudGate(cont),
+      pinPad({ title: "Parent PIN to continue offline", avatar: "👪", onCancel: () => cloudGate(cont, who),
         onOk: p => { if (p !== String(K.state.settings.parentPin)) return false; UI.kidId = kidId; UI.offlineOk = true; K.logEvent(kidId, "offline-ok"); cont(); return true; } });
     });
   }
+  function guessDeviceName() {
+    const ua = navigator.userAgent;
+    const kind = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows PC" : /Mac/.test(ua) ? "Mac" : "Device";
+    const browser = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : /Firefox\//.test(ua) ? "Firefox" : "";
+    return (kind + (browser ? " · " + browser : "")).slice(0, 40);
+  }
+  K.onSignedOut = () => { toast("This device was signed out of the cloud."); };
 
   /* ================= Kid home ================= */
   function home() {
     idle();
     const k = kid(), d = kd();
+    if (UI.prefetched !== UI.kidId && K.ai.prefetchCatalog) {        // once per login: top up offline questions from the catalog
+      UI.prefetched = UI.kidId;
+      K.ai.prefetchCatalog(UI.kidId).catch(e => K.report("ai", "Catalog prefetch failed: " + e.message));
+    }
     const cyc = K.state.settings.flow !== "free";
     const cards = Object.entries(K.SUBJECTS).map(([sid, s]) => {
       const act = E.activeSession(d, sid);
@@ -270,6 +343,7 @@
     if (sess.status === "done") return summary(sess);
     const round = sess.rounds[sess.roundIdx];
     UI.sessNow = sess;
+    K.kidNow = UI.kidId; K.screenNow = `${sess.subject}/${round.kind}/${round.phase}${round.teachStep && round.phase === "teach" ? "/" + round.teachStep : ""}`;
     K.plan.setWork({ kidId: UI.kidId, subject: sess.subject, sess });
     const sig = [sess.id, round.phase, round.teachStep, round.teachIdx, round.w && round.w.step, round.w && round.w.idx].join("|");
     if (sig !== UI.lastSig) { UI.lastSig = sig; logEv("screen", { s: sess.subject, sess: sess.id, kind: round.kind, ph: round.phase, step: (round.w && round.w.step) || round.teachStep, skill: round.missedSkills && round.missedSkills[round.teachIdx] }); }
@@ -510,7 +584,7 @@
       logEv("timeout", { s: sess.subject, sess: sess.id, item: item.id, ph: "test" });
       toast("⏰ Moved on to the next question.");
       run(sess);
-    });
+    }, item.id);
     on("#submit", "click", () => {
       if (!canSubmit(item)) return;
       K.plan.clearTimer();
@@ -709,7 +783,7 @@
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
     };
     on("#submit", "click", () => submit(false));
-    K.plan.startTimer(K.plan.seconds(item, { newPassage: !!item.passage, guided: phase === "guided" }), () => submit(true));
+    K.plan.startTimer(K.plan.seconds(item, { newPassage: !!item.passage, guided: phase === "guided" }), () => submit(true), item.id);
   }
 
   function foundationStep(sess) {
@@ -878,7 +952,7 @@
     };
     on("#submit", "click", () => submit(false));
     const prevIt = p.idx ? E.getItem(d, p.items[p.idx - 1]) : null;
-    K.plan.startTimer(K.plan.seconds(item, { newPassage: item.passage && (!prevIt || prevIt.passage !== item.passage) }), () => submit(true));
+    K.plan.startTimer(K.plan.seconds(item, { newPassage: item.passage && (!prevIt || prevIt.passage !== item.passage) }), () => submit(true), item.id);
   }
 
   function practiceResult(sess) {
@@ -1103,7 +1177,7 @@
   /* Parent view pulls the latest progress from the cloud when opened, and every minute while open. */
   function parentOpen() {
     UI.kidId = null;
-    if (!K.sync.enabled()) return parent();
+    if (!K.sync.enabled()) return UI.parentOffline ? parent() : cloudGate(parentOpen, "parent");
     loading("Getting the latest progress from the cloud…");
     Promise.race([K.sync.now(), new Promise(r => setTimeout(r, 10000))]).finally(parent);
     clearInterval(UI.parentTimer);
@@ -1400,6 +1474,51 @@
     </details>`;
   }
 
+  /* ---- server mode: approved devices + AI usage ---- */
+  function askText(msg, { type = "text", yes = "OK" } = {}) {
+    return new Promise(res => {
+      const o = document.createElement("div"); o.className = "modal";
+      o.innerHTML = `<div class="card"><p>${K.esc(msg)}</p><input type="${type}" class="full" id="asktext" autocomplete="off"><div class="row"><button class="btn ghost" data-a="0">Cancel</button><button class="btn primary" data-a="1">${K.esc(yes)}</button></div></div>`;
+      const done = v => { o.remove(); res(v); };
+      o.addEventListener("click", e => { const a = e.target.dataset && e.target.dataset.a; if (a != null) done(a === "1" ? o.querySelector("#asktext").value : null); });
+      o.querySelector("#asktext").addEventListener("keydown", e => { if (e.key === "Enter") done(e.target.value); });
+      document.body.appendChild(o); o.querySelector("#asktext").focus();
+    });
+  }
+  async function loadDevices() {
+    const box = document.getElementById("devlist");
+    if (!box) return;
+    try {
+      const { devices, current } = await K.sync.api("devices");
+      const live = devices.filter(x => !x.revoked_at), gone = devices.filter(x => x.revoked_at);
+      box.innerHTML = `<h4>Approved devices (${live.length})</h4>
+        <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Device</th><th>Approved</th><th>Last used</th><th></th></tr></thead><tbody>
+        ${live.map(x => `<tr><td><b>${K.esc(x.name)}</b>${x.id === current ? ` <span class="badge ok">this one</span>` : ""}</td><td class="small">${fmtDate(x.created_at)}</td><td class="small">${fmtDate(x.last_seen)}</td>
+          <td><button class="btn small danger" data-revoke="${x.id}" data-self="${x.id === current ? 1 : 0}">${x.id === current ? "Sign out" : "Revoke"}</button></td></tr>`).join("")}</tbody></table></div>
+        ${gone.length ? `<p class="small muted">${gone.length} revoked device${gone.length > 1 ? "s" : ""}: ${gone.map(x => K.esc(x.name)).join(", ")}</p>` : ""}`;
+      box.querySelectorAll("[data-revoke]").forEach(b => b.addEventListener("click", async e => {
+        const id = e.currentTarget.dataset.revoke, self = e.currentTarget.dataset.self === "1";
+        let pin = "";
+        if (self) { if (!(await ask("Sign this device out of the cloud? Connecting again needs the family PIN and an emailed code.", "Sign out"))) return; }
+        else if ((K.sync.health() || {}).pin) { pin = await askText("Family PIN to revoke this device:", { type: "password", yes: "Revoke" }); if (pin == null) return; }
+        else if (!(await ask("Revoke this device? It's cut off right away; reconnecting needs a new emailed code.", "Revoke"))) return;
+        try {
+          if (self) await K.sync.signOut(); else await K.sync.api(`devices/${id}/revoke`, { method: "POST", body: { pin } });
+          toast(self ? "Signed out." : "Device revoked — it's cut off now.");
+          if (self) login(); else loadDevices();
+        } catch (err) { toast("❌ " + err.message); }
+      }));
+    } catch (e) { box.innerHTML = `<p class="small">❌ ${K.esc(e.message)}</p>`; }
+    try {
+      const u = await K.sync.api("ai/usage");
+      const today = new Date().toISOString().slice(0, 10);
+      const calls = u.usage.filter(r => r.day === today).reduce((a, r) => a + r.calls, 0);
+      const out = document.getElementById("aiusage");
+      if (out) out.innerHTML = `<h4>AI use</h4><p class="small">Today: <b>${calls}</b> of ${u.dailyLimit} calls allowed. Last 31 days:
+        ${Object.entries(u.usage.reduce((m, r) => { m[r.model] = (m[r.model] || 0) + r.calls; return m; }, {})).map(([mdl, n]) => `${K.esc(mdl)} ${n}`).join(" · ") || "none yet"}.</p>`;
+    } catch (e) {}
+  }
+
   function settings() {
     const st = K.state.settings;
     const gradeOpts = (v, lo = 1, hi = 8) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map(g => `<option ${g === +v ? "selected" : ""}>${g}</option>`).join("");
@@ -1428,6 +1547,10 @@
         <label>Cycle: start a new explorer test at least every <input id="retest" type="number" min="3" max="60" value="${st.retestDays || 14}"> days</label>
         <label>Explorer test: each part is at most <input id="partmin" type="number" min="10" max="90" value="${st.partMinutes || 40}"> minutes</label>
         <label><input type="checkbox" id="calkids" ${st.calendarKids !== false ? "checked" : ""}> Show the goal calendar on the kids' home screen</label>
+        <h4>👀 Focus monitor</h4>
+        <label>Nudge a kid ("Still there?") after <input id="fnudge" type="number" min="30" max="600" value="${(st.focus || {}).nudgeSec || 90}"> seconds without touching the screen</label>
+        <label><input type="checkbox" id="falerts" ${(st.focus || {}).alerts !== false ? "checked" : ""}> Email me when a kid stops working mid-session (idle, another tab, or app closed) and today's goal isn't done</label>
+        <label>…after <input id="falert" type="number" min="2" max="60" value="${(st.focus || {}).alertMin || 5}"> minutes (at most one email per kid every 30 minutes)</label>
         <label><input type="checkbox" id="qton" ${(st.qTimer || {}).on !== false ? "checked" : ""}> Question timer: after this time, ask “15 more seconds or cancel?” (cancel is automatic after 10 s)</label>
         <label>Timer: math question (seconds) <input id="qtmath" type="number" min="30" max="600" value="${(st.qTimer || {}).math || 120}"></label>
         <label>Timer: reading question (seconds) <input id="qtela" type="number" min="30" max="600" value="${(st.qTimer || {}).ela || 90}"></label>
@@ -1445,7 +1568,13 @@
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
-      <div class="card"><h3>☁️ Cloud sync</h3>
+${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devices</h3>
+        <p class="small muted">Progress and settings are saved on the Learning Quest server. A new device connects once with a code emailed to you; the AI key and other secrets never leave the server.</p>
+        <p class="small">${cloudStatusText()}</p>
+        <div id="devlist"><p class="muted small">Loading approved devices…</p></div>
+        <div id="aiusage"></div>
+      </div>
+` : `      <div class="card"><h3>☁️ Cloud sync</h3>
         <p class="small muted">Saves progress and settings to your private GitHub repo so every computer shares them. Enter this once on each computer. The token stays on this device only.</p>
         <label>Data repo <input id="cloudrepo" value="${K.esc(K.sync.cfg().repo)}" placeholder="owner/repo"></label>
         <label>GitHub token <input id="cloudtoken" type="password" value="${K.esc(K.sync.cfg().token)}" placeholder="github_pat_..." autocomplete="off"></label>
@@ -1453,12 +1582,15 @@
         <button class="btn small" id="cloudsave">Save &amp; sync now</button> <span id="cloudres" class="small">${cloudStatusText()}</span>
         ${K.sync.enabled() ? `<p class="small"><b>Set up another computer:</b> <button class="btn small" id="cloudlink">📋 Copy setup link</button> then open that link on the other computer (or paste it into its cloud screen). <span class="muted">The link contains the token — send it only to yourself.</span> <span id="linkres"></span></p>` : ""}
       </div>
+`}
       <div class="card"><h3>🤖 AI practice (optional)</h3>
         ${FRAMED ? `<p class="small"><b>Note:</b> AI practice can't connect from inside the claude.ai page. It works when the app is opened from its own web address or from the files on a computer.</p>` : ""}
-        <p class="small muted">When on, the app asks Claude to write extra practice questions when the built-in bank runs out for a skill, builds rounds for grades beyond the bank, writes the “set it up first” steps for math word problems, powers the 💬 tutor chat, and adds an “explain my mistake another way” button. Needs an Anthropic API key (console.anthropic.com). The key is stored only on this device.</p>
+        <p class="small muted">When on, the app asks Claude to write extra practice questions when the built-in bank runs out for a skill, builds rounds for grades beyond the bank, writes the “set it up first” steps for math word problems, powers the 💬 tutor chat, and adds an “explain my mistake another way” button. Needs an Anthropic API key (console.anthropic.com). The key is saved with the settings in your private data repo, so every connected device uses it — set a monthly spend limit for it in the Anthropic console.</p>
         <label><input type="checkbox" id="aion" ${st.ai.enabled ? "checked" : ""}> Turn on AI practice</label>
-        <label>API key <input id="aikey" type="password" value="${K.esc(st.ai.apiKey)}" placeholder="sk-ant-..." autocomplete="off"></label>
-        <label>Model <input id="aimodel" value="${K.esc(st.ai.model)}"></label>
+        ${K.sync.mode() === "api" ? `<p class="small">🔒 The AI key is kept on the Learning Quest server; devices never see it.</p>` : `<label>API key <input id="aikey" type="password" value="${K.esc(st.ai.apiKey)}" placeholder="sk-ant-..." autocomplete="off"></label>`}
+        <label>Main model — questions, grading, lessons, reports <input id="aimodel" value="${K.esc(st.ai.model)}" placeholder="claude-sonnet-5-5"></label>
+        <label>Quick model — tutor chat, “explain another way” <input id="aiquick" value="${K.esc(st.ai.quickModel || "")}" placeholder="claude-haiku-5-5"></label>
+        <p class="small muted">Recommended: <b>claude-sonnet-5-5</b> as main (reliable answer keys) and <b>claude-haiku-5-5</b> as quick (about 1/20th of Sonnet's price).</p>
         <button class="btn small" id="aitest">Test connection</button> <span id="aires" class="small"></span>
       </div>
       <div class="card"><h3>Backup</h3>
@@ -1481,6 +1613,7 @@
       });
     });
     on("#exp", "click", K.exportBackup);
+    if (K.sync.mode() === "api") loadDevices();
     on("#cloudlink", "click", () => {
       const link = K.sync.setupLink();
       const done = () => { $("#linkres").textContent = "✅ Copied."; };
@@ -1515,13 +1648,14 @@
       $("#cloudres").textContent = "⏳ Syncing…";
       const changed = await K.sync.now();
       $("#cloudres").innerHTML = cloudStatusText();
-      if (changed) { toast("Pulled progress from the cloud."); setTimeout(parent, 800); }
+      if (changed) toast("Pulled progress from the cloud.");
+      if (K.sync.status.state === "ok") setTimeout(parent, 800);
     });
     on("#aitest", "click", async () => {
       collect(); K.state.settings.updatedAt = Date.now(); K.save();
       const out = $("#aires"); out.textContent = "Testing…";
       if (!K.ai.ready()) { out.textContent = "Turn AI on and enter a key first."; return; }
-      try { const r = await K.ai.test(); out.textContent = "✅ Connected (" + r.slice(0, 20) + ")"; } catch (e) { out.textContent = "❌ " + e.message; }
+      try { const r = await K.ai.test(); out.textContent = "✅ " + r; } catch (e) { out.textContent = "❌ " + e.message; }
     });
     function collect() {
       app.querySelectorAll("[data-k]").forEach(el => {
@@ -1545,6 +1679,7 @@
       st.retestDays = Math.max(3, Math.min(60, +$("#retest").value || 14));
       st.partMinutes = Math.max(10, Math.min(90, +$("#partmin").value || 40));
       st.calendarKids = $("#calkids").checked;
+      st.focus = { nudgeSec: Math.max(30, Math.min(600, +$("#fnudge").value || 90)), alertMin: Math.max(2, Math.min(60, +$("#falert").value || 5)), alerts: $("#falerts").checked };
       st.qTimer = { on: $("#qton").checked, math: Math.max(30, Math.min(600, +$("#qtmath").value || 120)), ela: Math.max(30, Math.min(600, +$("#qtela").value || 90)),
         passage: Math.max(0, Math.min(900, +$("#qtpass").value || 0)), write: Math.max(3, Math.min(30, +$("#qtwrite").value || 10)) };
       st.parentPin = $("#ppin").value.trim() || st.parentPin;
@@ -1559,8 +1694,9 @@
       st.setupMode = $("#setupm").value;
       st.tutor = { enabled: $("#tutoron").checked, inTests: $("#tutortest").checked };
       st.ai.enabled = $("#aion").checked;
-      st.ai.apiKey = $("#aikey").value.trim();
-      st.ai.model = $("#aimodel").value.trim() || "claude-opus-5-5";
+      if ($("#aikey")) st.ai.apiKey = $("#aikey").value.trim();
+      st.ai.model = $("#aimodel").value.trim() || "claude-sonnet-5-5";
+      st.ai.quickModel = $("#aiquick").value.trim() || "claude-haiku-5-5";
     }
     on("#save", "click", () => {
       const bad = st.kids.length && [...app.querySelectorAll('[data-f="pin"]')].some(i => !/^\d{4}$/.test(i.value)) || !/^\d{4}$/.test($("#ppin").value);
@@ -1572,9 +1708,11 @@
   /* ================= boot ================= */
   K.state = K.loadState();
   K.saveLocal();
-  const linked = K.sync.takeSetupLink();
-  login();
-  if (linked) toast("☁️ Cloud sync is set up on this computer.");
-  if (K.sync.enabled()) K.sync.now().then(changed => { if (changed && !UI.kidId && document.querySelector(".login")) login(); });
+  K.sync.detect().then(() => {
+    const linked = K.sync.mode() === "github" && K.sync.takeSetupLink();
+    if (!K.sync.enabled()) cloudGate(login, "start"); else login();
+    if (linked) toast("☁️ Cloud sync is set up on this computer.");
+    if (K.sync.enabled()) K.sync.now().then(changed => { if (changed && !UI.kidId && document.querySelector(".login")) login(); });
+  });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
