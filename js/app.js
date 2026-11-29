@@ -283,6 +283,8 @@
       const h = K.writing.reviewCandidate(d);
       if (!h) return startWriting();
       sess = K.writing.newReviewSession(d, UI.kidId, h);
+      Object.assign(sess.rounds[0].w, { coach: K.coach.build(h.text, h.prompt, h.a.text, h.a.score), coachFor: h.idx, step: "coach-lesson" });
+      K.save();
     }
     else if (mod.kind === "fix") { sess = E.newFixSession(d, UI.kidId, subject); if (!sess) return moduleIntro(subject); }
     else { sess = E.newTrainSession(d, UI.kidId, subject, mod.skills); sess.module = mod.kind; }
@@ -1095,6 +1097,8 @@
       return;
     }
     if (w.step === "feedback") return writingFeedback(sess, text, prompt);
+    if (w.step === "coach-lesson") return coachLesson(sess, text, prompt);
+    if (w.step === "coach-drill") return coachDrill(sess, text, prompt);
     // answer: first try, or a revision when w.revising
     const a = w.answers[w.idx];
     const revising = !!w.revising && !!a;
@@ -1152,10 +1156,110 @@
       `<tr><td>${label}</td><td class="rstars">${"★".repeat(sc[k])}${"☆".repeat(4 - sc[k])}</td><td class="small muted">${["", "not yet", "partly there", "on grade level", "strong"][sc[k]]}</td></tr>`).join("")}</table>`;
   }
 
+  /* ================= ✍️ Writing coach screens ================= */
+  function startCoach(sess, text, prompt, a) {
+    const w = sess.rounds[0].w;
+    w.coach = K.coach.build(text, prompt, a.text, a.score);
+    w.coachFor = w.idx;
+    w.step = "coach-lesson";
+    K.save();
+    logEv("coach-start", { s: "write", sess: sess.id, trait: w.coach.trait });
+    run(sess);
+  }
+
+  function coachLesson(sess, text, prompt) {
+    const w = sess.rounds[0].w, c = w.coach, L = K.coach.LESSONS[c.trait];
+    const mine = (w.answers[w.idx] && w.answers[w.idx].text) || (w.review && w.review.text) || "";
+    render(`<div class="page narrow teach">
+      <header class="topbar"><span class="rtitle">✍️ Coach: ${K.esc(c.name)}</span>${speakBtn()}${pauseBtn()}</header>
+      <div class="stepper"><span class="now">📖 Learn</span><span>🏋️ Practice ${c.drills.length}</span><span>✏️ Rewrite</span></div>
+      <div class="card lesson">
+        <h2>${K.esc(L.title)}</h2>
+        <div class="lesson-body">${L.html}</div>
+        <div class="example"><h4>👀 See the difference</h4>
+          <p class="small muted">Weaker:</p><div class="callout">${K.esc(L.before)}</div>
+          <p class="small muted">Stronger:</p><div class="callout hint">${K.esc(L.after)}</div></div>
+      </div>
+      <div class="card">
+        <h3>Your answer vs. a strong answer</h3>
+        <div class="compare"><div><p class="small muted">You wrote:</p><div class="callout">${K.esc(mine)}</div></div>
+          <div><p class="small muted">A strong answer:</p><div class="callout hint">${K.esc(prompt.sample || "")}</div></div></div>
+        <p class="small">Notice how the strong answer ${{ ideas: "names a detail from the text and explains it", organization: "opens by answering the question and ends with a wrap-up", grammar: "starts every sentence with a capital and ends with an end mark", vocabulary: "uses exact, picture words", character: "says what the action SHOWS about the character" }[c.trait]}.</p>
+      </div>
+      <div class="actions"><button class="btn primary big" id="go">Practice it →</button></div></div>`);
+    bindPause();
+    on("#go", "click", () => { w.step = "coach-drill"; K.save(); run(sess); });
+  }
+
+  function coachDrill(sess, text, prompt) {
+    const r = sess.rounds[0], w = r.w, c = w.coach, d = c.drills[c.idx];
+    if (!d) return coachDone(sess);
+    const res = c.results[c.idx] = c.results[c.idx] || { ok: false, tries: 0, shown: false };
+    const showMode = res.shown;                                   // after 2 misses: type the right version to move on
+    const target = showMode ? (d.kind === "rephrase" ? d.model : d.kind === "fill" ? d.model : d.expect) : null;
+    const label = { copy: "⌨️ Type it", fix: "🔧 Fix it", fill: "🧩 Fill it in", rephrase: "🔄 Rephrase it" }[d.kind];
+    let body;
+    if (showMode) body = `<p>Here's the right version. <b>Type it exactly</b> to lock it in:</p><div class="callout hint big-text">${K.esc(target)}</div>
+      <textarea id="ans" class="wtext" rows="3" spellcheck="false"></textarea>`;
+    else if (d.kind === "fill") body = `<p>${K.esc(d.prompt)}</p><div class="callout big-text">${K.esc(d.template).replace(/___/g, (m, i) => "<span class='blank'>____</span>")}</div>
+      ${d.accept.map((_, i) => `<label>Missing word ${i + 1} <input class="fillin" data-i="${i}" autocomplete="off" spellcheck="false"></label>`).join("")}`;
+    else body = `<p>${K.esc(d.prompt)}</p>${d.given || d.kind === "copy" ? `<div class="callout big-text">${K.esc(d.kind === "copy" ? d.expect : d.given)}</div>` : ""}
+      ${d.rule ? `<p class="small muted">Rule: ${K.esc(d.rule)}</p>` : ""}<textarea id="ans" class="wtext" rows="3" spellcheck="false"></textarea>`;
+    render(`<div class="page narrow">
+      <header class="topbar"><span class="rtitle">✍️ Coach: ${K.esc(c.name)}</span><span class="count">${label} · ${c.idx + 1} of ${c.drills.length}</span>${speakBtn()}${pauseBtn()}</header>
+      <div class="stepper"><span class="done">✓ Learn</span><span class="now">🏋️ Practice ${c.idx + 1}/${c.drills.length}</span><span>✏️ Rewrite</span></div>
+      <div class="card">${body}<div id="fb"></div>
+        <div class="actions"><button class="btn primary big" id="check">Check ✓</button></div></div></div>`);
+    bindPause();
+    const input = () => d.kind === "fill" && !showMode ? $$(".fillin").map(i => i.value.trim()).join(" ") : ($("#ans") || {}).value || "";
+    const first = $("#ans") || $(".fillin"); if (first) first.focus();
+    on("#check", "click", () => {
+      const out = showMode ? K.coach.check({ kind: "copy", expect: target }, input()) : K.coach.check(d, input());
+      res.tries++;
+      if (out.ok) {
+        res.ok = !showMode;
+        if (!showMode) { kd().stars += 1; sessAddStar(sess); }
+        logEv("coach-drill", { s: "write", sess: sess.id, kind: d.kind, ok: !showMode, tries: res.tries });
+        K.save();
+        $("#fb").innerHTML = `<div class="feedback good"><h3>${showMode ? "✅ Got it — now you know it!" : "🎉 Yes! +1 ⭐"}</h3>${d.kind === "rephrase" && !showMode ? `<p class="small">One more way to say it: <i>${K.esc(d.model)}</i></p>` : ""}</div>`;
+        $(".actions").innerHTML = `<button class="btn primary big" id="next">Next →</button>`;
+        on("#next", "click", () => { c.idx++; K.save(); run(sess); });
+        return;
+      }
+      const diffHTML = (d.kind === "copy" || showMode) ? `<p class="diff">${K.coach.diff(input(), target || d.expect).map(x => `<span class="${x.ok ? "" : "miss"}">${K.esc(x.w)}</span>`).join(" ")}</p><p class="small muted">Highlighted words are missing or different.</p>` : "";
+      $("#fb").innerHTML = `<div class="feedback bad"><p>${K.esc(out.msg)}</p>${diffHTML}</div>`;
+      if (!showMode && res.tries >= 2) {
+        res.shown = true; K.save();
+        $(".actions").innerHTML = `<button class="btn primary big" id="show">Show me the right way →</button>`;
+        on("#show", "click", () => run(sess));
+      }
+      K.save();
+    });
+  }
+  function sessAddStar(sess) { sess.stars = (sess.stars || 0) + 1; }
+
+  function coachDone(sess) {
+    const r = sess.rounds[0], w = r.w, c = w.coach;
+    const right = c.results.filter(x => x && x.ok).length;
+    const a = w.answers[w.idx];
+    const canRewrite = !a || !a.first;
+    render(`<div class="page narrow"><div class="card results">
+      <div class="big-emoji">🏋️</div><h2>Practice done: ${right} of ${c.drills.length} on the first tries!</h2>
+      <p>${canRewrite ? `Now use what you practiced — <b>${K.esc(c.name.toLowerCase())}</b> — and rewrite your answer. It gets scored again so you can see how much better it is.` : "Great practice. You'll use it in your next answer."}</p>
+      <div class="row"><button class="btn primary big" id="go">${canRewrite ? "✏️ Rewrite my answer →" : "Continue →"}</button></div></div></div>`);
+    on("#go", "click", () => {
+      w.coachDone = true;
+      if (canRewrite) { w.revising = !!a; w.step = "answer"; }
+      else w.step = "feedback";
+      K.save(); run(sess);
+    });
+  }
+
   function writingFeedback(sess, text, prompt) {
     const r = sess.rounds[0], w = r.w, a = w.answers[w.idx], sc = a.score;
     const last = w.idx + 1 >= text.prompts.length;
     const better = a.first && K.writing.overall(sc) > K.writing.overall(a.first.score || {});
+    const needCoach = !(w.coachDone && w.coachFor === w.idx) && K.writing.TRAITS.some(([t]) => sc[t] > 0 && sc[t] < 3);
     render(`<div class="page narrow">
       <header class="topbar"><span class="rtitle">✍️ Feedback ${w.idx + 1} of ${text.prompts.length}</span>${speakBtn()}${pauseBtn()}</header>
       <div class="card">
@@ -1169,8 +1273,10 @@
         ${sc.offline ? `<div class="callout"><h4>✅ Check your answer: a strong answer includes…</h4><ul>${(prompt.lookFor || []).map(x => `<li>${K.esc(x)}</li>`).join("")}</ul></div>` : ""}
         ${a.first || sc.offline ? `<details ${a.first ? "open" : ""}><summary>📝 See a model answer</summary><p>${K.esc(prompt.sample || "")}</p></details>` : ""}
       </div>
-      <div class="actions">${!a.first ? `<button class="btn ghost" id="revise">✏️ Revise my answer</button>` : ""}
-        <button class="btn primary big" id="next">${last ? "Finish →" : "Next question →"}</button></div></div>`);
+      <div class="actions">${!a.first && !needCoach ? `<button class="btn ghost" id="revise">✏️ Revise my answer</button>` : ""}
+        ${needCoach ? `<button class="btn primary big" id="coach">🎓 Coach me: ${K.esc(K.coach.NAMES[K.coach.weakest(sc)])} →</button>` : ""}
+        <button class="btn ${needCoach ? "ghost" : "primary big"}" id="next">${last ? "Finish →" : "Next question →"}</button></div></div>`);
+    on("#coach", "click", () => startCoach(sess, text, prompt, a));
     bindPause();
     on("#revise", "click", () => { w.revising = true; w.step = "answer"; K.save(); run(sess); });
     on("#next", "click", () => { K.writing.nextPrompt(kd(), sess); run(sess); });

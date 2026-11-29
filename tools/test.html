@@ -34,6 +34,7 @@
 <script src="../js/ai.js"></script>
 <script src="../js/plan.js"></script>
 <script src="../js/writing.js"></script>
+<script src="../js/coach.js"></script>
 <script src="../js/robot.js"></script>
 <script src="../js/cs.js"></script>
 <script src="../js/setup.js"></script>
@@ -382,6 +383,18 @@
       sc.status = "done";
       ok(["robot", "python", "test", "fix"].includes(K.plan.nextModule(kdC, "tester", "cs").kind), "cs cycle gives a module");
     }
+    // writing coach: drills from an answer, checks, diff
+    {
+      const t = KIDS_WRITING.find(x => x.grade === 5), pr = t.prompts[0];
+      const sc = { ideas: 2, organization: 3, grammar: 2, vocabulary: 3, character: 2, fixes: [{ wrong: "i dont no", right: "I don't know", rule: "Capital I; apostrophe in don't." }] };
+      const c = K.coach.build(t, pr, "i dont no. He was nice. The end", sc);
+      ok(c.trait === "ideas" && c.drills.length >= 3, "coach builds drills for the weakest trait (" + c.trait + ", " + c.drills.map(d => d.kind).join("/") + ")");
+      const fix = c.drills.find(d => d.kind === "fix");
+      ok(fix && K.coach.check(fix, "I don't know").ok && !K.coach.check(fix, "i dont know").ok, "fix drill checks exactly");
+      const rp = c.drills.find(d => d.kind === "rephrase");
+      ok(rp && !K.coach.check(rp, rp.given).ok, "rephrase must change the sentence");
+      ok(K.coach.diff("The cat sat", "The big cat sat.").some(x => !x.ok), "diff marks missing words");
+    }
     // timer: fires the prompt, cancel auto after 10 s
     K.state.settings.qTimer.on = true;
     let fired = false;
@@ -495,8 +508,25 @@
   ok(!app.querySelector("#submit").disabled, "writing: 4 sentences ok");
   click("#submit"); await sleep(200);
   ok(app.querySelector(".rubric"), "writing: rubric feedback");
-  click("#revise"); await sleep(30);
-  ok(app.querySelector("#wtext") && app.querySelector("#wtext").value.includes("proud"), "writing: revision starts from first try");
+  ok(app.querySelector("#coach"), "writing: coach offered for a below-grade answer");
+  click("#coach"); await sleep(40);
+  ok(app.querySelector(".compare"), "coach: lesson shows your answer vs a strong answer");
+  click("#go"); await sleep(40);
+  let drillsSeen = 0, typedShown = false;
+  for (let i = 0; i < 40 && !app.textContent.includes("Practice done"); i++) {
+    if (app.querySelector("#next")) { click("#next"); await sleep(40); continue; }
+    if (app.querySelector("#show")) { click("#show"); await sleep(40); continue; }
+    const shown = app.querySelector(".callout.hint.big-text"), ans = app.querySelector("#ans"), fills = [...app.querySelectorAll(".fillin")];
+    if (shown && ans) { ans.value = shown.textContent; typedShown = true; }
+    else if (fills.length) fills.forEach(f => { f.value = "zzz"; });
+    else if (ans) ans.value = "wrong answer";
+    drillsSeen++;
+    click("#check"); await sleep(40);
+  }
+  ok(app.textContent.includes("Practice done") && drillsSeen >= 3, "coach: drills completed (" + drillsSeen + " checks)");
+  ok(typedShown, "coach: after two misses the right version is shown and typed");
+  click("#go"); await sleep(40);
+  ok(app.querySelector("#wtext") && app.querySelector("#wtext").value.includes("proud"), "coach: rewrite starts from the first try");
   click("#submit"); await sleep(200);
   click("#next"); await sleep(30);
   const wt2 = app.querySelector("#wtext");

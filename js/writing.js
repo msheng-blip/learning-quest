@@ -111,6 +111,7 @@ K.writing = (function () {
 
   function nextPrompt(kd, sess) {
     const r = sess.rounds[0], text = getText(kd, r.w.textId);
+    r.w.coach = null; r.w.coachDone = false;
     r.w.idx++;
     if (r.w.only || r.w.idx >= text.prompts.length) { r.w.step = "done"; sess.status = "done"; sess.finishedAt = Date.now(); }
     else r.w.step = "answer";

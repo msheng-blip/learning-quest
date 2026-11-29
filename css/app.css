@@ -402,3 +402,12 @@ textarea.code { width: 100%; box-sizing: border-box; padding: 10px; border-radiu
 .pydot.cur { outline: 2px solid var(--brand); }
 ul.tests { list-style: none; padding: 0; }
 ul.tests li { margin: 4px 0; }
+
+/* ---------- writing coach ---------- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .compare { grid-template-columns: 1fr; } }
+.big-text { font-size: 1.15rem; line-height: 1.5; }
+.blank { display: inline-block; min-width: 60px; border-bottom: 2px solid var(--brand); color: transparent; }
+.diff span { padding: 1px 3px; border-radius: 4px; }
+.diff span.miss { background: var(--bad-bg); color: var(--bad); font-weight: 700; text-decoration: underline; }
+input.fillin { font: inherit; font-size: 1.05rem; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
