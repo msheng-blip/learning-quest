@@ -54,11 +54,12 @@ K.plan = (function () {
      The kid gets a friendly nudge when idle; the tab title calls them back when away; the server gets a
      heartbeat every minute (and on every change) and emails the parent if they stop for too long. */
   const focus = { state: null, since: 0, beat: 0, nudged: 0, warned: false };
-  const fcfg = () => Object.assign({ nudgeSec: 90, alertMin: 5, alerts: true }, (K.state && K.state.settings.focus) || {});
+  const fcfg = () => Object.assign({ nudgeSec: 90, alertMin: 5, alerts: true, check: true, awayCheckSec: 60 }, (K.state && K.state.settings.focus) || {});
   const TITLE = document.title;
   let titleTimer = null;
   function focusState() {
     if (document.visibilityState !== "visible") return "away";
+    if (document.querySelector(".attn")) return "idle";
     return Date.now() - lastInput > fcfg().nudgeSec * 1000 ? "idle" : "working";
   }
   function heartbeat(w, state) {
@@ -75,7 +76,9 @@ K.plan = (function () {
     if (st !== focus.state) {
       const prev = focus.state, dur = Math.round((now - focus.since) / 1000);
       if ((prev === "away" || prev === "idle") && dur >= 20) K.logEvent(work.kidId, prev, { s: work.subject, sec: dur });
-      if (prev === "away" && dur >= 20) welcomeBack(dur);
+      if (prev === "away" && dur >= 20) {
+        if (fcfg().check && dur >= (fcfg().awayCheckSec || 60)) attentionCheck("away", dur); else welcomeBack(dur);
+      }
       if (st === "away") startTitleFlash(); else stopTitleFlash();
       if (st !== "idle") hideNudge();
       focus.state = st; focus.since = now; focus.nudged = 0; focus.warned = false;
@@ -84,7 +87,7 @@ K.plan = (function () {
     if (st === "idle") {
       const idleSec = (now - lastInput) / 1000, c = fcfg();
       if (!focus.nudged) { focus.nudged = now; showNudge(false); }
-      if (!focus.warned && c.alerts && idleSec > Math.max(60, c.alertMin * 60 - 60)) { focus.warned = true; showNudge(true); }
+      if (!focus.warned && idleSec > Math.max(60, c.alertMin * 60 - 60)) { focus.warned = true; if (c.check) attentionCheck("idle", Math.round(idleSec)); else showNudge(true); }
     }
   }
   function focusStop(w) { stopTitleFlash(); hideNudge(); heartbeat(w, "stopped"); focus.state = null; }
@@ -120,9 +123,42 @@ K.plan = (function () {
     chime();
   }
   function hideNudge() { document.querySelectorAll(".nudge").forEach(n => n.remove()); }
-  function welcomeBack(sec) {
+
+  /* Attention check: the kid must type the number shown to get back to work (a tap isn't enough).
+     Shown after coming back from another tab/app for a while, or when a "still there?" nudge was ignored. */
+  function attentionCheck(reason, sec) {
+    if (document.querySelector(".attn")) return;
+    hideNudge();
+    const code = String(1000 + Math.floor(Math.random() * 9000));
+    const shownAt = Date.now();
+    let misses = 0;
+    const o = document.createElement("div");
+    o.className = "nudge attn";
+    o.innerHTML = `<div class="card"><div class="big-emoji">${reason === "away" ? "👀" : "⏳"}</div>
+      <h3>${reason === "away" ? `You were away ${sec >= 90 ? Math.round(sec / 60) + " minutes" : sec + " seconds"}.` : "Are you still working?"}</h3>
+      <p>Type this number to get back to your work:</p>
+      <div class="attn-code" aria-label="${code.split("").join(" ")}">${code}</div>
+      <input class="attn-in" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Type the number">
+      <p class="small muted">${fcfg().alerts ? "If you don't come back soon, your parent gets a message." : ""}</p></div>`;
+    document.body.appendChild(o);
+    const inp = o.querySelector(".attn-in");
+    setTimeout(() => inp.focus(), 50);
+    inp.addEventListener("input", () => {
+      lastInput = Date.now();
+      const v = inp.value.replace(/\D/g, "");
+      if (v.length < 4) return;
+      if (v === code) {
+        o.remove();
+        if (work) K.logEvent(work.kidId, "attention-check", { s: work.subject, reason, sec: Math.round((Date.now() - shownAt) / 1000), misses });
+        welcomeBack(0, true);
+        focusTick();
+      } else { misses++; inp.value = ""; o.querySelector(".card").classList.add("shake"); setTimeout(() => o.querySelector(".card").classList.remove("shake"), 400); }
+    });
+    chime();
+  }
+  function welcomeBack(sec, checked) {
     const t = document.createElement("div"); t.className = "toast";
-    t.textContent = `👋 Welcome back! You were away ${sec >= 90 ? Math.round(sec / 60) + " minutes" : sec + " seconds"}. Let's keep going 💪`;
+    t.textContent = checked ? "👍 Great — back to work!" : `👋 Welcome back! You were away ${sec >= 90 ? Math.round(sec / 60) + " minutes" : sec + " seconds"}. Let's keep going 💪`;
     document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
   }
 
@@ -281,7 +317,7 @@ K.plan = (function () {
   let qt = null;
   function clearTimer() {
     if (!qt) return;
-    clearTimeout(qt.t); clearInterval(qt.iv);
+    clearTimeout(qt.t); clearInterval(qt.iv); clearInterval(qt.tick);
     if (qt.modal) qt.modal.remove();
     qt = null;
   }
@@ -291,9 +327,26 @@ K.plan = (function () {
     K.qShownAt = Date.now(); K.qShownItem = itemId || null;
     if (!sec || !(S().qTimer || {}).on) return;
     const me = qt = {};
-    const arm = s => { me.t = setTimeout(ask, s * 1000); };
+    const arm = s => { me.deadline = Date.now() + s * 1000; me.t = setTimeout(ask, s * 1000); };
+    // visible countdown in the header: "⏱ 1:45" (orange in the last 30 seconds)
+    if ((S().qTimer || {}).visible !== false) {
+      const bar = document.querySelector(".page .topbar");
+      if (bar) {
+        const pill = document.createElement("span");
+        pill.className = "qtimer"; pill.title = "Time for this question";
+        bar.insertBefore(pill, bar.querySelector("#speak, #pause, #chat") || null);
+        const show = () => {
+          const left = Math.max(0, Math.ceil((me.deadline - Date.now()) / 1000));
+          pill.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+          pill.classList.toggle("low", left <= 30);
+        };
+        me.tick = setInterval(() => { if (qt !== me) return clearInterval(me.tick); show(); }, 1000);
+        setTimeout(show, 0);
+      }
+    }
     function ask() {
       if (qt !== me) return;
+      if (document.querySelector(".attn")) { arm(20); return; }     // answering the attention check first
       if (document.visibilityState !== "visible") {   // never time a question out while the kid is away; 30 s after they return
         const back = () => { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", back); if (qt === me) arm(30); } };
         document.addEventListener("visibilitychange", back);
@@ -325,6 +378,6 @@ K.plan = (function () {
     return s;
   }
 
-  return { focusState: () => focus.state, dayKey, setWork, minutes, goal, today, calendarHTML, nextModule, describe, trainQueue, lastTest, wroteToday,
+  return { attentionCheck, focusState: () => focus.state, dayKey, setWork, minutes, goal, today, calendarHTML, nextModule, describe, trainQueue, lastTest, wroteToday,
            clearTimer, startTimer, seconds, device: () => dev };
 })();

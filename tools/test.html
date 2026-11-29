@@ -408,6 +408,31 @@
     await sleep(120);
     document.querySelector(".timer-modal [data-cancel]").click();
     ok(fired && !document.querySelector(".timer-modal"), "cancel moves on");
+    // visible countdown in the header
+    {
+      const host = document.createElement("div"); host.className = "page"; host.innerHTML = `<header class="topbar"><span class="rtitle">x</span><button id="pause">p</button></header>`;
+      document.body.appendChild(host);
+      K.plan.startTimer(90, () => {});
+      await sleep(30);
+      const pill = host.querySelector(".qtimer");
+      ok(pill && /⏱ 1:(29|30)/.test(pill.textContent), "question countdown shown (" + (pill && pill.textContent) + ")");
+      K.plan.clearTimer(); host.remove();
+    }
+    // attention check: must type the number shown
+    {
+      const kdA = K.kidData(K.state, "tester");
+      K.plan.setWork({ kidId: "tester", subject: "math", sess: null });
+      K.plan.attentionCheck("away", 120);
+      const box = document.querySelector(".attn");
+      ok(box, "attention check shown");
+      const code = box.querySelector(".attn-code").textContent, inp = box.querySelector(".attn-in");
+      inp.value = code === "1234" ? "4321" : "1234"; inp.dispatchEvent(new Event("input")); await sleep(10);
+      ok(document.querySelector(".attn"), "wrong number keeps it open");
+      inp.value = code; inp.dispatchEvent(new Event("input")); await sleep(10);
+      ok(!document.querySelector(".attn"), "right number closes it");
+      ok(kdA.log.some(e => e.ev === "attention-check" && e.misses === 1), "attention check logged with misses");
+      K.plan.setWork(null);
+    }
     K.state.settings.qTimer.on = false;   // DOM walk below runs with the timer off
     kdT.sessions = []; kdT.days = {}; kdT.log = [];
     log.push("new features: parts/timeout/cycle/writing/log/setup-link checked; writing bank " + KIDS_WRITING.length + " texts");

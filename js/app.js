@@ -1439,7 +1439,7 @@
 
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : fmtDate(t); };
   const EV = { login: "🔑 Logged in", logout: "🚪 Logged out", start: "▶ Started", screen: "📄 Screen", timeout: "⏰ Timed out", "part-done": "🏁 Test part done",
-    "part-start": "🧭 Test part started", finish: "✅ Finished", "write-answer": "✍️ Wrote an answer", "offline-ok": "⚠️ Continued without cloud" };
+    "part-start": "🧭 Test part started", finish: "✅ Finished", "attention-check": "👀 Attention check passed", away: "🚪 Left the app", idle: "💤 Idle", "write-answer": "✍️ Wrote an answer", "offline-ok": "⚠️ Continued without cloud" };
 
   /* What's happening right now: active sessions, explorer part progress, last activity. */
   function liveCard(k, d) {
@@ -1704,6 +1704,8 @@
         <label>Nudge a kid ("Still there?") after <input id="fnudge" type="number" min="30" max="600" value="${(st.focus || {}).nudgeSec || 90}"> seconds without touching the screen</label>
         <label><input type="checkbox" id="falerts" ${(st.focus || {}).alerts !== false ? "checked" : ""}> Email me when a kid stops working mid-session (idle, another tab, or app closed) and today's goal isn't done</label>
         <label>…after <input id="falert" type="number" min="2" max="60" value="${(st.focus || {}).alertMin || 5}"> minutes (at most one email per kid every 30 minutes)</label>
+        <label><input type="checkbox" id="fcheck" ${(st.focus || {}).check !== false ? "checked" : ""}> Attention check: to get back to work the kid must <b>type a number</b> shown on screen — after being in another tab/app for <input id="fawaycheck" type="number" min="20" max="600" value="${(st.focus || {}).awayCheckSec || 60}"> seconds, or when a "still there?" nudge is ignored</label>
+        <label><input type="checkbox" id="qtvis" ${(st.qTimer || {}).visible !== false ? "checked" : ""}> Show the question countdown (⏱) on screen</label>
         <label><input type="checkbox" id="qton" ${(st.qTimer || {}).on !== false ? "checked" : ""}> Question timer: after this time, ask “15 more seconds or cancel?” (cancel is automatic after 10 s)</label>
         <label>Timer: math question (seconds) <input id="qtmath" type="number" min="30" max="600" value="${(st.qTimer || {}).math || 120}"></label>
         <label>Timer: reading question (seconds) <input id="qtela" type="number" min="30" max="600" value="${(st.qTimer || {}).ela || 90}"></label>
@@ -1832,9 +1834,10 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
       st.retestDays = Math.max(3, Math.min(60, +$("#retest").value || 14));
       st.partMinutes = Math.max(10, Math.min(90, +$("#partmin").value || 40));
       st.calendarKids = $("#calkids").checked;
-      st.focus = { nudgeSec: Math.max(30, Math.min(600, +$("#fnudge").value || 90)), alertMin: Math.max(2, Math.min(60, +$("#falert").value || 5)), alerts: $("#falerts").checked };
+      st.focus = { nudgeSec: Math.max(30, Math.min(600, +$("#fnudge").value || 90)), alertMin: Math.max(2, Math.min(60, +$("#falert").value || 5)), alerts: $("#falerts").checked,
+        check: $("#fcheck").checked, awayCheckSec: Math.max(20, Math.min(600, +$("#fawaycheck").value || 60)) };
       st.qTimer = { on: $("#qton").checked, math: Math.max(30, Math.min(600, +$("#qtmath").value || 120)), ela: Math.max(30, Math.min(600, +$("#qtela").value || 90)),
-        passage: Math.max(0, Math.min(900, +$("#qtpass").value || 0)), write: Math.max(3, Math.min(30, +$("#qtwrite").value || 10)) };
+        passage: Math.max(0, Math.min(900, +$("#qtpass").value || 0)), write: Math.max(3, Math.min(30, +$("#qtwrite").value || 10)), visible: $("#qtvis").checked };
       st.parentPin = $("#ppin").value.trim() || st.parentPin;
       st.testLength = Math.max(10, Math.min(30, +$("#tlen").value || 24));
       st.climbLength = Math.max(5, Math.min(25, +$("#clen").value || 15));
