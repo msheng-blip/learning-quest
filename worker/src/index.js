@@ -329,6 +329,21 @@ async function route(req, env, url) {
     return json({ kids: rows.results, last24h: today.results, now: Date.now() });
   }
 
+  /* ---- catalog content written overnight: lessons, writing tasks, Python challenges ---- */
+  if (p === "/api/v1/lessons" && m === "GET") {
+    const r = await env.DB.prepare("SELECT body FROM lessons WHERE family_id = ? AND subject = ? AND skill = ?").bind(FAMILY, url.searchParams.get("subject") || "", url.searchParams.get("skill") || "").first();
+    return json({ lesson: r ? JSON.parse(r.body) : null });
+  }
+  if (p === "/api/v1/writing" && m === "GET") {
+    const g = +url.searchParams.get("grade") || 5;
+    const rows = await env.DB.prepare("SELECT body FROM writing_texts WHERE family_id = ? AND grade BETWEEN ? AND ? ORDER BY created_at DESC LIMIT 40").bind(FAMILY, g - 1, g + 1).all();
+    return json({ texts: rows.results.map(r => JSON.parse(r.body)) });
+  }
+  if (p === "/api/v1/python" && m === "GET") {
+    const rows = await env.DB.prepare("SELECT body FROM py_challenges WHERE family_id = ? ORDER BY level, id LIMIT 300").bind(FAMILY).all();
+    return json({ challenges: rows.results.map(r => JSON.parse(r.body)) });
+  }
+
   if (p === "/api/v1/insights" && m === "GET") {
     const rows = await env.DB.prepare("SELECT day, kid_id, summary, tip, stats FROM insights WHERE family_id = ? ORDER BY day DESC, kid_id LIMIT 60").bind(FAMILY).all();
     return json({ insights: rows.results.map(r => Object.assign(r, { stats: r.stats ? JSON.parse(r.stats) : null })) });
@@ -358,7 +373,7 @@ async function route(req, env, url) {
 const NUM_RE = /^-?(\d+(\.\d+)?|\.\d+|\d+\/\d+|\d+ \d+\/\d+)$/;
 function questionProblem(it) {
   if (!it || !/^[\w.-]{1,80}$/.test(it.id || "")) return "bad id";
-  if (!["math", "ela"].includes(it.subject)) return "bad subject";
+  if (!["math", "ela", "cs"].includes(it.subject)) return "bad subject";
   if (!(+it.grade >= 3 && +it.grade <= 12)) return "bad grade";
   if (!it.stem || !it.explain) return "stem and explain required";
   if (it.type === "mc") {
@@ -393,9 +408,27 @@ async function saveQuestions(env, qsIn, psIn, source) {
   return source === "routine" ? { saved: stmts.length, rejected } : stmts.length;
 }
 
+/* Same rule as the app (js/writing.js level()): start at the school grade; +1 after 3 strong answers in a row
+   (average 3+ of 4), -1 after 2 weak ones (average below 2). Revisions don't count. */
+function writingLevel(sessions, kid) {
+  let g = Math.max(3, Math.min(9, +kid.grade || 3)), hi = 0, lo = 0;
+  const traits = ["ideas", "organization", "character", "grammar", "vocabulary"];
+  const answers = sessions.filter(s => s.writing).sort((a, b) => a.startedAt - b.startedAt).flatMap(s => (s.rounds[0].w.answers || []).filter(a => a && a.score && !a.revised));
+  for (const a of answers) {
+    const v = traits.map(t => a.score[t]).filter(x => x > 0), o = v.length ? v.reduce((x, y) => x + y, 0) / v.length : 0;
+    if (o >= 3) { hi++; lo = 0; } else if (o < 2) { lo++; hi = 0; } else { hi = 0; lo = 0; }
+    if (hi >= 3) { g = Math.min(9, g + 1); hi = 0; }
+    if (lo >= 2) { g = Math.max(3, g - 1); lo = 0; }
+  }
+  return g;
+}
+
 /* ---------------- nightly routine API ---------------- */
 const etDay = (t = Date.now()) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const MIN_PER_Q = { math: 1, ela: 1.5 };
+const MIN_PER_Q = { math: 1, ela: 1.5, cs: 1 };
+/* Two hours of content per box: questions at ~1-1.5 min each; a writing task ~20 min; a Python challenge ~10 min.
+   CS splits its 2 hours: quiz questions (1 h) + Python challenges (1 h); robot puzzles generate themselves. */
+const TARGET = { math: 120, ela: 80, cs: 60, writeTexts: 6, pyChallenges: 6 };
 async function automation(req, env, url, p, m) {
   const settings = (await readDoc(env, "settings").catch(() => null) || {}).data || {};
   const kids = (settings.kids || []).filter(k => k.id !== "tester");
@@ -405,14 +438,14 @@ async function automation(req, env, url, p, m) {
      plus the benchmarks they missed recently. */
   if (p === "/api/v1/auto/inventory" && m === "GET") {
     const out = [];
-    for (const k of kids) for (const subject of ["math", "ela"]) {
+    for (const k of kids) for (const subject of ["math", "ela", "cs"]) {
       const start = ((k.subjects || {})[subject] || {}).start || k.grade || 5;
       const byGrade = (await env.DB.prepare(`SELECT grade, COUNT(*) AS n, SUM(correct) AS c FROM answers WHERE family_id = ? AND kid_id = ? AND subject = ? AND phase = 'test' AND at > ? GROUP BY grade`)
         .bind(FAMILY, k.id, subject, Date.now() - 60 * 864e5).all()).results;
       let level = start;
       byGrade.forEach(g => { if (g.n >= 6 && g.c / g.n >= 0.7) level = Math.max(level, g.grade); });
-      const grades = [level, level + 1].filter(g => g <= 9);
-      const target = Math.ceil(targetMin / MIN_PER_Q[subject]);
+      const grades = (subject === "cs" ? [level, level + 2] : [level, level + 1]).filter(g => g <= 9);
+      const target = Math.ceil((subject === "cs" ? targetMin / 2 : targetMin) / MIN_PER_Q[subject]);
       let unseen = 0;
       const perGrade = [];
       for (const g of grades) {
@@ -429,7 +462,57 @@ async function automation(req, env, url, p, m) {
     }
     const recent = (await env.DB.prepare("SELECT body FROM questions WHERE source = 'ai' AND family_id = ? ORDER BY created_at DESC LIMIT 60").bind(FAMILY).all()).results
       .map(r => { const b = JSON.parse(r.body); return `${b.subject} g${b.grade} ${b.standard}: ${String(b.stem).replace(/<[^>]+>/g, " ").slice(0, 100)}`; });
-    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, kids: out, recentAiStems: recent });
+    // writing + python per kid (what they've used/solved), and the catalog lessons that already exist
+    const extra = [];
+    const textRows = (await env.DB.prepare("SELECT id, grade FROM writing_texts WHERE family_id = ?").bind(FAMILY).all()).results;
+    const pyRows = (await env.DB.prepare("SELECT id, level FROM py_challenges WHERE family_id = ?").bind(FAMILY).all()).results;
+    for (const k of kids) {
+      const prog = ((await readDoc(env, "progress-" + k.id).catch(() => null)) || {}).data || {};
+      const sess = prog.sessions || [];
+      const usedTexts = [...new Set(sess.filter(s => s.writing).map(s => s.rounds[0].w.textId))];
+      const solved = [...new Set(sess.filter(s => s.cs === "python").flatMap(s => (s.rounds[0].log || []).filter(l => l.ok).map(l => l.id)))];
+      const elaLevel = writingLevel(sess, k);
+      extra.push({ kidId: k.id, name: k.name,
+        writing: { level: elaLevel, target: TARGET.writeTexts, usedTextIds: usedTexts, catalogTexts: textRows.filter(t => Math.abs(t.grade - elaLevel) <= 1) },
+        python: { target: TARGET.pyChallenges, solvedIds: solved, catalogChallenges: pyRows } });
+    }
+    const lessons = (await env.DB.prepare("SELECT subject, skill FROM lessons WHERE family_id = ?").bind(FAMILY).all()).results;
+    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent });
+  }
+
+  if (p === "/api/v1/auto/lessons" && m === "POST") {
+    const b = await body(req), saved = [], rejected = [];
+    for (const l of (Array.isArray(b.lessons) ? b.lessons : []).slice(0, 40)) {
+      if (!l || !["math", "ela", "cs"].includes(l.subject) || !/^[\w.-]{3,40}$/.test(l.skill || "") || !l.title || !l.html || String(l.html).length < 200) { rejected.push({ skill: l && l.skill, why: "needs subject, skill, title and html (120+ words)" }); continue; }
+      saved.push(env.DB.prepare("INSERT INTO lessons (family_id, subject, skill, body, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (family_id, subject, skill) DO UPDATE SET body = excluded.body, created_at = excluded.created_at")
+        .bind(FAMILY, l.subject, l.skill, JSON.stringify(Object.assign({}, l, { ai: true })).slice(0, 60000), Date.now()));
+    }
+    if (saved.length) await env.DB.batch(saved);
+    return json({ ok: true, saved: saved.length, rejected });
+  }
+  if (p === "/api/v1/auto/writing" && m === "POST") {
+    const b = await body(req), saved = [], rejected = [];
+    for (const t of (Array.isArray(b.texts) ? b.texts : []).slice(0, 12)) {
+      const okT = t && /^[\w.-]{3,60}$/.test(t.id || "") && t.title && String(t.html || "").length > 400 && Array.isArray(t.prompts) && t.prompts.length >= 1
+        && t.prompts.every(pr => pr.id && pr.text && pr.sample && Array.isArray(pr.lookFor));
+      if (!okT) { rejected.push({ id: t && t.id, why: "needs id, title, html and prompts with id/text/sample/lookFor" }); continue; }
+      saved.push(env.DB.prepare("INSERT OR IGNORE INTO writing_texts (id, family_id, grade, body, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(t.id, FAMILY, +t.grade || 5, JSON.stringify(Object.assign({}, t, { ai: true })).slice(0, 60000), Date.now()));
+    }
+    if (saved.length) await env.DB.batch(saved);
+    return json({ ok: true, saved: saved.length, rejected });
+  }
+  if (p === "/api/v1/auto/python" && m === "POST") {
+    const b = await body(req), saved = [], rejected = [];
+    for (const c of (Array.isArray(b.challenges) ? b.challenges : []).slice(0, 20)) {
+      const okC = c && /^[\w.-]{3,40}$/.test(c.id || "") && +c.level >= 1 && c.title && c.prompt && c.solution && Array.isArray(c.tests) && c.tests.length >= 1
+        && c.tests.every(t => (t.type === "stdout" || (t.type === "expr" && t.expr)) && typeof t.expect === "string");
+      if (!okC) { rejected.push({ id: c && c.id, why: "needs id, level, title, prompt, solution and tests" }); continue; }
+      saved.push(env.DB.prepare("INSERT OR IGNORE INTO py_challenges (id, family_id, level, body, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(c.id, FAMILY, +c.level, JSON.stringify(c).slice(0, 30000), Date.now()));
+    }
+    if (saved.length) await env.DB.batch(saved);
+    return json({ ok: true, saved: saved.length, rejected });
   }
 
   if (p === "/api/v1/auto/questions" && m === "POST") {

@@ -83,7 +83,13 @@ K.migrateSettings = function (set) {
     if (!set.ai.quickModel) set.ai.quickModel = "claude-haiku-5-5";
   }
   if (!set.focus) set.focus = { nudgeSec: 90, alertMin: 5, alerts: true };   // focus monitor (kid nudges + parent alerts)
-  (set.kids || []).forEach(k => { if (!k.goals) k.goals = K.DEFAULT_GOALS(); });
+  (set.kids || []).forEach(k => {
+    if (!k.goals) k.goals = K.DEFAULT_GOALS();
+    const dg = K.DEFAULT_GOALS();
+    ["write", "cs"].forEach(s => { if (!k.goals[s]) k.goals[s] = dg[s]; });          // new subjects (v8)
+    k.subjects = k.subjects || {};
+    if (!k.subjects.cs) k.subjects.cs = { start: Math.min(7, Math.max(3, k.grade >= 5 ? 5 : 3)), max: 7 };
+  });
   {
     const t = (K.DEFAULT_KIDS || []).find(k => k.id === "tester");
     if (t && !(set.kids || []).some(k => k.id === "tester")) set.kids.push(Object.assign(JSON.parse(JSON.stringify(t)), { goals: K.DEFAULT_GOALS() }));

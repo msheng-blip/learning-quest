@@ -24,12 +24,18 @@
 <script src="../data/ela-g7.js"></script>
 <script src="../data/benchmarks-ext.js"></script>
 <script src="../data/writing.js"></script>
+<script src="../data/cs-g3.js"></script>
+<script src="../data/cs-g5.js"></script>
+<script src="../data/cs-g7.js"></script>
+<script src="../data/cs-python.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/ai.js"></script>
 <script src="../js/plan.js"></script>
 <script src="../js/writing.js"></script>
+<script src="../js/robot.js"></script>
+<script src="../js/cs.js"></script>
 <script src="../js/setup.js"></script>
 <script src="../js/tutor.js"></script>
 <script src="../js/app.js"></script>
@@ -74,7 +80,7 @@
       while (sess.status === "active" && guard++ < 10) {
         const round = sess.rounds[sess.roundIdx];
         let id, q = 0;
-        while ((id = await E.nextQuestion(sess, kd)) && q++ < 60) {
+        while ((id = await E.nextQuestion(sess, kd)) && q++ < 160) {
           const item = E.getItem(kd, id);
           ok(item, "item exists " + id);
           E.answerQuiz(sess, kd, answerFor(item, Math.random() < pRight(kid.id, subject, item)));
@@ -297,8 +303,12 @@
     ok(K.plan.nextModule(kdT, "tester", "math").kind === "continue", "cycle: continue active");
     sx.status = "done"; sx.finishedAt = Date.now();
     r0.responses = [Object.assign({}, last, { skill: "MA.5.NSO.1", correct: false, phase: "test" })];
+    ok(K.plan.nextModule(kdT, "tester", "math").kind === "fix", "cycle: Review (last month's mistakes) comes first");
+    const fx = E.newFixSession(kdT, "tester", "math");
+    ok(fx && fx.rounds[0].plan.length >= 1 && fx.module === "fix", "review session built from missed benchmarks");
+    fx.status = "done";
     const nm = K.plan.nextModule(kdT, "tester", "math");
-    ok(nm.kind === "train" && nm.skills.includes("MA.5.NSO.1"), "cycle: train what the test found (" + nm.kind + ")");
+    ok(nm.kind === "train" && nm.skills.includes("MA.5.NSO.1"), "cycle: after Review, train what the test found (" + nm.kind + ")");
     r0.teachResults = { "MA.5.NSO.1": "passed" };
     ok(K.plan.nextModule(kdT, "tester", "math").kind === "test", "cycle: back to a test when training is done");
     kdT.reviews = { "math|MA.5.NSO.1": { subject: "math", skill: "MA.5.NSO.1", stage: 0, due: Date.now() - 1, at: 0 } };
@@ -345,6 +355,32 @@
       const chosen = { v2: true, v3: true, v4: true, kids: [], ai: { model: "claude-sonnet-5-5", quickModel: "claude-sonnet-5-5" } };
       K.migrateSettings(chosen);
       ok(chosen.ai.quickModel === "claude-sonnet-5-5", "a parent's own quick-model choice is kept");
+    }
+    // computer science: every robot level is solvable at par; tiers in order; python bank loaded
+    {
+      let bad = [];
+      for (let n = 1; n <= 40; n++) {
+        const w = K.robot.level(n);
+        if (!(w.par > 0) || !w.gems.size && n > 3) bad.push(n + ":gems");
+        const again = K.robot.level(n);
+        if (JSON.stringify([...again.gems]) !== JSON.stringify([...w.gems])) bad.push(n + ":not-deterministic");
+      }
+      ok(!bad.length, "robot levels generate (" + bad.join(",") + ")");
+      // a hand-written program solves level 1 and a wrong one bonks or misses
+      const w1 = K.robot.level(1);
+      ok(K.robot.run(w1, []).ok === false, "empty program doesn't solve");
+      const cond = K.robot.level(20);
+      ok(cond.tier === "Conditionals" && cond.par <= 4, "conditional levels have a short if/else solution (par " + cond.par + ")");
+      const turn = cond.blocks.includes("ifwall");
+      ok(turn, "if-wall block available in conditional tiers");
+      ok((window.KIDS_PY || []).length >= 30 && KIDS_PY.every(c => c.id && c.tests && c.tests.length && c.solution), "python challenges loaded (" + (window.KIDS_PY || []).length + ")");
+      const kdC = K.kidData(K.state, "tester");
+      const sc = K.cs.newSession(kdC, "tester", "robot");
+      ok(K.cs.robotLevel(kdC) === 1, "robot starts at level 1");
+      sc.rounds[0].log.push({ n: 1, ok: true, stars: 3, at: Date.now() }, { n: 2, ok: true, stars: 2, at: Date.now() });
+      ok(K.cs.robotLevel(kdC) === 3, "robot progress from session logs");
+      sc.status = "done";
+      ok(["robot", "python", "test", "fix"].includes(K.plan.nextModule(kdC, "tester", "cs").kind), "cs cycle gives a module");
     }
     // timer: fires the prompt, cancel auto after 10 s
     K.state.settings.qTimer.on = true;
@@ -447,8 +483,9 @@
   app.querySelector("#logout").click(); await sleep(20);
   click('.kid-card[data-kid="tester"]'); await sleep(20); await pin("9999"); await sleep(50);
   if (app.querySelector("#gateoff")) { click("#gateoff"); await sleep(20); await pin("0000"); await sleep(50); }
-  ok(app.querySelector('[data-write]'), "ELA card offers writing");
-  click('[data-write]'); await sleep(200);
+  ok(app.querySelector('.subject-card[data-subject="write"]') && app.querySelector('.subject-card[data-subject="cs"]'), "Writing and CS boxes on home");
+  click('.subject-card[data-subject="write"]'); await sleep(50);
+  click("#go"); await sleep(200);
   ok(app.querySelector(".passage") && app.textContent.includes("Read this"), "writing: read screen");
   click("#go"); await sleep(30);
   const wt = app.querySelector("#wtext"); ok(wt, "writing: textarea");

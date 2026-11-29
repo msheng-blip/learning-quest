@@ -66,7 +66,11 @@ K.engine = (function () {
       baseGrade: base, maxGrade: Math.max(base, cfg.max), roundIdx: 0, usedItems: [], rounds: [],
       kidId, focus: ((kidCfg(kidId).focus || {})[subject] || []).slice(),
     };
-    sess.rounds.push(S().testMode === "classic" ? newRound(base, "check") : newExploreRound(kd, kidId, subject, base, sess.maxGrade));
+    // the adaptive explorer covers math + reading; other bank subjects (CS) use a 12-question check-up
+    const explore = S().testMode !== "classic" && (subject === "math" || subject === "ela");
+    const first = explore ? newExploreRound(kd, kidId, subject, base, sess.maxGrade) : newRound(base, "check");
+    if (!explore && subject === "cs") first.length = 12;
+    sess.rounds.push(first);
     kd.sessions.push(sess);
     return sess;
   }
@@ -80,6 +84,55 @@ K.engine = (function () {
   }
 
   /* Training-only session: lessons + practice on chosen skills, no test. */
+  /* ---------- 🔁 Review: mistakes from the last 30 days ----------
+     A benchmark missed in the last 30 days stays open until it is answered right twice after the last miss. */
+  function mistakeQueue(kd, subject, days = 30) {
+    const since = Date.now() - days * 864e5, by = {};
+    const resp = kd.sessions.filter(s => s.subject === subject).flatMap(s => s.rounds.flatMap(r => r.responses || [])).sort((a, b) => a.at - b.at);
+    for (const r of resp) {
+      if (!r.standard) continue;
+      const b = by[r.standard] = by[r.standard] || { standard: r.standard, skill: r.skill, grade: r.grade, misses: 0, lastMiss: 0, rightAfter: 0, items: [] };
+      if (!r.correct) {
+        if (r.at >= since) { b.misses++; b.lastMiss = r.at; b.rightAfter = 0; b.items.push(r.itemId); }
+      } else if (b.lastMiss) b.rightAfter++;
+    }
+    const all = Object.values(by).filter(b => b.lastMiss);
+    return { open: all.filter(b => b.rightAfter < 2).sort((a, b) => b.misses - a.misses || b.lastMiss - a.lastMiss), fixed: all.filter(b => b.rightAfter >= 2) };
+  }
+  function fixedToday(kd, subject) {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    return kd.sessions.some(s => s.subject === subject && s.module === "fix" && s.startedAt >= d0.getTime());
+  }
+  /* Up to 8 questions: a fresh question on each open benchmark (same skill as a fallback); the exact missed
+     question only once a week has passed since it was seen. Then the normal results -> review -> lessons flow. */
+  function newFixSession(kd, kidId, subject, max = 8) {
+    const { open } = mistakeQueue(kd, subject);
+    const used = new Set(), plan = [];
+    const pool = std => B().itemsForSkill(subject, (open.find(o => o.standard === std) || {}).skill).concat(Object.values(kd.aiItems || {}).filter(i => i.subject === subject));
+    for (const o of open) {
+      if (plan.length >= max) break;
+      const cands = pool(o.standard).filter(i => !used.has(i.id) && !o.items.includes(i.id));
+      let it = pickFrom(cands.filter(i => i.standard === o.standard && !kd.seen[i.id]), 2, kd, used)
+        || pickFrom(cands.filter(i => i.standard === o.standard), 2, kd, used)
+        || pickFrom(cands.filter(i => !kd.seen[i.id]), 2, kd, used);
+      if (!it) {                                     // nothing new: re-ask the missed question if it's been a week
+        const old = o.items.map(id => getItem(kd, id)).find(i => i && !i.passage && Date.now() - (kd.seen[i.id] || 0) > 7 * 864e5);
+        if (old) it = old;
+      }
+      if (it && !it.passage) { plan.push(it.id); used.add(it.id); }
+    }
+    if (!plan.length) return null;
+    const r = newRound(Math.min(...plan.map(id => getItem(kd, id).grade)), "check");
+    r.plan = plan; r.length = plan.length; r.fix = true;
+    const sess = {
+      id: K.uid(), subject, startedAt: Date.now(), updatedAt: Date.now(), finishedAt: null, status: "active", module: "fix",
+      baseGrade: r.grade, maxGrade: r.grade, roundIdx: 0, usedItems: [], rounds: [r], kidId, focus: ((kidCfg(kidId).focus || {})[subject] || []).slice(),
+    };
+    kd.sessions.push(sess);
+    K.save();
+    return sess;
+  }
+
   function newTrainSession(kd, kidId, subject, skills) {
     const grade = K.gradeOf(skills[0]) || kidCfg(kidId).subjects[subject].start;
     const r = newRound(grade, "train");
@@ -427,8 +480,10 @@ K.engine = (function () {
       return id;
     }
     if (round.responses.length >= round.length) return null;
-    if (B().has(sess.subject, round.grade)) {
-      id = sess.subject === "math" ? nextMath(sess, round, kd) : nextEla(sess, round, kd);
+    if (round.plan) {
+      id = round.plan.find(i => !sess.usedItems.includes(i)) || null;
+    } else if (B().has(sess.subject, round.grade)) {
+      id = sess.subject === "ela" ? nextEla(sess, round, kd) : nextMath(sess, round, kd);
     } else {
       // AI-generated round for grades beyond the bank
       if (!round.aiPlan && !K.ai.ready()) { round.length = round.responses.length; return null; }
@@ -519,7 +574,7 @@ K.engine = (function () {
 
   function lowerSkillOf(skill) {
     const g = K.gradeOf(skill);
-    if (!g || g <= MIN_GRADE) return null;
+    if (!g || g <= MIN_GRADE || !/^(MA|ELA)\./.test(skill)) return null;   // CS has no grade-by-grade ladder
     return skill.replace(/^(MA|ELA)\.(\d+)\./, (m, a) => `${a}.${g - 1}.`);
   }
 
@@ -717,8 +772,9 @@ K.engine = (function () {
   /* ---------- climbing ---------- */
   function nextGradeOffer(sess) {
     const round = sess.rounds[sess.roundIdx];
-    if (round.kind === "train" || round.kind === "explore") return null;
-    const g = round.grade + 1;
+    if (round.kind === "train" || round.kind === "explore" || round.fix) return null;
+    let g = round.grade + 1;
+    while (sess.subject === "cs" && g <= sess.maxGrade && !gradeAvailable("cs", g)) g++;   // CS banks are in bands (3, 5, 7)
     if (g > sess.maxGrade) return null;
     if (!gradeAvailable(sess.subject, g)) return null;
     const stretchDone = sess.rounds.filter(r => r.kind === "climb").length;
@@ -742,7 +798,7 @@ K.engine = (function () {
   }
 
   return {
-    partOver, partInfo, startNextPart,
+    partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession,
     getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
     upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,

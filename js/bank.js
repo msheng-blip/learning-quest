@@ -82,7 +82,7 @@ window.K = window.K || {};
 
 /* Grade from a benchmark / skill code. High-school codes (MA.912.*) count as grade 9. */
 K.gradeOf = function (code) {
-  const m = String(code || "").match(/^(?:MA|ELA)\.(\d+)\./);
+  const m = String(code || "").match(/^(?:MA|ELA|CS)\.(\d+)\./);
   if (!m) return null;
   return m[1] === "912" ? 9 : +m[1];
 };

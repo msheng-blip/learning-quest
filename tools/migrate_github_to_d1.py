@@ -37,7 +37,8 @@ def d1(sql_or_file, is_file=False):
             os.remove(path)
     if out.returncode:
         raise SystemExit("wrangler failed: " + (out.stderr or out.stdout).decode("utf-8", "replace")[-800:])
-    return json.loads(out.stdout.decode("utf-8"))
+    text = out.stdout.decode("utf-8", "replace")
+    return json.loads(text[text.index("["):])     # wrangler prints progress lines before the JSON
 
 
 def d1_rows(sql):

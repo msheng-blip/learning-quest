@@ -372,3 +372,33 @@ table.goals input { width: 56px; }
 .nudge .card { max-width: 380px; text-align: center; animation: pop .25s ease-out; }
 .nudge.warn .card { border: 3px solid var(--warn); }
 @keyframes pop { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- computer science ---------- */
+.cs-quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.robot-wrap { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .robot-wrap { grid-template-columns: 1fr; } }
+.robot-board svg { width: 100%; max-height: 60vh; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
+.robot-board .cell { fill: var(--soft); stroke: var(--line); }
+.robot-board .wall { fill: #6b6690; stroke: var(--line); }
+.robot-board .bot { fill: var(--brand); font-weight: 900; transition: x .2s, y .2s; }
+.robot-board .bot.bonk { fill: var(--bad); }
+.palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.prog { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 8px; min-height: 60px; }
+.pblock { position: relative; background: var(--info-bg); border-radius: 8px; padding: 6px 30px 6px 10px; margin: 4px 0; font-size: .95rem; }
+.pblock.empty { background: none; color: var(--muted); border: 1px dashed var(--line); cursor: pointer; }
+.pblock.loop { background: var(--warn-bg); }
+.pblock.cond { background: var(--ok-bg); }
+.phead { font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.pbody { margin-left: 14px; padding-left: 8px; border-left: 3px solid var(--line); cursor: pointer; }
+.pdel { position: absolute; right: 4px; top: 4px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: .9rem; }
+.pn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 6px; width: 26px; height: 26px; cursor: pointer; }
+textarea.code, pre.code, .pyout { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .95rem; }
+textarea.code { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); tab-size: 4; }
+.pyout { min-height: 2.5em; background: #1e1b33; color: #e8e6ff; border-radius: 10px; padding: 10px; white-space: pre-wrap; }
+.pylevels { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 10px; font-size: .85rem; color: var(--muted); }
+.pylevels .now { color: var(--ink); font-weight: 700; }
+.pydot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); margin: 0 1px; cursor: pointer; padding: 0; vertical-align: middle; }
+.pydot.ok { background: var(--ok); border-color: var(--ok); }
+.pydot.cur { outline: 2px solid var(--brand); }
+ul.tests { list-style: none; padding: 0; }
+ul.tests li { margin: 4px 0; }

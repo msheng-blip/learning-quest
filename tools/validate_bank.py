@@ -19,6 +19,7 @@ STRANDS = {
     "math": {"Number Sense & Operations", "Fractions", "Algebraic Reasoning", "Measurement",
              "Geometric Reasoning", "Data & Probability"},
     "ela": {"Literary Text", "Informational Text", "Reading Across Genres", "Vocabulary", "Conventions"},
+    "cs": {"Algorithms & Programming", "Computing Systems", "Data", "Networks & the Internet", "Impacts of Computing"},
 }
 
 
@@ -51,7 +52,7 @@ def check_file(path, seen_ids):
     E = lambda msg: errs.append(f"{name}: {msg}")
     W = lambda msg: warns.append(f"{name}: {msg}")
     subj, grade = bank.get("subject"), bank.get("grade")
-    if subj not in ("math", "ela"):
+    if subj not in ("math", "ela", "cs"):
         E(f"bad subject {subj!r}")
         return errs, warns, None
     if not isinstance(grade, int):

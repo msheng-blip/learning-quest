@@ -39,3 +39,25 @@ test("day numbers + insights stored for the parent", async () => {
   const s = await auto("insights", { method: "POST", body: { day: d.j.day, kids: [{ kidId: "evie", summary: "Test summary.", tip: "Test tip." }], overview: "Test overview.", email: false } });
   assert.equal(s.j.saved, 2);
 });
+
+test("content: lessons, writing tasks and Python challenges round-trip to devices", async () => {
+  const stamp = Date.now();
+  const lesson = { subject: "math", skill: "MA.8.AR.2", title: "Solving equations", bigIdea: "Undo operations in reverse order.",
+    html: "<p>" + "Balance both sides. ".repeat(30) + "</p>", example: { problem: "3x + 5 = 20", steps: ["Subtract 5", "Divide by 3"], answer: "x = 5" }, tips: ["Check by substituting."] };
+  const l = await auto("lessons", { method: "POST", body: { lessons: [lesson, { subject: "math", skill: "x" }] } });
+  assert.equal(l.j.saved, 1); assert.equal(l.j.rejected.length, 1);
+  const text = { id: "rt-w-test-" + stamp, grade: 5, genre: "informational", title: "Bees", html: "<p>" + "Bees make honey. ".repeat(40) + "</p>",
+    prompts: [{ id: "rt-w-test-" + stamp + "-a", type: "explain", skill: "ELA.5.C.1.4", text: "Explain.", tips: ["a", "b"], lookFor: ["x", "y", "z"], keywords: ["bee", "honey", "hive"], sample: "One. Two. Three. Four." }] };
+  assert.equal((await auto("writing", { method: "POST", body: { texts: [text] } })).j.saved, 1);
+  const ch = { id: "rt-py-test-" + stamp, level: 7, concept: "dict", title: "Pets", prompt: "<p>x</p>", starter: "", solution: "print(1)", hint: "h", explain: "e", tests: [{ type: "stdout", expect: "1" }] };
+  assert.equal((await auto("python", { method: "POST", body: { challenges: [ch] } })).j.saved, 1);
+  // a device reads them back
+  const s = await fetch(BASE + "/api/v1/auth/start", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ device: "content test" }) }).then(r => r.json());
+  const v = await fetch(BASE + "/api/v1/auth/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ challenge: s.challenge, code: s.testCode }) }).then(r => r.json());
+  const get = path => fetch(BASE + "/api/v1/" + path, { headers: { authorization: "Bearer " + v.token } }).then(r => r.json());
+  assert.equal((await get("lessons?subject=math&skill=MA.8.AR.2")).lesson.title, "Solving equations");
+  assert.ok((await get("writing?grade=5")).texts.some(t => t.id === text.id));
+  assert.ok((await get("python")).challenges.some(c => c.id === ch.id));
+  const inv = await auto("inventory");
+  assert.ok(inv.j.kidsExtra && inv.j.kids.some(k => k.subject === "cs"), "inventory covers CS + writing + python");
+});

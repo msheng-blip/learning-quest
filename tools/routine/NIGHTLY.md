@@ -3,54 +3,88 @@
 You run once a night (10 pm Eastern) as a cloud Claude Code session with a fresh checkout of this repo.
 The scheduled prompt gives you `BASE` (the server URL) and `KEY` (the automation key). Send the key as the
 `x-automation-key` header on every request. **Never print the key, write it to a file in the repo, or commit anything.**
-You do not modify the repo; everything you produce goes to the server API.
+You do not modify the repo; everything you produce goes to the server API. Work in a temp directory (e.g. `/tmp/lq`).
 
-Two jobs, in this order. Finish with a short report (what you added, anything that failed).
+**Goal: every kid always has at least 2 hours of unseen, ready-to-use progression in every box** — Math, Reading,
+Writing and Computer Science — including the teaching (lessons), not just questions. Then write today's insights.
 
-## Job 1 — Keep ≥ 2 hours of unseen practice per kid per subject
+Order: Job 1 → Job 2. Finish with a short report (what you added per box, anything rejected or failed).
 
-1. `curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/inventory"` → for each kid + subject: `level`, the grades to
-   fill (`grades[]` with `unseen`, `unseenPassages`, `unseenByStandard`), `target`, `deficit`, `recentlyMissed`, and
-   `recentAiStems` (avoid writing near-duplicates of these).
-2. Plan tonight's work. Cap: **at most 120 new questions in total per night** (math and reading combined); if the total
-   deficit is larger, the next nights continue. Priority:
-   1. benchmarks in `recentlyMissed` (at grades in `grades[]`),
-   2. benchmarks of those grades with **0 or few** unseen questions — get each grade's full benchmark list with
-      `node -e "global.window=global;global.K={};require('./js/bank.js');require('./data/benchmarks-ext.js');for(const f of require('fs').readdirSync('data').filter(f=>/^(math|ela)-g\d+\.js$/.test(f)))require('./data/'+f);console.log(JSON.stringify(KIDS_BANK.benchmarksFor('math',8)))"`
-      (change subject/grade; `KIDS_BANK.benchmark(subject, code)` gives each description),
-   3. the grade above the kid's level (stretch content).
-   Kids share one catalog, so content written for one kid's grade also serves the other kid later.
-3. Write the questions in batches of ≤ 40, as JSON `{ "questions": [...], "passages": [...] }`, following
-   **`data/SCHEMA.md` exactly**, plus `"subject"` and `"grade"` on every question. Look at a few real items in
-   `data/math-g7.js` / `data/ela-g7.js` first to match the style and difficulty.
-   - Ids: `rt-YYYYMMDD-NNN` for questions, `rt-YYYYMMDD-pN` for passages (today's date, Eastern).
-   - Math skill = standard without its last number (`MA.8.AR.2.1` → `MA.8.AR.2`; `MA.912.AR.1.3` → `MA.912.AR.1`).
-     ELA skill = standard. Grade 9 math benchmarks are `MA.912.*`.
-   - Math: mix difficulty 1/2/3 (about 30/45/25), mostly `mc`, some `numeric`, few `multi`.
-   - Reading: ORIGINAL passages (450–800 words by grade, numbered paragraphs `<p><b>1</b> …</p>`), **6 questions per
-     passage** spread over the reading benchmarks, plus standalone vocabulary items. Reading counts as 1.5 min/question.
-   - **Solve every question yourself, independently, after writing it.** If your answer differs from the key, fix or drop
-     the question. One defensible correct answer only. Distractors are real misconceptions; `why[i]` explains each.
-   - Age-appropriate for 9–12 year olds even when the grade is higher. Varied contexts and names.
-4. Validate each batch: `node tools/check_questions.mjs batch.json` → must print `ALL GOOD`. Fix and re-run until it does.
-5. Upload: `curl -s -X POST -H "x-automation-key: $KEY" -H "content-type: application/json" --data @batch.json "$BASE/api/v1/auto/questions"`
-   → check `saved` and that `rejected` is empty (fix and re-send rejected ones).
+## Job 1 — Top up every box to ≥ 2 hours
+
+`curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/inventory"` returns:
+- `kids[]` — per kid × subject (`math`, `ela`, `cs`): `level`, `grades[]` (with `unseen`, `unseenPassages`, `unseenByStandard`),
+  `target`, `deficit`, `recentlyMissed`. Targets: math 120 unseen questions (~1 min each), reading 80 (~1.5 min each incl.
+  reading), CS 60 quiz questions (the other CS hour is Python + robot puzzles).
+- `kidsExtra[]` — per kid: `writing` (`level`, `target` 6 unused tasks, `usedTextIds`, `catalogTexts`) and `python`
+  (`target` 6 unsolved challenges ahead, `solvedIds`, `catalogChallenges`).
+- `catalogLessons` — lessons already written overnight; `recentAiStems` — avoid near-duplicates of these.
+
+Load the app's own content to compute what exists (built-in banks count too):
+```
+node -e "global.window=global;global.K={};require('./js/bank.js');require('./data/benchmarks-ext.js');const fs=require('fs');for(const f of fs.readdirSync('data').filter(f=>/^(math|ela|cs)-g\d+\.js$/.test(f)))require('./data/'+f);require('./data/writing.js');require('./data/cs-python.js');/* now use KIDS_BANK, KIDS_WRITING, KIDS_PY */ console.log(JSON.stringify(KIDS_BANK.benchmarksFor('math',8)))"
+```
+`KIDS_BANK.benchmarksFor(subject, grade)`, `KIDS_BANK.benchmark(subject, code)` (description), `KIDS_BANK.lesson(subject, skill)`
+(built-in lesson or undefined), `KIDS_WRITING` (built-in writing tasks), `KIDS_PY` (built-in Python challenges).
+
+**Nightly caps** (the next nights continue if more is needed): 120 questions, 15 lessons, 4 writing tasks, 6 Python challenges.
+Priorities inside each cap: the box with the biggest deficit first; within it, `recentlyMissed` benchmarks first.
+
+### 1a. Questions (Math, Reading, CS quiz)
+For each kid × subject with `deficit > 0`, write questions at the grades in `grades[]`, preferring benchmarks that are
+recently missed, then benchmarks with 0 or few unseen questions (compare `KIDS_BANK.benchmarksFor` with `unseenByStandard`).
+- Batches of ≤ 40 as `{ "questions": [...], "passages": [...] }` following **`data/SCHEMA.md` exactly**, plus `"subject"` and
+  `"grade"` on every question. Look at real items first (`data/math-g7.js`, `data/ela-g7.js`, `data/cs-g5.js`).
+- Ids `rt-YYYYMMDD-NNN`, passages `rt-YYYYMMDD-pN` (today's date, Eastern).
+- Math skill = standard minus its last number (`MA.8.AR.2.1` → `MA.8.AR.2`; grade 9 is `MA.912.*`). CS skill = standard minus
+  last number (`CS.5.AP.2` → `CS.5.AP`). Reading skill = standard.
+- Reading: ORIGINAL passages (450–800 words by grade, numbered paragraphs `<p><b>1</b> …</p>`), 6 questions per passage, plus
+  standalone vocabulary items. CS: "think like a coder" — trace code in `<pre>`, find the bug, binary, networks, safety.
+- **Solve every question yourself, independently, after writing it**; fix or drop any whose key you can't confirm. For any
+  question about what Python code prints, run it with `python`.
+- Validate: `node tools/check_questions.mjs batch.json` → must print `ALL GOOD`.
+- Upload: `curl -s -X POST -H "x-automation-key: $KEY" -H "content-type: application/json" --data @batch.json "$BASE/api/v1/auto/questions"`
+  (check `saved`; fix and re-send anything in `rejected`).
+
+### 1b. Lessons (the teaching for every skill)
+Every skill at each kid's `grades[]` needs a lesson (lessons drive warm-up → lesson → worked examples → guided → practice).
+Missing = skill has no built-in lesson (`KIDS_BANK.lesson`) and isn't in `catalogLessons`. For grades with no built-in bank
+(Math 8–9, Reading 8–9), skills are the benchmark codes minus their last number (math/CS) or the benchmark code (reading).
+- Format `{ "lessons": [{ "subject", "skill", "title", "bigIdea", "html", "example": {"problem","steps":[...],"answer"}, "tips": [...] }] }`
+  — same as the Lesson in `data/SCHEMA.md` (120–300 words, warm, kid-friendly, explains common mistakes).
+- Validate: `python tools/check_content.py lessons lessons.json` → `ALL GOOD`.
+- Upload to `$BASE/api/v1/auto/lessons`.
+
+### 1c. Writing tasks
+For each kid, unused tasks near `writing.level` (±1) = built-in `KIDS_WRITING` + `catalogTexts`, minus `usedTextIds`.
+If fewer than `writing.target` (6), write new ones in the `data/writing.js` format (`id` `rt-w-YYYYMMDD-N`, `grade`, `genre`,
+`title`, `html`, exactly 2 `prompts` of different types with `id`, `type`, `skill`, `text`, `tips`, `lookFor`, `keywords`,
+`sample` written like a strong student of that grade: 3–5 sentences at grade 3, 4–6 at grades 4–5, 5–7 at grade 6+).
+ORIGINAL texts; literary texts get a "character" prompt. Grade 3 prompts ask one clear thing (e.g. "How does Maya feel at the
+end? Use one detail from the story.").
+- Validate: `python tools/check_content.py writing writing.json` → `ALL GOOD`. Upload `{ "texts": [...] }` to `$BASE/api/v1/auto/writing`.
+
+### 1d. Python challenges
+For each kid, unsolved = `KIDS_PY` + `catalogChallenges` minus `solvedIds`. If fewer than `python.target` (6) remain at or
+above the level of the last solved challenge, write new ones continuing the progression (levels 1–6 exist; go to 7–8 for
+dictionaries, while-loop games, simple classes only after 6 is covered). Format exactly like `data/cs-python.js` (`id`
+`rt-py-YYYYMMDD-N`, `level`, `concept`, `title`, `prompt`, `starter`, `tests`, `hint`, `solution`, `explain`). Programs that
+read input use `input()` with no prompt and 2+ tests with different stdin; functions get edge-case tests.
+- Validate: `python tools/check_content.py python python.json` → `ALL GOOD` (it runs every solution against its tests and makes
+  sure the starter alone fails). Upload `{ "challenges": [...] }` to `$BASE/api/v1/auto/python`.
+
+Robot puzzles need nothing: levels generate themselves.
 
 ## Job 2 — Today's insights (emailed to the parent)
 
-1. `curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/day"` → per kid: minutes vs goal per subject, answers /
-   correct / timeouts / seconds and missed benchmarks per subject, writing scores (1–4), focus (away/idle counts and
-   seconds, parent alerts), plus `problems` (app errors in the last 24 h).
-2. Write, for each kid who has any data today (skip kids with nothing, but mention them in the overview):
-   - `summary`: 3–5 plain sentences for the **parent**: what they worked on, minutes vs goal, accuracy, what went well,
-     the one or two benchmarks to watch (say what the benchmark means in plain words, not just the code), focus habits.
-   - `tip`: one concrete thing the parent can do or say tomorrow.
-   - `stats`: the key numbers you used.
-   And an `overview` (2–4 sentences): both kids together; if `problems` is non-empty, explain them in plain words and
-   whether a kid was blocked. Mention how many new questions you added tonight.
-   Be honest and specific; no fluff, no markdown.
-3. Send: `curl -s -X POST -H "x-automation-key: $KEY" -H "content-type: application/json" --data @insights.json "$BASE/api/v1/auto/insights"`
-   with `{ "day": "<day from step 1>", "kids": [{ "kidId", "summary", "tip", "stats" }], "overview": "...", "content": "<one line: what you added>" }`.
-   The server stores it and emails the parent.
+1. `curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/day"` → per kid: minutes vs goal per subject, answers / correct /
+   timeouts / seconds and missed benchmarks per subject, writing scores (1–4), focus (away/idle counts and seconds, alerts),
+   plus `problems` (app errors in the last 24 h).
+2. For each kid with any data today: `summary` (3–5 plain sentences for the **parent**: what they worked on, minutes vs goal,
+   accuracy, what went well, the one or two benchmarks to watch explained in plain words, focus habits), `tip` (one concrete
+   thing for tomorrow), `stats` (numbers used). Plus an `overview` (2–4 sentences: both kids; explain any `problems` in plain
+   words and whether a kid was blocked; say what content you added tonight per box). Honest, specific, no markdown.
+3. POST `{ "day", "kids": [{ "kidId", "summary", "tip", "stats" }], "overview", "content": "<one line per box>" }` to
+   `$BASE/api/v1/auto/insights` — the server stores it and emails the parent.
 
 If the server is unreachable or the key is rejected, stop and report — don't retry in a loop.

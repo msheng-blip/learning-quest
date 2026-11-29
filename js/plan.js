@@ -184,6 +184,7 @@ K.plan = (function () {
         if (m >= 1) any = true;
         const cls = g === 0 ? (m >= 1 ? "extra" : "rest") : met ? "ok" : m >= 1 ? "part" : future ? "" : key === todayKey ? "" : "miss";
         const txt = met ? "✓" : m >= 1 ? Math.round(m) + "m" : "";
+        if (g === 0 && m < 1) return "";                     // optional subject, nothing done: no chip
         return `<span class="cal-chip ${cls}" style="--c:${s.color}" title="${s.name}: ${Math.round(m)} of ${g} min">${s.icon}<b>${txt}</b></span>`;
       }).join("");
       const cls = future ? "future" : !anyGoal ? "rest" : allMet ? "ok" : any ? "part" : key === todayKey ? "" : "miss";
@@ -211,7 +212,7 @@ K.plan = (function () {
   }
 
   /* ---------------- the learning cycle ---------------- */
-  const isTest = s => !s.training && !s.writing;
+  const isTest = s => !s.training && !s.writing && !s.cs && s.module !== "fix";
   function lastTest(kd, subject) {
     return kd.sessions.filter(s => s.subject === subject && isTest(s) && s.status === "done").sort((a, b) => a.startedAt - b.startedAt).pop() || null;
   }
@@ -229,33 +230,50 @@ K.plan = (function () {
   function wroteToday(kd) { return kd.sessions.some(s => s.writing && dayKey(s.startedAt) === dayKey()); }
 
   function nextModule(kd, kidId, subject) {
-    const act = E().activeSession(kd, subject);
+    const act = E().activeSession(kd, subject) || (subject === "write" ? kd.sessions.find(s => s.writing && s.status === "active") : null);
     if (act) return { kind: "continue", sess: act };
+    if (subject === "write") {
+      if (K.writing && !K.writing.reviewedToday(kd) && K.writing.reviewCandidate(kd)) return { kind: "fix", subject };
+      return { kind: "write" };
+    }
     const due = E().dueReviews(kd, subject);
+    if (!E().fixedToday(kd, subject) && E().mistakeQueue(kd, subject).open.length)
+      return { kind: "fix", subject, open: E().mistakeQueue(kd, subject).open.length };
     if (due.length) return { kind: "review", skills: due.slice(0, 4) };
     const t = lastTest(kd, subject);
-    if (subject === "ela" && t && K.writing && K.writing.available(kd) && !wroteToday(kd)) return { kind: "write" };
-    if (!t || (Date.now() - (t.finishedAt || t.startedAt)) / 864e5 >= (S().retestDays || 14)) return { kind: "test" };
+    if (!t || (Date.now() - (t.finishedAt || t.startedAt)) / 864e5 >= (S().retestDays || 14)) return { kind: "test", subject };
     const q = trainQueue(kd, subject);
     if (q.length) return { kind: "train", skills: q.slice(0, 4) };
-    return { kind: "test" };
+    if (subject === "cs") {                // CS: after the check-up and its lessons, hands-on coding
+      const lvl = E().kidLevel(kd, kidId, "cs");
+      return lvl >= 5 && K.cs && K.cs.nextPy(kd) ? { kind: "python" } : { kind: "robot" };
+    }
+    return { kind: "test", subject };
   }
 
   function describe(mod) {
     if (mod.kind === "continue") {
       const s = mod.sess, r = s.rounds[s.roundIdx];
       if (s.writing) return { icon: "✍️", label: "Writing", desc: "Finish your writing." };
-      if (s.training) return s.module === "review" ? { icon: "🔁", label: "Memory review", desc: "Quick checks so skills stick." } : { icon: "🎯", label: "Training", desc: "Practice the skills the test found." };
+      if (s.cs === "robot") return { icon: "🤖", label: "Robot puzzles", desc: "Keep guiding the robot." };
+      if (s.cs === "python") return { icon: "🐍", label: "Python coding", desc: "Keep coding." };
+      if (s.module === "fix" || s.module === "review") return { icon: "🔁", label: "Review", desc: "Finish your review." };
+      if (s.training) return s.module === "review" ? { icon: "🔁", label: "Review", desc: "Quick checks so skills stick." } : { icon: "🎯", label: "Training", desc: "Practice the skills the test found." };
       if (r.kind === "explore" && r.phase === "quiz") return { icon: "🧭", label: `Explorer test · Part ${(r.ex && r.ex.part) || 1}`, desc: `Up to ${S().partMinutes || 40} minutes per part.` };
       if (r.phase === "results" || r.phase === "review") return { icon: "🔍", label: "Test results", desc: "See what the test found." };
       if (r.phase === "teach") return { icon: "📖", label: "Learning", desc: "Lessons on what you missed." };
       return { icon: "▶", label: "Continue", desc: "" };
     }
     return {
-      test: { icon: "🧭", label: "Explorer test", desc: `Find your level in every area (parts of up to ${S().partMinutes || 40} minutes).` },
-      review: { icon: "🔁", label: "Memory review", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} due for a quick check so they stick.` },
+      test: mod.subject === "cs" ? { icon: "🧠", label: "Coding check-up", desc: "12 'think like a coder' questions to find what to learn next." } : { icon: "🧭", label: "Explorer test", desc: `Find your level in every area (parts of up to ${S().partMinutes || 40} minutes).` },
+      fix: mod.subject === "write"
+        ? { icon: "🔁", label: "Review", desc: "Rewrite one of your answers from this month using the feedback — make it even better!" }
+        : { icon: "🔁", label: "Review", desc: `${mod.open} skill${mod.open === 1 ? "" : "s"} you missed in the last month. A few quick questions — let's make them stick!` },
+      review: { icon: "🔁", label: "Review", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} due for a quick check so they stick.` },
       train: { icon: "🎯", label: "Training", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} the test found.` },
       write: { icon: "✍️", label: "Writing", desc: "Read a short article and write 4–6 sentence answers." },
+      robot: { icon: "🤖", label: "Robot puzzles", desc: "Program a robot with blocks: sequences, loops and if-then decisions." },
+      python: { icon: "🐍", label: "Python coding", desc: "Write real Python code; the app runs it and checks it." },
     }[mod.kind];
   }
 

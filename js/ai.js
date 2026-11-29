@@ -195,10 +195,10 @@ K.ai = (function () {
 
   /* Whole round for a grade beyond the bank. Returns item ids. */
   async function generateRound(kd, subject, grade, n) {
-    if (subject === "math") {
+    if (subject !== "ela") {
       const out = await call({
         system: SYSTEM, schema: ITEMS,
-        prompt: `Create ${n} Grade ${grade} math questions spread across these skills (use the code before "—" as the skill field):\n${skillList(subject, grade)}\n\nMix difficulty (about 3 at level 1, 4 at level 2, 3 at level 3) and types (mostly mc, some numeric, 1 multi).\n\n${FORMAT_RULES}`,
+        prompt: `Create ${n} Grade ${grade} ${subject === "cs" ? "computer science (use short Python or plain-word programs in <pre> blocks where helpful)" : "math"} questions spread across these skills (use the code before "—" as the skill field):\n${skillList(subject, grade)}\n\nMix difficulty (about 3 at level 1, 4 at level 2, 3 at level 3) and types (mostly mc, some numeric, 1 multi).\n\n${FORMAT_RULES}`,
       });
       return store(kd, out.items.map(r => convert(r, subject, grade)).filter(Boolean));
     }
@@ -218,7 +218,16 @@ K.ai = (function () {
     const kd = K.kidData(K.state, kidId);
     const seen = new Set(Object.keys(kd.seen || {}));
     let added = 0;
-    for (const subject of ["math", "ela"]) {
+    // writing tasks near the kid's reading level, and every catalog Python challenge (cached for offline use)
+    try {
+      const wl = K.writing.level(kd, (K.state.settings.kids || []).find(k => k.id === kidId) || { grade: 5 });
+      const wj = await K.sync.api("writing?grade=" + wl);
+      kd.aiWriting = kd.aiWriting || {};
+      (wj.texts || []).forEach(t => { if (t && t.id && !kd.aiWriting[t.id]) { kd.aiWriting[t.id] = t; added++; } });
+      const pj = await K.sync.api("python");
+      if (pj.challenges && pj.challenges.length) { try { localStorage.setItem("kidsLearn.pyExtra", JSON.stringify(pj.challenges)); } catch (e) {} }
+    } catch (e) { K.report("ai", "Catalog prefetch (writing/python) failed: " + e.message); }
+    for (const subject of ["math", "ela", "cs"]) {
       const level = K.engine.kidLevel(kd, kidId, subject);
       const target = subject === "math" ? 120 : 80;
       for (const grade of [level, level + 1].filter(g => g <= 9)) {
@@ -243,7 +252,7 @@ K.ai = (function () {
     const s = window.KIDS_BANK.skill(subject, skill);
     const desc = s ? `${s.id} — ${s.name}: ${s.desc}` : skill;
     const examples = (missedItems || []).filter(Boolean).slice(0, 2).map(i => `- ${i.stem.replace(/<[^>]+>/g, " ").slice(0, 300)}`).join("\n");
-    if (subject === "math") {
+    if (subject !== "ela") {
       const out = await call({
         system: SYSTEM, schema: ITEMS,
         prompt: `The student missed questions on this Grade ${grade} skill:\n${desc}\n\nQuestions they missed:\n${examples || "(none recorded)"}\n\nCreate ${count} NEW practice questions on exactly this skill (skill field = "${skill}"), starting a little easier and building up (difficulty 1, 2, then 2-3). Do not copy the missed questions.\n\n${FORMAT_RULES}`,
@@ -269,7 +278,7 @@ K.ai = (function () {
   }
   async function generateStrandNew(kd, subject, grade, code, n) {
     const label = window.KIDS_BANK.gradeLabel(subject, grade);
-    if (subject === "math") {
+    if (subject !== "ela") {
       const list = benchList(subject, grade, c => K.strandCode(c) === code);
       const out = await call({
         system: SYSTEM, schema: ITEMS,
@@ -329,7 +338,7 @@ K.ai = (function () {
     const s = window.KIDS_BANK.skill(subject, skill);
     const out = await call({
       system: SYSTEM, schema: LESSON,
-      prompt: `Write a short lesson (120-300 words in html) teaching this Grade ${grade} ${subject === "math" ? "math" : "reading"} skill to a child: ${s ? `${s.id} — ${s.name}: ${s.desc}` : skill}. Include the big idea, how to do it step by step, common mistakes, a worked example with steps, and 2-3 tips.\n\n${FORMAT_RULES}`,
+      prompt: `Write a short lesson (120-300 words in html) teaching this Grade ${grade} ${subject === "math" ? "math" : subject === "cs" ? "computer science" : "reading"} skill to a child: ${s ? `${s.id} — ${s.name}: ${s.desc}` : skill}. Include the big idea, how to do it step by step, common mistakes, a worked example with steps, and 2-3 tips.\n\n${FORMAT_RULES}`,
     });
     out.skill = skill; out.ai = true;
     kd.aiLessons[skill] = out; K.save();
@@ -433,7 +442,7 @@ ${ctx.context}`;
   /* Score a 4-6 sentence answer with a 1-4 rubric per trait (Florida B.E.S.T. writing expectations). */
   async function gradeWriting({ grade, text, prompt, answer, previous }) {
     return call({
-      system: `You are a kind, precise writing teacher scoring a Grade ${grade} student's short written response (4-6 sentences) for Florida B.E.S.T. ELA writing practice. Score against what is expected at Grade ${grade}, not adult writing. Return only the requested JSON.`,
+      system: `You are a kind, precise writing teacher scoring a Grade ${grade} student's short written response (${K.writing.range(grade).join("-")} sentences) for Florida B.E.S.T. ELA writing practice. Score against what is expected at Grade ${grade}, not adult writing. Return only the requested JSON.`,
       schema: WGRADE, effort: "medium", maxTokens: 6000,
       prompt: `The student read this ${text.genre} text, "${text.title}":
 ${strip(text.html).slice(0, 4000)}
@@ -473,7 +482,7 @@ fixes: up to 5 grammar/spelling/punctuation corrections, each quoting the exact 
     const lit = Math.random() < 0.5;
     const out = await call({
       system: SYSTEM, schema: WTEXT, effort: "medium",
-      prompt: `Write one ORIGINAL ${lit ? "literary (a short story where a character faces a problem and changes)" : "informational (science, history, nature or how something works)"} text for Grade ${grade} writing practice (${grade <= 4 ? "150-250" : grade <= 6 ? "250-350" : "300-450"} words, only <p>, <b>, <i> tags), and exactly 2 prompts of different types that each require a 4-6 sentence answer using details from the text. ${lit ? 'One prompt must be type "character" (how/why the character changes or what their choices show).' : 'Use types such as "main-idea", "explain", "opinion" or "compare".'} skill = the Florida B.E.S.T. benchmark: ELA.${grade}.C.1.2 (narrative), ELA.${grade}.C.1.3 (${grade <= 5 ? "opinion" : "argument"}), or ELA.${grade}.C.1.4 (expository/explain with evidence). tips: 2-3 short kid-friendly tips. lookFor: 3-5 points a strong answer includes. keywords: 3-8 lowercase words a strong answer likely uses. sample: a model answer of exactly 4-6 sentences with perfect grammar.${avoidTitles && avoidTitles.length ? " Do not reuse these topics: " + avoidTitles.slice(-20).join("; ") + "." : ""}`,
+      prompt: `Write one ORIGINAL ${lit ? "literary (a short story where a character faces a problem and changes)" : "informational (science, history, nature or how something works)"} text for Grade ${grade} writing practice (${grade <= 4 ? "150-250" : grade <= 6 ? "250-350" : "300-450"} words, only <p>, <b>, <i> tags), and exactly 2 prompts of different types that each require a ${K.writing.range(grade).join("-")} sentence answer using details from the text. ${lit ? 'One prompt must be type "character" (how/why the character changes or what their choices show).' : 'Use types such as "main-idea", "explain", "opinion" or "compare".'} skill = the Florida B.E.S.T. benchmark: ELA.${grade}.C.1.2 (narrative), ELA.${grade}.C.1.3 (${grade <= 5 ? "opinion" : "argument"}), or ELA.${grade}.C.1.4 (expository/explain with evidence). tips: 2-3 short kid-friendly tips. lookFor: 3-5 points a strong answer includes. keywords: 3-8 lowercase words a strong answer likely uses. sample: a model answer of exactly ${K.writing.range(grade).join("-")} sentences with perfect grammar, written the way a strong Grade ${grade} student would (not an adult).${avoidTitles && avoidTitles.length ? " Do not reuse these topics: " + avoidTitles.slice(-20).join("; ") + "." : ""}`,
     });
     if (!out.html || out.prompts.length < 1) throw new Error("The AI writing task was incomplete.");
     const id = "ai-w-" + K.uid();

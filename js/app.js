@@ -233,12 +233,15 @@
       const due = E.dueReviews(d, sid).length;
       return `<div class="subject-col"><button class="subject-card" data-subject="${sid}" style="--c:${s.color}">
         <span class="icon">${s.icon}</span><span class="title">${s.name}</span>
-        <span class="goalbar" title="Today's goal"><span style="width:${Math.round(t.pct * 100)}%"></span></span>
-        <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `Rest day${t.min ? ` · ${t.min} min` : ""}`}</span>
+        ${t.goal ? `<span class="goalbar" title="Today's goal"><span style="width:${Math.round(t.pct * 100)}%"></span></span>` : ""}
+        <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `As time permits${t.min ? ` · ${t.min} min today` : ""}`}</span>
         <span class="meta">${cyc ? `<b class="pill">${act ? "▶ " : ""}${ds.icon} ${act ? "Continue" : "Next"}: ${K.esc(ds.label)}</b>` : act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
-        <span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span></button>
+        ${s.levels ? `<span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
+        ${sid === "cs" ? `<span class="meta small">🤖 Robot level ${K.cs.robotLevel(d)} · 🐍 ${K.cs.pySolved(d).size} challenges solved</span>` : ""}
+        ${sid === "write" ? `<span class="meta small">${K.writing.history(d).length} answers written</span>` : ""}</button>
+        ${sid === "cs" && !act ? `<div class="cs-quick"><button class="btn small" data-csgo="robot">🤖 Robots</button><button class="btn small" data-csgo="test">🧠 Quiz</button><button class="btn small" data-csgo="python">🐍 Python</button></div>` : ""}
         ${!act && !cyc && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${due ? `🔁 ${due} review${due > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}
-        ${!act && sid === "ela" && K.writing.available(d) ? `<button class="btn train-btn" data-write="1" style="--c:${s.color}">✍️ Writing practice</button>` : ""}</div>`;
+      </div>`;
     }).join("");
     render(`<div class="page">
       <header class="kidbar"><span class="who"><span class="avatar sm">${k.avatar}</span> ${K.esc(k.name)}</span>
@@ -252,6 +255,7 @@
     on("[data-cal]", "click", e => { UI.calOff = +e.currentTarget.dataset.cal; home(); });
     on(".subject-card", "click", e => openSubject(e.currentTarget.dataset.subject));
     on("[data-write]", "click", () => startWriting());
+    on("[data-csgo]", "click", e => startModule("cs", { kind: e.currentTarget.dataset.csgo, subject: "cs" }));
     on("[data-train]", "click", e => {
       const subject = e.currentTarget.dataset.train;
       const skills = E.trainingSkills(d, UI.kidId, subject);
@@ -273,7 +277,14 @@
     if (mod.kind === "continue") return run(mod.sess);
     let sess;
     if (mod.kind === "write") return startWriting();
+    if (mod.kind === "robot" || mod.kind === "python") { const s = K.cs.newSession(d, UI.kidId, mod.kind); s.starsStart = d.stars; logEv("start", { s: "cs", kind: mod.kind, sess: s.id }); return run(s); }
     if (mod.kind === "test") sess = E.newSession(d, UI.kidId, subject);
+    else if (mod.kind === "fix" && subject === "write") {
+      const h = K.writing.reviewCandidate(d);
+      if (!h) return startWriting();
+      sess = K.writing.newReviewSession(d, UI.kidId, h);
+    }
+    else if (mod.kind === "fix") { sess = E.newFixSession(d, UI.kidId, subject); if (!sess) return moduleIntro(subject); }
     else { sess = E.newTrainSession(d, UI.kidId, subject, mod.skills); sess.module = mod.kind; }
     sess.starsStart = d.stars;
     K.save();
@@ -288,14 +299,15 @@
     if (mod.kind === "continue") return run(mod.sess);
     const ds = K.plan.describe(mod);
     const t = K.plan.today(k, d, subject);
-    const stages = [["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"], ["review", "🔁 Review"]];
-    const here = mod.kind === "write" ? "train" : mod.kind;
+    const stages = subject === "cs" ? [["test", "🧠 Check-up"], ["teach", "📖 Learn"], ["train", "🎯 Train"], ["robot", "🤖 Robots"], ["python", "🐍 Python"]]
+      : subject === "write" ? [] : [["fix", "🔁 Review"], ["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"]];
+    const here = mod.kind === "review" ? "fix" : mod.kind;
     render(`<div class="page narrow"><div class="card mission">
       <div class="big-emoji">${ds.icon}</div>
       <h2>Next: ${K.esc(ds.label)}</h2>
       <p>${K.esc(ds.desc)}</p>
       ${mod.skills ? `<ul class="skill-list">${mod.skills.map(s2 => `<li>${K.esc(skillName(subject, s2))}</li>`).join("")}</ul>` : ""}
-      <div class="cycle">${stages.map(([key, label]) => `<span class="${key === here ? "now" : ""}">${label}</span>`).join("<i>→</i>")}</div>
+      <div class="cycle ${stages.length ? "" : "hidden"}">${stages.map(([key, label]) => `<span class="${key === here ? "now" : ""}">${label}</span>`).join("<i>→</i>")}</div>
       <p class="muted small">Today: ${t.min} of ${t.goal} min${t.met ? " — goal done! 🎉" : ""}. You can press Pause any time — your progress is saved.</p>
       <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Start! 🚀</button></div>
     </div></div>`);
@@ -347,6 +359,7 @@
     K.plan.setWork({ kidId: UI.kidId, subject: sess.subject, sess });
     const sig = [sess.id, round.phase, round.teachStep, round.teachIdx, round.w && round.w.step, round.w && round.w.idx].join("|");
     if (sig !== UI.lastSig) { UI.lastSig = sig; logEv("screen", { s: sess.subject, sess: sess.id, kind: round.kind, ph: round.phase, step: (round.w && round.w.step) || round.teachStep, skill: round.missedSkills && round.missedSkills[round.teachIdx] }); }
+    if (sess.cs) return K.cs.run(sess);
     if (sess.writing) return writingScreen(sess);
     ({ quiz: quiz, results: results, review: review, teach: teach, next: nextLevel })[round.phase](sess);
   }
@@ -715,6 +728,9 @@
   async function getLesson(sess, skill) {
     const d = kd();
     let l = KIDS_BANK.lesson(sess.subject, skill) || d.aiLessons[skill];
+    if (!l && K.sync.mode() === "api" && K.sync.enabled()) {          // a lesson written overnight for the catalog
+      try { const j = await K.sync.api(`lessons?subject=${encodeURIComponent(sess.subject)}&skill=${encodeURIComponent(skill)}`); if (j.lesson) { l = d.aiLessons[skill] = j.lesson; K.save(); } } catch (e) {}
+    }
     if (!l && K.ai.ready()) {
       try { loading("Getting your lesson ready…"); l = await K.ai.generateLesson(d, sess.subject, K.gradeOf(skill) || sess.rounds[sess.roundIdx].grade, skill); } catch (e) { console.warn(e); }
     }
@@ -1015,6 +1031,7 @@
     const d = kd();
     if (UI.lastDone !== sess.id) { UI.lastDone = sess.id; logEv("finish", { s: sess.subject, sess: sess.id, min: Math.round((sess.activeSec || 0) / 60) }); K.save(); }
     if (sess.writing) return writingSummary(sess);
+    if (sess.cs) return K.cs.summary(sess);
     const t = K.plan.today(kid(), d, sess.subject);
     const cyc = K.state.settings.flow !== "free";
     const nx = cyc ? K.plan.describe(K.plan.nextModule(d, UI.kidId, sess.subject)) : null;
@@ -1044,15 +1061,15 @@
   /* ================= ✍️ Writing ================= */
   async function startWriting() {
     const d = kd();
-    const act = E.activeSession(d, "ela");
+    const act = E.activeSession(d, "write") || d.sessions.find(s => s.writing && s.status === "active");
     if (act) return run(act);
     loading("Finding something good to read…");
-    const grade = E.kidLevel(d, UI.kidId, "ela");
+    const grade = K.writing.level(d, kid());
     const text = await K.writing.pickText(d, grade);
     if (!text) return errorScreen("No writing tasks are available right now.", home);
     const sess = K.writing.newSession(d, UI.kidId, text, Math.min(grade, Math.max(text.grade, grade - 1)));
     sess.starsStart = d.stars;
-    logEv("start", { s: "ela", kind: "write", sess: sess.id, text: text.id });
+    logEv("start", { s: "write", kind: "write", sess: sess.id, text: text.id });
     run(sess);
   }
 
@@ -1070,7 +1087,7 @@
     const head = (right = "") => `<header class="topbar"><span class="rtitle">✍️ Writing</span>${right}${speakBtn()}${pauseBtn()}</header>`;
     if (w.step === "read") {
       render(`<div class="page narrow">${head(`<span class="count">Read first</span>`)}
-        <div class="callout">📖 Read this ${text.genre === "literary" ? "story" : "article"} carefully. Next you'll write ${text.prompts.length} short answers (4–6 sentences each) using details from it.</div>
+        <div class="callout">📖 Read this ${text.genre === "literary" ? "story" : "article"} carefully. Next you'll write ${text.prompts.length} short answers (${K.writing.range(r.grade).join("–")} sentences each) using details from it.</div>
         ${articleHTML(text)}
         <div class="actions"><button class="btn primary big" id="go">I've read it → Start writing</button></div></div>`);
       bindPause();
@@ -1085,6 +1102,7 @@
     let draft = "";
     try { draft = localStorage.getItem(draftKey) || ""; } catch (e) {}
     if (!draft && revising) draft = a.text;
+    if (!draft && w.review && !a) draft = w.review.text;
     const started = Date.now();
     const label = prompt.type === "opinion" && r.grade >= 6 ? "Argument" : PROMPT_LABEL[prompt.type] || "Writing";
     render(`<div class="page quiz">${head(`<span class="count">Answer ${w.idx + 1} of ${text.prompts.length}${revising ? " · revising" : ""}</span>`)}
@@ -1094,7 +1112,8 @@
           <div class="stem"><b>${K.html(prompt.text, !!text.ai)}</b></div>
           ${prompt.tips && prompt.tips.length ? `<ul class="small muted">${prompt.tips.map(x => `<li>${K.html(x, !!text.ai)}</li>`).join("")}</ul>` : ""}
           ${revising ? `<div class="callout hint">✏️ Make it better: ${K.esc(a.score.improve || "")}</div>` : ""}
-          <textarea id="wtext" class="wtext" rows="8" placeholder="Write 4–6 sentences…">${K.esc(draft)}</textarea>
+          ${w.review && !a ? `<div class="callout hint">🔁 <b>Review:</b> here's what you wrote before. ${K.esc(w.review.score.improve || "")}<br><i>${K.esc(w.review.text)}</i></div>` : ""}
+          <textarea id="wtext" class="wtext" rows="8" placeholder="Write ${K.writing.range(r.grade).join("–")} sentences…">${K.esc(draft)}</textarea>
           <p class="small" id="wcount"></p>
         </div></div>
       <div class="actions"><button class="btn primary big" id="submit" disabled>Submit ✓</button></div></div>`);
@@ -1102,8 +1121,9 @@
     const ta = $("#wtext");
     const upd = () => {
       const n = K.writing.sentences(ta.value);
-      $("#wcount").innerHTML = n < 4 ? `Sentences: <b>${n}</b> — write at least 4.` : n > 6 ? `Sentences: <b>${n}</b> — too many! Keep it to 6.` : `Sentences: <b>${n}</b> ✅`;
-      $("#submit").disabled = n < 4 || n > 6;
+      const [lo, hi] = K.writing.range(r.grade);
+      $("#wcount").innerHTML = n < lo ? `Sentences: <b>${n}</b> — write at least ${lo}.` : n > hi ? `Sentences: <b>${n}</b> — too many! Keep it to ${hi}.` : `Sentences: <b>${n}</b> ✅`;
+      $("#submit").disabled = n < lo || n > hi;
       try { localStorage.setItem(draftKey, ta.value); } catch (e) {}
     };
     ta.addEventListener("input", upd);
@@ -1112,14 +1132,14 @@
       K.plan.clearTimer();
       const ans = ta.value.trim();
       $("#submit").disabled = true;
-      if (timeout) logEv("timeout", { s: "ela", sess: sess.id, ph: "write", prompt: prompt.id });
+      if (timeout) logEv("timeout", { s: "write", sess: sess.id, ph: "write", prompt: prompt.id });
       loading(K.ai.ready() ? "Your teacher is reading your answer…" : "Checking your answer…");
       const sc = await K.writing.score(d, sess, ans, revising ? a.text : null);
       const stars = K.writing.saveAnswer(d, sess, ans, sc, { revision: revising, sec: Math.round((Date.now() - started) / 1000), timedOut: timeout });
       w.revising = false;
       K.save();
       try { localStorage.removeItem(draftKey); } catch (e) {}
-      logEv("write-answer", { s: "ela", sess: sess.id, prompt: prompt.id, revision: revising, score: Math.round(K.writing.overall(sc) * 10) / 10, n: K.writing.sentences(ans) });
+      logEv("write-answer", { s: "write", sess: sess.id, prompt: prompt.id, revision: revising, score: Math.round(K.writing.overall(sc) * 10) / 10, n: K.writing.sentences(ans) });
       if (stars) toast(`+${stars} ⭐`);
       run(sess);
     };
@@ -1159,8 +1179,8 @@
   function writingSummary(sess) {
     const d = kd(), r = sess.rounds[0], text = K.writing.getText(d, r.w.textId);
     const starsEarned = d.stars - (sess.starsStart || d.stars);
-    const t = K.plan.today(kid(), d, "ela");
-    const nx = K.state.settings.flow !== "free" ? K.plan.describe(K.plan.nextModule(d, UI.kidId, "ela")) : null;
+    const t = K.plan.today(kid(), d, "write");
+    const nx = K.state.settings.flow !== "free" ? K.plan.describe(K.plan.nextModule(d, UI.kidId, "write")) : null;
     render(`<div class="page narrow"><div class="card results">
       <div class="big-emoji">✍️</div><h2>Writing done!</h2>
       ${starsEarned > 0 ? `<p class="bigstars">+${starsEarned} ⭐</p>` : ""}
@@ -1170,7 +1190,7 @@
       <div class="row"><button class="btn ghost" id="home">Back home</button>${nx ? `<button class="btn primary big" id="nextmod">Next: ${nx.icon} ${K.esc(nx.label)} →</button>` : ""}</div>
     </div></div>`);
     on("#home", "click", home);
-    on("#nextmod", "click", () => moduleIntro("ela"));
+    on("#nextmod", "click", () => moduleIntro("write"));
   }
 
   /* ================= Parent view ================= */
@@ -1239,8 +1259,11 @@
       ${liveCard(k, d)}
       <div class="card"><h3>📅 Practice calendar</h3>${K.plan.calendarHTML(k, d, UI.pCalOff || 0)}</div>
       ${aiCard(k, d)}
-      ${subject === "ela" ? writingCard(d) : ""}
-      ${Object.keys(byGrade).length ? `<div class="card"><h3>Accuracy by grade level (test questions)</h3><div class="bars">${Object.entries(byGrade).sort((a, b) => a[0] - b[0]).map(([g, v]) => {
+      ${subject === "write" ? writingCard(d) : ""}
+      ${subject === "cs" ? csCard(d) : ""}
+      ${K.SUBJECTS[subject].kind !== "write" ? fixCard(d, subject) : ""}
+      ${Object.keys(byGrade).length ? `<div class="card"><h3>Accuracy by grade level (test questions)</h3>
+        <p class="small muted">Only questions answered in tests, all time — lessons and practice don't change these bars. A lower grade appears when a test checks the building blocks below a skill that was tricky. Progress after lessons shows in 🔁 Review and the Skills table.</p><div class="bars">${Object.entries(byGrade).sort((a, b) => a[0] - b[0]).map(([g, v]) => {
         const p = Math.round(100 * v.c / v.n); return `<div class="barrow"><span>${gradeName(+g)}</span><div class="bar"><div style="width:${p}%" class="${p >= 80 ? "ok" : p >= 60 ? "warn" : "bad"}"></div></div><span>${p}% (${v.c}/${v.n})</span></div>`;
       }).join("")}</div></div>` : ""}
       ${levelsCard(d, subject)}
@@ -1375,6 +1398,18 @@
       ${a ? `<p class="small muted">Analysis from ${fmtDate(a.at)}</p><div class="ai-report">${K.html(a.html, true)}</div>` : ""}</div>`;
   }
 
+  function csCard(d) {
+    const lvl = K.cs.robotLevel(d), stars = K.cs.robotStars(d), solved = K.cs.pySolved(d);
+    const py = K.cs.challenges();
+    const tier = K.robot.tierOf(lvl);
+    const pyByLevel = [...new Set(py.map(c => c.level))].map(l => { const cs = py.filter(c => c.level === l); return `L${l}: ${cs.filter(c => solved.has(c.id)).length}/${cs.length}`; }).join(" · ");
+    return `<div class="card"><h3>💻 Coding progress</h3>
+      <div class="stat-grid"><div class="stat"><b>${lvl - 1}</b><span>robot levels solved (now: ${K.esc(tier.name)})</span></div>
+        <div class="stat"><b>${Object.values(stars).filter(s => s === 3).length}</b><span>perfect (3⭐) solutions</span></div>
+        <div class="stat"><b>${solved.size} / ${py.length}</b><span>Python challenges</span></div></div>
+      <p class="small">Python by level — ${pyByLevel || "none yet"}. Robot tiers: sequences → turns → loops → loop patterns → nested loops → conditionals. Quiz results ("think like a coder") are in the tables below.</p></div>`;
+  }
+
   function writingCard(d) {
     const h = K.writing.history(d);
     if (!h.length) return `<div class="card"><h3>✍️ Writing</h3><p class="muted small">No writing yet. ELA's learning cycle includes one short writing task a day (or use ✍️ Writing practice on the ELA card).</p></div>`;
@@ -1401,6 +1436,18 @@
         const det = [e.s ? (K.SUBJECTS[e.s] || {}).icon : "", e.kind, e.ph, e.step, e.part ? "part " + e.part : "", e.min != null ? e.min + " min" : "", e.q != null ? e.q + " questions" : "", e.score != null ? "score " + e.score : "", e.skill ? skillName(e.s, e.skill) : ""].filter(Boolean).join(" · ");
         return `<tr><td class="small">${fmtDate(e.t)}</td><td>${EV[e.ev] || K.esc(e.ev)}</td><td class="small">${K.esc(det)}</td></tr>`;
       }).join("")}</tbody></table></div></details></div>`;
+  }
+
+  /* Mistakes from the last 30 days: open until answered right twice after the last miss. */
+  function fixCard(d, subject) {
+    const { open, fixed } = E.mistakeQueue(d, subject);
+    if (!open.length && !fixed.length) return "";
+    const row = b => `<tr><td><b>${K.esc(KIDS_BANK.benchmark(subject, b.standard) || skillName(subject, b.skill))}</b><br><span class="muted small">${b.standard} · ${gradeName(b.grade)}</span></td>
+      <td>${b.misses}</td><td>${fmtDate(b.lastMiss)}</td><td>${b.rightAfter >= 2 ? `<span class="badge ok">✅ fixed</span>` : `<span class="badge ${b.rightAfter ? "warn" : "bad"}">${b.rightAfter}/2 right since</span>`}</td></tr>`;
+    return `<div class="card"><h3>🔁 Review — mistakes from the last 30 days</h3>
+      <p class="small">${open.length} still open · ${fixed.length} fixed. Each day starts with a short Review round on the open ones; a benchmark counts as fixed after two right answers since the last miss.</p>
+      <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Benchmark</th><th>Misses</th><th>Last missed</th><th>Status</th></tr></thead>
+      <tbody>${open.slice(0, 15).map(row).join("")}${fixed.slice(0, 10).map(row).join("")}</tbody></table></div></div>`;
   }
 
   function levelsCard(d, subject) {
@@ -1529,9 +1576,9 @@
           <label>Avatar <select data-k="${ki}" data-f="avatar">${K.AVATARS.map(a => `<option ${a === k.avatar ? "selected" : ""}>${a}</option>`).join("")}</select></label>
           <label>PIN <input data-k="${ki}" data-f="pin" value="${K.esc(k.pin)}" maxlength="4" inputmode="numeric" pattern="[0-9]{4}"></label>
           <label>School grade <select data-k="${ki}" data-f="grade">${gradeOpts(k.grade, 1, 8)}</select></label>
-          ${Object.entries(K.SUBJECTS).map(([sid, s]) => `<label>${s.name}: check-up grade <select data-k="${ki}" data-s="${sid}" data-f="start">${gradeOpts(k.subjects[sid].start, 3, 8)}</select></label>
+          ${Object.entries(K.SUBJECTS).filter(([, s]) => s.levels).map(([sid, s]) => `<label>${s.name}: check-up grade <select data-k="${ki}" data-s="${sid}" data-f="start">${gradeOpts(k.subjects[sid].start, 3, 8)}</select></label>
             <label>${s.name}: climb up to grade <select data-k="${ki}" data-s="${sid}" data-f="max">${gradeOpts(k.subjects[sid].max, 3, 10)}</select></label>`).join("")}
-          ${Object.entries(K.SUBJECTS).map(([sid, s]) => `<label class="full">${s.name} focus benchmarks (from FAST report, comma-separated)
+          ${Object.entries(K.SUBJECTS).filter(([, s]) => s.focus).map(([sid, s]) => `<label class="full">${s.name} focus benchmarks (from FAST report, comma-separated)
             <textarea data-focus="${ki}" data-s="${sid}" rows="2">${K.esc(((k.focus || {})[sid] || []).join(", "))}</textarea></label>`).join("")}
           <div class="full"><b>Daily goal (minutes per subject; 0 = rest day)</b>
             <div style="overflow-x:auto"><table class="data goals"><thead><tr><th></th>${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>
@@ -1704,6 +1751,9 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
       collect(); K.state.settings.updatedAt = Date.now(); K.save(); toast("Settings saved."); parent();
     });
   }
+
+  /* helpers for screens that live in other files (js/cs.js) */
+  K.app = { render, on, $, $$, toast, ask, home, run, summary, logEv, kd, kid, speakBtn, pauseBtn, bindPause, moduleIntro };
 
   /* ================= boot ================= */
   K.state = K.loadState();

@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = { console }; ctx.window = ctx; ctx.K = {}; vm.createContext(ctx);
 const run = f => vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 run("js/bank.js");
-for (const f of fs.readdirSync(path.join(root, "data")).filter(f => /^(math|ela)-g\d+\.js$|^benchmarks-ext\.js$/.test(f)).sort()) run("data/" + f);
+for (const f of fs.readdirSync(path.join(root, "data")).filter(f => /^(math|ela|cs)-g\d+\.js$|^benchmarks-ext\.js$/.test(f)).sort()) run("data/" + f);
 const B = ctx.KIDS_BANK, K = ctx.K;
 
 const file = process.argv[2];
@@ -33,11 +33,12 @@ for (const it of qs) {
   const id = it.id;
   if (!/^[\w.-]{1,80}$/.test(id || "")) bad(id, "id invalid");
   if (ids.has(id)) bad(id, "duplicate id"); ids.add(id);
-  if (!["math", "ela"].includes(it.subject)) bad(id, "subject must be math or ela");
+  if (!["math", "ela", "cs"].includes(it.subject)) bad(id, "subject must be math, ela or cs");
   if (!(it.grade >= 3 && it.grade <= 9)) bad(id, "grade must be 3-9");
   const known = B.benchmarksFor(it.subject, it.grade) || [];
   if (!it.standard || (known.length && !known.includes(it.standard))) bad(id, `standard ${it.standard} is not a grade ${it.grade} ${it.subject} benchmark`);
   if (it.subject === "math" && it.skill !== String(it.standard).split(".").slice(0, 4).join(".")) bad(id, `math skill should be ${String(it.standard).split(".").slice(0, 4).join(".")}`);
+  if (it.subject === "cs" && it.skill !== String(it.standard).split(".").slice(0, 3).join(".")) bad(id, `cs skill should be ${String(it.standard).split(".").slice(0, 3).join(".")}`);
   if (it.subject === "ela" && it.skill !== it.standard) bad(id, "ela skill should equal standard");
   if (![1, 2, 3].includes(it.difficulty)) bad(id, "difficulty must be 1, 2 or 3");
   for (const f of ["stem", "explain", "hint"]) if (!it[f] || String(it[f]).trim().length < 5) bad(id, `${f} missing`);
