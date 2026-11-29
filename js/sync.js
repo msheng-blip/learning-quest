@@ -88,7 +88,21 @@ K.sync = (function () {
     }
     local.sessions.sort((a, b) => a.startedAt - b.startedAt);
     for (const [id, t] of Object.entries(remote.seen || {})) if (!local.seen[id] || local.seen[id] < t) local.seen[id] = t;
-    ["aiItems", "aiPassages", "aiLessons", "aiSetups", "chats"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
+    // active minutes: per day / subject / device, keep the larger count from each device
+    local.days = local.days || {};
+    for (const [day, subs] of Object.entries(remote.days || {})) {
+      const ld = local.days[day] = local.days[day] || {};
+      for (const [sub, devs] of Object.entries(subs || {})) {
+        const ls = ld[sub] = ld[sub] || {};
+        for (const [dev, sec] of Object.entries(devs || {})) if (!(ls[dev] >= sec)) ls[dev] = sec;
+      }
+    }
+    // activity log: union by time + event + device
+    if (remote.log && remote.log.length) {
+      const seen = new Set((local.log || []).map(e => e.t + e.ev + (e.dev || "")));
+      local.log = (local.log || []).concat(remote.log.filter(e => !seen.has(e.t + e.ev + (e.dev || "")))).sort((a, b) => a.t - b.t).slice(-6000);
+    }
+    ["aiItems", "aiPassages", "aiLessons", "aiSetups", "chats", "aiWriting"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
     local.reviews = local.reviews || {};
     for (const [k, r] of Object.entries(remote.reviews || {})) if (!local.reviews[k] || (local.reviews[k].at || 0) < (r.at || 0)) local.reviews[k] = r;
   }
@@ -162,7 +176,35 @@ K.sync = (function () {
     timer = setTimeout(() => now(), ms);
   }
 
+  /* "Setup link": #cloud=<base64 of repo|token> configures this device (the hash never reaches a server). */
+  function setupLink() {
+    const c = cfg();
+    if (!c.token || !c.repo) return null;
+    return location.origin + location.pathname + "#cloud=" + enc(c.repo + "|" + c.token);
+  }
+  /* Accepts a setup link (…#cloud=…) or a bare GitHub token. Returns true if this device is now configured. */
+  function applySetup(str) {
+    str = String(str || "").trim();
+    const m = str.match(/cloud=([^&\s]+)/);
+    if (m) {
+      try { const [repo, token] = dec(decodeURIComponent(m[1])).split("|"); if (repo && token) { setCfg({ repo, token }); return true; } } catch (e) {}
+      return false;
+    }
+    if (/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(str)) { setCfg({ repo: cfg().repo || K.DEFAULT_DATA_REPO, token: str }); return true; }
+    return false;
+  }
+  function takeSetupLink() {
+    const m = location.hash.match(/cloud=([^&]+)/);
+    if (!m) return false;
+    try {
+      const [repo, token] = dec(decodeURIComponent(m[1])).split("|");
+      if (repo && token) setCfg({ repo, token });
+    } catch (e) { return false; }
+    history.replaceState(null, "", location.pathname + location.search);
+    return true;
+  }
+
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && enabled()) now(); });
 
-  return { cfg, setCfg, enabled, now, schedule, status };
+  return { cfg, setCfg, enabled, now, schedule, status, setupLink, takeSetupLink, applySetup };
 })();

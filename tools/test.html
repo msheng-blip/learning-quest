@@ -23,10 +23,13 @@
 <script src="../data/ela-g6.js"></script>
 <script src="../data/ela-g7.js"></script>
 <script src="../data/benchmarks-ext.js"></script>
+<script src="../data/writing.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/ai.js"></script>
+<script src="../js/plan.js"></script>
+<script src="../js/writing.js"></script>
 <script src="../js/setup.js"></script>
 <script src="../js/tutor.js"></script>
 <script src="../js/app.js"></script>
@@ -58,7 +61,7 @@
     return String((K.parseNum(item.answer) || 0) + 1);
   }
   // simulated true ability: strong at/below ABILITY, weak above it
-  const ABILITY = { evie: { math: 6, ela: 6 }, edison: { math: 6, ela: 5 } };
+  const ABILITY = { evie: { math: 6, ela: 6 }, edison: { math: 6, ela: 5 }, tester: { math: 5, ela: 5 } };
   const pRight = (kidId, subject, item) => item.grade <= ABILITY[kidId][subject] ? 0.92 : 0.25;
   for (const mode of ["explore", "classic"]) {
   K.state.settings.testMode = mode;
@@ -265,6 +268,93 @@
     K.ai.chat = realChat;
   }
 
+  // ---- new features: tester, parts, timeouts, time tracking, cycle, writing, log, setup link ----
+  {
+    ok(K.state.settings.kids.some(k => k.id === "tester" && k.pin === "9999"), "tester user exists");
+    const set2 = JSON.parse(JSON.stringify(K.state.settings)); set2.kids = set2.kids.filter(k => k.id !== "tester");
+    K.migrateSettings(set2); ok(set2.kids.some(k => k.id === "tester") && set2.kids.every(k => k.goals), "migration re-adds tester + goals");
+    const kdT = K.kidData(K.state, "tester");
+    kdT.sessions = []; kdT.reviews = {};
+    // explorer parts
+    K.state.settings.partMinutes = 40;
+    const sx = E.newSession(kdT, "tester", "math");
+    let id = await E.nextQuestion(sx, kdT);
+    ok(id && !E.partOver(sx), "part not over at start");
+    E.answerQuiz(sx, kdT, null, { timeout: true });
+    const last = sx.rounds[0].responses.slice(-1)[0];
+    ok(last.timedOut === true && last.correct === false && last.given === null, "timeout recorded as not answered");
+    sx.rounds[0].ex.partSec = 40 * 60;
+    ok(E.partOver(sx), "part over after 40 active minutes");
+    const pi = E.partInfo(sx); ok(pi.part === 1 && pi.left === 0, "part info");
+    E.startNextPart(sx);
+    ok(E.partInfo(sx).part === 2 && !E.partOver(sx) && sx.rounds[0].ex.parts.length === 1, "part 2 started");
+    // old in-flight round without part data: estimate from timestamps
+    const r0 = sx.rounds[0]; delete r0.ex.part; delete r0.ex.partSec;
+    const t0 = Date.now() - 3 * 3600e3; r0.responses = Array.from({ length: 40 }, (_, i) => Object.assign({}, last, { at: t0 + i * 180e3 }));
+    ok(E.partOver(sx), "old long round -> part break right away");
+    // cycle
+    sx.status = "active";
+    ok(K.plan.nextModule(kdT, "tester", "math").kind === "continue", "cycle: continue active");
+    sx.status = "done"; sx.finishedAt = Date.now();
+    r0.responses = [Object.assign({}, last, { skill: "MA.5.NSO.1", correct: false, phase: "test" })];
+    const nm = K.plan.nextModule(kdT, "tester", "math");
+    ok(nm.kind === "train" && nm.skills.includes("MA.5.NSO.1"), "cycle: train what the test found (" + nm.kind + ")");
+    r0.teachResults = { "MA.5.NSO.1": "passed" };
+    ok(K.plan.nextModule(kdT, "tester", "math").kind === "test", "cycle: back to a test when training is done");
+    kdT.reviews = { "math|MA.5.NSO.1": { subject: "math", skill: "MA.5.NSO.1", stage: 0, due: Date.now() - 1, at: 0 } };
+    ok(K.plan.nextModule(kdT, "tester", "math").kind === "review", "cycle: memory review comes first when due");
+    kdT.reviews = {};
+    ok(K.plan.nextModule(kdT, "tester", "ela").kind === "test", "cycle: ela starts with a test");
+    // time + calendar
+    const tk = K.plan.dayKey();
+    kdT.days = { [tk]: { math: { devA: 1200, devB: 700 } } };
+    ok(Math.round(K.plan.minutes(kdT, tk, "math")) === 32, "minutes sum over devices");
+    const tst = K.kidData(K.state, "tester"); const kidT = K.state.settings.kids.find(k => k.id === "tester");
+    const cal = K.plan.calendarHTML(kidT, tst, 0);
+    ok(cal.includes("cal-grid") && cal.includes("streak"), "calendar renders");
+    // writing: offline scoring + session flow
+    ok(K.writing.sentences("I like cats. They are soft! Do you? Mr. Lee agrees. ok") === 5, "sentence counter (" + K.writing.sentences("I like cats. They are soft! Do you? Mr. Lee agrees. ok") + ")");
+    ok((window.KIDS_WRITING || []).length >= 12, "writing bank loaded (" + (window.KIDS_WRITING || []).length + ")");
+    const wt = await K.writing.pickText(kdT, 5);
+    ok(wt && Math.abs(wt.grade - 5) <= 1, "writing text at level");
+    const ws = K.writing.newSession(kdT, "tester", wt, 5);
+    const sc = K.writing.offlineScore(wt, wt.prompts[0], wt.prompts[0].sample);
+    ok(sc.grammar >= 3 && sc.organization >= 3, "model answer scores well offline (" + JSON.stringify(sc) + ")");
+    const bad = K.writing.offlineScore(wt, wt.prompts[0], "i dont no. it was good");
+    ok(bad.grammar < sc.grammar && bad.fixes.length, "weak answer gets fixes");
+    K.writing.saveAnswer(kdT, ws, wt.prompts[0].sample, sc, {});
+    K.writing.nextPrompt(kdT, ws); K.writing.saveAnswer(kdT, ws, "x", bad, {}); K.writing.nextPrompt(kdT, ws);
+    ok(ws.status === "done" && K.writing.history(kdT).length === 2, "writing session completes");
+    ok(K.plan.wroteToday(kdT), "wrote today");
+    // activity log
+    K.logEvent("tester", "test-ev", { s: "math" });
+    ok(kdT.log.slice(-1)[0].ev === "test-ev", "activity log");
+    // setup link round trip
+    K.sync.setCfg({ repo: "o/r", token: "github_pat_abc" });
+    const link = K.sync.setupLink();
+    K.sync.setCfg({ repo: "", token: "" });
+    ok(K.sync.applySetup(link) && K.sync.cfg().token === "github_pat_abc" && K.sync.cfg().repo === "o/r", "setup link round trip");
+    ok(K.sync.applySetup("github_pat_XYZ_123") && K.sync.cfg().token === "github_pat_XYZ_123", "bare token accepted");
+    ok(!K.sync.applySetup("hello"), "junk rejected");
+    K.sync.setCfg({ repo: "", token: "" });
+    // timer: fires the prompt, cancel auto after 10 s
+    K.state.settings.qTimer.on = true;
+    let fired = false;
+    K.plan.startTimer(0.05, () => { fired = true; });
+    await sleep(120);
+    ok(document.querySelector(".timer-modal"), "timer asks 'still working?'");
+    document.querySelector(".timer-modal [data-more]").click();
+    ok(!document.querySelector(".timer-modal") && !fired, "15 more seconds keeps going");
+    K.plan.clearTimer();
+    K.plan.startTimer(0.05, () => { fired = true; });
+    await sleep(120);
+    document.querySelector(".timer-modal [data-cancel]").click();
+    ok(fired && !document.querySelector(".timer-modal"), "cancel moves on");
+    K.state.settings.qTimer.on = false;   // DOM walk below runs with the timer off
+    kdT.sessions = []; kdT.days = {}; kdT.log = [];
+    log.push("new features: parts/timeout/cycle/writing/log/setup-link checked; writing bank " + KIDS_WRITING.length + " texts");
+  }
+
   // ---- DOM smoke test: login -> pin -> home -> mission -> quiz -> parent ----
   const app = document.getElementById("app");
   const click = sel => { const el = app.querySelector(sel); ok(el, "click target " + sel); if (el) el.click(); return el; };
@@ -277,7 +367,10 @@
   const s = document.createElement("script"); s.src = "../js/app.js"; document.body.appendChild(s); await sleep(300);
   click('.kid-card[data-kid="evie"]'); await sleep(20);
   await pin("1111"); await sleep(50);
+  ok(app.querySelector("#gateoff"), "cloud gate shown when sync is off");
+  click("#gateoff"); await sleep(20); await pin("0000"); await sleep(50);
   ok(app.querySelector(".subject-card"), "home screen shows subjects");
+  ok(app.querySelector(".cal-grid") && app.querySelector(".goalbar"), "home shows calendar + goal bar");
   click('.subject-card[data-subject="math"]'); await sleep(20);
   click("#go"); await sleep(100);
   for (let i = 0; i < 120; i++) {
@@ -321,6 +414,8 @@
   click("#parent"); await sleep(20); await pin("0000"); await sleep(50);
   ok(app.querySelector(".stat-grid"), "parent report renders");
   ok(app.textContent.includes("FAST report focus areas"), "FAST focus card renders");
+  ok(app.textContent.includes("Right now") && app.querySelector(".cal-grid") && app.textContent.includes("AI analysis") && app.querySelector("#dldata"), "parent: live, calendar, AI cards");
+  ok(app.querySelector(".warn-banner"), "parent: not-synced warning");
   ok(app.textContent.includes("Setting up problems"), "parent: setup card renders");
   ok(app.textContent.includes("Tutor conversations"), "parent: chats card renders");
   log.push("parent sessions log entries: " + app.querySelectorAll("details.session").length);
@@ -331,6 +426,37 @@
   ok(app.querySelector("#setupm") && app.querySelector("#tutoron"), "settings: setup + tutor options");
   app.querySelector('[data-tab="edison"]').click(); await sleep(20);
   ok(app.querySelector(".stat-grid"), "edison report renders");
+
+  // ---- writing module through the UI (tester) ----
+  app.querySelector('[data-tab="settings"]').click(); await sleep(20);
+  ok(app.querySelectorAll("[data-goal]").length >= 14 && app.querySelector("#flow") && app.querySelector("#qton") && app.querySelector("#partmin"), "settings: goals, flow, timer, part length");
+  app.querySelector("#logout").click(); await sleep(20);
+  click('.kid-card[data-kid="tester"]'); await sleep(20); await pin("9999"); await sleep(50);
+  if (app.querySelector("#gateoff")) { click("#gateoff"); await sleep(20); await pin("0000"); await sleep(50); }
+  ok(app.querySelector('[data-write]'), "ELA card offers writing");
+  click('[data-write]'); await sleep(200);
+  ok(app.querySelector(".passage") && app.textContent.includes("Read this"), "writing: read screen");
+  click("#go"); await sleep(30);
+  const wt = app.querySelector("#wtext"); ok(wt, "writing: textarea");
+  wt.value = "It was fun."; wt.dispatchEvent(new Event("input")); await sleep(5);
+  ok(app.querySelector("#submit").disabled, "writing: needs at least 4 sentences");
+  wt.value = "The character was scared at first. Then she tried again. She learned to be brave. In the end she was proud."; wt.dispatchEvent(new Event("input")); await sleep(5);
+  ok(!app.querySelector("#submit").disabled, "writing: 4 sentences ok");
+  click("#submit"); await sleep(200);
+  ok(app.querySelector(".rubric"), "writing: rubric feedback");
+  click("#revise"); await sleep(30);
+  ok(app.querySelector("#wtext") && app.querySelector("#wtext").value.includes("proud"), "writing: revision starts from first try");
+  click("#submit"); await sleep(200);
+  click("#next"); await sleep(30);
+  const wt2 = app.querySelector("#wtext");
+  wt2.value = "First, it is about plants. Plants need light. They also need water. That is why they grow. I liked it."; wt2.dispatchEvent(new Event("input")); await sleep(5);
+  click("#submit"); await sleep(200);
+  click("#next"); await sleep(60);
+  ok(app.textContent.includes("Writing done"), "writing: summary");
+  const kdTes = K.kidData(K.state, "tester");
+  ok(kdTes.log.some(e => e.ev === "write-answer") && kdTes.log.some(e => e.ev === "login"), "writing + login logged");
+  click("#home"); await sleep(30);
+  ok(app.querySelector(".subject-card"), "back home after writing");
 
   document.getElementById("out").textContent = "RESULT\n" + log.join("\n") + "\n\nERRORS (" + __errors.length + ")\n" + __errors.slice(0, 60).join("\n") + "\nEND";
   document.title = "done";

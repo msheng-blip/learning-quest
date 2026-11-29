@@ -23,7 +23,16 @@ K.DEFAULT_KIDS = [
         "ELA.3.R.3.3", "ELA.3.V.1.3", "ELA.3.V.1.2"],
     },
   },
+  {
+    // Test account for trying features without touching the kids' progress.
+    id: "tester", name: "July", avatar: "🧪", pin: "9999", grade: 5,
+    subjects: { math: { start: 5, max: 9 }, ela: { start: 5, max: 9 } },
+    focus: { math: [], ela: [] },
+  },
 ];
+
+/* Daily goal in minutes per subject, Sunday..Saturday (0 = rest day). Editable per kid in Settings. */
+K.DEFAULT_GOALS = () => ({ math: [60, 30, 30, 30, 30, 30, 60], ela: [60, 30, 30, 30, 30, 30, 60] });
 
 /* Private GitHub repo used for cloud sync of progress + settings (token is entered per device in Parent → Settings). */
 K.DEFAULT_DATA_REPO = "msheng-blip/learning-quest-data";

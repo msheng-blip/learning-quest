@@ -338,10 +338,92 @@ ${ctx.context}`;
     return call({ system: tutorSystem(ctx), messages, effort: "low", maxTokens: 2000 });
   }
 
+  /* ---------- writing module ---------- */
+  const L4 = { type: "integer", enum: [1, 2, 3, 4] };
+  const WGRADE = {
+    type: "object", additionalProperties: false,
+    required: ["onTopic", "ideas", "organization", "character", "grammar", "vocabulary", "praise", "improve", "fixes"],
+    properties: {
+      onTopic: { type: "boolean" },
+      ideas: L4, organization: L4, grammar: L4, vocabulary: L4,
+      character: { type: "integer", enum: [0, 1, 2, 3, 4], description: "0 when the prompt is not about a character" },
+      praise: { type: "string" }, improve: { type: "string" },
+      fixes: { type: "array", items: { type: "object", additionalProperties: false, required: ["wrong", "right", "rule"],
+        properties: { wrong: { type: "string" }, right: { type: "string" }, rule: { type: "string" } } } },
+    },
+  };
+  /* Score a 4-6 sentence answer with a 1-4 rubric per trait (Florida B.E.S.T. writing expectations). */
+  async function gradeWriting({ grade, text, prompt, answer, previous }) {
+    return call({
+      system: `You are a kind, precise writing teacher scoring a Grade ${grade} student's short written response (4-6 sentences) for Florida B.E.S.T. ELA writing practice. Score against what is expected at Grade ${grade}, not adult writing. Return only the requested JSON.`,
+      schema: WGRADE, effort: "medium", maxTokens: 6000,
+      prompt: `The student read this ${text.genre} text, "${text.title}":
+${strip(text.html).slice(0, 4000)}
+
+Prompt (${prompt.type}): ${prompt.text}
+A strong answer includes: ${(prompt.lookFor || []).join("; ")}
+
+${previous ? `This is a REVISION. Their first try was:
+"""${previous}"""
+
+` : ""}Student's answer:
+"""${answer}"""
+
+Score each trait 1-4 (4 = strong for Grade ${grade}, 3 = on grade level, 2 = partly there, 1 = not yet):
+- ideas: answers the prompt and supports it with accurate details/evidence from the text, with explanation
+- organization: clear opening/topic sentence, logical order, transitions, a closing sentence
+- character: ONLY for prompts about a character (how/why a character changes, feels, or what their choices show); otherwise 0
+- grammar: complete sentences, capitalization, punctuation, spelling, subject-verb agreement, verb tense
+- vocabulary: precise, varied words; uses words from the text where helpful
+If the answer is off-topic or nearly empty, set onTopic false and score 1s.
+praise: one or two sentences, specific, speaking to the student ("you").
+improve: the single most useful next step, specific, one or two sentences${previous ? ", and say what got better in the revision" : ""}.
+fixes: up to 5 grammar/spelling/punctuation corrections, each quoting the exact words they wrote ("wrong"), the corrected version ("right") and the rule in kid language ("rule"). [] if none.`,
+    });
+  }
+  const WTEXT = {
+    type: "object", additionalProperties: false, required: ["title", "genre", "html", "prompts"],
+    properties: {
+      title: { type: "string" }, genre: { type: "string", enum: ["literary", "informational"] }, html: { type: "string" },
+      prompts: { type: "array", items: { type: "object", additionalProperties: false, required: ["type", "skill", "text", "tips", "lookFor", "keywords", "sample"],
+        properties: { type: { type: "string", enum: ["character", "main-idea", "opinion", "explain", "narrative", "compare"] }, skill: { type: "string" },
+          text: { type: "string" }, tips: { type: "array", items: { type: "string" } }, lookFor: { type: "array", items: { type: "string" } },
+          keywords: { type: "array", items: { type: "string" } }, sample: { type: "string" } } } },
+    },
+  };
+  async function generateWriting(kd, grade, avoidTitles) {
+    const lit = Math.random() < 0.5;
+    const out = await call({
+      system: SYSTEM, schema: WTEXT, effort: "medium",
+      prompt: `Write one ORIGINAL ${lit ? "literary (a short story where a character faces a problem and changes)" : "informational (science, history, nature or how something works)"} text for Grade ${grade} writing practice (${grade <= 4 ? "150-250" : grade <= 6 ? "250-350" : "300-450"} words, only <p>, <b>, <i> tags), and exactly 2 prompts of different types that each require a 4-6 sentence answer using details from the text. ${lit ? 'One prompt must be type "character" (how/why the character changes or what their choices show).' : 'Use types such as "main-idea", "explain", "opinion" or "compare".'} skill = the Florida B.E.S.T. benchmark: ELA.${grade}.C.1.2 (narrative), ELA.${grade}.C.1.3 (${grade <= 5 ? "opinion" : "argument"}), or ELA.${grade}.C.1.4 (expository/explain with evidence). tips: 2-3 short kid-friendly tips. lookFor: 3-5 points a strong answer includes. keywords: 3-8 lowercase words a strong answer likely uses. sample: a model answer of exactly 4-6 sentences with perfect grammar.${avoidTitles && avoidTitles.length ? " Do not reuse these topics: " + avoidTitles.slice(-20).join("; ") + "." : ""}`,
+    });
+    if (!out.html || out.prompts.length < 1) throw new Error("The AI writing task was incomplete.");
+    const id = "ai-w-" + K.uid();
+    const t = { id, grade, ai: true, genre: out.genre, title: out.title, html: out.html,
+      prompts: out.prompts.slice(0, 2).map((p, i) => Object.assign({}, p, { id: id + "-" + "ab"[i] })) };
+    kd.aiWriting = kd.aiWriting || {};
+    kd.aiWriting[id] = t;
+    K.save();
+    return t;
+  }
+
+  /* Parent report: Claude reads a compact JSON record of everything the kid did and writes an analysis. */
+  async function analyzeKid(name, data) {
+    return call({
+      system: "You are an experienced elementary/middle-school learning specialist helping a parent understand their child's practice data from a Florida FAST / B.E.S.T. prep app. Be specific, evidence-based (cite numbers, benchmarks, dates), honest about weak spots, and practical. Write for a parent, not a child.",
+      effort: "high", maxTokens: 12000,
+      prompt: `Here is ${name}'s complete activity record as JSON. It includes per-subject explorer test results (highest grade passed per area), skill accuracy, missed benchmarks, minutes practiced per day vs. goals, timed-out questions, writing rubric scores (1-4) and an event log.
+
+${JSON.stringify(data).slice(0, 180000)}
+
+Write the analysis as simple HTML (<h3>, <p>, <ul>, <li>, <b>, <table class="data">). Sections: 1) Summary (3-4 sentences). 2) Math: level by area, strengths, top gaps with benchmark codes. 3) Reading & writing: same, plus writing traits (grammar, organization, evidence, character insight). 4) Effort & habits: time vs. goals, consistency, signs of rushing or getting stuck (timeouts, very fast wrong answers, long gaps). 5) Recommended plan for the next 2 weeks (specific skills, order, and how many minutes). 6) Questions to ask ${name} or the teacher. Note anything in the data that looks wrong or missing.`,
+    });
+  }
+
   async function test() {
     const out = await call({ system: "Reply with the single word OK.", prompt: "Say OK.", maxTokens: 200, effort: "low" });
     return String(out).trim();
   }
 
-  return { ready, generateSetups, chat, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
+  return { ready, generateSetups, chat, analyzeKid, gradeWriting, generateWriting, generateRound, generatePractice, generateLesson, generateStrand, generateTeachPack, explainAgain, test };
 })();

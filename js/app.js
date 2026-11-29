@@ -9,7 +9,10 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { K.plan.clearTimer(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
+  /* Leave session screens: stop counting active time. */
+  function idle() { K.plan.setWork(null); UI.sessNow = null; }
+  const logEv = (ev, d) => K.logEvent(UI.kidId, ev, d);
   const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   /* In-page replacements for alert/confirm (blocked in some embedded viewers). */
   function toast(msg) {
@@ -39,7 +42,7 @@
 
   /* ================= cloud sync badge ================= */
   function syncBadge() {
-    if (!K.sync.enabled()) return "";
+    if (!K.sync.enabled()) return `<span class="sync-badge error" id="syncbadge" title="This computer is not connected to cloud sync">⚠️ Not saving to cloud</span>`;
     const s = K.sync.status;
     const label = s.state === "ok" ? "☁️ Saved" : s.state === "syncing" ? "☁️ Saving…" : s.state === "error" ? "⚠️ Not saved to cloud" : "☁️";
     return `<span class="sync-badge ${s.state}" id="syncbadge" title="${K.esc(s.msg || "")}">${label}</span>`;
@@ -97,6 +100,8 @@
         onOk: p => {
           if (p !== String(k.pin)) return false;
           UI.kidId = k.id;
+          logEv("login", { name: k.name });
+          if (!K.sync.enabled() && !UI.offlineOk) { cloudGate(home); return true; }
           if (K.sync.enabled()) {
             loading("Getting your latest progress…");
             Promise.race([K.sync.now(), new Promise(r => setTimeout(r, 8000))]).finally(home);
@@ -107,32 +112,73 @@
     });
     on("#parent", "click", () => pinPad({
       title: "Parent PIN", avatar: "👪", onCancel: login,
-      onOk: p => { if (p !== String(K.state.settings.parentPin)) return false; UI.parentTab = K.state.settings.kids[0].id; parent(); return true; },
+      onOk: p => { if (p !== String(K.state.settings.parentPin)) return false; UI.parentTab = K.state.settings.kids[0].id; parentOpen(); return true; },
     }));
+  }
+
+  /* ================= Cloud gate: a kid computer must save to the cloud ================= */
+  function cloudGate(cont) {
+    idle();
+    render(`<div class="page narrow"><div class="card">
+      <div class="big-emoji">☁️⚠️</div>
+      <h2>This computer isn't saving to the cloud</h2>
+      <p>Progress made here stays only on this computer. Parents can't see it, and it can be lost if the browser is cleared.</p>
+      <p><b>Parent:</b> on a computer where sync works, open Parent view → Settings → Cloud sync → <b>Copy setup link</b>, and paste it here (a GitHub token works too).</p>
+      <label class="full">Setup link or token <input id="gatein" placeholder="https://…#cloud=…  or  github_pat_…" autocomplete="off"></label>
+      <div class="row"><button class="btn primary" id="gatego">Connect</button></div>
+      <p id="gateres" class="small"></p>
+      <hr><p class="small muted">Not now? A parent can let this session continue without the cloud.</p>
+      <div class="row"><button class="btn ghost" id="gatelogout">← Log out</button><button class="btn ghost" id="gateoff">Continue offline (parent PIN)</button></div>
+    </div></div>`);
+    on("#gatelogout", "click", login);
+    on("#gatego", "click", async () => {
+      if (!K.sync.applySetup($("#gatein").value)) { $("#gateres").textContent = "❌ That isn't a setup link or GitHub token."; return; }
+      $("#gateres").textContent = "⏳ Connecting and uploading progress…";
+      await K.sync.now();
+      if (K.sync.status.state === "ok") { toast("Connected! Progress is saved to the cloud."); cont(); }
+      else $("#gateres").textContent = "❌ " + (K.sync.status.msg || "Could not connect.");
+    });
+    on("#gateoff", "click", () => {
+      const kidId = UI.kidId;
+      pinPad({ title: "Parent PIN to continue offline", avatar: "👪", onCancel: () => cloudGate(cont),
+        onOk: p => { if (p !== String(K.state.settings.parentPin)) return false; UI.kidId = kidId; UI.offlineOk = true; K.logEvent(kidId, "offline-ok"); cont(); return true; } });
+    });
   }
 
   /* ================= Kid home ================= */
   function home() {
+    idle();
     const k = kid(), d = kd();
+    const cyc = K.state.settings.flow !== "free";
     const cards = Object.entries(K.SUBJECTS).map(([sid, s]) => {
       const act = E.activeSession(d, sid);
       const stats = Object.values(K.skillStats(d, sid));
       const strong = stats.filter(x => x.status === "strong" || x.status === "improved").length;
       const needs = stats.filter(x => x.status === "needs").length;
-      return `<button class="subject-card" data-subject="${sid}" style="--c:${s.color}">
+      const t = K.plan.today(k, d, sid);
+      const ds = cyc ? K.plan.describe(K.plan.nextModule(d, UI.kidId, sid)) : null;
+      const due = E.dueReviews(d, sid).length;
+      return `<div class="subject-col"><button class="subject-card" data-subject="${sid}" style="--c:${s.color}">
         <span class="icon">${s.icon}</span><span class="title">${s.name}</span>
-        <span class="meta">${act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
+        <span class="goalbar" title="Today's goal"><span style="width:${Math.round(t.pct * 100)}%"></span></span>
+        <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `Rest day${t.min ? ` · ${t.min} min` : ""}`}</span>
+        <span class="meta">${cyc ? `<b class="pill">${act ? "▶ " : ""}${ds.icon} ${act ? "Continue" : "Next"}: ${K.esc(ds.label)}</b>` : act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
         <span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span></button>
-        ${!act && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${E.dueReviews(d, sid).length ? `🔁 ${E.dueReviews(d, sid).length} review${E.dueReviews(d, sid).length > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}`;
+        ${!act && !cyc && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${due ? `🔁 ${due} review${due > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}
+        ${!act && sid === "ela" && K.writing.available(d) ? `<button class="btn train-btn" data-write="1" style="--c:${s.color}">✍️ Writing practice</button>` : ""}</div>`;
     }).join("");
     render(`<div class="page">
       <header class="kidbar"><span class="who"><span class="avatar sm">${k.avatar}</span> ${K.esc(k.name)}</span>
         <span class="stars">⭐ ${d.stars}</span>${syncBadge()}<button class="btn small ghost" id="logout">Log out</button></header>
+      ${K.sync.enabled() ? "" : `<div class="callout warn-banner">⚠️ This computer is <b>not saving to the cloud</b>. Ask a parent to connect it (Parent view → Settings → Cloud sync).</div>`}
       <h2 class="greet">What do you want to work on?</h2>
       <div class="subject-cards">${cards}</div>
+      ${K.state.settings.calendarKids !== false ? `<div class="card"><h3>📅 My practice calendar</h3>${K.plan.calendarHTML(k, d, UI.calOff || 0)}</div>` : ""}
     </div>`);
-    on("#logout", "click", login);
+    on("#logout", "click", () => { logEv("logout"); login(); });
+    on("[data-cal]", "click", e => { UI.calOff = +e.currentTarget.dataset.cal; home(); });
     on(".subject-card", "click", e => openSubject(e.currentTarget.dataset.subject));
+    on("[data-write]", "click", () => startWriting());
     on("[data-train]", "click", e => {
       const subject = e.currentTarget.dataset.train;
       const skills = E.trainingSkills(d, UI.kidId, subject);
@@ -144,14 +190,51 @@
         <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Let's train! 💪</button></div>
       </div></div>`);
       on("#back", "click", home);
-      on("#go", "click", () => { const s2 = E.newTrainSession(d, UI.kidId, subject, skills); s2.starsStart = d.stars; K.save(); run(s2); });
+      on("#go", "click", () => { const s2 = E.newTrainSession(d, UI.kidId, subject, skills); s2.starsStart = d.stars; K.save(); logEv("start", { s: subject, kind: "train", sess: s2.id }); run(s2); });
     });
+  }
+
+  /* Start the module the cycle picked (or continue the active session). */
+  async function startModule(subject, mod) {
+    const d = kd();
+    if (mod.kind === "continue") return run(mod.sess);
+    let sess;
+    if (mod.kind === "write") return startWriting();
+    if (mod.kind === "test") sess = E.newSession(d, UI.kidId, subject);
+    else { sess = E.newTrainSession(d, UI.kidId, subject, mod.skills); sess.module = mod.kind; }
+    sess.starsStart = d.stars;
+    K.save();
+    logEv("start", { s: subject, kind: mod.kind, sess: sess.id });
+    run(sess);
+  }
+
+  /* Cycle mode: one card that explains where the kid is in the cycle and starts the next module. */
+  function moduleIntro(subject) {
+    const d = kd(), k = kid();
+    const mod = K.plan.nextModule(d, UI.kidId, subject);
+    if (mod.kind === "continue") return run(mod.sess);
+    const ds = K.plan.describe(mod);
+    const t = K.plan.today(k, d, subject);
+    const stages = [["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"], ["review", "🔁 Review"]];
+    const here = mod.kind === "write" ? "train" : mod.kind;
+    render(`<div class="page narrow"><div class="card mission">
+      <div class="big-emoji">${ds.icon}</div>
+      <h2>Next: ${K.esc(ds.label)}</h2>
+      <p>${K.esc(ds.desc)}</p>
+      ${mod.skills ? `<ul class="skill-list">${mod.skills.map(s2 => `<li>${K.esc(skillName(subject, s2))}</li>`).join("")}</ul>` : ""}
+      <div class="cycle">${stages.map(([key, label]) => `<span class="${key === here ? "now" : ""}">${label}</span>`).join("<i>→</i>")}</div>
+      <p class="muted small">Today: ${t.min} of ${t.goal} min${t.met ? " — goal done! 🎉" : ""}. You can press Pause any time — your progress is saved.</p>
+      <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Start! 🚀</button></div>
+    </div></div>`);
+    on("#back", "click", home);
+    on("#go", "click", () => startModule(subject, mod));
   }
 
   function openSubject(subject) {
     const d = kd();
     const act = E.activeSession(d, subject);
     if (act) return run(act);
+    if (K.state.settings.flow !== "free") return moduleIntro(subject);
     const cfg = kid().subjects[subject];
     if (!KIDS_BANK.grades(subject).length && !K.ai.ready()) return errorScreen("No questions are loaded for this subject yet.", home);
     const level = K.state.settings.autoLevel === false ? cfg.start : E.kidLevel(d, UI.kidId, subject);
@@ -177,6 +260,7 @@
       const s = E.newSession(d, UI.kidId, subject);
       s.starsStart = d.stars;
       K.save();
+      logEv("start", { s: subject, kind: "test", sess: s.id });
       run(s);
     });
   }
@@ -185,6 +269,11 @@
   function run(sess) {
     if (sess.status === "done") return summary(sess);
     const round = sess.rounds[sess.roundIdx];
+    UI.sessNow = sess;
+    K.plan.setWork({ kidId: UI.kidId, subject: sess.subject, sess });
+    const sig = [sess.id, round.phase, round.teachStep, round.teachIdx, round.w && round.w.step, round.w && round.w.idx].join("|");
+    if (sig !== UI.lastSig) { UI.lastSig = sig; logEv("screen", { s: sess.subject, sess: sess.id, kind: round.kind, ph: round.phase, step: (round.w && round.w.step) || round.teachStep, skill: round.missedSkills && round.missedSkills[round.teachIdx] }); }
+    if (sess.writing) return writingScreen(sess);
     ({ quiz: quiz, results: results, review: review, teach: teach, next: nextLevel })[round.phase](sess);
   }
 
@@ -379,6 +468,7 @@
   async function quiz(sess) {
     const d = kd();
     const round = sess.rounds[sess.roundIdx];
+    if (E.partOver(sess)) return partBreak(sess);
     let id;
     try {
       if (!round.current && !KIDS_BANK.has(sess.subject, round.grade) && !round.aiPlan) loading(`Creating ${gradeName(round.grade)} questions just for you…`);
@@ -396,9 +486,10 @@
     if (round.kind === "explore") {
       const sts = round.ex.strands, cur = sts.find(x => !x.done) || sts[sts.length - 1];
       const doneN = sts.filter(x => x.done).length;
-      header = `<header class="topbar"><span class="rtitle">🧭 ${K.esc(cur.name)} · ${gradeName(cur.grade)}</span>
+      const pi = E.partInfo(sess);
+      header = `<header class="topbar"><span class="rtitle">🧭 Part ${pi.part} · ${K.esc(cur.name)} · ${gradeName(cur.grade)}</span>
         <div class="progress" title="Areas finished"><div style="width:${(doneN / sts.length) * 100}%"></div></div>
-        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1}</span>${chatBtn()}${speakBtn()}${pauseBtn()}</header>`;
+        <span class="count">Area ${Math.min(doneN + 1, sts.length)} of ${sts.length} · Q${n + 1} · ⏱ ${Math.ceil(pi.left / 60)} min left</span>${chatBtn()}${speakBtn()}${pauseBtn()}</header>`;
     } else {
       header = `<header class="topbar"><span class="rtitle">${roundTitle(round)}</span>
         <div class="progress"><div style="width:${(n / round.length) * 100}%"></div></div>
@@ -413,13 +504,39 @@
     bindAnswer(item, () => { $("#submit").disabled = !canSubmit(item); });
     qPrep(sess, item, "test");
     K.setup.prefetch(d, E.upcomingItems(sess, d, 6), sess.subject);
+    const prev = round.responses.length ? E.getItem(d, round.responses[round.responses.length - 1].itemId) : null;
+    K.plan.startTimer(K.plan.seconds(item, { newPassage: item.passage && (!prev || prev.passage !== item.passage) }), () => {
+      E.answerQuiz(sess, d, null, { timeout: true });
+      logEv("timeout", { s: sess.subject, sess: sess.id, item: item.id, ph: "test" });
+      toast("⏰ Moved on to the next question.");
+      run(sess);
+    });
     on("#submit", "click", () => {
       if (!canSubmit(item)) return;
+      K.plan.clearTimer();
       E.answerQuiz(sess, d, UI.sel, qMeta());
       $("#submit").disabled = true;
       app.querySelector(".quiz").classList.add("fade-out");
       setTimeout(() => run(sess), 180);
     });
+  }
+
+  /* ================= Explorer: end of a part ================= */
+  function partBreak(sess) {
+    const round = sess.rounds[sess.roundIdx];
+    const pi = E.partInfo(sess);
+    if (UI.lastPartLog !== sess.id + pi.part) { UI.lastPartLog = sess.id + pi.part; logEv("part-done", { s: sess.subject, sess: sess.id, part: pi.part, min: Math.round(pi.sec / 60), q: pi.asked }); K.save(); }
+    render(`<div class="page narrow"><div class="card results">
+      <div class="big-emoji">🏁</div>
+      <h2>Part ${pi.part} done — great focus!</h2>
+      <p>You've worked about ${Math.round(pi.sec / 60)} minutes and answered ${pi.asked} questions so far. Here's your map so far:</p>
+      <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead>
+        <tbody>${strandRows(sess.subject, round)}</tbody></table></div>
+      <p class="muted">Take a break! Part ${pi.part + 1} picks up right where you left off.</p>
+      <div class="row"><button class="btn ghost" id="home">Take a break 🏠</button><button class="btn primary big" id="go">Start Part ${pi.part + 1} →</button></div>
+    </div></div>`);
+    on("#home", "click", home);
+    on("#go", "click", () => { E.startNextPart(sess); logEv("part-start", { s: sess.subject, sess: sess.id, part: pi.part + 1 }); run(sess); });
   }
 
   /* ================= Results ================= */
@@ -454,7 +571,7 @@
     return round.ex.strands.map(st => {
       const top = st.passed.length ? Math.max(...st.passed) : null;
       const stop = st.failedAt;
-      const verdict = st.unfinished ? "⏸ not finished" : stop ? `stopped at ${gradeName(stop)}` : top ? (hasStrand(subject, top + 1, st.code) && top + 1 <= round.ex.max ? "🏆 nothing tricky yet!" : "🏆 finished this area") : "";
+      const verdict = !st.done && round.phase === "quiz" ? `⏳ testing ${gradeName(st.grade)}` : st.unfinished ? "⏸ not finished" : stop ? `stopped at ${gradeName(stop)}` : top ? (hasStrand(subject, top + 1, st.code) && top + 1 <= round.ex.max ? "🏆 nothing tricky yet!" : "🏆 finished this area") : "";
       const missed = [...new Set(st.missed)].map(code => KIDS_BANK.benchmark(subject, code) || code);
       return `<tr><td><b>${K.esc(st.name)}</b></td><td>${top ? `✅ ${gradeName(top)}` : "—"}</td><td>${verdict}</td><td class="small">${missed.slice(0, 4).map(K.esc).join("; ")}${missed.length > 4 ? "…" : ""}</td></tr>`;
     }).join("");
@@ -578,17 +695,21 @@
       else { $("#fb").innerHTML = `<div class="explain"><h4>💡 How to solve it</h4>${K.html(item.explain, !!item.ai)}</div>`; }
       if (!app.querySelector(".guided-steps li.hidden") && steps.length) e.currentTarget.textContent = "💡 Show the full explanation";
     });
-    on("#submit", "click", () => {
-      const given = UI.sel;
-      if (!canSubmit(item)) return;
-      const resp = E.answerStep(sess, d, item.id, given, phase, qMeta());
+    const submit = timeout => {
+      const given = timeout ? null : UI.sel;
+      if (!timeout && !canSubmit(item)) return;
+      K.plan.clearTimer();
+      const resp = E.answerStep(sess, d, item.id, given, phase, timeout ? { timeout: true } : qMeta());
+      if (timeout) logEv("timeout", { s: sess.subject, sess: sess.id, item: item.id, ph: phase });
       markAnswer(item, given);
       setChat(sess, item, "after", given);
-      $("#fb").innerHTML = feedbackHTML(item, given, resp, "🎉 Correct!", "Not quite — let's see why.");
+      $("#fb").innerHTML = timeout ? `<div class="feedback bad"><h3>⏰ Time's up — here's how to solve it.</h3>${explainBlock(item)}</div>` : feedbackHTML(item, given, resp, "🎉 Correct!", "Not quite — let's see why.");
       $(".actions").innerHTML = `${talkBtn()}<button class="btn primary big" id="next">Next →</button>`;
       on("#next", "click", onDone);
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    };
+    on("#submit", "click", () => submit(false));
+    K.plan.startTimer(K.plan.seconds(item, { newPassage: !!item.passage, guided: phase === "guided" }), () => submit(true));
   }
 
   function foundationStep(sess) {
@@ -741,17 +862,23 @@
     qPrep(sess, item, "practice");
     K.setup.prefetch(d, p.items.slice(p.idx + 1).map(id => E.getItem(d, id)), sess.subject);
     on("#hint", "click", e => { $("#fb").innerHTML = `<div class="callout hint">💭 ${K.html(item.hint, !!item.ai)}</div>`; e.currentTarget.remove(); });
-    on("#submit", "click", () => {
-      const given = UI.sel;
-      if (!canSubmit(item)) return;
-      const resp = E.answerPractice(sess, d, given, qMeta());
+    const submit = timeout => {
+      const given = timeout ? null : UI.sel;
+      if (!timeout && !canSubmit(item)) return;
+      K.plan.clearTimer();
+      const resp = E.answerPractice(sess, d, given, timeout ? { timeout: true } : qMeta());
+      if (timeout) logEv("timeout", { s: sess.subject, sess: sess.id, item: item.id, ph: "practice" });
       markAnswer(item, given);
       setChat(sess, item, "after", given);
-      $("#fb").innerHTML = feedbackHTML(item, given, resp, resp.mastered ? "🏅 That's " + need + " in a row — mastered!" : "🎉 Correct! +2 ⭐", "Not quite — that's how we learn!", `<p class="muted small">Next up: a similar question so you can try it again.</p>`);
+      $("#fb").innerHTML = timeout ? `<div class="feedback bad"><h3>⏰ Time's up — here's how to solve it.</h3>${explainBlock(item)}<p class="muted small">Next up: a similar question so you can try it again.</p></div>`
+        : feedbackHTML(item, given, resp, resp.mastered ? "🏅 That's " + need + " in a row — mastered!" : "🎉 Correct! +2 ⭐", "Not quite — that's how we learn!", `<p class="muted small">Next up: a similar question so you can try it again.</p>`);
       $(".actions").innerHTML = `${talkBtn()}<button class="btn primary big" id="next">${resp.mastered ? "Finish →" : "Next →"}</button>`;
       on("#next", "click", () => { p.idx++; K.save(); practice(sess); });
       $("#fb").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    };
+    on("#submit", "click", () => submit(false));
+    const prevIt = p.idx ? E.getItem(d, p.items[p.idx - 1]) : null;
+    K.plan.startTimer(K.plan.seconds(item, { newPassage: item.passage && (!prevIt || prevIt.passage !== item.passage) }), () => submit(true));
   }
 
   function practiceResult(sess) {
@@ -810,7 +937,13 @@
   }
 
   function summary(sess) {
+    idle();
     const d = kd();
+    if (UI.lastDone !== sess.id) { UI.lastDone = sess.id; logEv("finish", { s: sess.subject, sess: sess.id, min: Math.round((sess.activeSec || 0) / 60) }); K.save(); }
+    if (sess.writing) return writingSummary(sess);
+    const t = K.plan.today(kid(), d, sess.subject);
+    const cyc = K.state.settings.flow !== "free";
+    const nx = cyc ? K.plan.describe(K.plan.nextModule(d, UI.kidId, sess.subject)) : null;
     const learned = [], needs = [];
     sess.rounds.forEach(r => Object.entries(r.teachResults || {}).forEach(([s, v]) => (v === "passed" ? learned : needs).push(s)));
     const starsEarned = d.stars - (sess.starsStart || d.stars);
@@ -822,21 +955,178 @@
       ${sess.rounds.filter(r => r.kind === "explore" && r.ex).map(r => `<h4>🧭 Your map</h4><div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead><tbody>${strandRows(sess.subject, r)}</tbody></table></div>`).join("")}
       ${learned.length ? `<h4>📈 Skills you learned today</h4><ul class="skill-list">${learned.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : ""}
       ${needs.length ? `<h4>🌱 Still working on</h4><ul class="skill-list">${needs.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : ""}
-      <div class="row"><button class="btn primary big" id="home">Back home</button></div>
+      ${goalLine(t)}
+      <div class="row"><button class="btn ghost" id="home">Back home</button>${nx ? `<button class="btn primary big" id="nextmod">Next: ${nx.icon} ${K.esc(nx.label)} →</button>` : ""}</div>
     </div></div>`);
     on("#home", "click", home);
+    on("#nextmod", "click", () => moduleIntro(sess.subject));
+  }
+  function goalLine(t) {
+    if (!t.goal) return "";
+    return t.met ? `<p class="callout hint">🎉 Today's goal is done (${t.min} of ${t.goal} min)! Extra practice is a bonus.</p>`
+      : `<p class="callout">⏳ Today: ${t.min} of ${t.goal} minutes — ${t.goal - t.min} more to reach today's goal.</p>`;
+  }
+
+  /* ================= ✍️ Writing ================= */
+  async function startWriting() {
+    const d = kd();
+    const act = E.activeSession(d, "ela");
+    if (act) return run(act);
+    loading("Finding something good to read…");
+    const grade = E.kidLevel(d, UI.kidId, "ela");
+    const text = await K.writing.pickText(d, grade);
+    if (!text) return errorScreen("No writing tasks are available right now.", home);
+    const sess = K.writing.newSession(d, UI.kidId, text, Math.min(grade, Math.max(text.grade, grade - 1)));
+    sess.starsStart = d.stars;
+    logEv("start", { s: "ela", kind: "write", sess: sess.id, text: text.id });
+    run(sess);
+  }
+
+  function articleHTML(text) {
+    return `<div class="passage"><h3>${K.esc(text.title)}</h3><div class="ptext ${text.genre}">${K.html(text.html, !!text.ai)}</div></div>`;
+  }
+
+  const PROMPT_LABEL = { character: "Character", "main-idea": "Main idea", opinion: "Opinion", explain: "Explain", narrative: "Narrative", compare: "Compare" };
+
+  function writingScreen(sess) {
+    const d = kd(), r = sess.rounds[0], w = r.w;
+    const text = K.writing.getText(d, w.textId);
+    if (!text) { sess.status = "done"; K.save(); return home(); }
+    const prompt = text.prompts[w.idx];
+    const head = (right = "") => `<header class="topbar"><span class="rtitle">✍️ Writing</span>${right}${speakBtn()}${pauseBtn()}</header>`;
+    if (w.step === "read") {
+      render(`<div class="page narrow">${head(`<span class="count">Read first</span>`)}
+        <div class="callout">📖 Read this ${text.genre === "literary" ? "story" : "article"} carefully. Next you'll write ${text.prompts.length} short answers (4–6 sentences each) using details from it.</div>
+        ${articleHTML(text)}
+        <div class="actions"><button class="btn primary big" id="go">I've read it → Start writing</button></div></div>`);
+      bindPause();
+      on("#go", "click", () => { w.step = "answer"; K.save(); run(sess); });
+      return;
+    }
+    if (w.step === "feedback") return writingFeedback(sess, text, prompt);
+    // answer: first try, or a revision when w.revising
+    const a = w.answers[w.idx];
+    const revising = !!w.revising && !!a;
+    const draftKey = "kidsLearn.draft." + sess.id + "." + w.idx + (revising ? "r" : "");
+    let draft = "";
+    try { draft = localStorage.getItem(draftKey) || ""; } catch (e) {}
+    if (!draft && revising) draft = a.text;
+    const started = Date.now();
+    const label = prompt.type === "opinion" && r.grade >= 6 ? "Argument" : PROMPT_LABEL[prompt.type] || "Writing";
+    render(`<div class="page quiz">${head(`<span class="count">Answer ${w.idx + 1} of ${text.prompts.length}${revising ? " · revising" : ""}</span>`)}
+      <div class="qwrap has-passage">${articleHTML(text)}
+        <div class="question">
+          <p class="skill-tag">${K.esc(label)}</p>
+          <div class="stem"><b>${K.html(prompt.text, !!text.ai)}</b></div>
+          ${prompt.tips && prompt.tips.length ? `<ul class="small muted">${prompt.tips.map(x => `<li>${K.html(x, !!text.ai)}</li>`).join("")}</ul>` : ""}
+          ${revising ? `<div class="callout hint">✏️ Make it better: ${K.esc(a.score.improve || "")}</div>` : ""}
+          <textarea id="wtext" class="wtext" rows="8" placeholder="Write 4–6 sentences…">${K.esc(draft)}</textarea>
+          <p class="small" id="wcount"></p>
+        </div></div>
+      <div class="actions"><button class="btn primary big" id="submit" disabled>Submit ✓</button></div></div>`);
+    bindPause();
+    const ta = $("#wtext");
+    const upd = () => {
+      const n = K.writing.sentences(ta.value);
+      $("#wcount").innerHTML = n < 4 ? `Sentences: <b>${n}</b> — write at least 4.` : n > 6 ? `Sentences: <b>${n}</b> — too many! Keep it to 6.` : `Sentences: <b>${n}</b> ✅`;
+      $("#submit").disabled = n < 4 || n > 6;
+      try { localStorage.setItem(draftKey, ta.value); } catch (e) {}
+    };
+    ta.addEventListener("input", upd);
+    upd();
+    const submit = async timeout => {
+      K.plan.clearTimer();
+      const ans = ta.value.trim();
+      $("#submit").disabled = true;
+      if (timeout) logEv("timeout", { s: "ela", sess: sess.id, ph: "write", prompt: prompt.id });
+      loading(K.ai.ready() ? "Your teacher is reading your answer…" : "Checking your answer…");
+      const sc = await K.writing.score(d, sess, ans, revising ? a.text : null);
+      const stars = K.writing.saveAnswer(d, sess, ans, sc, { revision: revising, sec: Math.round((Date.now() - started) / 1000), timedOut: timeout });
+      w.revising = false;
+      K.save();
+      try { localStorage.removeItem(draftKey); } catch (e) {}
+      logEv("write-answer", { s: "ela", sess: sess.id, prompt: prompt.id, revision: revising, score: Math.round(K.writing.overall(sc) * 10) / 10, n: K.writing.sentences(ans) });
+      if (stars) toast(`+${stars} ⭐`);
+      run(sess);
+    };
+    on("#submit", "click", () => submit(false));
+    K.plan.startTimer((+(K.state.settings.qTimer || {}).write || 10) * 60, () => submit(true));
+  }
+
+  function scoreTable(sc) {
+    return `<table class="data wide rubric">${K.writing.TRAITS.filter(([k]) => sc[k] > 0).map(([k, label]) =>
+      `<tr><td>${label}</td><td class="rstars">${"★".repeat(sc[k])}${"☆".repeat(4 - sc[k])}</td><td class="small muted">${["", "not yet", "partly there", "on grade level", "strong"][sc[k]]}</td></tr>`).join("")}</table>`;
+  }
+
+  function writingFeedback(sess, text, prompt) {
+    const r = sess.rounds[0], w = r.w, a = w.answers[w.idx], sc = a.score;
+    const last = w.idx + 1 >= text.prompts.length;
+    const better = a.first && K.writing.overall(sc) > K.writing.overall(a.first.score || {});
+    render(`<div class="page narrow">
+      <header class="topbar"><span class="rtitle">✍️ Feedback ${w.idx + 1} of ${text.prompts.length}</span>${speakBtn()}${pauseBtn()}</header>
+      <div class="card">
+        <p class="skill-tag">${K.html(prompt.text, !!text.ai)}</p>
+        <div class="callout"><b>You wrote:</b><br>${K.esc(a.text || "(nothing)")}</div>
+        ${a.first ? `<p class="small muted">${better ? "📈 Your revision scored higher — nice work!" : "Your revision is saved."}</p>` : ""}
+        ${scoreTable(sc)}
+        ${sc.praise ? `<div class="feedback good"><h4>🌟 What you did well</h4><p>${K.esc(sc.praise)}</p></div>` : ""}
+        ${sc.improve ? `<div class="callout hint"><h4>✏️ Make it even better</h4><p>${K.esc(sc.improve)}</p></div>` : ""}
+        ${sc.fixes && sc.fixes.length ? `<div class="why"><h4>🔧 Grammar &amp; spelling fixes</h4><ul>${sc.fixes.map(f => `<li><s>${K.esc(f.wrong)}</s> → <b>${K.esc(f.right)}</b> <span class="muted small">(${K.esc(f.rule)})</span></li>`).join("")}</ul></div>` : ""}
+        ${sc.offline ? `<div class="callout"><h4>✅ Check your answer: a strong answer includes…</h4><ul>${(prompt.lookFor || []).map(x => `<li>${K.esc(x)}</li>`).join("")}</ul></div>` : ""}
+        ${a.first || sc.offline ? `<details ${a.first ? "open" : ""}><summary>📝 See a model answer</summary><p>${K.esc(prompt.sample || "")}</p></details>` : ""}
+      </div>
+      <div class="actions">${!a.first ? `<button class="btn ghost" id="revise">✏️ Revise my answer</button>` : ""}
+        <button class="btn primary big" id="next">${last ? "Finish →" : "Next question →"}</button></div></div>`);
+    bindPause();
+    on("#revise", "click", () => { w.revising = true; w.step = "answer"; K.save(); run(sess); });
+    on("#next", "click", () => { K.writing.nextPrompt(kd(), sess); run(sess); });
+  }
+
+  function writingSummary(sess) {
+    const d = kd(), r = sess.rounds[0], text = K.writing.getText(d, r.w.textId);
+    const starsEarned = d.stars - (sess.starsStart || d.stars);
+    const t = K.plan.today(kid(), d, "ela");
+    const nx = K.state.settings.flow !== "free" ? K.plan.describe(K.plan.nextModule(d, UI.kidId, "ela")) : null;
+    render(`<div class="page narrow"><div class="card results">
+      <div class="big-emoji">✍️</div><h2>Writing done!</h2>
+      ${starsEarned > 0 ? `<p class="bigstars">+${starsEarned} ⭐</p>` : ""}
+      <p class="muted">${K.esc(text ? text.title : "")}</p>
+      ${r.w.answers.map((a, i) => a && a.score ? `<h4>Answer ${i + 1}</h4>${scoreTable(a.score)}` : "").join("")}
+      ${goalLine(t)}
+      <div class="row"><button class="btn ghost" id="home">Back home</button>${nx ? `<button class="btn primary big" id="nextmod">Next: ${nx.icon} ${K.esc(nx.label)} →</button>` : ""}</div>
+    </div></div>`);
+    on("#home", "click", home);
+    on("#nextmod", "click", () => moduleIntro("ela"));
   }
 
   /* ================= Parent view ================= */
+  /* Parent view pulls the latest progress from the cloud when opened, and every minute while open. */
+  function parentOpen() {
+    UI.kidId = null;
+    if (!K.sync.enabled()) return parent();
+    loading("Getting the latest progress from the cloud…");
+    Promise.race([K.sync.now(), new Promise(r => setTimeout(r, 10000))]).finally(parent);
+    clearInterval(UI.parentTimer);
+    UI.parentTimer = setInterval(async () => {
+      if (!document.querySelector(".page.parent")) { clearInterval(UI.parentTimer); return; }
+      if (UI.parentTab === "settings" || document.querySelector(".page.parent :focus")) return;
+      const changed = await K.sync.now();
+      if (changed && document.querySelector(".page.parent") && UI.parentTab !== "settings") { const y = window.scrollY; parent(); window.scrollTo(0, y); }
+    }, 60000);
+  }
+
   function parent() {
+    idle();
     const kids = K.state.settings.kids;
     const tabs = kids.map(k => `<button class="tab ${UI.parentTab === k.id ? "on" : ""}" data-tab="${k.id}">${k.avatar} ${K.esc(k.name)}</button>`).join("")
       + `<button class="tab ${UI.parentTab === "settings" ? "on" : ""}" data-tab="settings">⚙️ Settings</button>`;
     render(`<div class="page parent">
-      <header class="kidbar"><span class="who">👪 Parent view</span><span></span>${syncBadge()}
+      <header class="kidbar"><span class="who">👪 Parent view</span><span></span>${syncBadge()}<button class="btn small ghost noprint" id="refresh" title="Get the latest progress from the cloud">🔄 Refresh</button>
         ${FRAMED ? "" : `<button class="btn small ghost noprint" id="print">🖨 Print</button>`}<button class="btn small ghost noprint" id="logout">Exit</button></header>
+      ${K.sync.enabled() ? "" : `<div class="callout warn-banner noprint">⚠️ This computer is <b>not connected to cloud sync</b>, so this report only shows progress made on this computer. Set it up in ⚙️ Settings → Cloud sync.</div>`}
       <nav class="tabs noprint">${tabs}</nav>
       <div id="pbody"></div></div>`);
+    on("#refresh", "click", async e => { e.currentTarget.disabled = true; e.currentTarget.textContent = "⏳"; await K.sync.now(); parent(); toast(K.sync.status.state === "ok" ? "Up to date." : "Couldn't sync: " + K.sync.status.msg); });
     on(".tab", "click", e => { UI.parentTab = e.currentTarget.dataset.tab; parent(); });
     on("#logout", "click", login);
     on("#print", "click", () => window.print());
@@ -872,6 +1162,10 @@
         <div class="stat"><b>${reached ? gradeName(reached) : "—"}</b><span>highest grade ≥70%</span></div>
         <div class="stat"><b>⭐ ${d.stars}</b><span>stars</span></div>
       </div>
+      ${liveCard(k, d)}
+      <div class="card"><h3>📅 Practice calendar</h3>${K.plan.calendarHTML(k, d, UI.pCalOff || 0)}</div>
+      ${aiCard(k, d)}
+      ${subject === "ela" ? writingCard(d) : ""}
       ${Object.keys(byGrade).length ? `<div class="card"><h3>Accuracy by grade level (test questions)</h3><div class="bars">${Object.entries(byGrade).sort((a, b) => a[0] - b[0]).map(([g, v]) => {
         const p = Math.round(100 * v.c / v.n); return `<div class="barrow"><span>${gradeName(+g)}</span><div class="bar"><div style="width:${p}%" class="${p >= 80 ? "ok" : p >= 60 ? "warn" : "bad"}"></div></div><span>${p}% (${v.c}/${v.n})</span></div>`;
       }).join("")}</div></div>` : ""}
@@ -886,7 +1180,25 @@
         ${rows.length ? `<table class="data wide"><thead><tr><th>Grade</th><th>Skill</th><th>Tried</th><th>Right</th><th>Status</th><th>Last</th></tr></thead><tbody>
         ${rows.map(s => { const st = K.STATUS[s.status]; const sk = KIDS_BANK.skill(subject, s.skill); return `<tr><td>${s.grade}</td><td><b>${K.esc(sk ? sk.name : s.skill)}</b><br><span class="muted small">${s.skill}${sk ? " · " + K.esc(sk.strand) : ""}</span></td><td>${s.n}</td><td>${Math.round(s.acc * 100)}%</td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td class="small">${fmtDate(s.last)}</td></tr>`; }).join("")}
         </tbody></table>` : `<p class="muted">No skills yet.</p>`}`}</div>
-      <div class="card"><h3>Session log</h3>${sessions.length ? sessions.map(s => sessionLog(d, s)).join("") : `<p class="muted">No sessions yet.</p>`}</div>`;
+      <div class="card"><h3>Session log</h3>${sessions.length ? sessions.map(s => sessionLog(d, s)).join("") : `<p class="muted">No sessions yet.</p>`}</div>
+      ${activityCard(d)}`;
+    app.querySelectorAll("[data-cal]").forEach(b => b.addEventListener("click", e => { UI.pCalOff = +e.currentTarget.dataset.cal; kidReport(kidId); }));
+    const ab = $("#aianalyze");
+    if (ab) ab.addEventListener("click", async () => {
+      ab.disabled = true; ab.textContent = "🤖 Analyzing… (about a minute)";
+      try {
+        const html = await K.ai.analyzeKid(k.name, analysisData(k, d));
+        d.analysis = { at: Date.now(), html };
+        K.saveLocal();
+      } catch (err) { d.analysis = { at: Date.now(), html: `<p>❌ ${K.esc(err.message)}</p>`, error: true }; }
+      kidReport(kidId);
+    });
+    const dl = $("#dldata");
+    if (dl) dl.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(analysisData(k, d), null, 1)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `${k.id}-learning-record-${K.plan.dayKey()}.json`; document.body.appendChild(a); a.click(); a.remove();
+    });
     app.querySelectorAll("[data-subj]").forEach(b => b.addEventListener("click", e => { UI.parentSubject = e.currentTarget.dataset.subj; kidReport(kidId); }));
     app.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", e => { UI.parentView = e.currentTarget.dataset.view; kidReport(kidId); }));
     app.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", e => { UI.parentFilter = e.currentTarget.dataset.filter; kidReport(kidId); }));
@@ -920,6 +1232,101 @@
     return `<div class="card"><h3>💬 Tutor conversations</h3><p class="small muted">${cs.length} conversation${cs.length > 1 ? "s" : ""}. Read what ${K.esc(k.name)} asked and how the tutor answered.</p>
       ${cs.slice(0, 25).map(c => `<details class="session"><summary><b>${fmtDate(c.at)}</b> · ${K.esc(c.skill ? skillName(subject, c.skill) : "")} · ${modeName[c.mode] || ""} · ${c.msgs.filter(m => m.r === "k").length} message${c.msgs.filter(m => m.r === "k").length > 1 ? "s" : ""}</summary>
         <div class="tlist static">${c.msgs.map(m => m.r === "k" ? `<div class="tmsg kid">${K.esc(m.t)}</div>` : `<div class="tmsg tutor">${K.html(m.t, true)}</div>`).join("")}</div></details>`).join("")}</div>`;
+  }
+
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : fmtDate(t); };
+  const EV = { login: "🔑 Logged in", logout: "🚪 Logged out", start: "▶ Started", screen: "📄 Screen", timeout: "⏰ Timed out", "part-done": "🏁 Test part done",
+    "part-start": "🧭 Test part started", finish: "✅ Finished", "write-answer": "✍️ Wrote an answer", "offline-ok": "⚠️ Continued without cloud" };
+
+  /* What's happening right now: active sessions, explorer part progress, last activity. */
+  function liveCard(k, d) {
+    const act = d.sessions.filter(s => s.status === "active");
+    const last = (d.log || []).length ? d.log[d.log.length - 1] : null;
+    const lastAns = Math.max(0, ...d.sessions.flatMap(s => s.rounds.flatMap(r => r.responses.map(x => x.at))));
+    const lastT = Math.max(last ? last.t : 0, lastAns);
+    const rows = act.map(s => {
+      const r = s.rounds[s.roundIdx];
+      const pi = r.kind === "explore" ? E.partInfo(s) : null;
+      const what = s.writing ? "✍️ Writing" : s.training ? (s.module === "review" ? "🔁 Memory review" : "🎯 Training") : r.kind === "explore" ? (r.phase === "quiz" ? `🧭 Explorer test — Part ${pi.part}` : r.phase === "teach" ? "📖 Learning after the test" : "🔍 Test results / review") : roundTitle(r);
+      const sc = E.score({ responses: r.responses.filter(x => x.phase === "test") });
+      return `<tr><td>${K.SUBJECTS[s.subject].icon} <b>${what}</b></td><td>${sc.n ? `${sc.c}/${sc.n} right` : "—"}</td>
+        <td>${Math.round((s.activeSec || 0) / 60)} min active${pi && r.phase === "quiz" ? ` · ${Math.round(pi.sec / 60)} of ${Math.round(pi.limit / 60)} min this part` : ""}</td><td class="small">updated ${ago(s.updatedAt)}</td></tr>`;
+    }).join("");
+    return `<div class="card live"><h3>🟢 Right now</h3>
+      <p class="small">Last activity: <b>${lastT ? ago(lastT) : "never"}</b>${K.sync.enabled() ? ` · this page refreshes from the cloud every minute` : ""}.</p>
+      ${rows ? `<div style="overflow-x:auto"><table class="data wide"><thead><tr><th>In progress</th><th>Score</th><th>Time</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted small">Nothing in progress.</p>`}
+      ${(d.log || []).some(e => e.ev === "offline-ok" && Date.now() - e.t < 7 * 864e5) ? `<p class="small">⚠️ ${K.esc(k.name)} recently used a computer that was not connected to the cloud — work from there only shows up after that computer is connected.</p>` : ""}
+    </div>`;
+  }
+
+  /* Everything a reviewer (or Claude) needs to analyze the kid's learning, as compact JSON. */
+  function analysisData(k, d) {
+    const subj = {};
+    for (const sid of Object.keys(K.SUBJECTS)) {
+      const sessions = d.sessions.filter(s => s.subject === sid);
+      const stats = Object.values(K.skillStats(d, sid)).map(x => ({ skill: x.skill, name: skillName(sid, x.skill), grade: x.grade, tried: x.n, pct: Math.round(x.acc * 100), status: x.status }));
+      const tests = sessions.filter(s => !s.training && !s.writing).map(s => ({
+        date: new Date(s.startedAt).toISOString(), status: s.status, activeMin: Math.round((s.activeSec || 0) / 60),
+        rounds: s.rounds.map(r => ({ kind: r.kind, grade: r.grade, phase: r.phase,
+          right: r.responses.filter(x => x.phase === "test" && x.correct).length, asked: r.responses.filter(x => x.phase === "test").length,
+          timedOut: r.responses.filter(x => x.timedOut).length,
+          parts: r.ex ? (r.ex.parts || []).concat([{ n: r.ex.part, min: Math.round((r.ex.partSec || 0) / 60) }]) : undefined,
+          areas: r.ex ? r.ex.strands.map(st => ({ area: st.name, passedUpTo: st.passed.length ? Math.max(...st.passed) : null, stoppedAt: st.failedAt, done: st.done, missed: [...new Set(st.missed)] })) : undefined,
+          taught: r.teachResults })),
+      }));
+      const answers = sessions.flatMap(s => s.rounds.flatMap(r => r.responses.map(x => ({ at: new Date(x.at).toISOString(), ph: x.phase, std: x.standard, g: x.grade, d: x.difficulty, ok: x.correct, to: x.timedOut || undefined }))));
+      subj[sid] = { level: E.kidLevel(d, k.id, sid), levelByArea: E.strandLevels(d, sid), skills: stats, tests, answers: answers.slice(-600),
+        reviewsDue: E.dueReviews(d, sid), focusFromFAST: (k.focus || {})[sid] || [] };
+    }
+    subj.ela.writing = K.writing.history(d).map(h => ({ date: new Date(h.a.at).toISOString(), title: h.text && h.text.title, grade: h.sess.rounds[0].grade, prompt: h.prompt && h.prompt.text, type: h.prompt && h.prompt.type,
+      answer: h.a.text, sentences: h.a.sentences, scores: Object.fromEntries(K.writing.TRAITS.map(([t]) => [t, h.a.score[t]])), revised: h.a.revised, firstScores: h.a.first && h.a.first.score ? Object.fromEntries(K.writing.TRAITS.map(([t]) => [t, h.a.first.score[t]])) : undefined }));
+    const days = [];
+    for (let i = 59; i >= 0; i--) {
+      const dt = new Date(); dt.setDate(dt.getDate() - i);
+      const key = K.plan.dayKey(dt.getTime());
+      const row = { day: key, weekday: dt.toLocaleDateString("en-US", { weekday: "short" }) };
+      Object.keys(K.SUBJECTS).forEach(sid => { row[sid + "Min"] = Math.round(K.plan.minutes(d, key, sid)); row[sid + "Goal"] = K.plan.goal(k, sid, dt); });
+      if (Object.keys(K.SUBJECTS).some(sid => row[sid + "Min"] || row[sid + "Goal"])) days.push(row);
+    }
+    return { kid: { name: k.name, schoolGrade: k.grade, settings: k.subjects }, exportedAt: new Date().toISOString(), stars: d.stars,
+      subjects: subj, dailyMinutes: days, events: (d.log || []).slice(-800).map(e => Object.assign({}, e, { t: new Date(e.t).toISOString() })) };
+  }
+
+  function aiCard(k, d) {
+    const a = d.analysis;
+    return `<div class="card noprint-btns"><h3>🤖 AI analysis</h3>
+      <p class="small muted">Sends ${K.esc(k.name)}'s full record (tests, every answer, time per day, writing, activity log) to Claude and gets back a report with strengths, gaps and a 2-week plan. You can also download the same record as a file.</p>
+      <div class="row" style="justify-content:flex-start">${K.ai.ready() ? `<button class="btn small primary" id="aianalyze">${a ? "🔄 Run a new analysis" : "🤖 Analyze with AI"}</button>` : `<span class="small">Turn on AI in ⚙️ Settings to use this.</span>`}
+        <button class="btn small" id="dldata">⬇ Download full record (JSON)</button></div>
+      ${a ? `<p class="small muted">Analysis from ${fmtDate(a.at)}</p><div class="ai-report">${K.html(a.html, true)}</div>` : ""}</div>`;
+  }
+
+  function writingCard(d) {
+    const h = K.writing.history(d);
+    if (!h.length) return `<div class="card"><h3>✍️ Writing</h3><p class="muted small">No writing yet. ELA's learning cycle includes one short writing task a day (or use ✍️ Writing practice on the ELA card).</p></div>`;
+    const avg = (list, t) => { const v = list.map(x => x.a.score[t]).filter(x => x > 0); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : "—"; };
+    const recent = h.slice(-6), earlier = h.slice(0, -6);
+    return `<div class="card"><h3>✍️ Writing (scored 1–4; 3 = on grade level)</h3>
+      <table class="data wide"><thead><tr><th>Trait</th><th>Recent (last ${recent.length})</th>${earlier.length ? "<th>Earlier</th>" : ""}</tr></thead><tbody>
+      ${K.writing.TRAITS.map(([t, label]) => `<tr><td>${label}</td><td><b>${avg(recent, t)}</b></td>${earlier.length ? `<td>${avg(earlier, t)}</td>` : ""}</tr>`).join("")}</tbody></table>
+      ${h.slice().reverse().slice(0, 20).map(x => `<details class="session"><summary><b>${fmtDate(x.a.at)}</b> — ${K.esc(x.text ? x.text.title : "")}: ${K.writing.overall(x.a.score).toFixed(1)}/4${x.a.revised ? " (revised)" : ""}${x.a.timedOut ? " ⏰" : ""}${x.a.score.offline ? " · checklist" : ""}</summary>
+        <p class="small"><b>Prompt:</b> ${K.esc(x.prompt ? x.prompt.text : "")}</p>
+        <div class="callout small">${K.esc(x.a.text)}</div>
+        ${x.a.first ? `<p class="small muted"><b>First try:</b> ${K.esc(x.a.first.text)}</p>` : ""}
+        <p class="small">${K.writing.TRAITS.filter(([t]) => x.a.score[t] > 0).map(([t, l]) => `${l}: <b>${x.a.score[t]}</b>`).join(" · ")}</p>
+        ${x.a.score.improve ? `<p class="small"><b>Next step:</b> ${K.esc(x.a.score.improve)}</p>` : ""}
+        ${(x.a.score.fixes || []).length ? `<p class="small"><b>Fixes:</b> ${x.a.score.fixes.map(f => `${K.esc(f.wrong)} → ${K.esc(f.right)}`).join("; ")}</p>` : ""}</details>`).join("")}</div>`;
+  }
+
+  function activityCard(d) {
+    const log = (d.log || []).slice(-150).reverse();
+    if (!log.length) return "";
+    return `<div class="card"><details><summary><b>🗒 Activity log</b> (last ${log.length} events)</summary>
+      <div style="overflow-x:auto"><table class="data wide log"><thead><tr><th>When</th><th>What</th><th>Details</th></tr></thead><tbody>
+      ${log.map(e => {
+        const det = [e.s ? (K.SUBJECTS[e.s] || {}).icon : "", e.kind, e.ph, e.step, e.part ? "part " + e.part : "", e.min != null ? e.min + " min" : "", e.q != null ? e.q + " questions" : "", e.score != null ? "score " + e.score : "", e.skill ? skillName(e.s, e.skill) : ""].filter(Boolean).join(" · ");
+        return `<tr><td class="small">${fmtDate(e.t)}</td><td>${EV[e.ev] || K.esc(e.ev)}</td><td class="small">${K.esc(det)}</td></tr>`;
+      }).join("")}</tbody></table></div></details></div>`;
   }
 
   function levelsCard(d, subject) {
@@ -969,7 +1376,12 @@
   }
 
   function sessionLog(d, s) {
-    const head = s.rounds.map(r => { const sc = E.score({ responses: r.responses.filter(x => x.phase === "test") }); return r.kind === "explore" ? `Explorer ${sc.c}/${sc.n}` : r.kind === "train" ? "Training" : `${gradeName(r.grade)} ${r.kind === "check" ? "check-up" : "challenge"} ${sc.c}/${sc.n}`; }).join(" → ");
+    if (s.writing) {
+      const t = K.writing.getText(d, s.rounds[0].w.textId);
+      return `<details class="session"><summary><b>${fmtDate(s.startedAt)}</b> ${s.status === "active" ? `<span class="badge warn">in progress</span>` : ""} — ✍️ Writing: ${K.esc(t ? t.title : "")}</summary>
+        ${(s.rounds[0].w.answers || []).map((a, i) => a ? `<p class="small"><b>${K.esc(t && t.prompts[i] ? t.prompts[i].text : "")}</b><br>${K.esc(a.text)}<br>${K.writing.TRAITS.filter(([k2]) => a.score && a.score[k2] > 0).map(([k2, l]) => `${l}: ${a.score[k2]}`).join(" · ")}</p>` : "").join("")}</details>`;
+    }
+    const head = s.rounds.map(r => { const sc = E.score({ responses: r.responses.filter(x => x.phase === "test") }); return r.kind === "explore" ? `Explorer ${sc.c}/${sc.n}` : r.kind === "train" ? (s.module === "review" ? "Review" : "Training") : `${gradeName(r.grade)} ${r.kind === "check" ? "check-up" : "challenge"} ${sc.c}/${sc.n}`; }).join(" → ");
     return `<details class="session"><summary><b>${fmtDate(s.startedAt)}</b> ${s.status === "active" ? `<span class="badge warn">in progress</span>` : ""} — ${head}</summary>
       ${s.rounds.map(r => `<h4>${roundTitle(r)}</h4>
         ${r.kind === "explore" && r.ex ? `<div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Area</th><th>Passed up to</th><th>Where it got tricky</th><th>Missed</th></tr></thead><tbody>${strandRows(s.subject, r)}</tbody></table></div>` : ""}
@@ -981,8 +1393,8 @@
             <td class="small">${K.esc(skillName(s.subject, x.skill))}<br><span class="muted">${x.standard || ""} · D${x.difficulty}${it.ai ? " · AI" : ""}</span></td>
             <td class="small"><details><summary>${K.esc(strip(it.stem).slice(0, 110))}${strip(it.stem).length > 110 ? "…" : ""}</summary>
               <div class="logq">${K.html(it.stem, !!it.ai)}${it.choices ? `<ol type="A">${it.choices.map(c => `<li>${K.html(c, !!it.ai)}</li>`).join("")}</ol>` : ""}<div class="muted">${K.html(it.explain, !!it.ai)}</div></div></details></td>
-            <td class="small">${K.esc(strip(K.answerText(it, x.given)))}</td><td class="small">${K.esc(strip(K.correctText(it)))}</td>
-            <td>${x.correct ? "✅" : "❌"}</td></tr>`;
+            <td class="small">${x.timedOut ? "(ran out of time)" : K.esc(strip(K.answerText(it, x.given)))}</td><td class="small">${K.esc(strip(K.correctText(it)))}</td>
+            <td>${x.timedOut ? "⏰" : x.correct ? "✅" : "❌"}</td></tr>`;
         }).join("")}</tbody></table>
         ${Object.keys(r.teachResults || {}).length ? `<p class="small">Taught: ${Object.entries(r.teachResults).map(([sk, v]) => `${K.esc(skillName(s.subject, sk))} — ${v === "passed" ? "✅ passed practice" : "🔴 needs more work"}`).join("; ")}</p>` : ""}`).join("")}
     </details>`;
@@ -1002,14 +1414,27 @@
             <label>${s.name}: climb up to grade <select data-k="${ki}" data-s="${sid}" data-f="max">${gradeOpts(k.subjects[sid].max, 3, 10)}</select></label>`).join("")}
           ${Object.entries(K.SUBJECTS).map(([sid, s]) => `<label class="full">${s.name} focus benchmarks (from FAST report, comma-separated)
             <textarea data-focus="${ki}" data-s="${sid}" rows="2">${K.esc(((k.focus || {})[sid] || []).join(", "))}</textarea></label>`).join("")}
+          <div class="full"><b>Daily goal (minutes per subject; 0 = rest day)</b>
+            <div style="overflow-x:auto"><table class="data goals"><thead><tr><th></th>${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>
+            ${Object.entries(K.SUBJECTS).map(([sid, s]) => `<tr><td>${s.icon} ${s.name}</td>${((k.goals || K.DEFAULT_GOALS())[sid] || []).map((m, di) => `<td><input type="number" min="0" max="240" step="5" data-goal="${ki}" data-s="${sid}" data-day="${di}" value="${m}"></td>`).join("")}</tr>`).join("")}
+            </tbody></table></div></div>
           <button class="btn small danger" data-reset="${k.id}">Reset ${K.esc(k.name)}'s progress…</button>
         </fieldset>`).join("")}
         <p class="muted small">Grades with a built-in question bank: Math ${KIDS_BANK.grades("math").join(", ") || "none"} · Reading ${KIDS_BANK.grades("ela").join(", ") || "none"}. Higher grades need AI practice turned on.</p>
       </div>
       <div class="card"><h3>Test settings</h3>
         <label>Parent PIN <input id="ppin" value="${K.esc(st.parentPin)}" maxlength="4" inputmode="numeric"></label>
+        <label>Learning flow <select id="flow"><option value="cycle" ${st.flow !== "free" ? "selected" : ""}>Cycle (recommended): test → analysis → teaching → training → memory review → test</option><option value="free" ${st.flow === "free" ? "selected" : ""}>Free choice: kids pick a mission or training</option></select></label>
+        <label>Cycle: start a new explorer test at least every <input id="retest" type="number" min="3" max="60" value="${st.retestDays || 14}"> days</label>
+        <label>Explorer test: each part is at most <input id="partmin" type="number" min="10" max="90" value="${st.partMinutes || 40}"> minutes</label>
+        <label><input type="checkbox" id="calkids" ${st.calendarKids !== false ? "checked" : ""}> Show the goal calendar on the kids' home screen</label>
+        <label><input type="checkbox" id="qton" ${(st.qTimer || {}).on !== false ? "checked" : ""}> Question timer: after this time, ask “15 more seconds or cancel?” (cancel is automatic after 10 s)</label>
+        <label>Timer: math question (seconds) <input id="qtmath" type="number" min="30" max="600" value="${(st.qTimer || {}).math || 120}"></label>
+        <label>Timer: reading question (seconds) <input id="qtela" type="number" min="30" max="600" value="${(st.qTimer || {}).ela || 90}"></label>
+        <label>Timer: extra time to read a new passage (seconds) <input id="qtpass" type="number" min="0" max="900" value="${(st.qTimer || {}).passage || 240}"></label>
+        <label>Timer: each writing answer (minutes) <input id="qtwrite" type="number" min="3" max="30" value="${(st.qTimer || {}).write || 10}"></label>
         <label>Test style <select id="tmode"><option value="explore" ${st.testMode !== "classic" ? "selected" : ""}>Explorer — adaptive, keeps going until it finds the tricky spots (recommended)</option><option value="classic" ${st.testMode === "classic" ? "selected" : ""}>Classic — fixed check-up, then challenge rounds</option></select></label>
-        <label>Explorer: most questions in one test <input id="xmax" type="number" min="20" max="150" value="${st.exploreMax || 80}"></label>
+        <label>Explorer: safety cap on questions in one whole test (all parts) <input id="xmax" type="number" min="20" max="200" value="${st.exploreMax || 120}"></label>
         <label>Explorer: skills to teach right after the test <input id="tmax" type="number" min="1" max="15" value="${st.teachMax || 6}"></label>
         <label>Classic: check-up length (questions) <input id="tlen" type="number" min="10" max="30" value="${st.testLength}"></label>
         <label>Classic: challenge round length <input id="clen" type="number" min="5" max="25" value="${st.climbLength}"></label>
@@ -1026,6 +1451,7 @@
         <label>GitHub token <input id="cloudtoken" type="password" value="${K.esc(K.sync.cfg().token)}" placeholder="github_pat_..." autocomplete="off"></label>
         <p class="small muted">Create one at github.com → Settings → Developer settings → Fine-grained tokens: Repository access “Only select repositories” → <b>${K.esc(K.sync.cfg().repo || "your data repo")}</b>; Permissions → Contents: <b>Read and write</b>.</p>
         <button class="btn small" id="cloudsave">Save &amp; sync now</button> <span id="cloudres" class="small">${cloudStatusText()}</span>
+        ${K.sync.enabled() ? `<p class="small"><b>Set up another computer:</b> <button class="btn small" id="cloudlink">📋 Copy setup link</button> then open that link on the other computer (or paste it into its cloud screen). <span class="muted">The link contains the token — send it only to yourself.</span> <span id="linkres"></span></p>` : ""}
       </div>
       <div class="card"><h3>🤖 AI practice (optional)</h3>
         ${FRAMED ? `<p class="small"><b>Note:</b> AI practice can't connect from inside the claude.ai page. It works when the app is opened from its own web address or from the files on a computer.</p>` : ""}
@@ -1055,6 +1481,12 @@
       });
     });
     on("#exp", "click", K.exportBackup);
+    on("#cloudlink", "click", () => {
+      const link = K.sync.setupLink();
+      const done = () => { $("#linkres").textContent = "✅ Copied."; };
+      const fallback = () => { const ta = $("#bktext"); ta.value = link; ta.focus(); ta.select(); $("#linkres").textContent = "Selected in the box below — press Copy."; };
+      try { navigator.clipboard.writeText(link).then(done, fallback); } catch (e) { fallback(); }
+    });
     on("#copybk", "click", () => {
       const txt = JSON.stringify(K.state);
       const done = () => { $("#bkres").textContent = "✅ Copied. Paste it into a note or email to keep it safe."; };
@@ -1104,12 +1536,23 @@
         k.focus[el.dataset.s] = el.value.split(/[,\s]+/).map(x => x.trim()).filter(Boolean);
       });
       st.kids.forEach(k => Object.values(k.subjects).forEach(s => { if (s.max < s.start) s.max = s.start; }));
+      app.querySelectorAll("[data-goal]").forEach(el => {
+        const k = st.kids[+el.dataset.goal];
+        k.goals = k.goals || K.DEFAULT_GOALS();
+        k.goals[el.dataset.s][+el.dataset.day] = Math.max(0, Math.min(240, Math.round(+el.value || 0)));
+      });
+      st.flow = $("#flow").value;
+      st.retestDays = Math.max(3, Math.min(60, +$("#retest").value || 14));
+      st.partMinutes = Math.max(10, Math.min(90, +$("#partmin").value || 40));
+      st.calendarKids = $("#calkids").checked;
+      st.qTimer = { on: $("#qton").checked, math: Math.max(30, Math.min(600, +$("#qtmath").value || 120)), ela: Math.max(30, Math.min(600, +$("#qtela").value || 90)),
+        passage: Math.max(0, Math.min(900, +$("#qtpass").value || 0)), write: Math.max(3, Math.min(30, +$("#qtwrite").value || 10)) };
       st.parentPin = $("#ppin").value.trim() || st.parentPin;
       st.testLength = Math.max(10, Math.min(30, +$("#tlen").value || 24));
       st.climbLength = Math.max(5, Math.min(25, +$("#clen").value || 15));
       st.autoLevel = $("#autolvl").checked;
       st.testMode = $("#tmode").value;
-      st.exploreMax = Math.max(20, Math.min(150, +$("#xmax").value || 80));
+      st.exploreMax = Math.max(20, Math.min(200, +$("#xmax").value || 120));
       st.teachMax = Math.max(1, Math.min(15, +$("#tmax").value || 6));
       st.practiceCount = Math.max(2, Math.min(6, +$("#plen").value || 3));
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
@@ -1129,7 +1572,9 @@
   /* ================= boot ================= */
   K.state = K.loadState();
   K.saveLocal();
+  const linked = K.sync.takeSetupLink();
   login();
+  if (linked) toast("☁️ Cloud sync is set up on this computer.");
   if (K.sync.enabled()) K.sync.now().then(changed => { if (changed && !UI.kidId && document.querySelector(".login")) login(); });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

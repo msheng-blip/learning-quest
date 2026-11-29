@@ -267,7 +267,7 @@ K.engine = (function () {
       return { code, name: STRAND_NAMES[code] || code, start: g, grade: g, right: 0, wrong: 0, passed: [], failedAt: null,
                floorChecked: false, done: false, missed: [], asked: 0 };
     }).filter(Boolean);
-    r.ex = { strands, max: maxGrade, cap: S().exploreMax || 80 };
+    r.ex = { strands, max: maxGrade, cap: S().exploreMax || 120, part: 1, partSec: 0, parts: [] };
     return r;
   }
 
@@ -371,6 +371,42 @@ K.engine = (function () {
     else if (st.wrong >= 2) failStrand(sess, st);
   }
 
+  /* ---------- explorer parts: each sitting is at most partMinutes of active time ---------- */
+  const partLimit = () => (S().partMinutes || 40) * 60;
+  /* Rounds started before parts existed: estimate the time already spent from answer timestamps. */
+  function estimateSec(resps) {
+    let s = resps.length ? 60 : 0;
+    for (let i = 1; i < resps.length; i++) s += Math.min(240, Math.max(0, (resps[i].at - resps[i - 1].at) / 1000));
+    return Math.round(s);
+  }
+  function ensurePart(round) {
+    const ex = round.ex;
+    if (ex.part == null) { ex.part = 1; ex.parts = ex.parts || []; if (ex.partSec == null) ex.partSec = round.responses.length ? estimateSec(round.responses) : 0; }
+    return ex;
+  }
+  /* True when this part's time is used up and we're at a clean stopping point (no half-done passage). */
+  function partOver(sess) {
+    const r = cur(sess);
+    if (!r || r.kind !== "explore" || r.phase !== "quiz" || !r.ex) return false;
+    const ex = ensurePart(r);
+    return !r.current && !(r.queue || []).length && ex.partSec >= partLimit() && !!exStrand(r);
+  }
+  function partInfo(sess) {
+    const r = cur(sess);
+    if (!r || r.kind !== "explore" || !r.ex) return null;
+    const ex = ensurePart(r);
+    return { part: ex.part, sec: ex.partSec || 0, left: Math.max(0, partLimit() - (ex.partSec || 0)), limit: partLimit(),
+             parts: ex.parts || [], asked: r.responses.filter(x => x.phase === "test").length };
+  }
+  function startNextPart(sess) {
+    const r = cur(sess);
+    const ex = ensurePart(r);
+    ex.parts.push({ n: ex.part, sec: ex.partSec, q: r.responses.length, at: Date.now() });
+    ex.part++; ex.partSec = 0;
+    sess.updatedAt = Date.now();
+    K.save();
+  }
+
   /* Skills to teach after an explorer test: misses from the lowest grades first, capped. */
   function exploreTeachList(round) {
     const wrong = round.responses.filter(r => r.phase === "test" && !r.correct).sort((a, b) => a.grade - b.grade);
@@ -412,11 +448,13 @@ K.engine = (function () {
     return id;
   }
 
-  /* meta: { setup: "first"|"retry"|"shown"|null, chat: bool }. When the setup had to be shown,
-     a right answer still doesn't count as correct (the kid didn't model the problem themselves). */
+  /* meta: { setup: "first"|"retry"|"shown"|null, chat: bool, timeout: bool }. When the setup had to be shown,
+     a right answer still doesn't count as correct (the kid didn't model the problem themselves).
+     timeout: the kid ran out of time (recorded as not answered). */
   function record(sess, kd, item, given, phase, meta) {
-    const ok = K.isCorrect(item, given);
     const m = meta || {};
+    if (m.timeout) given = null;
+    const ok = K.isCorrect(item, given);
     const correct = ok && m.setup !== "shown";
     const resp = {
       itemId: item.id, skill: item.skill, standard: item.standard, grade: item.grade, difficulty: item.difficulty,
@@ -424,6 +462,7 @@ K.engine = (function () {
     };
     if (m.setup) { resp.setup = m.setup; resp.ok = ok; }
     if (m.chat) resp.chat = true;
+    if (m.timeout) resp.timedOut = true;
     kd.seen[item.id] = Date.now();
     addStars(sess, kd, correct ? (phase === "practice" ? 2 : 1) : 0);
     sess.updatedAt = Date.now();
@@ -702,6 +741,7 @@ K.engine = (function () {
   }
 
   return {
+    partOver, partInfo, startNextPart,
     getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
     upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,

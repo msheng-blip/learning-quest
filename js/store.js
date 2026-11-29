@@ -13,6 +13,11 @@ K.defaultState = () => ({
     teachMax: 6,         // skills taught after an explorer test (the rest go to "Train my weak spots")
     practiceCount: 3,    // practice questions per missed skill
     keepClimbingAt: 0.8, // after the 2 required stretch grades, keep climbing while score >= this
+    partMinutes: 40,     // explorer tests are split into parts of at most this many active minutes
+    flow: "cycle",       // "cycle" = test -> analysis -> teaching -> training -> review -> test; "free" = kid picks
+    retestDays: 14,      // in the cycle, start a new explorer test at least this often
+    calendarKids: true,  // show the goal calendar on the kids' home screen
+    qTimer: { on: true, math: 120, ela: 90, passage: 240, write: 10 }, // seconds per question (+ passage reading); writing in minutes
     ai: { enabled: false, apiKey: "", model: "claude-opus-5-5" },
     kids: K.DEFAULT_KIDS,
   },
@@ -26,6 +31,7 @@ K.loadState = function () {
   const d = K.defaultState();
   st.settings = Object.assign({}, d.settings, st.settings);
   st.settings.ai = Object.assign({}, d.settings.ai, st.settings.ai);
+  st.settings.qTimer = Object.assign({}, d.settings.qTimer, st.settings.qTimer);
   if (!Array.isArray(st.settings.kids) || !st.settings.kids.length) st.settings.kids = d.settings.kids;
   K.migrateSettings(st.settings);
   st.settings.kids.forEach(k => {
@@ -60,6 +66,20 @@ K.migrateSettings = function (set) {
     if (!set.setupMode) set.setupMode = "all";     // "Set it up first" on math word problems: all | practice | off
     if (!set.tutor) set.tutor = { enabled: true, inTests: true };
   }
+  if (!set.v6) {
+    set.v6 = true;
+    if (!set.partMinutes) set.partMinutes = 40;
+    if (!set.flow) set.flow = "cycle";
+    if (!set.retestDays) set.retestDays = 14;
+    if (set.calendarKids == null) set.calendarKids = true;
+    if (!set.qTimer) set.qTimer = { on: true, math: 120, ela: 90, passage: 240, write: 10 };
+    if ((set.exploreMax || 0) < 120) set.exploreMax = 120;   // length is now limited by time (parts), not question count
+  }
+  (set.kids || []).forEach(k => { if (!k.goals) k.goals = K.DEFAULT_GOALS(); });
+  {
+    const t = (K.DEFAULT_KIDS || []).find(k => k.id === "tester");
+    if (t && !(set.kids || []).some(k => k.id === "tester")) set.kids.push(Object.assign(JSON.parse(JSON.stringify(t)), { goals: K.DEFAULT_GOALS() }));
+  }
   if (!set.v4) {
     set.v4 = true;
     if (!set.practiceMax) set.practiceMax = 6;       // up to this many practice questions per skill
@@ -79,8 +99,23 @@ K.migrateSettings = function (set) {
 };
 
 K.kidData = function (st, kidId) {
-  st.data[kidId] = Object.assign({ sessions: [], seen: {}, stars: 0, aiItems: {}, aiPassages: {}, aiLessons: {}, aiSetups: {}, chats: {}, reviews: {} }, st.data[kidId] || {});
-  return st.data[kidId];
+  // fill in missing fields IN PLACE: screens and the time clock hold on to this object, so it must keep its identity
+  const kd = st.data[kidId] = st.data[kidId] || {};
+  const defs = { sessions: [], seen: {}, stars: 0, aiItems: {}, aiPassages: {}, aiLessons: {}, aiSetups: {}, chats: {}, reviews: {}, days: {}, aiWriting: {}, log: [] };
+  for (const k of Object.keys(defs)) if (kd[k] == null) kd[k] = defs[k];
+  return kd;
+};
+
+/* Activity log: every login, screen, timeout, test part and writing step (synced; parents and AI can read it). */
+K.logEvent = function (kidId, ev, detail) {
+  if (!kidId || !K.state) return;
+  const kd = K.kidData(K.state, kidId);
+  kd.log = kd.log || [];
+  const e = { t: Date.now(), ev, dev: K.plan ? K.plan.device() : "" };
+  if (detail) Object.assign(e, detail);
+  kd.log.push(e);
+  if (kd.log.length > 6000) kd.log.splice(0, kd.log.length - 6000);
+  K.saveLocal();
 };
 
 K.save = function () {

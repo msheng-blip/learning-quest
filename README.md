@@ -10,6 +10,16 @@ A no-install web app: each kid logs in (name + PIN), picks **Math** or **Reading
 
 Kids can **Pause** anytime; progress is saved and resumes where they left off.
 
+## Daily learning cycle (default)
+Each subject card shows **today's minutes vs. the daily goal** and the **next module**. Pressing it runs the cycle:
+**🧭 Explorer test** (analytics, split into parts of at most 40 active minutes) → **🔍 results + mistake review** (analysis) → **📖 learning path** (teaching) → **🎯 training** on everything else the test found → **🔁 memory reviews** (days 1, 3, 7, 21) → new Explorer test (when training is done, or every 14 days). Reading also gets one **✍️ writing task** a day: a short original text, then 4–6 sentence answers scored 1–4 for ideas/evidence, organization, character insight, grammar and word choice (by Claude when AI is on, otherwise a checklist), with one revision.
+
+- **Question timer:** after a reasonable time (math 2 min, reading 1.5 min, +4 min for a new passage, writing 10 min) the kid is asked "15 more seconds / Cancel"; Cancel is automatic after 10 s and the question counts as not answered (⏰ in the log).
+- **Goals calendar** (parent and kid screens): minutes per subject per day vs. goal (default 30 min weekdays, 60 min weekends; set per kid, per subject, per weekday in Settings).
+- **Activity log + AI analysis:** every login, screen, timeout, test part and writing answer is logged and synced. Parent view → 🤖 *Analyze with AI* sends the full record to Claude; ⬇ *Download full record* saves it as JSON.
+- **Cloud check:** a kid computer that isn't connected to cloud sync shows a "connect this computer" screen at login (continuing offline needs the parent PIN). Parent → Settings → Cloud sync → **Copy setup link** sets up another computer in one click.
+- **🧪 July** test user (PIN 9999) for trying things without touching the kids' progress.
+
 ## Defaults (change in Parent view → Settings)
 
 | | PIN | Check-up grade | Climbs up to |
