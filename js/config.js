@@ -39,6 +39,9 @@ K.DEFAULT_GOALS = () => ({ math: [60, 30, 30, 30, 30, 30, 60], ela: [60, 30, 30,
 /* Private GitHub repo used for cloud sync of progress + settings (token is entered per device in Parent → Settings). */
 K.DEFAULT_DATA_REPO = "msheng-blip/learning-quest-data";
 
+/* Where the app lives now. The old GitHub Pages copy saves its last progress, then sends everyone here. */
+K.HOME_URL = "https://learning-quest.learning-quest-worker.workers.dev/";
+
 /* kind: "bank" = question-bank subject (placement test, lessons, practice); "write" = writing module; "cs" = coding hub */
 K.SUBJECTS = {
   math: { name: "Math", icon: "🔢", color: "var(--math)", kind: "bank", levels: true, focus: true },

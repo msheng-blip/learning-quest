@@ -1867,6 +1867,30 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
   /* ================= boot ================= */
   K.state = K.loadState();
   K.saveLocal();
+  /* The old address (GitHub Pages): save this device's last progress to the old cloud, then move to the new site. */
+  function moved() {
+    render(`<div class="center-screen"><div class="card" style="max-width:520px;text-align:center">
+      <div class="big-emoji">🚚✨</div><h2>Learning Quest has moved!</h2>
+      <p id="mvmsg">⏳ Saving your progress first…</p>
+      <div class="row" style="justify-content:center"><a class="btn primary big hidden" id="mvgo" href="${K.HOME_URL}">Go to the new Learning Quest →</a></div>
+      <p class="small muted" id="mvnote"></p></div></div>`);
+    const go = () => { $("#mvgo").classList.remove("hidden"); setTimeout(() => { location.href = K.HOME_URL; }, 2500); };
+    const hasData = Object.values(K.state.data || {}).some(d => (d.sessions || []).length);
+    if (!K.sync.enabled()) {
+      $("#mvmsg").textContent = hasData ? "This computer wasn't saving to the cloud, so first download a backup of its progress." : "Nothing to save on this computer.";
+      if (hasData) { $("#mvnote").innerHTML = `<button class="btn" id="mvbk">⬇ Download backup file</button> — a parent can load it on the new site (Parent view → Settings → Backup).`; on("#mvbk", "click", () => { K.exportBackup(); go(); }); }
+      else go();
+      return;
+    }
+    K.sync.now().then(() => {
+      const ok = K.sync.status.state === "ok";
+      $("#mvmsg").textContent = ok ? "✅ Progress saved. Taking you to the new site…" : "⚠️ Couldn't save to the cloud (" + K.sync.status.msg + ").";
+      if (!ok) { $("#mvnote").innerHTML = `<button class="btn" id="mvbk">⬇ Download backup file</button> to keep this computer's progress safe, then continue.`; on("#mvbk", "click", () => { K.exportBackup(); go(); }); }
+      else go();
+    });
+  }
+  if (/github\.io$/.test(location.hostname)) { moved(); return; }
+
   K.sync.detect().then(() => {
     const linked = K.sync.mode() === "github" && K.sync.takeSetupLink();
     if (!K.sync.enabled()) cloudGate(login, "start"); else login();
