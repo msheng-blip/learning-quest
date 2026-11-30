@@ -14,13 +14,13 @@ ctx.window = ctx; ctx.K = {};
 vm.createContext(ctx);
 const run = f => vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), ctx, { filename: f });
 run("js/bank.js");
-for (const f of fs.readdirSync(path.join(root, "data")).filter(f => /^(math|ela|cs)-g\d+\.js$/.test(f)).sort()) run("data/" + f);
+for (const f of fs.readdirSync(path.join(root, "data")).filter(f => /^(math|ela|cs|comp)-g\d+\.js$/.test(f)).sort()) run("data/" + f);
 
 const B = ctx.KIDS_BANK, now = Date.now();
 const q = v => v == null ? "NULL" : typeof v === "number" ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
 const sql = [];
 let nq = 0, np = 0;
-for (const subject of ["math", "ela", "cs"]) {
+for (const subject of ["math", "ela", "cs", "comp"]) {
   for (const grade of B.grades(subject)) {
     for (const p of B.passagesFor(subject, grade)) {
       sql.push(`INSERT INTO passages (id, family_id, subject, grade, source, body, created_at) VALUES (${q(p.id)}, NULL, ${q(subject)}, ${grade}, 'bank', ${q(JSON.stringify(p))}, ${now})

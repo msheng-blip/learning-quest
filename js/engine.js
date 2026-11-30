@@ -70,6 +70,7 @@ K.engine = (function () {
     const explore = S().testMode !== "classic" && (subject === "math" || subject === "ela");
     const first = explore ? newExploreRound(kd, kidId, subject, base, sess.maxGrade) : newRound(base, "check");
     if (!explore && subject === "cs") first.length = 12;
+    if (!explore && subject === "comp") first.length = 10;
     sess.rounds.push(first);
     kd.sessions.push(sess);
     return sess;
@@ -161,6 +162,43 @@ K.engine = (function () {
     kd.sessions.push(sess);
     K.save();
     return sess;
+  }
+
+  /* ---------- 📝 mock contests (Math Competitions) ----------
+     A contest-format set at the kid's level (± one level), unseen problems first, difficulties per the contest's mix,
+     spread over different strands. One clock for the whole contest; no climbing. */
+  function newMockSession(kd, kidId, kind) {
+    const M = K.MOCKS[kind];
+    if (!M) return null;
+    const lvl = kidLevel(kd, kidId, "comp");
+    const grades = [lvl, lvl - 1, lvl + 1].filter(g => B().has("comp", g));
+    const pool = grades.flatMap(g => B().itemsForGrade("comp", g)).filter(i => !M.mcOnly || i.type === "mc");
+    const used = new Set(), plan = [], strandN = {};
+    const strand = i => String(i.standard || i.skill).split(".")[2];
+    for (const d of M.mix) {
+      const c = pool.filter(i => !used.has(i.id) && i.difficulty === d);
+      const pick = c.map(i => [i, (kd.seen[i.id] ? 100 : 0) + (i.grade !== lvl ? 10 : 0) + (strandN[strand(i)] || 0) * 3 + Math.random()]).sort((a, b) => a[1] - b[1])[0];
+      if (pick) { plan.push(pick[0].id); used.add(pick[0].id); strandN[strand(pick[0])] = (strandN[strand(pick[0])] || 0) + 1; }
+    }
+    if (!plan.length) return null;
+    const r = newRound(lvl, "check");
+    r.plan = plan; r.length = plan.length; r.fix = true;
+    r.mock = { kind, minutes: M.minutes, endsAt: null };
+    const sess = {
+      id: K.uid(), subject: "comp", startedAt: Date.now(), updatedAt: Date.now(), finishedAt: null, status: "active", module: "mock",
+      baseGrade: lvl, maxGrade: lvl, roundIdx: 0, usedItems: [], rounds: [r], kidId, focus: [],
+    };
+    kd.sessions.push(sess);
+    K.save();
+    return sess;
+  }
+  /* Kangaroo-style points for a finished mock round. */
+  function mockScore(round) {
+    const M = K.MOCKS[round.mock.kind], tests = round.responses.filter(x => x.phase === "test");
+    const right = tests.filter(x => x.correct).length;
+    const points = M.points ? tests.reduce((a, x) => a + (x.correct ? M.points[x.difficulty] || 3 : 0), 0) : null;
+    const max = M.points ? tests.reduce((a, x) => a + (M.points[x.difficulty] || 3), 0) : null;
+    return { right, n: tests.length, points, max };
   }
 
   function fixedToday(kd, subject) {
@@ -867,7 +905,7 @@ K.engine = (function () {
   }
 
   return {
-    partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession, coverage, coveredToday, newCoverSession,
+    partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession, coverage, coveredToday, newCoverSession, newMockSession, mockScore,
     getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
     upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,

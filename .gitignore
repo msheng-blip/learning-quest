@@ -5,3 +5,7 @@ worker/node_modules/
 worker/.wrangler/
 worker/.dev.vars
 tools/.seed.sql
+
+# competition samples are copyrighted: keep them local only
+docs/*.pdf
+docs/math competitions/

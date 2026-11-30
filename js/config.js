@@ -34,7 +34,8 @@ K.DEFAULT_KIDS = [
 /* Daily goal in minutes per subject, Sunday..Saturday (0 = rest day). Editable per kid in Settings. */
 K.DEFAULT_GOALS = () => ({ math: [60, 30, 30, 30, 30, 30, 60], ela: [60, 30, 30, 30, 30, 30, 60],
   write: [0, 0, 0, 0, 0, 0, 0],            // writing: as time permits
-  cs: [30, 0, 0, 0, 0, 0, 30] });          // computer science: 30 min on weekend days
+  cs: [30, 0, 0, 0, 0, 0, 30],             // computer science: 30 min on weekend days
+  comp: [0, 0, 0, 0, 0, 0, 0] });          // math competitions: as time permits (set per kid)
 
 /* Private GitHub repo used for cloud sync of progress + settings (token is entered per device in Parent → Settings). */
 K.DEFAULT_DATA_REPO = "msheng-blip/learning-quest-data";
@@ -48,9 +49,26 @@ K.SUBJECTS = {
   ela: { name: "Reading (ELA)", icon: "📚", color: "var(--ela)", kind: "bank", levels: true, focus: true },
   write: { name: "Writing (ELA)", icon: "✍️", color: "#c2589b", kind: "write" },
   cs: { name: "Computer Science", icon: "💻", color: "#3b82c4", kind: "cs", levels: true },
+  comp: { name: "Math Competitions", icon: "🏆", color: "#c99a06", kind: "bank", levels: true },
 };
 /* Subjects that use the question engine (tests, lessons, practice, reviews). */
-K.BANK_SUBJECTS = ["math", "ela", "cs"];
+K.BANK_SUBJECTS = ["math", "ela", "cs", "comp"];
+
+/* Math Competitions levels (stored as grade 3-6) and the contests they prepare for. */
+K.COMP_LEVELS = {
+  3: "Level 1 · CML Grade 3 · Kangaroo 1–2",
+  4: "Level 2 · CML Grade 4 · Kangaroo 3–4",
+  5: "Level 3 · CML Grade 5 · MOEMS E (easier)",
+  6: "Level 4 · MOEMS E (harder) · Kangaroo 5–6",
+  7: "Level 5 · MOEMS Division M · Kangaroo 7–8",
+};
+K.levelName = (subject, g) => subject === "comp" ? (K.COMP_LEVELS[g] || "Level " + (g - 2)) : (g === 0 ? "K" : "Grade " + g);
+/* Mock contests (original problems, contest format). */
+K.MOCKS = {
+  cml: { name: "Mock CML", icon: "📝", n: 6, minutes: 30, mix: [1, 1, 2, 2, 3, 3], note: "6 problems · 30 minutes · short answers" },
+  moems: { name: "Mock MOEMS Olympiad", icon: "🥇", n: 5, minutes: 25, mix: [1, 2, 2, 3, 3], perProblem: [3, 4, 5, 6, 7], note: "5 problems · suggested 3–7 minutes each" },
+  kangaroo: { name: "Mock Kangaroo", icon: "🦘", n: 12, minutes: 40, mix: [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3], points: { 1: 3, 2: 4, 3: 5 }, mcOnly: true, note: "12 multiple-choice · 40 minutes · 3/4/5 points" },
+};
 
 K.AVATARS = ["🦊", "🚀", "🦄", "🐉", "🐼", "🦁", "🐬", "🦖", "🌟", "⚡", "🐙", "🦉"];
 
@@ -67,7 +85,7 @@ K.CONVERSIONS = [
   { name: "Money", re: /\b(cents?|dimes?|nickels?|quarters?|pennies|penny)\b/i, rows: ["1 dollar = 100 cents", "1 quarter = 25¢ · 1 dime = 10¢ · 1 nickel = 5¢ · 1 penny = 1¢"] },
 ];
 K.conversionsFor = function (item) {
-  if (!item || !/^MA\./.test(item.skill || item.standard || "")) return [];
+  if (!item || !/^(MA|COMP)\./.test(item.skill || item.standard || "")) return [];
   const txt = [item.stem].concat(item.choices || []).join(" ").replace(/<[^>]+>/g, " ");
   // "quarter" in a fraction question isn't money; "min" inside words is handled by \b
   return K.CONVERSIONS.filter(c => c.re.test(txt) && !(c.name === "Money" && !/\$|cents?|¢|coins?|dollars?/i.test(txt)));

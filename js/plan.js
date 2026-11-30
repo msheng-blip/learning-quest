@@ -299,6 +299,7 @@ K.plan = (function () {
       if (s.cs === "python") return { icon: "🐍", label: "Python coding", desc: "Keep coding." };
       if (s.module === "fix" || s.module === "review") return { icon: "🔁", label: "Review", desc: "Finish your review." };
       if (s.module === "cover") return { icon: "🗺️", label: "Benchmark check", desc: "Finish your benchmark check." };
+      if (s.module === "mock") { const M = K.MOCKS[(r.mock || {}).kind] || {}; return { icon: M.icon || "📝", label: M.name || "Mock contest", desc: "The contest clock is still running!" }; }
       if (s.training) return s.module === "review" ? { icon: "🔁", label: "Review", desc: "Quick checks so skills stick." } : { icon: "🎯", label: "Training", desc: "Practice the skills the test found." };
       if (r.kind === "explore" && r.phase === "quiz") return { icon: "🧭", label: `Explorer test · Part ${(r.ex && r.ex.part) || 1}`, desc: `Up to ${S().partMinutes || 40} minutes per part.` };
       if (r.phase === "results" || r.phase === "review") return { icon: "🔍", label: "Test results", desc: "See what the test found." };
@@ -306,7 +307,8 @@ K.plan = (function () {
       return { icon: "▶", label: "Continue", desc: "" };
     }
     return {
-      test: mod.subject === "cs" ? { icon: "🧠", label: "Coding check-up", desc: "12 'think like a coder' questions to find what to learn next." } : { icon: "🧭", label: "Explorer test", desc: `Find your level in every area (parts of up to ${S().partMinutes || 40} minutes).` },
+      test: mod.subject === "cs" ? { icon: "🧠", label: "Coding check-up", desc: "12 'think like a coder' questions to find what to learn next." }
+        : mod.subject === "comp" ? { icon: "🏆", label: "Contest check-up", desc: "10 contest problems at your level — find which strategies to learn next. About 5 minutes each." } : { icon: "🧭", label: "Explorer test", desc: `Find your level in every area (parts of up to ${S().partMinutes || 40} minutes).` },
       fix: mod.subject === "write"
         ? { icon: "🔁", label: "Review", desc: "Rewrite one of your answers from this month using the feedback — make it even better!" }
         : { icon: "🔁", label: "Review", desc: `${mod.open} skill${mod.open === 1 ? "" : "s"} you missed in the last month. A few quick questions — let's make them stick!` },
@@ -378,7 +380,8 @@ K.plan = (function () {
   function seconds(item, { newPassage, guided } = {}) {
     const t = S().qTimer || {};
     if (!t.on || !item) return 0;
-    let s = /^MA\./.test(item.skill || item.standard || "") ? +t.math || 120 : +t.ela || 90;
+    const code = item.skill || item.standard || "";
+    let s = /^COMP\./.test(code) ? +t.comp || 300 : /^MA\./.test(code) ? +t.math || 120 : +t.ela || 90;   // contest problems: ~5 minutes
     if (item.passage && newPassage) s += +t.passage || 240;
     if (guided) s *= 2;
     return s;

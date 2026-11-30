@@ -31,6 +31,11 @@
 <script src="../data/cs-g3.js"></script>
 <script src="../data/cs-g5.js"></script>
 <script src="../data/cs-g7.js"></script>
+<script src="../data/comp-g3.js"></script>
+<script src="../data/comp-g4.js"></script>
+<script src="../data/comp-g5.js"></script>
+<script src="../data/comp-g6.js"></script>
+<script src="../data/comp-g7.js"></script>
 <script src="../data/cs-python.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
@@ -446,6 +451,28 @@
       ok(ce && ce.rounds[0].plan.some(id => E.getItem(kdV, id).passage), "reading check uses whole passages");
       kdV.sessions = saved;
     }
+    // 🏆 Math Competitions: levels, mock contests, timing
+    if (KIDS_BANK.has("comp", 4)) {
+      const kdM = K.kidData(K.state, "tester"); const savedM = kdM.sessions; kdM.sessions = [];
+      ok(/CML Grade 4/.test(K.levelName("comp", 4)) && K.levelName("math", 4) === "Grade 4", "competition level names");
+      const it4 = KIDS_BANK.itemsForGrade("comp", 4)[0];
+      ok(K.plan.seconds(Object.assign({}, it4, { passage: null })) >= 300 || !K.state.settings.qTimer.on, "contest problems get ~5 minutes");
+      const cml = E.newMockSession(kdM, "tester", "cml");
+      ok(cml && cml.rounds[0].plan.length === 6 && cml.rounds[0].mock.minutes === 30, "mock CML: 6 problems, 30 minutes");
+      const diffs = cml.rounds[0].plan.map(id => E.getItem(kdM, id).difficulty);
+      ok(JSON.stringify(diffs) === "[1,1,2,2,3,3]", "mock CML difficulty mix (" + diffs + ")");
+      const kang = E.newMockSession(kdM, "tester", "kangaroo");
+      ok(kang && kang.rounds[0].plan.every(id => E.getItem(kdM, id).type === "mc"), "mock Kangaroo is all multiple choice (" + (kang && kang.rounds[0].plan.length) + ")");
+      // answer the Kangaroo set: right on difficulty 3, wrong otherwise -> points only from 5-pointers
+      let id, guard = 0;
+      while ((id = await E.nextQuestion(kang, kdM)) && guard++ < 30) { const it = E.getItem(kdM, id); E.answerQuiz(kang, kdM, answerFor(it, it.difficulty === 3)); }
+      const sc = E.mockScore(kang.rounds[0]);
+      ok(sc.points === sc.right * 5, "Kangaroo points: 5 per hard problem (" + sc.points + ")");
+      ok(E.nextGradeOffer(kang) === null, "mock contests don't climb");
+      const t = E.newSession(kdM, "tester", "comp");
+      ok(t.rounds[0].kind === "check" && t.rounds[0].length === 10, "contest check-up: 10 problems");
+      kdM.sessions = savedM;
+    } else log.push("comp banks not loaded yet: competition tests skipped");
     // an old writing task filed under "ela" never hijacks the Reading box
     {
       const kdW = K.kidData(K.state, "tester");

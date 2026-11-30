@@ -15,7 +15,8 @@ Order: Job 1 → Job 2. Finish with a short report (what you added per box, anyt
 `curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/inventory"` returns:
 - `kids[]` — per kid × subject (`math`, `ela`, `cs`): `level`, `grades[]` (with `unseen`, `unseenPassages`, `unseenByStandard`),
   `target`, `deficit`, `recentlyMissed`. Targets: math 120 unseen questions (~1 min each), reading 80 (~1.5 min each incl.
-  reading), CS 60 quiz questions (the other CS hour is Python + robot puzzles).
+  reading), CS 60 quiz questions (the other CS hour is Python + robot puzzles), Math Competitions (`comp`) 30 problems
+  (~4 min each; levels 3–7 = CML Gr 3 / Kangaroo 1–2 … MOEMS E hard / Kangaroo 5–6, 7 = MOEMS Division M — see `docs/comp-brief.md`).
 - `kidsExtra[]` — per kid: `writing` (`level`, `target` 6 unused tasks, `usedTextIds`, `catalogTexts`) and `python`
   (`target` 6 unsolved challenges ahead, `solvedIds`, `catalogChallenges`).
 - `catalogLessons` — lessons already written overnight; `recentAiStems` — avoid near-duplicates of these.
@@ -37,7 +38,8 @@ recently missed, then benchmarks with 0 or few unseen questions (compare `KIDS_B
   `"grade"` on every question. Look at real items first (`data/math-g7.js`, `data/ela-g7.js`, `data/cs-g5.js`).
 - Ids `rt-YYYYMMDD-NNN`, passages `rt-YYYYMMDD-pN` (today's date, Eastern).
 - Math skill = standard minus its last number (`MA.8.AR.2.1` → `MA.8.AR.2`; grade 9 is `MA.912.*`). CS skill = standard minus
-  last number (`CS.5.AP.2` → `CS.5.AP`). Reading skill = standard.
+  last number (`CS.5.AP.2` → `CS.5.AP`), and so is Math Competitions (`COMP.4.NT.2` → `COMP.4.NT`). Reading skill = standard.
+  Competition problems must be ORIGINAL (never copy CML/MOEMS/Kangaroo problems) and verified by brute force in Python.
 - Reading: ORIGINAL passages (450–800 words by grade, numbered paragraphs `<p><b>1</b> …</p>`), 6 questions per passage, plus
   standalone vocabulary items. CS: "think like a coder" — trace code in `<pre>`, find the bug, binary, networks, safety.
 - **Solve every question yourself, independently, after writing it**; fix or drop any whose key you can't confirm. For any

@@ -9,7 +9,7 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { K.plan.clearTimer(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { clearInterval(UI.mockIv); K.plan.clearTimer(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
   /* Leave session screens: stop counting active time. */
   function idle() { K.plan.setWork(null); UI.sessNow = null; }
   const logEv = (ev, d) => K.logEvent(UI.kidId, ev, d);
@@ -236,9 +236,11 @@
         ${t.goal ? `<span class="goalbar" title="Today's goal"><span style="width:${Math.round(t.pct * 100)}%"></span></span>` : ""}
         <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `As time permits${t.min ? ` · ${t.min} min today` : ""}`}</span>
         <span class="meta">${cyc ? `<b class="pill">${act ? "▶ " : ""}${ds.icon} ${act ? "Continue" : "Next"}: ${K.esc(ds.label)}</b>` : act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
-        ${s.levels ? `<span class="meta small">Level: ${gradeName(K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
+        ${s.levels ? `<span class="meta small">Level: ${K.levelName(sid, K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
         ${sid === "cs" ? `<span class="meta small">🤖 Robot level ${K.cs.robotLevel(d)} · 🐍 ${K.cs.pySolved(d).size} challenges solved</span>` : ""}
         ${sid === "write" ? `<span class="meta small">${K.writing.history(d).length} answers written</span>` : ""}</button>
+        ${sid === "comp" ? contestCountdown() : ""}
+        ${sid === "comp" && !act ? `<div class="cs-quick">${Object.entries(K.MOCKS).map(([mk, M]) => `<button class="btn small" data-mock="${mk}" title="${K.esc(M.note)}">${M.icon} ${K.esc(M.name)}</button>`).join("")}</div>` : ""}
         ${sid === "cs" && !act ? `<div class="cs-quick"><button class="btn small" data-csgo="robot">🤖 Robots</button><button class="btn small" data-csgo="test">🧠 Quiz</button><button class="btn small" data-csgo="python">🐍 Python</button></div>` : ""}
         ${!act && !cyc && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${due ? `🔁 ${due} review${due > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}
       </div>`;
@@ -256,6 +258,7 @@
     on(".subject-card", "click", e => openSubject(e.currentTarget.dataset.subject));
     on("[data-write]", "click", () => startWriting());
     on("[data-csgo]", "click", e => startModule("cs", { kind: e.currentTarget.dataset.csgo, subject: "cs" }));
+    on("[data-mock]", "click", e => startMock(e.currentTarget.dataset.mock));
     on("[data-train]", "click", e => {
       const subject = e.currentTarget.dataset.train;
       const skills = E.trainingSkills(d, UI.kidId, subject);
@@ -269,6 +272,48 @@
       on("#back", "click", home);
       on("#go", "click", () => { const s2 = E.newTrainSession(d, UI.kidId, subject, skills); s2.starsStart = d.stars; K.save(); logEv("start", { s: subject, kind: "train", sess: s2.id }); run(s2); });
     });
+  }
+
+  /* 📝 Mock contest: rules screen, then one clock for the whole contest. */
+  function startMock(kind) {
+    const M = K.MOCKS[kind], d = kd();
+    const act = E.activeSession(d, "comp");
+    if (act) return run(act);
+    render(`<div class="page narrow"><div class="card mission">
+      <div class="big-emoji">${M.icon}</div><h2>${K.esc(M.name)}</h2>
+      <p>${K.esc(M.note)}. ${M.points ? "Harder problems are worth more points." : "Write your answers like on the real contest."}</p>
+      <ul class="small"><li>One clock for the whole contest — it keeps running even if you pause.</li><li>No hints during the contest. Skip a problem and come back? Not here — answer each one, then move on (like a real meet).</li>
+        <li>Afterwards you'll see every solution and learn the strategies you missed.</li></ul>
+      <p class="small muted">These are original practice problems in the contest's style, at your level.</p>
+      <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Start the clock ⏱</button></div></div></div>`);
+    on("#back", "click", home);
+    on("#go", "click", () => {
+      const s = E.newMockSession(d, UI.kidId, kind);
+      if (!s) { toast("Not enough contest problems at this level yet."); return home(); }
+      s.starsStart = d.stars; K.save();
+      logEv("start", { s: "comp", kind: "mock-" + kind, sess: s.id });
+      run(s);
+    });
+  }
+  function mockClock(round, n) {
+    const bar = app.querySelector(".page .topbar"); if (!bar) return;
+    const M = K.MOCKS[round.mock.kind];
+    const pill = document.createElement("span"); pill.className = "qtimer"; pill.title = "Time left for the whole contest";
+    bar.insertBefore(pill, bar.querySelector("#speak, #pause, #chat") || null);
+    if (M.perProblem && M.perProblem[n]) { const tip = document.createElement("span"); tip.className = "count"; tip.textContent = `suggested ${M.perProblem[n]} min`; bar.insertBefore(tip, pill); }
+    const show = () => {
+      const left = Math.max(0, Math.ceil((round.mock.endsAt - Date.now()) / 1000));
+      pill.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`;
+      pill.classList.toggle("low", left <= 120);
+      if (left <= 0) { clearInterval(UI.mockIv); run(UI.sessNow); }
+    };
+    show(); UI.mockIv = setInterval(show, 1000);
+  }
+
+  function contestCountdown() {
+    const list = (K.state.settings.contests || []).filter(c => c.date).map(c => Object.assign({}, c, { days: Math.ceil((new Date(c.date + "T09:00:00") - Date.now()) / 864e5) })).filter(c => c.days >= 0).sort((a, b) => a.days - b.days);
+    if (!list.length) return `<span class="meta small muted">📅 Add contest dates in Parent view → Settings</span>`;
+    return `<span class="meta small">📅 ${list.slice(0, 3).map(c => `${K.esc(c.name)} ${c.days === 0 ? "<b>today!</b>" : `in <b>${c.days}</b> day${c.days === 1 ? "" : "s"}`}`).join(" · ")}</span>`;
   }
 
   /* Start the module the cycle picked (or continue the active session). */
@@ -562,6 +607,14 @@
     const d = kd();
     const round = sess.rounds[sess.roundIdx];
     if (E.partOver(sess)) return partBreak(sess);
+    if (round.mock && round.phase === "quiz") {
+      if (!round.mock.endsAt) { round.mock.endsAt = Date.now() + round.mock.minutes * 60e3; K.save(); }
+      if (Date.now() >= round.mock.endsAt) {                       // time's up: the rest count as not answered
+        for (let g = 0; g < 30 && round.phase === "quiz"; g++) { const id = await E.nextQuestion(sess, kd()); if (!id) break; E.answerQuiz(sess, kd(), null, { timeout: true }); }
+        toast("⏰ Time's up!");
+        return run(sess);
+      }
+    }
     let id;
     try {
       if (!round.current && !KIDS_BANK.has(sess.subject, round.grade) && !round.aiPlan) loading(`Creating ${gradeName(round.grade)} questions just for you…`);
@@ -598,7 +651,8 @@
     qPrep(sess, item, "test");
     K.setup.prefetch(d, E.upcomingItems(sess, d, 6), sess.subject);
     const prev = round.responses.length ? E.getItem(d, round.responses[round.responses.length - 1].itemId) : null;
-    K.plan.startTimer(K.plan.seconds(item, { newPassage: item.passage && (!prev || prev.passage !== item.passage) }), () => {
+    if (round.mock) mockClock(round, n);
+    K.plan.startTimer(round.mock ? 0 : K.plan.seconds(item, { newPassage: item.passage && (!prev || prev.passage !== item.passage) }), () => {
       E.answerQuiz(sess, d, null, { timeout: true });
       logEv("timeout", { s: sess.subject, sess: sess.id, item: item.id, ph: "test" });
       toast("⏰ Moved on to the next question.");
@@ -640,10 +694,12 @@
     const msg = pct >= 0.9 ? "Amazing work! 🎉" : pct >= 0.7 ? "Great job! 💪" : pct >= 0.5 ? "Nice effort! Let's make it even better." : round.kind === "climb" ? "That was tough stuff — above your grade! Let's learn it." : "Good try! Let's learn from these together.";
     const missed = round.missedSkills;
     if (round.kind === "explore") return exploreResults(sess, round, n, c);
+    const mockLine = round.mock ? (() => { const ms = E.mockScore(round), M = K.MOCKS[round.mock.kind]; return `<p><b>${K.esc(M.name)}:</b> ${ms.right} of ${ms.n} correct${ms.points != null ? ` · <b>${ms.points}</b> of ${ms.max} points` : ""}</p>`; })() : "";
     render(`<div class="page narrow"><div class="card results">
       <p class="muted">${roundTitle(round)} complete</p>
       <div class="score">${c} <span>/ ${n}</span></div>
       <div class="bigstars">${"⭐".repeat(starsN)}${"☆".repeat(3 - starsN)}</div>
+      ${mockLine}
       <h2>${msg}</h2>
       ${missed.length ? `<p>Let's dig into the ${round.responses.filter(r => r.phase === "test" && !r.correct).length} question(s) you missed, covering:</p>
         <ul class="skill-list">${missed.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : `<p>You didn't miss a single one! 🏆</p>`}
@@ -1712,6 +1768,8 @@
         <label>Cycle: start a new explorer test at least every <input id="retest" type="number" min="3" max="60" value="${st.retestDays || 14}"> days</label>
         <label>Explorer test: each part is at most <input id="partmin" type="number" min="10" max="90" value="${st.partMinutes || 40}"> minutes</label>
         <label><input type="checkbox" id="calkids" ${st.calendarKids !== false ? "checked" : ""}> Show the goal calendar on the kids' home screen</label>
+        <h4>🏆 Contest dates (shown as a countdown on the Math Competitions card)</h4>
+        ${[0, 1, 2].map(i => { const c = (st.contests || [])[i] || {}; return `<label>Contest <input data-contest="${i}" data-f="name" value="${K.esc(c.name || ["CML", "MOEMS", "Math Kangaroo"][i])}" style="max-width:12em"> on <input type="date" data-contest="${i}" data-f="date" value="${K.esc(c.date || "")}"></label>`; }).join("")}
         <h4>👀 Focus monitor</h4>
         <label>Nudge a kid ("Still there?") after <input id="fnudge" type="number" min="30" max="600" value="${(st.focus || {}).nudgeSec || 90}"> seconds without touching the screen</label>
         <label><input type="checkbox" id="falerts" ${(st.focus || {}).alerts !== false ? "checked" : ""}> Email me when a kid stops working mid-session (idle, another tab, or app closed) and today's goal isn't done</label>
@@ -1846,6 +1904,7 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
       st.retestDays = Math.max(3, Math.min(60, +$("#retest").value || 14));
       st.partMinutes = Math.max(10, Math.min(90, +$("#partmin").value || 40));
       st.calendarKids = $("#calkids").checked;
+      st.contests = [0, 1, 2].map(i => ({ name: (app.querySelector(`[data-contest="${i}"][data-f="name"]`) || {}).value || "", date: (app.querySelector(`[data-contest="${i}"][data-f="date"]`) || {}).value || "" })).filter(c => c.name);
       st.focus = { nudgeSec: Math.max(30, Math.min(600, +$("#fnudge").value || 90)), alertMin: Math.max(2, Math.min(60, +$("#falert").value || 5)), alerts: $("#falerts").checked,
         check: $("#fcheck").checked, awayCheckSec: Math.max(20, Math.min(600, +$("#fawaycheck").value || 60)) };
       st.qTimer = { on: $("#qton").checked, math: Math.max(30, Math.min(600, +$("#qtmath").value || 120)), ela: Math.max(30, Math.min(600, +$("#qtela").value || 90)),

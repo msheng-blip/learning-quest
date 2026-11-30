@@ -373,7 +373,7 @@ async function route(req, env, url) {
 const NUM_RE = /^-?(\d+(\.\d+)?|\.\d+|\d+\/\d+|\d+ \d+\/\d+)$/;
 function questionProblem(it) {
   if (!it || !/^[\w.-]{1,80}$/.test(it.id || "")) return "bad id";
-  if (!["math", "ela", "cs"].includes(it.subject)) return "bad subject";
+  if (!["math", "ela", "cs", "comp"].includes(it.subject)) return "bad subject";
   if (!(+it.grade >= 3 && +it.grade <= 12)) return "bad grade";
   if (!it.stem || !it.explain) return "stem and explain required";
   if (it.type === "mc") {
@@ -425,7 +425,7 @@ function writingLevel(sessions, kid) {
 
 /* ---------------- nightly routine API ---------------- */
 const etDay = (t = Date.now()) => new Date(t).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-const MIN_PER_Q = { math: 1, ela: 1.5, cs: 1 };
+const MIN_PER_Q = { math: 1, ela: 1.5, cs: 1, comp: 4 };   // contest problems take ~4 minutes
 /* Two hours of content per box: questions at ~1-1.5 min each; a writing task ~20 min; a Python challenge ~10 min.
    CS splits its 2 hours: quiz questions (1 h) + Python challenges (1 h); robot puzzles generate themselves. */
 const TARGET = { math: 120, ela: 80, cs: 60, writeTexts: 6, pyChallenges: 6 };
@@ -438,13 +438,13 @@ async function automation(req, env, url, p, m) {
      plus the benchmarks they missed recently. */
   if (p === "/api/v1/auto/inventory" && m === "GET") {
     const out = [];
-    for (const k of kids) for (const subject of ["math", "ela", "cs"]) {
+    for (const k of kids) for (const subject of ["math", "ela", "cs", "comp"]) {
       const start = ((k.subjects || {})[subject] || {}).start || k.grade || 5;
       const byGrade = (await env.DB.prepare(`SELECT grade, COUNT(*) AS n, SUM(correct) AS c FROM answers WHERE family_id = ? AND kid_id = ? AND subject = ? AND phase = 'test' AND at > ? GROUP BY grade`)
         .bind(FAMILY, k.id, subject, Date.now() - 60 * 864e5).all()).results;
       let level = start;
       byGrade.forEach(g => { if (g.n >= 6 && g.c / g.n >= 0.7) level = Math.max(level, g.grade); });
-      const grades = (subject === "cs" ? [level, level + 2] : [level, level + 1]).filter(g => g <= 9);
+      const grades = (subject === "cs" ? [level, level + 2] : [level, level + 1]).filter(g => g <= (subject === "comp" ? 7 : 9));
       const target = Math.ceil((subject === "cs" ? targetMin / 2 : targetMin) / MIN_PER_Q[subject]);
       let unseen = 0;
       const perGrade = [];
@@ -483,7 +483,7 @@ async function automation(req, env, url, p, m) {
   if (p === "/api/v1/auto/lessons" && m === "POST") {
     const b = await body(req), saved = [], rejected = [];
     for (const l of (Array.isArray(b.lessons) ? b.lessons : []).slice(0, 40)) {
-      if (!l || !["math", "ela", "cs"].includes(l.subject) || !/^[\w.-]{3,40}$/.test(l.skill || "") || !l.title || !l.html || String(l.html).length < 200) { rejected.push({ skill: l && l.skill, why: "needs subject, skill, title and html (120+ words)" }); continue; }
+      if (!l || !["math", "ela", "cs", "comp"].includes(l.subject) || !/^[\w.-]{3,40}$/.test(l.skill || "") || !l.title || !l.html || String(l.html).length < 200) { rejected.push({ skill: l && l.skill, why: "needs subject, skill, title and html (120+ words)" }); continue; }
       saved.push(env.DB.prepare("INSERT INTO lessons (family_id, subject, skill, body, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (family_id, subject, skill) DO UPDATE SET body = excluded.body, created_at = excluded.created_at")
         .bind(FAMILY, l.subject, l.skill, JSON.stringify(Object.assign({}, l, { ai: true })).slice(0, 60000), Date.now()));
     }

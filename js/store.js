@@ -93,8 +93,10 @@ K.migrateSettings = function (set) {
   (set.kids || []).forEach(k => {
     if (!k.goals) k.goals = K.DEFAULT_GOALS();
     const dg = K.DEFAULT_GOALS();
-    ["write", "cs"].forEach(s => { if (!k.goals[s]) k.goals[s] = dg[s]; });          // new subjects (v8)
+    ["write", "cs", "comp"].forEach(s => { if (!k.goals[s]) k.goals[s] = dg[s]; });          // new subjects (v8, v9)
     k.subjects = k.subjects || {};
+    if (!k.subjects.comp) k.subjects.comp = { start: k.grade >= 5 ? 5 : 4, max: 7 };
+    if (k.subjects.comp.max < 7) k.subjects.comp.max = 7;                    // MOEMS Division M level added
     if (!k.subjects.cs) k.subjects.cs = { start: Math.min(7, Math.max(3, k.grade >= 5 ? 5 : 3)), max: 7 };
   });
   {

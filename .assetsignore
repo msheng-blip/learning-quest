@@ -11,3 +11,4 @@ __pycache__
 learning-quest.html
 data/incoming
 docs
+*.pdf

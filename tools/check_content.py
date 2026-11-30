@@ -58,8 +58,8 @@ def check_python(batch):
 def check_lessons(batch):
     for l in batch.get("lessons", []):
         i = l.get("skill")
-        if l.get("subject") not in ("math", "ela", "cs"): bad(i, "subject must be math, ela or cs")
-        if not i or not re.match(r"^(MA|ELA|CS)\.[\w.]+$", i): bad(i, "skill code looks wrong")
+        if l.get("subject") not in ("math", "ela", "cs", "comp"): bad(i, "subject must be math, ela, cs or comp")
+        if not i or not re.match(r"^(MA|ELA|CS|COMP)\.[\w.]+$", i): bad(i, "skill code looks wrong")
         words = len(re.sub(r"<[^>]+>", " ", l.get("html", "")).split())
         if not 100 <= words <= 400: bad(i, f"html should be 120-300 words (has {words})")
         for f in ["title", "bigIdea"]:

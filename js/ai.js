@@ -198,7 +198,7 @@ K.ai = (function () {
     if (subject !== "ela") {
       const out = await call({
         system: SYSTEM, schema: ITEMS,
-        prompt: `Create ${n} Grade ${grade} ${subject === "cs" ? "computer science (use short Python or plain-word programs in <pre> blocks where helpful)" : "math"} questions spread across these skills (use the code before "—" as the skill field):\n${skillList(subject, grade)}\n\nMix difficulty (about 3 at level 1, 4 at level 2, 3 at level 3) and types (mostly mc, some numeric, 1 multi).\n\n${FORMAT_RULES}`,
+        prompt: `Create ${n} Grade ${grade} ${subject === "cs" ? "computer science (use short Python or plain-word programs in <pre> blocks where helpful)" : subject === "comp" ? "math competition (original problems in the style of CML, MOEMS and Math Kangaroo; mostly short numeric answers)" : "math"} questions spread across these skills (use the code before "—" as the skill field):\n${skillList(subject, grade)}\n\nMix difficulty (about 3 at level 1, 4 at level 2, 3 at level 3) and types (mostly mc, some numeric, 1 multi).\n\n${FORMAT_RULES}`,
       });
       return store(kd, out.items.map(r => convert(r, subject, grade)).filter(Boolean));
     }
@@ -338,7 +338,7 @@ K.ai = (function () {
     const s = window.KIDS_BANK.skill(subject, skill);
     const out = await call({
       system: SYSTEM, schema: LESSON,
-      prompt: `Write a short lesson (120-300 words in html) teaching this Grade ${grade} ${subject === "math" ? "math" : subject === "cs" ? "computer science" : "reading"} skill to a child: ${s ? `${s.id} — ${s.name}: ${s.desc}` : skill}. Include the big idea, how to do it step by step, common mistakes, a worked example with steps, and 2-3 tips.\n\n${FORMAT_RULES}`,
+      prompt: `Write a short lesson (120-300 words in html) teaching this Grade ${grade} ${subject === "math" ? "math" : subject === "cs" ? "computer science" : subject === "comp" ? "math competition problem-solving strategy" : "reading"} skill to a child: ${s ? `${s.id} — ${s.name}: ${s.desc}` : skill}. Include the big idea, how to do it step by step, common mistakes, a worked example with steps, and 2-3 tips.\n\n${FORMAT_RULES}`,
     });
     out.skill = skill; out.ai = true;
     kd.aiLessons[skill] = out; K.save();
