@@ -1,0 +1,256 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.F.2",
+      "strand": "Algebraic Reasoning",
+      "name": "Transformations of functions",
+      "desc": "Identify how f(x) + k, kf(x), f(kx) and f(x + k) change a graph or table."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.F.2",
+      "title": "Transformations of Functions",
+      "bigIdea": "Adding or multiplying outside a function changes the outputs, while changes inside change the inputs, and inside changes work in the opposite way you expect.",
+      "html": "<p>Start with a function f(x). A <b>transformation</b> changes its graph or table in a predictable way.</p><div class=\"callout\"><b>Outside the function (changes y):</b><br>• <b>f(x) + k</b> shifts the graph <b>up</b> k units (down if k is negative).<br>• <b>k · f(x)</b> stretches the graph <b>vertically</b> by a factor of k (every y is multiplied by k). If k &lt; 0, it also <b>reflects</b> over the x-axis.</div><div class=\"callout\"><b>Inside the function (changes x):</b><br>• <b>f(x + k)</b> shifts the graph <b>left</b> k units (right if k is negative). It seems backward, but it is because x + k reaches the old input k units sooner.<br>• <b>f(k · x)</b> stretches the graph <b>horizontally</b> by a factor of 1 ÷ k. If k = 2, the graph is squeezed to half its width.</div><p><b>In a table:</b> for an outside change, apply the operation to the <b>outputs</b>. For an inside change, find which new input gives the old input. If (4, 6) is on f and g(x) = f(2x), then 2x = 4 gives x = 2, so (2, 6) is on g.</p><p>Common mistake: shifting f(x + 2) to the right. Remember that inside changes work the opposite way.</p>",
+      "example": {
+        "problem": "The point (4, 6) is on the graph of y = f(x). What point is on the graph of g(x) = f(2x)?",
+        "steps": [
+          "For g(x) = f(2x), we need 2x to equal the old input, 4.",
+          "2x = 4, so x = 2.",
+          "The output stays the same: g(2) = f(4) = 6.",
+          "The point is (2, 6)."
+        ],
+        "answer": "(2, 6)"
+      },
+      "tips": [
+        "Outside changes affect outputs. Inside changes affect inputs.",
+        "f(x + k) shifts LEFT.",
+        "For inside changes, solve for the input that gives the old input."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b10-01",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.8",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A plant is 10 cm tall and grows exactly 2 cm each week. Which type of function best models the height of the plant over time?",
+      "choices": [
+        "Linear",
+        "Quadratic",
+        "Exponential",
+        "None of these"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A quadratic function would have a rate of change that keeps increasing or decreasing.",
+        "Exponential growth would multiply the height by the same factor each week, not add 2 cm.",
+        "A constant increase of 2 cm per week is a linear function: h = 10 + 2w."
+      ],
+      "explain": "The height increases by the same amount each week, so the rate of change is constant. That is a linear function: h = 2w + 10.",
+      "hint": "Is the change a constant amount or a constant factor?"
+    },
+    {
+      "id": "m9-b10-02",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.8",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A colony of bacteria doubles in number every hour. Which type of function best models the number of bacteria over time?",
+      "choices": [
+        "Linear",
+        "Quadratic",
+        "Absolute value",
+        "Exponential"
+      ],
+      "answer": 3,
+      "why": [
+        "A linear function adds the same amount each hour. Doubling multiplies by 2.",
+        "A quadratic function has a constant second difference, not a constant ratio.",
+        "An absolute value function is V-shaped and does not describe doubling.",
+        null
+      ],
+      "explain": "Doubling every hour means the number is multiplied by the same factor (2) each hour. That is an exponential function.",
+      "hint": "Is the number multiplied or added each hour?"
+    },
+    {
+      "id": "m9-b10-03",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.8",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A ball is thrown straight up and then comes back down. Which type of function best models the ball's height over time?",
+      "choices": [
+        "Linear",
+        "Exponential",
+        "Quadratic",
+        "Constant"
+      ],
+      "answer": 2,
+      "why": [
+        "The height goes up, and then down, so the rate of change isn't constant.",
+        "Exponential functions keep growing or decaying. The height rises and then falls.",
+        null,
+        "The height changes, so it is not constant."
+      ],
+      "explain": "The height rises to a maximum and then falls, which has the shape of a parabola. The motion of a thrown object under gravity is modeled by a quadratic function.",
+      "hint": "What shape does the graph make when something goes up and then down?"
+    },
+    {
+      "id": "m9-b10-04",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.8",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>t</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>100</td><td>90</td><td>81</td><td>72.9</td></tr></table><p>Which type of function best models the data?</p>",
+      "choices": [
+        "Linear, because the values decrease",
+        "Exponential decay, because each value is 0.9 times the previous one",
+        "Quadratic, because the values decrease",
+        "Linear, because the first value is 100"
+      ],
+      "answer": 1,
+      "why": [
+        "A linear function decreases by the same amount. Here the decreases are 10, 9, 8.1, which are not equal.",
+        null,
+        "Quadratic functions have constant second differences. The ratios, however, are constant: 90 ÷ 100 = 81 ÷ 90 = 0.9.",
+        "The starting value doesn't decide the type. Look at how the values change."
+      ],
+      "explain": "The differences (−10, −9, −8.1) are not constant, so it is not linear. The ratios are 90 ÷ 100 = 0.9, 81 ÷ 90 = 0.9 and 72.9 ÷ 81 = 0.9, a constant ratio, so it is exponential decay: y = 100(0.9)<sup>t</sup>.",
+      "hint": "Check the differences and the ratios of consecutive values."
+    },
+    {
+      "id": "m9-b10-05",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.8",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>2</td><td>5</td><td>6</td><td>5</td><td>2</td></tr></table><p>Which type of function best models the data?</p>",
+      "choices": [
+        "Quadratic, because the values rise and then fall symmetrically and the second differences are constant",
+        "Linear, because the first and last values are equal",
+        "Exponential, because the values change",
+        "Linear, because x increases by 1"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A linear function never rises and then falls.",
+        "The ratios are not constant (5 ÷ 2, 6 ÷ 5, 5 ÷ 6, 2 ÷ 5).",
+        "x increasing by 1 doesn't make the function linear. The differences of y (3, 1, −1, −3) aren't constant."
+      ],
+      "explain": "The first differences are 3, 1, −1, −3 (not constant), but the second differences are −2, −2, −2 (constant). The values rise to a maximum at x = 2 and fall symmetrically, which is a quadratic function.",
+      "hint": "Find the first and second differences."
+    },
+    {
+      "id": "m9-b10-06",
+      "skill": "MA.912.F.2",
+      "standard": "MA.912.F.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "How does the graph of g(x) = f(x) + 3 compare to the graph of f(x)?",
+      "choices": [
+        "It is shifted right 3 units.",
+        "It is shifted down 3 units.",
+        "It is stretched vertically by a factor of 3.",
+        "It is shifted up 3 units."
+      ],
+      "answer": 3,
+      "why": [
+        "Adding 3 to the output moves the graph vertically, not horizontally.",
+        "Adding a positive number raises every output, so the graph moves up.",
+        "A stretch is multiplication (3f(x)). Adding 3 shifts the graph.",
+        null
+      ],
+      "explain": "Adding 3 to every output moves each point up 3 units: (x, y) becomes (x, y + 3).",
+      "hint": "The +3 is outside the function. It changes the outputs."
+    },
+    {
+      "id": "m9-b10-07",
+      "skill": "MA.912.F.2",
+      "standard": "MA.912.F.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "How does the graph of g(x) = f(x + 2) compare to the graph of f(x)?",
+      "choices": [
+        "It is shifted right 2 units.",
+        "It is shifted up 2 units.",
+        "It is shifted left 2 units.",
+        "It is shifted down 2 units."
+      ],
+      "answer": 2,
+      "why": [
+        "This is the common mistake. f(x + 2) reaches each old output 2 units sooner, so the graph moves left.",
+        "A shift up would be f(x) + 2, with the 2 outside the function.",
+        null,
+        "The +2 is inside the function. It changes the x-values, shifting horizontally."
+      ],
+      "explain": "For g(x) = f(x + 2), g takes the value f has when the input is 2 more. So the graph shifts left 2: for example, the point (3, y) on f appears at (1, y) on g.",
+      "hint": "Inside changes act in the opposite direction."
+    },
+    {
+      "id": "m9-b10-08",
+      "skill": "MA.912.F.2",
+      "standard": "MA.912.F.2.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>f(x)</th><td>4</td><td>1</td><td>0</td><td>1</td></tr></table><p>The table gives values of f. If g(x) = f(x) − 2, what is g(1)? Enter your answer as a number.</p>",
+      "answer": "-2",
+      "explain": "g(1) = f(1) − 2 = 0 − 2 = −2. Subtracting 2 outside the function shifts every output down by 2.",
+      "hint": "Find f(1) from the table and subtract 2."
+    },
+    {
+      "id": "m9-b10-09",
+      "skill": "MA.912.F.2",
+      "standard": "MA.912.F.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "How does the graph of g(x) = 3f(x) compare to the graph of f(x)?",
+      "choices": [
+        "It is stretched vertically by a factor of 3: each point (x, y) becomes (x, 3y).",
+        "It is shifted up 3 units: each point (x, y) becomes (x, y + 3).",
+        "It is stretched horizontally by a factor of 3: each point (x, y) becomes (3x, y).",
+        "It is shifted right 3 units: each point (x, y) becomes (x + 3, y)."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Shifting up 3 is f(x) + 3. Multiplying by 3 stretches the graph.",
+        "A horizontal change would have the 3 inside the function, f(3x) or f({{1/3}}x).",
+        "A shift right would be f(x − 3)."
+      ],
+      "explain": "Multiplying the outputs by 3 makes every y-value three times as large, which stretches the graph vertically: (x, y) becomes (x, 3y).",
+      "hint": "The 3 is outside, so it changes the outputs."
+    },
+    {
+      "id": "m9-b10-10",
+      "skill": "MA.912.F.2",
+      "standard": "MA.912.F.2.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The point (4, 6) is on the graph of y = f(x). Which point must be on the graph of g(x) = f(2x)?",
+      "choices": [
+        "(8, 6)",
+        "(4, 12)",
+        "(2, 12)",
+        "(2, 6)"
+      ],
+      "answer": 3,
+      "why": [
+        "You doubled the x-coordinate. For f(2x), the graph is compressed horizontally, so you halve the x-coordinate.",
+        "Doubling the y-coordinate would be 2f(x). Here the 2 is inside the function.",
+        "You changed both coordinates. Only the x-coordinate changes for f(2x).",
+        null
+      ],
+      "explain": "For g(x) = f(2x), the output is 6 when 2x = 4, so x = 2. The graph is compressed horizontally by a factor of {{1/2}}, so the point is (2, 6).",
+      "hint": "Which x-value makes 2x equal 4?"
+    }
+  ]
+}

@@ -25,6 +25,7 @@
 <script src="../data/math-g8.js"></script>
 <script src="../data/math-g9.js"></script>
 <script src="../data/ela-g8.js"></script>
+<script src="../data/ela-g9.js"></script>
 <script src="../data/benchmarks-ext.js"></script>
 <script src="../data/writing.js"></script>
 <script src="../data/cs-g3.js"></script>
@@ -169,8 +170,9 @@
     const sess = E.newSession(kd, "edison", "math"); const round = sess.rounds[0];
     let id, q = 0; while ((id = await E.nextQuestion(sess, kd)) && q++ < 200) { const it = E.getItem(kd, id); E.answerQuiz(sess, kd, answerFor(it, it.grade <= 8 ? Math.random() < 0.95 : false)); }
     const top = Math.max(...round.ex.strands.flatMap(st => st.passed));
-    ok(top >= 8, "explorer climbed into generated grade 8, top=" + top);
-    ok(made > 0, "questions generated on the fly: " + made);
+    ok(top >= 8, "explorer climbed into grade 8 (now from the verified bank), top=" + top);
+    ok(round.responses.some(r => r.grade >= 8 && !String(r.itemId).startsWith("ai-")), "grade 8+ questions come from the bank, not written mid-test");
+    log.push("grade 8-9 questions written on the fly: " + made + " (only for areas with < 4 bank questions)");
     log.push("grade 8-9 explorer: " + round.ex.strands.map(st => `${st.code} passed[${st.passed}] fail@${st.failedAt || "-"}`).join(" | ") + ` (${made} generated)`);
     K.ai.ready = realReady; K.ai.generateStrand = realGen; kd.sessions = []; kd.aiItems = {};
   }

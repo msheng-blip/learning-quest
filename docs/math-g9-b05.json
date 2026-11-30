@@ -1,0 +1,565 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.AR.9",
+      "strand": "Algebraic Reasoning",
+      "name": "Systems of equations & inequalities",
+      "desc": "Write and solve systems of linear equations, graph systems of linear inequalities, and interpret solutions as viable or non-viable."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.AR.9",
+      "title": "Systems of Equations, Inequalities and Constraints",
+      "bigIdea": "A system's solution makes every equation or inequality true at once, and in real problems the solution must also make sense.",
+      "html": "<p>A <b>system of linear equations</b> has two or more equations with the same variables. Its solution is the ordered pair (x, y) that makes <i>all</i> of them true. There are three ways to solve:</p><ul><li><b>Graphing:</b> the solution is where the lines cross.</li><li><b>Substitution:</b> solve one equation for a variable and substitute into the other.</li><li><b>Elimination:</b> add or subtract the equations (after multiplying if needed) to cancel one variable.</li></ul><div class=\"callout\"><b>Systems of inequalities:</b> graph each inequality (dashed line for &lt; or &gt;, solid for ≤ or ≥, and shade the correct side). The <b>solution set</b> is the region where the shadings overlap. Test a point to check.</div><p><b>Constraints:</b> in real problems, variables have limits. The number of items cannot be negative, and often must be a whole number. A solution that satisfies the math but breaks a real-world limit is <b>non-viable</b>. For example, (4.5, 7) is not viable if x is the number of tables, because you cannot have half a table.</p><p>To write a system from a story, define the variables, translate each sentence into an equation or inequality (watch \"at most\" and \"at least\"), and check that the solution fits both the math and the situation.</p>",
+      "example": {
+        "problem": "Solve the system: 3x + 2y = 12 and 2x − 3y = −5.",
+        "steps": [
+          "Use elimination. Multiply the first equation by 3 and the second by 2 to make the y-terms opposites.",
+          "9x + 6y = 36 and 4x − 6y = −10. Add them: 13x = 26, so x = 2.",
+          "Substitute x = 2 into 3x + 2y = 12: 6 + 2y = 12, so y = 3.",
+          "Check in the second equation: 2(2) − 3(3) = −5. ✓"
+        ],
+        "answer": "(2, 3)"
+      },
+      "tips": [
+        "Write the solution as (x, y).",
+        "\"At most\" is ≤ and \"at least\" is ≥.",
+        "Check that the solution is viable in the real situation."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b05-01",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>3</td><td>6</td><td>12</td><td>24</td></tr></table><p>Which function represents the exponential relationship in the table?</p>",
+      "choices": [
+        "y = 3(2)<sup>x</sup>",
+        "y = 2(3)<sup>x</sup>",
+        "y = 3x + 3",
+        "y = 3(3)<sup>x</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You swapped the starting value and the factor. At x = 0, y = 3, and y doubles each time.",
+        "The y-values multiply (×2) rather than add a constant amount, so the function is exponential, not linear.",
+        "The y-values double each time (6 ÷ 3 = 2), so the base is 2, not 3."
+      ],
+      "explain": "The starting value (x = 0) is 3, so a = 3. Each y-value is 2 times the one before, so b = 2. The function is y = 3(2)<sup>x</sup>.",
+      "hint": "Find y when x = 0, and the ratio between consecutive y-values."
+    },
+    {
+      "id": "m9-b05-02",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A savings account starts with $500 and grows by 4% each year. Which function gives the account balance y after x years?",
+      "choices": [
+        "y = 500(0.04)<sup>x</sup>",
+        "y = 500 + 0.04x",
+        "y = 1.04(500)<sup>x</sup>",
+        "y = 500(1.04)<sup>x</sup>"
+      ],
+      "answer": 3,
+      "why": [
+        "The base is the factor you multiply by each year: 100% + 4% = 104% = 1.04.",
+        "Growing by a percent of the current balance each year is a multiplication, which makes it exponential.",
+        "You swapped the starting value and the base. The starting value is 500.",
+        null
+      ],
+      "explain": "The starting amount is 500. Each year the balance is multiplied by 1 + 0.04 = 1.04. So y = 500(1.04)<sup>x</sup>.",
+      "hint": "What is the balance at x = 0? What factor is multiplied each year?"
+    },
+    {
+      "id": "m9-b05-03",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The population of a town is 1,200 and it decreases by 5% each year. Which function gives the population P after t years?",
+      "choices": [
+        "P = 1,200(1.05)<sup>t</sup>",
+        "P = 1,200(0.05)<sup>t</sup>",
+        "P = 1,200(0.95)<sup>t</sup>",
+        "P = 1,200 − 0.95t"
+      ],
+      "answer": 2,
+      "why": [
+        "A decrease means the base is less than 1. The town keeps 100% − 5% = 95%.",
+        "0.05 is the percent LOST. The population keeps 95% = 0.95 each year.",
+        null,
+        "A percent decrease each year is multiplied, not subtracted, so the function is exponential."
+      ],
+      "explain": "The population keeps 100% − 5% = 95% each year, so the decay factor is 0.95. P = 1,200(0.95)<sup>t</sup>.",
+      "hint": "What percent of the population is left after each year?"
+    },
+    {
+      "id": "m9-b05-04",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>100</td><td>150</td><td>225</td></tr></table><p>The table shows an exponential function y = a · b<sup>x</sup>. What is the value of b? Enter your answer as a number.</p>",
+      "answer": "1.5",
+      "explain": "Divide consecutive y-values: 150 ÷ 100 = 1.5 and 225 ÷ 150 = 1.5. The common ratio is b = 1.5 (a 50% growth each step).",
+      "hint": "Divide each y-value by the previous y-value."
+    },
+    {
+      "id": "m9-b05-05",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>12</td><td>36</td><td>108</td></tr></table><p>Which function represents the exponential relationship in the table?</p>",
+      "choices": [
+        "y = 4(3)<sup>x</sup>",
+        "y = 12(3)<sup>x</sup>",
+        "y = 3(4)<sup>x</sup>",
+        "y = 36(3)<sup>x</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "12 is the value at x = 1, not x = 0. Divide it by the base to find a: 12 ÷ 3 = 4.",
+        "You swapped a and b. The y-values triple each time, so b = 3.",
+        "36 is the value at x = 2. The value at x = 0 is 36 ÷ 9 = 4."
+      ],
+      "explain": "The ratio between consecutive y-values is 36 ÷ 12 = 3, so b = 3. Use a point to find a: 12 = a(3)<sup>1</sup>, so a = 4. The function is y = 4(3)<sup>x</sup>. Check: 4(3)<sup>3</sup> = 108. ✓",
+      "hint": "Find the common ratio first. Then substitute one point to find a."
+    },
+    {
+      "id": "m9-b05-06",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the y-intercept of the graph of y = 5(2)<sup>x</sup>?",
+      "choices": [
+        "(0, 2)",
+        "(0, 10)",
+        "(5, 0)",
+        "(0, 5)"
+      ],
+      "answer": 3,
+      "why": [
+        "2 is the base (growth factor). The y-intercept is y when x = 0: 5(2)<sup>0</sup> = 5.",
+        "When x = 0, 2<sup>0</sup> = 1, so y = 5 · 1 = 5.",
+        "The y-intercept has an x-coordinate of 0.",
+        null
+      ],
+      "explain": "Substitute x = 0: y = 5(2)<sup>0</sup> = 5(1) = 5. The y-intercept is (0, 5).",
+      "hint": "Anything (except 0) to the power 0 is 1."
+    },
+    {
+      "id": "m9-b05-07",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which statement is true about the graph of f(x) = 4({{1/2}})<sup>x</sup>?",
+      "choices": [
+        "It passes through (0, 4), increases as x increases, and approaches the line y = 0.",
+        "It passes through (0, {{1/2}}), decreases as x increases, and crosses the x-axis at x = 4.",
+        "It passes through (0, 4), decreases as x increases, and approaches the line y = 0.",
+        "It passes through (0, 4), decreases as x increases, and crosses the x-axis at x = 8."
+      ],
+      "answer": 2,
+      "why": [
+        "The base {{1/2}} is between 0 and 1, so the function decreases as x increases.",
+        "The y-intercept is a = 4. Exponential graphs never cross the x-axis.",
+        null,
+        "An exponential decay graph keeps getting closer to the x-axis without ever touching it."
+      ],
+      "explain": "At x = 0, f(0) = 4. The base {{1/2}} is between 0 and 1, so the graph decreases. As x gets larger, the values get closer to 0 but never reach it, so the graph approaches y = 0 (a horizontal asymptote).",
+      "hint": "Find f(0), look at the base, and think about what happens to y when x gets very large."
+    },
+    {
+      "id": "m9-b05-08",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which function represents the graph shown?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Curve through (0, 1), (1, 2), (2, 4) and (3, 8)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='54.7' y1='218.0' x2='54.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.7' y1='218.0' x2='152.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='185.3' y1='218.0' x2='185.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.4' x2='218.0' y2='198.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='178.8' x2='218.0' y2='178.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='159.2' x2='218.0' y2='159.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='139.6' x2='218.0' y2='139.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.4' x2='218.0' y2='100.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='80.8' x2='218.0' y2='80.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='61.2' x2='218.0' y2='61.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='41.6' x2='218.0' y2='41.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.4' x2='218.0' y2='198.4' stroke='#000' stroke-width='1.6'/><text x='22.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='54.7' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='120.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='152.7' y='209.4' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='185.3' y='209.4' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='218.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='83.3' y='221.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='83.3' y='181.8' font-size='9' text-anchor='end' fill='#000'>1</text><text x='83.3' y='162.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='83.3' y='142.6' font-size='9' text-anchor='end' fill='#000'>3</text><text x='83.3' y='123.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='83.3' y='103.4' font-size='9' text-anchor='end' fill='#000'>5</text><text x='83.3' y='83.8' font-size='9' text-anchor='end' fill='#000'>6</text><text x='83.3' y='64.2' font-size='9' text-anchor='end' fill='#000'>7</text><text x='83.3' y='44.6' font-size='9' text-anchor='end' fill='#000'>8</text><text x='83.3' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><line x1='22.0' y1='193.5' x2='25.3' y2='193.1' stroke='#000' stroke-width='2'/><line x1='25.3' y1='193.1' x2='28.5' y2='192.8' stroke='#000' stroke-width='2'/><line x1='28.5' y1='192.8' x2='31.8' y2='192.4' stroke='#000' stroke-width='2'/><line x1='31.8' y1='192.4' x2='35.1' y2='191.9' stroke='#000' stroke-width='2'/><line x1='35.1' y1='191.9' x2='38.3' y2='191.5' stroke='#000' stroke-width='2'/><line x1='38.3' y1='191.5' x2='41.6' y2='191.0' stroke='#000' stroke-width='2'/><line x1='41.6' y1='191.0' x2='44.9' y2='190.4' stroke='#000' stroke-width='2'/><line x1='44.9' y1='190.4' x2='48.1' y2='189.9' stroke='#000' stroke-width='2'/><line x1='48.1' y1='189.9' x2='51.4' y2='189.3' stroke='#000' stroke-width='2'/><line x1='51.4' y1='189.3' x2='54.7' y2='188.6' stroke='#000' stroke-width='2'/><line x1='54.7' y1='188.6' x2='57.9' y2='187.9' stroke='#000' stroke-width='2'/><line x1='57.9' y1='187.9' x2='61.2' y2='187.1' stroke='#000' stroke-width='2'/><line x1='61.2' y1='187.1' x2='64.5' y2='186.3' stroke='#000' stroke-width='2'/><line x1='64.5' y1='186.3' x2='67.7' y2='185.5' stroke='#000' stroke-width='2'/><line x1='67.7' y1='185.5' x2='71.0' y2='184.5' stroke='#000' stroke-width='2'/><line x1='71.0' y1='184.5' x2='74.3' y2='183.5' stroke='#000' stroke-width='2'/><line x1='74.3' y1='183.5' x2='77.5' y2='182.5' stroke='#000' stroke-width='2'/><line x1='77.5' y1='182.5' x2='80.8' y2='181.3' stroke='#000' stroke-width='2'/><line x1='80.8' y1='181.3' x2='84.1' y2='180.1' stroke='#000' stroke-width='2'/><line x1='84.1' y1='180.1' x2='87.3' y2='178.8' stroke='#000' stroke-width='2'/><line x1='87.3' y1='178.8' x2='90.6' y2='177.4' stroke='#000' stroke-width='2'/><line x1='90.6' y1='177.4' x2='93.9' y2='175.9' stroke='#000' stroke-width='2'/><line x1='93.9' y1='175.9' x2='97.1' y2='174.3' stroke='#000' stroke-width='2'/><line x1='97.1' y1='174.3' x2='100.4' y2='172.5' stroke='#000' stroke-width='2'/><line x1='100.4' y1='172.5' x2='103.7' y2='170.7' stroke='#000' stroke-width='2'/><line x1='103.7' y1='170.7' x2='106.9' y2='168.7' stroke='#000' stroke-width='2'/><line x1='106.9' y1='168.7' x2='110.2' y2='166.6' stroke='#000' stroke-width='2'/><line x1='110.2' y1='166.6' x2='113.5' y2='164.3' stroke='#000' stroke-width='2'/><line x1='113.5' y1='164.3' x2='116.7' y2='161.8' stroke='#000' stroke-width='2'/><line x1='116.7' y1='161.8' x2='120.0' y2='159.2' stroke='#000' stroke-width='2'/><line x1='120.0' y1='159.2' x2='123.3' y2='156.4' stroke='#000' stroke-width='2'/><line x1='123.3' y1='156.4' x2='126.5' y2='153.4' stroke='#000' stroke-width='2'/><line x1='126.5' y1='153.4' x2='129.8' y2='150.1' stroke='#000' stroke-width='2'/><line x1='129.8' y1='150.1' x2='133.1' y2='146.7' stroke='#000' stroke-width='2'/><line x1='133.1' y1='146.7' x2='136.3' y2='143.0' stroke='#000' stroke-width='2'/><line x1='136.3' y1='143.0' x2='139.6' y2='139.0' stroke='#000' stroke-width='2'/><line x1='139.6' y1='139.0' x2='142.9' y2='134.7' stroke='#000' stroke-width='2'/><line x1='142.9' y1='134.7' x2='146.1' y2='130.1' stroke='#000' stroke-width='2'/><line x1='146.1' y1='130.1' x2='149.4' y2='125.3' stroke='#000' stroke-width='2'/><line x1='149.4' y1='125.3' x2='152.7' y2='120.0' stroke='#000' stroke-width='2'/><line x1='152.7' y1='120.0' x2='155.9' y2='114.4' stroke='#000' stroke-width='2'/><line x1='155.9' y1='114.4' x2='159.2' y2='108.3' stroke='#000' stroke-width='2'/><line x1='159.2' y1='108.3' x2='162.5' y2='101.9' stroke='#000' stroke-width='2'/><line x1='162.5' y1='101.9' x2='165.7' y2='95.0' stroke='#000' stroke-width='2'/><line x1='165.7' y1='95.0' x2='169.0' y2='87.5' stroke='#000' stroke-width='2'/><line x1='169.0' y1='87.5' x2='172.3' y2='79.6' stroke='#000' stroke-width='2'/><line x1='172.3' y1='79.6' x2='175.5' y2='71.0' stroke='#000' stroke-width='2'/><line x1='175.5' y1='71.0' x2='178.8' y2='61.9' stroke='#000' stroke-width='2'/><line x1='178.8' y1='61.9' x2='182.1' y2='52.1' stroke='#000' stroke-width='2'/><line x1='182.1' y1='52.1' x2='185.3' y2='41.6' stroke='#000' stroke-width='2'/><line x1='185.3' y1='41.6' x2='188.6' y2='30.3' stroke='#000' stroke-width='2'/><circle cx='87.3' cy='178.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='159.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='152.7' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='185.3' cy='41.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "y = 2x",
+        "y = 2<sup>x</sup>",
+        "y = x<sup>2</sup>",
+        "y = 3<sup>x</sup>"
+      ],
+      "answer": 1,
+      "why": [
+        "This is linear. At x = 3, 2x = 6, but the graph shows 8.",
+        null,
+        "At x = 3, x<sup>2</sup> = 9, but the graph shows 8. At x = 0, y = 0, but the graph shows 1.",
+        "At x = 1, 3<sup>x</sup> = 3, but the graph shows 2."
+      ],
+      "explain": "The graph passes through (0, 1), (1, 2), (2, 4), and (3, 8). Each y-value is double the previous one, and y = 1 at x = 0, so y = 1 · 2<sup>x</sup> = 2<sup>x</sup>.",
+      "hint": "Check each function at x = 0, 1 and 3."
+    },
+    {
+      "id": "m9-b05-09",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.6",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "For what value of x does the graph of y = 3(2)<sup>x</sup> pass through the point where y = 48? Enter your answer as a number.",
+      "answer": "4",
+      "explain": "Set 3(2)<sup>x</sup> = 48. Divide by 3: 2<sup>x</sup> = 16. Since 2<sup>4</sup> = 16, x = 4. The point is (4, 48).",
+      "hint": "Divide by 3, then ask: 2 to what power equals 16?"
+    },
+    {
+      "id": "m9-b05-10",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.6",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The graph of an exponential function y = a · b<sup>x</sup> has a y-intercept of 6 and passes through the point (2, 54). Which function is it?",
+      "choices": [
+        "y = 6(9)<sup>x</sup>",
+        "y = 54(3)<sup>x</sup>",
+        "y = 6(2)<sup>x</sup>",
+        "y = 6(3)<sup>x</sup>"
+      ],
+      "answer": 3,
+      "why": [
+        "At x = 2, 6(9)<sup>2</sup> = 486, not 54. The value 9 is b<sup>2</sup>, not b.",
+        "54 is the y-value at x = 2, but the y-intercept (a) is 6.",
+        "At x = 2, 6(2)<sup>2</sup> = 24, not 54.",
+        null
+      ],
+      "explain": "The y-intercept gives a = 6. Substitute the point (2, 54): 54 = 6 · b<sup>2</sup>. Divide by 6: b<sup>2</sup> = 9, so b = 3 (the base must be positive). The function is y = 6(3)<sup>x</sup>.",
+      "hint": "a is the y-intercept. Substitute the point to find b."
+    },
+    {
+      "id": "m9-b05-11",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The sum of two numbers is 20 and their difference is 4. Which system of equations represents this situation?",
+      "choices": [
+        "x + y = 4 and x − y = 20",
+        "x + y = 20 and xy = 4",
+        "x + y = 20 and x − y = 4",
+        "x + y = 24 and x − y = 20"
+      ],
+      "answer": 2,
+      "why": [
+        "You swapped the numbers. The sum is 20 and the difference is 4.",
+        "The difference means subtraction (x − y), not multiplication.",
+        null,
+        "The numbers in the problem are 20 (the sum) and 4 (the difference). Don't add them together."
+      ],
+      "explain": "The sum of two numbers: x + y = 20. The difference: x − y = 4. That makes the system x + y = 20 and x − y = 4.",
+      "hint": "Translate \"sum\" and \"difference\" into equations."
+    },
+    {
+      "id": "m9-b05-12",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.1",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "The sum of two numbers is 20 and their difference is 4. What is the larger number? Enter your answer as a number.",
+      "answer": "12",
+      "explain": "x + y = 20 and x − y = 4. Add the equations: 2x = 24, so x = 12. Then y = 20 − 12 = 8. The larger number is 12.",
+      "hint": "Add the two equations to eliminate y."
+    },
+    {
+      "id": "m9-b05-13",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the solution of the system y = 2x + 1 and 3x + y = 11?",
+      "choices": [
+        "(2, 5)",
+        "(2, 3)",
+        "(5, 2)",
+        "(1, 3)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Substitute x = 2 into y = 2x + 1: y = 5, not 3.",
+        "The ordered pair is written (x, y). x = 2 and y = 5.",
+        "Check in the second equation: 3(1) + 3 = 6, not 11."
+      ],
+      "explain": "Substitute y = 2x + 1 into 3x + y = 11: 3x + 2x + 1 = 11, so 5x = 10 and x = 2. Then y = 2(2) + 1 = 5. Check: 3(2) + 5 = 11. ✓",
+      "hint": "Substitute the first equation into the second one."
+    },
+    {
+      "id": "m9-b05-14",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Adult tickets cost $9 and child tickets cost $5. A group buys 12 tickets for a total of $92. How many adult tickets did the group buy?",
+      "choices": [
+        "4",
+        "12",
+        "6",
+        "8"
+      ],
+      "answer": 3,
+      "why": [
+        "4 is the number of child tickets. The question asks about adult tickets.",
+        "12 is the total number of tickets. Set up a + c = 12 and 9a + 5c = 92.",
+        "If a = 6 and c = 6, the cost would be 9(6) + 5(6) = 84, not 92.",
+        null
+      ],
+      "explain": "Let a = adult tickets and c = child tickets. a + c = 12 and 9a + 5c = 92. From the first, c = 12 − a. Then 9a + 5(12 − a) = 92, so 4a + 60 = 92 and a = 8. (c = 4. Check: 72 + 20 = 92. ✓)",
+      "hint": "Write one equation for the number of tickets and one for the total cost."
+    },
+    {
+      "id": "m9-b05-15",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What is the solution of the system 3x + 2y = 12 and 2x − 3y = −5?",
+      "choices": [
+        "(3, 2)",
+        "(−2, −3)",
+        "(2, 3)",
+        "(6, −3)"
+      ],
+      "answer": 2,
+      "why": [
+        "The ordered pair is (x, y). Check: 3(3) + 2(2) = 13, not 12.",
+        "Check in the first equation: 3(−2) + 2(−3) = −12, not 12.",
+        null,
+        "Check: 3(6) + 2(−3) = 12 works, but 2(6) − 3(−3) = 21, not −5."
+      ],
+      "explain": "Use elimination. Multiply the first equation by 3 and the second by 2: 9x + 6y = 36 and 4x − 6y = −10. Add: 13x = 26, so x = 2. Substitute: 3(2) + 2y = 12, so y = 3. Check: 2(2) − 3(3) = −5. ✓",
+      "hint": "Multiply so that the y-coefficients are opposites, then add."
+    },
+    {
+      "id": "m9-b05-16",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which ordered pair is a solution of the system y &gt; x and y &lt; 4?",
+      "choices": [
+        "(3, 1)",
+        "(1, 3)",
+        "(2, 4)",
+        "(−1, 5)"
+      ],
+      "answer": 1,
+      "why": [
+        "Check y &gt; x: 1 &gt; 3 is false.",
+        null,
+        "Check y &lt; 4: 4 &lt; 4 is false because the inequality is strict.",
+        "Check y &lt; 4: 5 &lt; 4 is false."
+      ],
+      "explain": "Test (1, 3): 3 &gt; 1 is true and 3 &lt; 4 is true. It satisfies both inequalities.",
+      "hint": "Test each point in BOTH inequalities."
+    },
+    {
+      "id": "m9-b05-17",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which ordered pair is in the solution set of the system y ≥ 2x − 1 and y ≤ −x + 5?",
+      "choices": [
+        "(1, 2)",
+        "(3, 3)",
+        "(0, −3)",
+        "(4, 0)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Check y ≤ −x + 5: 3 ≤ −3 + 5 = 2 is false.",
+        "Check y ≥ 2x − 1: −3 ≥ −1 is false.",
+        "Check y ≥ 2x − 1: 0 ≥ 7 is false."
+      ],
+      "explain": "Test (1, 2): 2 ≥ 2(1) − 1 = 1 is true, and 2 ≤ −1 + 5 = 4 is true. So (1, 2) satisfies both inequalities.",
+      "hint": "Substitute each point into both inequalities."
+    },
+    {
+      "id": "m9-b05-18",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows a dashed line with slope {{1/2}} and y-intercept 1, and a solid line with slope −{{1/2}} and y-intercept 3. The overlapping shaded region is above the dashed line and below the solid line. Which system does it represent?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Dashed line through (-6, -2) and (6, 4), solid line through (-6, 6) and (6, 0), with the triangular region above the dashed line and below the solid line shaded'><polygon points='22.0,152.7 152.7,87.3 22.0,22.0' fill='#000' fill-opacity='0.25'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='38.3' y1='218.0' x2='38.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='54.7' y1='218.0' x2='54.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='103.7' y1='218.0' x2='103.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='136.3' y1='218.0' x2='136.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.7' y1='218.0' x2='152.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='185.3' y1='218.0' x2='185.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='201.7' y1='218.0' x2='201.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='201.7' x2='218.0' y2='201.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='185.3' x2='218.0' y2='185.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='136.3' x2='218.0' y2='136.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='103.7' x2='218.0' y2='103.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='54.7' x2='218.0' y2='54.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='38.3' x2='218.0' y2='38.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−6</text><text x='38.3' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='54.7' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='71.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='87.3' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='103.7' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='136.3' y='131.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='152.7' y='131.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='169.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='185.3' y='131.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='201.7' y='131.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='218.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='116.0' y='221.0' font-size='9' text-anchor='end' fill='#000'>−6</text><text x='116.0' y='204.7' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='116.0' y='188.3' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='116.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='116.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='116.0' y='139.3' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='116.0' y='106.7' font-size='9' text-anchor='end' fill='#000'>1</text><text x='116.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>2</text><text x='116.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='116.0' y='57.7' font-size='9' text-anchor='end' fill='#000'>4</text><text x='116.0' y='41.3' font-size='9' text-anchor='end' fill='#000'>5</text><text x='116.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='152.7' x2='218.0' y2='54.7' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='22.0' y1='22.0' x2='218.0' y2='120.0' stroke='#000' stroke-width='2'/></svg>",
+      "choices": [
+        "y &lt; {{1/2}}x + 1 and y ≤ −{{1/2}}x + 3",
+        "y &gt; {{1/2}}x + 1 and y ≥ −{{1/2}}x + 3",
+        "y ≥ {{1/2}}x + 1 and y ≤ −{{1/2}}x + 3",
+        "y &gt; {{1/2}}x + 1 and y ≤ −{{1/2}}x + 3"
+      ],
+      "answer": 3,
+      "why": [
+        "The region is ABOVE the dashed line, so y is greater than {{1/2}}x + 1.",
+        "The region is BELOW the solid line, so y is less than or equal to the line.",
+        "The first line is dashed, so it does not include equality. Use &gt;, not ≥.",
+        null
+      ],
+      "explain": "Dashed line: strict inequality. Above it means y &gt; {{1/2}}x + 1. Solid line: includes equality. Below it means y ≤ −{{1/2}}x + 3. The system is y &gt; {{1/2}}x + 1 and y ≤ −{{1/2}}x + 3.",
+      "hint": "Dashed or solid for each line? Above or below?"
+    },
+    {
+      "id": "m9-b05-19",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which statement describes the graph of the system y ≥ 1 and x &lt; 3?",
+      "choices": [
+        "The boundary y = 1 is dashed and x = 3 is solid, and the solution region is above y = 1 and to the left of x = 3.",
+        "The boundary y = 1 is solid and x = 3 is dashed, and the solution region is below y = 1 and to the right of x = 3.",
+        "The boundary y = 1 is solid and x = 3 is dashed, and the solution region is above y = 1 and to the left of x = 3.",
+        "Both boundaries are solid, and the solution region is above y = 1 and to the left of x = 3."
+      ],
+      "answer": 2,
+      "why": [
+        "≥ includes the line y = 1 (solid), and &lt; does not include x = 3 (dashed). The line types are reversed.",
+        "y ≥ 1 means above the line y = 1, and x &lt; 3 means to the left of x = 3.",
+        null,
+        "The inequality x &lt; 3 is strict, so x = 3 is dashed."
+      ],
+      "explain": "y ≥ 1 is a solid horizontal line with shading above. x &lt; 3 is a dashed vertical line with shading to the left. The solution region is where these overlap.",
+      "hint": "Horizontal or vertical? Solid or dashed? Which side is shaded?"
+    },
+    {
+      "id": "m9-b05-20",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A student can spend at most $60 on pens (x) at $2 each and notebooks (y) at $5 each, and wants to buy at least 4 notebooks. Which system represents the situation?",
+      "choices": [
+        "2x + 5y ≥ 60 and y ≥ 4",
+        "2x + 5y ≤ 60 and y ≥ 4",
+        "5x + 2y ≤ 60 and y ≥ 4",
+        "2x + 5y ≤ 60 and y ≤ 4"
+      ],
+      "answer": 1,
+      "why": [
+        "\"At most $60\" means the total cost must be less than or equal to 60.",
+        null,
+        "Pens cost $2 each (x), and notebooks cost $5 each (y). The coefficients are swapped.",
+        "\"At least 4 notebooks\" means y ≥ 4, not y ≤ 4."
+      ],
+      "explain": "The total cost is 2x + 5y. At most $60 gives 2x + 5y ≤ 60. At least 4 notebooks gives y ≥ 4. (Also x ≥ 0 since you can't buy negative pens.)",
+      "hint": "Translate \"at most\" and \"at least\" carefully."
+    },
+    {
+      "id": "m9-b05-21",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "In a problem, x is the number of shirts sold. Which reason explains why the solution (−3, 5) is NOT viable?",
+      "choices": [
+        "The number of shirts sold cannot be negative.",
+        "The number of shirts sold must be greater than 5.",
+        "The number of shirts sold must be a decimal.",
+        "The solution has a positive y-value."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Nothing in the problem says that. A solution is non-viable because it breaks a real-world limit.",
+        "Shirts are sold in whole numbers, not decimals.",
+        "A positive y-value is not a problem. The negative x-value is."
+      ],
+      "explain": "x is the number of shirts sold, which can't be negative. A solution with x = −3 doesn't make sense in the situation, so it is non-viable.",
+      "hint": "Does the value of x make sense for the number of shirts?"
+    },
+    {
+      "id": "m9-b05-22",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A school sells adult tickets for $8 (x) and child tickets for $5 (y), and the total is at most $100. Which ordered pair is a viable solution of 8x + 5y ≤ 100?",
+      "choices": [
+        "(13, 0)",
+        "(−2, 20)",
+        "(5, 12.5)",
+        "(5, 10)"
+      ],
+      "answer": 3,
+      "why": [
+        "8(13) + 5(0) = 104, which is more than 100.",
+        "x = −2 means a negative number of tickets, which is not possible.",
+        "12.5 child tickets can't be sold. Tickets must be whole numbers.",
+        null
+      ],
+      "explain": "(5, 10): 8(5) + 5(10) = 40 + 50 = 90 ≤ 100, and both numbers are nonnegative whole numbers. The other pairs break the inequality or the real-world limits.",
+      "hint": "Check the inequality AND whether each number makes sense for tickets."
+    },
+    {
+      "id": "m9-b05-23",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A system for a furniture shop gives the solution (4.5, 7), where x is the number of tables and y is the number of chairs. Why is this solution non-viable?",
+      "choices": [
+        "The shop cannot make 7 chairs.",
+        "The number of chairs must be greater than the number of tables.",
+        "The shop cannot make 4.5 tables.",
+        "The solution has a decimal point, which is never allowed."
+      ],
+      "answer": 2,
+      "why": [
+        "7 chairs is a whole number, so it is fine.",
+        "The problem does not say that.",
+        null,
+        "Decimals are only a problem when the quantity must be a whole number. Tables must be whole."
+      ],
+      "explain": "Tables are whole objects, so x must be a whole number. 4.5 tables isn't possible, so the solution is not viable.",
+      "hint": "Which quantity has to be a whole number?"
+    },
+    {
+      "id": "m9-b05-24",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.6",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Julia makes bracelets (x) and necklaces (y). A bracelet takes 2 hours and a necklace takes 3 hours. She has at most 24 hours, and she must make at least 3 necklaces. Which ordered pair (x, y) is a viable solution?",
+      "choices": [
+        "(9, 2)",
+        "(6, 4)",
+        "(7, 4)",
+        "(−1, 8)"
+      ],
+      "answer": 1,
+      "why": [
+        "She must make at least 3 necklaces, but y = 2.",
+        null,
+        "2(7) + 3(4) = 26, which is more than 24 hours.",
+        "A negative number of bracelets isn't possible."
+      ],
+      "explain": "The constraints are 2x + 3y ≤ 24 and y ≥ 3 (with x, y ≥ 0 whole numbers). Check (6, 4): 2(6) + 3(4) = 24 ≤ 24 ✓ and 4 ≥ 3 ✓. The other pairs break a constraint.",
+      "hint": "Write the two constraints, then test each pair in both."
+    },
+    {
+      "id": "m9-b05-25",
+      "skill": "MA.912.AR.9",
+      "standard": "MA.912.AR.9.6",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Julia makes bracelets (x) and necklaces (y). A bracelet takes 2 hours and a necklace takes 3 hours. She has at most 24 hours, and she must make at least 3 necklaces. If she makes exactly 3 necklaces, what is the greatest whole number of bracelets she can make? Enter your answer as a number.",
+      "answer": "7",
+      "explain": "With y = 3: 2x + 3(3) ≤ 24, so 2x ≤ 15 and x ≤ 7.5. She can only make whole bracelets, so the greatest number is 7. (Check: 2(7) + 9 = 23 ≤ 24.)",
+      "hint": "Substitute y = 3 into the time constraint, solve, and round down to a whole number."
+    }
+  ]
+}

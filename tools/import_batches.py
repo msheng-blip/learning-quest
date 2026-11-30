@@ -36,7 +36,10 @@ def main():
         g["files"].append(os.path.basename(f))
         for s in o.get("skills", []): g["skills"].setdefault(s["id"], s)
         for l in o.get("lessons", []): g["lessons"].setdefault(l["skill"], l)
-        for p in o.get("passages", []): g["passages"].setdefault(p["id"], p)
+        for p in o.get("passages", []):
+            if p.get("genre") not in ("literary", "informational", "poem"):     # e.g. "argumentative", "speech" -> nonfiction styling
+                p["genre"] = "informational"
+            g["passages"].setdefault(p["id"], p)
         g["items"] += o.get("items", [])
     # hand-written supplements (e.g. a skill + lesson whose batch never arrived): docs/supplements.json {"math-8": {skills, lessons}}
     sup_path = os.path.join(src, "supplements.json")

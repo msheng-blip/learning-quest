@@ -1,0 +1,425 @@
+{
+  "subject": "ela",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "ELA.9.R.3.1",
+      "strand": "Reading Across Genres",
+      "name": "Figurative language",
+      "desc": "Explain how figurative language creates mood, tone and meaning."
+    },
+    {
+      "id": "ELA.9.R.3.2",
+      "strand": "Reading Across Genres",
+      "name": "Paraphrasing",
+      "desc": "Paraphrase content from grade-level texts."
+    },
+    {
+      "id": "ELA.9.R.3.3",
+      "strand": "Reading Across Genres",
+      "name": "Comparing authors' treatment",
+      "desc": "Compare and contrast how authors treat related themes, topics or source material."
+    },
+    {
+      "id": "ELA.9.R.3.4",
+      "strand": "Reading Across Genres",
+      "name": "Rhetoric: appeals & devices",
+      "desc": "Explain an author's use of rhetoric, including rhetorical appeals and devices."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "ELA.9.R.3.1",
+      "title": "Figurative Language: Mood, Tone and Meaning",
+      "bigIdea": "Figurative language makes comparisons that shape how readers feel about an idea, and extended figures can carry a whole argument.",
+      "html": "<p><b>Figurative language</b> goes beyond the literal. Types include <b>simile</b> (comparison with like/as), <b>metaphor</b>, <b>personification</b>, <b>hyperbole</b>, <b>understatement</b>, <b>analogy</b>, <b>allusion</b> (a reference to a known work or event), and <b>symbol</b>. An <b>extended metaphor</b> develops one comparison across several lines or paragraphs.</p><div class=\"callout\">To analyze figurative language: <b>1) Identify what is compared. 2) Explain the literal and the suggested meaning (<i>connotation</i>). 3) Explain how it shapes the <i>mood</i> (feeling), <i>tone</i> (attitude) and <i>meaning</i>.</b></div><p>Consider \"failure is a teacher with no tact.\" Personifying failure as a teacher suggests that it instructs, and \"no tact\" suggests that it is blunt and unkind. The tone is humorous but respectful, and the meaning is that failure teaches honestly even though it hurts.</p><p>Look for how figurative language <b>works with the argument</b> or theme. A metaphor may reframe a problem in a hopeful way (\"the sway is the beginning of the next draft\"). Always explain the <b>effect</b>, not only the device.</p>",
+      "example": {
+        "problem": "\"Procrastination is a thief who visits at midnight and takes the hours you meant to use.\" What does this metaphor suggest?",
+        "steps": [
+          "Compared: procrastination is a thief.",
+          "A thief secretly takes valuable things, and \"midnight\" suggests darkness and stealth.",
+          "The hours are valuable property that is lost.",
+          "Effect: it makes procrastination seem sneaky and harmful, and the tone is warning and serious."
+        ],
+        "answer": "It portrays procrastination as a sneaky thief that steals valuable time, creating a warning tone."
+      },
+      "tips": [
+        "Say what is compared and what it suggests.",
+        "Consider the connotations of the key words.",
+        "Connect the effect to the author's message."
+      ]
+    },
+    {
+      "skill": "ELA.9.R.3.2",
+      "title": "Paraphrasing Complex Sentences",
+      "bigIdea": "A paraphrase keeps every key idea and every qualification of the original, using your own words and structure.",
+      "html": "<p>To <b>paraphrase</b> is to restate a passage in different words while preserving the full meaning. At grade 9, sentences are longer and often include <b>qualifiers</b> (words like <i>some</i>, <i>often</i>, <i>may</i>, <i>provided that</i>, <i>generally</i>) and <b>contrasts</b>. A good paraphrase must keep these.</p><div class=\"callout\"><b>Checklist:</b><br>1) <b>All key ideas</b> are present.<br>2) <b>Qualifiers and contrasts</b> are preserved (\"may\" does not become \"will\").<br>3) <b>No new ideas</b> or opinions are added.<br>4) <b>New wording and structure</b>, not just a few swapped words.</div><p>Process: break a long sentence into its parts, restate each part, and then recombine them. Ask: <i>Who or what is the subject? What is being claimed? Under what conditions?</i></p><p>Wrong choices often <b>overstate</b> (\"always\"), <b>reverse</b> a relationship, <b>drop a condition</b>, or <b>add</b> an unsupported detail. Compare each choice with the original, part by part.</p>",
+      "example": {
+        "problem": "Paraphrase: \"Failure that is overwhelming, repeated without support, or punished harshly can discourage learning rather than promote it.\"",
+        "steps": [
+          "Key ideas: failure of three kinds (overwhelming, unsupported and repeated, harshly punished).",
+          "Result: it can discourage learning instead of helping it. \"Can\" is a qualifier.",
+          "Rewrite: \"Mistakes can hurt learning, rather than help it, when they are too big, keep happening without help, or are met with harsh punishment.\"",
+          "Check: all three conditions and the qualifier are kept."
+        ],
+        "answer": "Mistakes can hurt learning when they are too big, keep happening without help, or are punished harshly."
+      },
+      "tips": [
+        "Keep qualifiers such as \"can\" and \"often.\"",
+        "Don't add or drop conditions.",
+        "Change the structure, not just a few words."
+      ]
+    },
+    {
+      "skill": "ELA.9.R.3.3",
+      "title": "Comparing How Authors Treat the Same Topic",
+      "bigIdea": "Two authors can write about the same idea but treat it differently through genre, purpose, evidence, tone and emphasis.",
+      "html": "<p>When two texts address a <b>related theme, topic or source</b>, compare the <b>treatment</b>: what each author includes, emphasizes and leaves out, and why. Treatment is shaped by <b>genre</b> (speech, article, story, poem), <b>purpose</b> (persuade, inform, entertain), and <b>audience</b>.</p><div class=\"callout\"><b>Compare on these points:</b> central idea or theme, <b>kind of evidence</b> (personal story vs. research vs. fact), <b>tone</b>, <b>structure</b>, <b>language</b> (figurative vs. technical), <b>perspective</b>, and <b>how complicated or qualified the message is</b>.</div><p>Look for <b>similarities</b> (a shared message) and <b>differences</b> (one text is hopeful and unqualified while another is cautious). Use transitions such as <i>both</i>, <i>similarly</i>, <i>in contrast</i> and <i>whereas</i>.</p><p>A strong comparison includes a <b>specific detail from each text</b> and explains <b>why the difference exists</b>. For instance, a speech may rely on a personal story because its purpose is to inspire, while an article relies on studies because its purpose is to inform.</p>",
+      "example": {
+        "problem": "Text A is a mayor's speech that praises a new park using vivid images and a story about her own childhood. Text B is a report that gives data on park attendance and costs. How do they treat the topic?",
+        "steps": [
+          "Shared topic: the value of the new park.",
+          "Text A: personal story and vivid images, to inspire pride.",
+          "Text B: data on attendance and costs, to inform.",
+          "Difference: A appeals to emotion and B to logic, because of their different purposes."
+        ],
+        "answer": "Both discuss the park, but the speech inspires with a personal story, while the report informs with data."
+      },
+      "tips": [
+        "Give a detail from each text.",
+        "Explain why the difference exists (genre, purpose).",
+        "Use comparison words like \"both\" and \"whereas.\""
+      ]
+    },
+    {
+      "skill": "ELA.9.R.3.4",
+      "title": "Rhetorical Appeals and Devices",
+      "bigIdea": "Rhetoric is the art of persuasion: authors choose appeals and devices to move readers to believe or act.",
+      "html": "<p><b>Rhetoric</b> is how an author uses language to persuade or influence. The classic <b>rhetorical appeals</b> are:</p><ul><li><b>Ethos:</b> credibility and character (experience, expertise, fairness).</li><li><b>Logos:</b> logic and evidence (facts, statistics, reasoning).</li><li><b>Pathos:</b> emotion and values (stories, vivid images, shared hopes and fears).</li></ul><div class=\"callout\"><b>Rhetorical devices:</b> <b>parallelism</b> (similar structures: \"not yet, not here, not alone\"), <b>anaphora</b> (repeated openings), <b>antithesis</b> (contrasting ideas side by side), <b>rhetorical question</b>, <b>tricolon</b> (a series of three), <b>analogy</b>, <b>allusion</b> and <b>anecdote</b>.</div><p>To analyze, <b>quote</b> the line, <b>name</b> the appeal or device, and explain <b>what it does</b> to the audience and how it serves the author's purpose. For example, an anecdote about the author's own failure builds <b>ethos</b> (relatability) and <b>pathos</b> (empathy).</p><p>Also consider <b>fairness</b>: an author who admits limits or counterevidence often gains credibility (ethos).</p>",
+      "example": {
+        "problem": "\"I have taught for thirty years. I have seen the tired faces, the empty seats, the hopeful ones. I will not give up on them, and neither should you.\" What rhetorical choices does the speaker make?",
+        "steps": [
+          "\"I have taught for thirty years\" establishes ethos (experience).",
+          "The repetition \"I have seen... the tired faces, the empty seats, the hopeful ones\" is a list and uses vivid images (pathos).",
+          "\"I will not... and neither should you\" is a direct call to action.",
+          "Effect: it builds credibility and emotion and calls readers to join the speaker."
+        ],
+        "answer": "It builds ethos (experience), uses emotional imagery (pathos), and ends with a call to action."
+      },
+      "tips": [
+        "Quote, name and explain.",
+        "Match each device to its effect on the audience.",
+        "Check whether the author builds credibility."
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "e9-b03-p1",
+      "title": "Remarks to the Graduating Class",
+      "genre": "argumentative",
+      "author": "Original",
+      "html": "<p><b>1</b> Thank you. I was told to keep this short, which is a strange request to make of an engineer who has spent forty years explaining why things break.</p><p><b>2</b> So let me begin with a confession. When I was twenty-three, I designed a pedestrian bridge for a small town. I was proud of it. I had checked my numbers three times. On the day it opened, three hundred people crossed it, and it swayed like a rope in the wind. We closed it within the hour.</p><p><b>3</b> I did not sleep that night. I imagined my name in the newspaper. I imagined my career folding up like a paper boat in the rain. And then, around three in the morning, I began to ask a different question. Not \"How could I be so foolish?\" but \"What did I miss?\"</p><p><b>4</b> It turned out that I had calculated how much weight the bridge could hold, but I had not considered how a crowd walking in step could make it move. No one had told me, because it was in none of the textbooks I owned. The failure taught me what the books could not. Failure is a teacher with no tact, but it never lies.</p><p><b>5</b> Today you are being congratulated for what you have gotten right. You deserve it. But I would like to congratulate you in advance for what you are about to get wrong. Because you will get things wrong. You will fail a test that matters, or a job interview, or a friendship, or an experiment you have poured a year into.</p><p><b>6</b> When that happens, you will hear voices. One will say, \"You are not good enough.\" Another will say, \"Hide it.\" A third, the most dangerous, will say, \"Never try that again.\" I am asking you to answer all three the same way: not yet, not here, and not alone.</p><p><b>7</b> Not yet, because failure is a place you pass through, not a place you live. Not here, because a mistake made in front of others is a gift to them as well: it tells them it is safe to try. And not alone, because the engineers I trust most are not the ones who never failed; they are the ones who told me, plainly, how they did.</p><p><b>8</b> Would the bridge have been better if I had never built it? Would you prefer a doctor who has never lost a patient, or one who has learned from every one she has lost? Would you rather cross a bridge designed by someone terrified of error, or by someone who has stood on the swaying planks and promised to do better?</p><p><b>9</b> I rebuilt that bridge. It took two years and a set of dampers I would never have imagined without the first failure. It still stands. Thousands cross it every day, and not one of them knows that it began as my greatest embarrassment.</p><p><b>10</b> So go. Build bridges. Make them strong, and make them wise. And when they sway, as some of them will, remember: the sway is not the end of the story. It is the beginning of the next draft.</p><p><b>11</b> Congratulations. Now go get it wrong, and then get it better.</p>"
+    },
+    {
+      "id": "e9-b03-p2",
+      "title": "What Happens in the Brain When We Get It Wrong",
+      "genre": "informational",
+      "author": "Original",
+      "html": "<p><b>1</b> Most of us treat mistakes as evidence that something has gone wrong with us. Neuroscience suggests something closer to the opposite: a mistake is one of the moments when the brain is working hardest to learn.</p><p><b>2</b> Within about a tenth of a second of making an error, even before we consciously realize it, the brain produces a distinctive electrical signal called the error-related negativity. Researchers read it as an alarm: the brain has compared what it expected with what happened and noticed a mismatch. In laboratory tasks, the signal appears when a person presses the wrong button or gives a wrong answer, which makes it a useful tool for studying how the brain monitors its own performance. People whose brains respond more strongly to errors, some studies suggest, often adjust their behavior more quickly afterward.</p><p><b>3</b> A second finding is even more surprising. In a phenomenon called the hypercorrection effect, people are more likely to correct an error they made with high confidence than one they made with low confidence. If you are sure you know the capital of Australia and discover that you are wrong, the shock seems to make the right answer stick. Confident mistakes, in other words, can be powerful opportunities for learning, provided the learner gets feedback. Much of this work uses trivia questions in the laboratory, but similar patterns have been reported with school material, which suggests the effect is not just a quirk of quiz games.</p><p><b>4</b> The key phrase is \"provided the learner gets feedback.\" A mistake that is never examined teaches little. Educators who study deliberate practice, the focused, effortful training used by musicians and athletes, point out that experts spend much of their time working at the edge of what they can do, where errors are frequent, and then analyzing those errors carefully.</p><p><b>5</b> These findings helped fuel popular interest in the \"growth mindset,\" the idea, associated with psychologist Carol Dweck, that people who see ability as something that can be developed respond better to setbacks than those who see it as fixed. The idea has been enthusiastically adopted in schools. But the evidence is more modest than the enthusiasm. Large reviews of mindset programs have found effects that are generally small, and larger for some groups of students than for others.</p><p><b>6</b> So what can be said with confidence? Not that failure is always good. Failure that is overwhelming, repeated without support, or punished harshly can discourage learning rather than promote it. What the research supports is narrower and more practical: mistakes are most useful when the stakes are manageable, when feedback is available, and when learners are encouraged to ask what went wrong rather than whether they are worthy.</p><p><b>7</b> In that sense, a mistake is information. What matters is whether anyone is prepared to read it.</p>"
+    }
+  ],
+  "items": [
+    {
+      "id": "e9-b03-01",
+      "skill": "ELA.9.R.3.1",
+      "standard": "ELA.9.R.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "stem": "In paragraph 4, the speaker says, \"Failure is a teacher with no tact, but it never lies.\" What does this figurative language suggest?",
+      "choices": [
+        "Failure teaches honestly but bluntly, so its lessons may be painful yet trustworthy.",
+        "Failure is a kind teacher who always protects students' feelings.",
+        "Failure usually lies to students about what they did wrong.",
+        "Teachers should avoid failure whenever possible."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "\"No tact\" means the opposite: the teacher is blunt and unconcerned with feelings.",
+        "The speaker says failure \"never lies.\"",
+        "The speaker presents failure as valuable. The metaphor is about the lessons failure gives."
+      ],
+      "explain": "Personifying failure as a teacher suggests it instructs. \"No tact\" adds bluntness and hints at the pain involved, while \"never lies\" shows its lessons are honest. The tone is humorous and respectful, and the meaning is that failure's truth is worth the discomfort.",
+      "hint": "What do \"teacher,\" \"no tact\" and \"never lies\" each add?"
+    },
+    {
+      "id": "e9-b03-02",
+      "skill": "ELA.9.R.3.1",
+      "standard": "ELA.9.R.3.1",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "stem": "In paragraph 10, the speaker says, \"the sway is not the end of the story. It is the beginning of the next draft.\" How does this figurative language develop the speech's message?",
+      "choices": [
+        "It suggests that the speaker is a writer who has given up engineering.",
+        "It suggests that failures are permanent and cannot be fixed.",
+        "It suggests that bridges should be designed to sway on purpose.",
+        "It links the bridge's swaying to writing and revision, reframing a failure as a necessary step in making something better, which gives the ending a hopeful tone."
+      ],
+      "answer": 3,
+      "why": [
+        "The speaker is describing how failure works in engineering. The writing image is a metaphor.",
+        "A \"draft\" can be revised. The metaphor says the opposite.",
+        "The sway was a problem. The sentence is about how to think about failure, not a design choice.",
+        null
+      ],
+      "explain": "The speaker blends two images, bridges and writing. A first draft is expected to need improvement, so calling the sway \"the beginning of the next draft\" recasts failure as part of the process, not the end. The effect is encouraging and ties together the speech's bridge anecdote and its advice.",
+      "hint": "What happens to a first draft? How does that change the meaning of \"sway\"?"
+    },
+    {
+      "id": "e9-b03-03",
+      "skill": "ELA.9.R.3.4",
+      "standard": "ELA.9.R.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "stem": "What is the effect of the repeated structure \"not yet, not here, and not alone\" in paragraphs 6–7?",
+      "choices": [
+        "It shows that the speaker is unsure about what advice to give.",
+        "It confuses the audience by using too many negatives.",
+        "The parallel structure makes the advice memorable and rhythmic, and the series of three gives each phrase equal weight as a reassurance.",
+        "It reminds the audience that they will probably fail."
+      ],
+      "answer": 2,
+      "why": [
+        "The repeated structure is confident and deliberate. Each phrase is explained in paragraph 7.",
+        "Each \"not\" answers a specific voice that the speaker has described (\"You are not good enough,\" \"Hide it,\" \"Never try that again\").",
+        null,
+        "The repetition is about how to respond to failure, not just to say that it will happen."
+      ],
+      "explain": "This is parallelism and a tricolon (a series of three). The rhythm makes the response easy to remember, and each phrase answers one of the three \"voices\" from paragraph 6. The effect is reassuring and persuasive.",
+      "hint": "Look at how paragraph 7 develops each of the three phrases."
+    },
+    {
+      "id": "e9-b03-04",
+      "skill": "ELA.9.R.3.4",
+      "standard": "ELA.9.R.3.4",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "stem": "Which statement best explains how the speaker uses ethos in paragraphs 2–4?",
+      "choices": [
+        "By giving statistics about how often bridges fail",
+        "By sharing a personal failure from early in a long engineering career, the speaker shows honesty and experience, which builds trust with the audience.",
+        "By quoting a famous expert who agrees with the speaker",
+        "By insisting that the audience must obey the speaker"
+      ],
+      "answer": 1,
+      "why": [
+        "The passage doesn't include statistics. The speaker builds credibility with a personal story.",
+        null,
+        "No outside expert is quoted in these paragraphs.",
+        "The speaker's tone is humble and humorous, not commanding."
+      ],
+      "explain": "The speaker is an engineer with \"forty years\" of experience (paragraph 1) and admits an early failure (paragraphs 2–4). That combination of expertise and honesty makes the audience trust the speaker, which makes the advice more persuasive.",
+      "hint": "How does admitting a mistake affect the speaker's credibility?"
+    },
+    {
+      "id": "e9-b03-05",
+      "skill": "ELA.9.R.3.2",
+      "standard": "ELA.9.R.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 7? \"And not alone, because the engineers I trust most are not the ones who never failed; they are the ones who told me, plainly, how they did.\"",
+      "choices": [
+        "You should not face failure alone, because the engineers the speaker most relies on are the ones who were honest about their failures, rather than the ones who never failed.",
+        "You should face failure alone, because the engineers the speaker trusts have never failed.",
+        "You should not trust engineers, because they hide their failures.",
+        "You should not face failure alone, because engineers never fail when they work together."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "This reverses both ideas. The speaker says not to face failure alone, and trusts engineers who did fail.",
+        "The speaker trusts the engineers who are honest about failing.",
+        "The sentence doesn't say that teamwork prevents failure. It says the speaker trusts those who were honest about failing."
+      ],
+      "explain": "The paraphrase keeps both ideas: don't face failure alone, and the trusted engineers are the ones who were honest about their failures, not the ones who never failed. It uses different words and adds nothing.",
+      "hint": "Check who the speaker trusts and why."
+    },
+    {
+      "id": "e9-b03-06",
+      "skill": "ELA.9.R.3.3",
+      "standard": "ELA.9.R.3.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "passage2": "e9-b03-p2",
+      "stem": "How do both passages treat the role of reflection and feedback in learning from mistakes?",
+      "choices": [
+        "Both say mistakes teach people automatically, without any reflection.",
+        "The speaker says feedback is unimportant, but the article says it is essential.",
+        "Both say that people should avoid mistakes by working alone.",
+        "Both say mistakes are valuable only when they are examined: the speaker asks \"What did I miss?\" and the article says learning depends on getting feedback."
+      ],
+      "answer": 3,
+      "why": [
+        "The speaker emphasizes asking \"What did I miss?\" and the article says that an unexamined mistake \"teaches little.\"",
+        "The speaker values the people who explained how they failed (paragraph 7), so feedback matters in both.",
+        "The speaker explicitly says \"not alone,\" and the article stresses feedback from others.",
+        null
+      ],
+      "explain": "In the speech, the turning point is asking \"What did I miss?\" and learning from honest colleagues. In the article, paragraph 3 says that confident mistakes help \"provided the learner gets feedback,\" and paragraph 4 says unexamined mistakes teach little. Both link learning to examining errors.",
+      "hint": "Find the line in each text about examining a mistake."
+    },
+    {
+      "id": "e9-b03-07",
+      "skill": "ELA.9.R.3.1",
+      "standard": "ELA.9.R.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p2",
+      "stem": "In paragraph 2 of the article, researchers \"read it as an alarm.\" What is the effect of this figurative language?",
+      "choices": [
+        "It suggests that the brain is dangerous and should be avoided.",
+        "It suggests that the error signal is a sound that people can hear.",
+        "It compares the brain's error signal to an alarm, which helps readers understand it as a warning that something has gone wrong and demands attention.",
+        "It suggests that mistakes are always disasters."
+      ],
+      "answer": 2,
+      "why": [
+        "An alarm is a warning signal, which is a helpful function. It doesn't suggest the brain is dangerous.",
+        "The signal is an electrical response. \"Alarm\" is a comparison that explains its function.",
+        null,
+        "The article's point is that errors are opportunities for learning. An alarm alerts the brain so it can adjust."
+      ],
+      "explain": "An alarm alerts people that something needs attention. Comparing the brain's error signal to an alarm makes a technical phenomenon easy to understand: the brain notices a mismatch and flags it, which prepares it to learn.",
+      "hint": "What does an alarm do? How does that explain the error signal?"
+    },
+    {
+      "id": "e9-b03-08",
+      "skill": "ELA.9.R.3.2",
+      "standard": "ELA.9.R.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p2",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 6? \"What the research supports is narrower and more practical: mistakes are most useful when the stakes are manageable, when feedback is available, and when learners are encouraged to ask what went wrong rather than whether they are worthy.\"",
+      "choices": [
+        "The research proves that mistakes are always useful and that learners should never worry about the stakes.",
+        "The research supports only a limited, practical claim: mistakes help most when the consequences are not too large, when learners receive feedback, and when they are prompted to figure out the cause of the error instead of questioning their own worth.",
+        "The research shows that mistakes help only when learners think they are not worthy.",
+        "The research supports a broad claim that feedback is unnecessary if the stakes are manageable."
+      ],
+      "answer": 1,
+      "why": [
+        "The original says mistakes are \"most useful\" under certain conditions, including manageable stakes. \"Always\" and \"never\" overstate it.",
+        null,
+        "The original says learners should ask what went wrong, not whether they are worthy.",
+        "The original lists feedback as one of the conditions that makes mistakes useful."
+      ],
+      "explain": "The correct paraphrase keeps three conditions (manageable stakes, feedback, asking what went wrong instead of worthiness) and the idea that the support is narrower than a broad claim.",
+      "hint": "Make sure the choice has all three conditions and the \"narrower\" idea."
+    },
+    {
+      "id": "e9-b03-09",
+      "skill": "ELA.9.R.3.4",
+      "standard": "ELA.9.R.3.4",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p2",
+      "stem": "In paragraph 5, the author notes that \"the evidence is more modest than the enthusiasm\" about growth mindset programs. How does this affect the author's rhetoric?",
+      "choices": [
+        "It increases the author's credibility (ethos) by showing that the author is fair and does not exaggerate the research.",
+        "It weakens the author's credibility, because it contradicts the rest of the passage.",
+        "It is an emotional appeal to readers' fear of failing.",
+        "It shows that the author's argument is based on personal stories, not research."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The admission fits the passage's careful tone: paragraph 6 says what \"can be said with confidence.\"",
+        "The sentence reports the strength of the evidence. It isn't about fear.",
+        "The passage mainly cites research findings."
+      ],
+      "explain": "Admitting limits and counterevidence shows honesty and balance, which readers tend to trust. This strengthens the author's ethos, and it fits the informative purpose of the passage.",
+      "hint": "Does admitting limits make the author more or less trustworthy?"
+    },
+    {
+      "id": "e9-b03-10",
+      "skill": "ELA.9.R.3.3",
+      "standard": "ELA.9.R.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "passage2": "e9-b03-p2",
+      "stem": "How do the two authors differ in the way they support their ideas about learning from failure?",
+      "choices": [
+        "The speaker relies on research findings, while the article relies on a personal story.",
+        "Both rely mainly on personal stories about the authors' own failures.",
+        "Both rely on statistics and experiments to support their claims.",
+        "The speaker relies on a personal story, vivid imagery and emotional appeals to inspire, while the article relies on research findings and qualified conclusions to inform."
+      ],
+      "answer": 3,
+      "why": [
+        "This reverses the texts. The speech uses a personal story, and the article uses research.",
+        "Only the speaker tells a personal story. The article describes studies and concepts.",
+        "The speech has no statistics or experiments. It relies on an anecdote and rhetoric.",
+        null
+      ],
+      "explain": "The speech's purpose is to inspire graduates, so it uses an anecdote about a bridge, figurative language and rhetorical devices. The article's purpose is to inform, so it cites findings such as the error-related negativity and the hypercorrection effect, and states what the research can and cannot support.",
+      "hint": "Compare what kind of evidence each text uses, and think about each text's purpose."
+    },
+    {
+      "id": "e9-b03-11",
+      "skill": "ELA.9.R.3.3",
+      "standard": "ELA.9.R.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e9-b03-p1",
+      "passage2": "e9-b03-p2",
+      "stem": "Which statement best compares how the two texts treat the idea that failure is valuable?",
+      "choices": [
+        "Both texts say that failure is valuable in every situation.",
+        "The speech warns that failure is harmful, whereas the article says that failure is always beneficial.",
+        "The speech presents the value of failure with enthusiasm and few qualifications, whereas the article adds that failure helps only under certain conditions and can discourage learning.",
+        "Both texts say that failure should be avoided at all costs."
+      ],
+      "answer": 2,
+      "why": [
+        "The article warns that overwhelming or harshly punished failure \"can discourage learning rather than promote it.\"",
+        "The speech celebrates failure. The article adds cautions.",
+        null,
+        "Neither text says this. Both describe failure as potentially valuable."
+      ],
+      "explain": "The speaker encourages graduates to \"go get it wrong,\" with a hopeful tone. The article qualifies the message: failure is useful when the stakes are manageable and feedback exists, but not always. The difference reflects genre and purpose.",
+      "hint": "Does either text add a condition or a warning?"
+    },
+    {
+      "id": "e9-b03-12",
+      "skill": "ELA.9.R.3.2",
+      "standard": "ELA.9.R.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e9-b03-p2",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 3? \"Confident mistakes, in other words, can be powerful opportunities for learning, provided the learner gets feedback.\"",
+      "choices": [
+        "Errors made with great certainty always teach a lot, whether or not the learner gets feedback.",
+        "Errors made with great certainty can teach a lot, as long as the learner is told what the correct answer is.",
+        "Errors made with little certainty teach the most, provided the learner gets feedback.",
+        "Confident learners rarely make mistakes, so feedback is unnecessary."
+      ],
+      "answer": 1,
+      "why": [
+        "The original says \"can\" and \"provided the learner gets feedback.\" This version drops the condition and overstates.",
+        null,
+        "The original is about confident mistakes.",
+        "The sentence is not about how often confident learners make mistakes, and it says feedback is a condition."
+      ],
+      "explain": "The paraphrase keeps the key ideas (confident mistakes, powerful opportunities for learning) and the condition (feedback), and keeps the qualifier \"can\" (as \"can teach a lot\").",
+      "hint": "Keep both the qualifier \"can\" and the condition about feedback."
+    }
+  ]
+}

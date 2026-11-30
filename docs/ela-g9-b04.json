@@ -1,0 +1,516 @@
+{
+ "subject": "ela",
+ "grade": 9,
+ "skills": [
+  {
+   "id": "ELA.9.V.1.1",
+   "strand": "Vocabulary",
+   "name": "Academic vocabulary",
+   "desc": "Integrate academic vocabulary appropriate to grade level in speaking and writing."
+  },
+  {
+   "id": "ELA.9.V.1.2",
+   "strand": "Vocabulary",
+   "name": "Greek & Latin roots and affixes",
+   "desc": "Apply knowledge of Greek and Latin roots and affixes to determine word meanings."
+  },
+  {
+   "id": "ELA.9.V.1.3",
+   "strand": "Vocabulary",
+   "name": "Context clues & word relationships",
+   "desc": "Use context clues, word relationships and references to find the meaning of unknown words."
+  }
+ ],
+ "lessons": [
+  {
+   "skill": "ELA.9.V.1.1",
+   "title": "Using Academic Vocabulary Precisely",
+   "bigIdea": "Precise academic words make writing and speaking clearer, but only when you use them with the correct meaning, part of speech and tone.",
+   "html": "<p>High school <b>academic vocabulary</b> includes words such as <i>substantiate, corroborate, mitigate, pragmatic, advocate, undermine, inherent, discrepancy, ambiguous, implication</i>. They help you state precise ideas: not just \"show,\" but <b>substantiate</b> a claim; not \"make better,\" but <b>mitigate</b> a harm.</p><div class=\"callout\"><b>To use a word well:</b> 1) know its <b>exact meaning</b>, including its shade (positive, negative, neutral); 2) know its <b>part of speech</b> and typical partners (<i>substantiate a claim</i>, <i>mitigate the effects</i>); 3) check that the sentence <b>makes sense</b> with the meaning; 4) match the <b>formal tone</b>.</div><p><b>Beware of misuse:</b> a word may sound impressive but contradict the sentence (\"She advocated against the plan\"), or be the wrong part of speech (\"the committee will substantiation the report\").</p><p>Use <b>word families</b> to stretch your vocabulary: <i>advocate, advocacy</i>; <i>corroborate, corroboration</i>; <i>ambiguous, ambiguity</i>. Practice by writing your own sentences that show the meaning through context.</p>",
+   "example": {
+    "problem": "Which word best completes the sentence? \"The data helped ______ the researcher's claim by providing further evidence.\" (substantiate, abandon, diminish)",
+    "steps": [
+     "The sentence says the data provided further evidence for the claim.",
+     "To substantiate means to support with evidence.",
+     "Abandon means to give up, and diminish means to make smaller, which don't fit.",
+     "The best word is substantiate."
+    ],
+    "answer": "substantiate"
+   },
+   "tips": [
+    "Check the meaning, then the sentence logic.",
+    "Make sure the word fits the part of speech.",
+    "If it contradicts the sentence, it is the wrong word."
+   ]
+  },
+  {
+   "skill": "ELA.9.V.1.2",
+   "title": "Greek and Latin Roots and Affixes at the High School Level",
+   "bigIdea": "Word parts let you decode long, unfamiliar words, because the meanings of the prefix, root and suffix combine.",
+   "html": "<p>Advanced vocabulary is built from <b>Greek and Latin roots, prefixes and suffixes</b>. Learn the parts, and thousands of words open up.</p><div class=\"callout\"><b>Roots:</b> <i>scrib/script</i> write, <i>spect</i> look, <i>locut/loqu</i> speak, <i>chron</i> time, <i>anthrop</i> human, <i>bio</i> life, <i>mal</i> bad, <i>ben</i> good, <i>vol</i> wish, <i>dict</i> say, <i>port</i> carry, <i>duc/duct</i> lead, <i>graph</i> write.<br><b>Prefixes:</b> <i>anti-</i> against, <i>circum-</i> around, <i>retro-</i> backward, <i>trans-</i> across, <i>inter-</i> between, <i>sub-</i> under, <i>ana-</i> backward/again.<br><b>Suffixes:</b> <i>-ology</i> study of, <i>-ent/-ant</i> one who or tending to, <i>-tion</i> act of.</div><p><b>Strategy:</b> split the word into prefix, root and suffix, define each, combine them, and check the meaning against the sentence. <i>Circumlocution</i> = circum (around) + locut (speak) + -tion (act of) = speaking around the point.</p><p><b>Watch for false friends.</b> Letters that look like a root may not be one: <i>spirit</i> and <i>spinach</i> are not related to <i>spect</i>. Always test the meaning in context.</p>",
+   "example": {
+    "problem": "What does <i>retrospect</i> mean, using its parts? (retro = backward, spect = look)",
+    "steps": [
+     "retro- means backward, and spect means look.",
+     "Together: looking backward.",
+     "In a sentence, \"in retrospect\" means \"looking back at the past.\"",
+     "The meaning fits."
+    ],
+    "answer": "looking back at the past"
+   },
+   "tips": [
+    "Define each part, then combine.",
+    "Check the meaning in context.",
+    "Look out for words that only look like they contain a root."
+   ]
+  },
+  {
+   "skill": "ELA.9.V.1.3",
+   "title": "Context, Word Relationships and Reference Tools",
+   "bigIdea": "Use the clues in the sentences around a word, the relationships between words, and reference sources to find a word's meaning and its shade of meaning.",
+   "html": "<p>When you meet an unfamiliar word, start with <b>context clues</b>: a <b>definition</b>, <b>synonym</b>, <b>antonym or contrast</b> (look for \"although,\" \"unlike,\" \"but\"), <b>example</b>, or <b>inference</b> from the situation. At grade 9 the clues may be spread across several sentences, so read the whole passage.</p><div class=\"callout\"><b>Word relationships</b> include synonyms, antonyms, degree (<i>warm, hot, scorching</i>), part to whole, cause and effect, and analogies (<i>drought : rain :: famine : food</i>). Also notice <b>connotation</b>: <i>frugal</i> sounds positive, but <i>stingy</i> sounds negative, although both describe someone careful with money.</div><p><b>Reference tools:</b> a <b>dictionary</b> gives meanings, parts of speech and word origins. When a word has several meanings, <b>test each</b> in the sentence. A <b>thesaurus</b> lists synonyms, but they are not interchangeable: choose the one whose <b>shade of meaning</b> and connotation fit the context. A <b>glossary</b> defines key terms in a text.</p><p>After you decide on a meaning, <b>put it back in the sentence</b> and check that it makes sense.</p>",
+   "example": {
+    "problem": "\"Although the critics expected the film to be lackluster, its dazzling visuals and sharp script thrilled audiences.\" What does lackluster mean?",
+    "steps": [
+     "\"Although\" signals a contrast between expectation and result.",
+     "The result is \"dazzling,\" \"sharp\" and \"thrilled,\" so the expectation must have been the opposite.",
+     "The opposite of dazzling and thrilling is dull.",
+     "So lackluster means dull or uninspiring."
+    ],
+    "answer": "dull or uninspiring"
+   },
+   "tips": [
+    "Look for contrast words such as \"although\" and \"unlike.\"",
+    "Test your meaning in the sentence.",
+    "Consider connotation when choosing among synonyms."
+   ]
+  }
+ ],
+ "passages": [],
+ "items": [
+  {
+   "id": "e9-b04-01",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which word best completes the sentence? The scientist presented additional data to ______ her hypothesis.",
+   "choices": [
+    "substantiate",
+    "fabricate",
+    "diminish",
+    "obscure"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Fabricate means to make up. A scientist presenting data to support a hypothesis is not making it up.",
+    "Diminish means to make smaller or weaker. Additional data would not be presented to weaken her own hypothesis.",
+    "Obscure means to make unclear. Presenting data is meant to make a claim clearer."
+   ],
+   "explain": "To substantiate means to support with evidence. Additional data supports a hypothesis, so substantiate fits.",
+   "hint": "What would additional data do for a hypothesis?"
+  },
+  {
+   "id": "e9-b04-02",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which word means \"to make less severe or less harmful\"?",
+   "choices": [
+    "aggravate",
+    "ignore",
+    "replicate",
+    "mitigate"
+   ],
+   "answer": 3,
+   "why": [
+    "Aggravate means to make worse, the opposite of mitigate.",
+    "Ignore means to pay no attention. It doesn't mean to make something less severe.",
+    "Replicate means to copy or repeat.",
+    null
+   ],
+   "explain": "To mitigate is to lessen the severity of something, for example, to mitigate the effects of a flood.",
+   "hint": "Which word means to lessen the harm?"
+  },
+  {
+   "id": "e9-b04-03",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which sentence uses the word <i>pragmatic</i> correctly?",
+   "choices": [
+    "The pragmatic sunset painted the sky in red and gold.",
+    "He was so pragmatic that he dreamed constantly about impossible goals.",
+    "Her pragmatic approach focused on what would actually work rather than on ideal solutions.",
+    "The pragmatic noise made it difficult to concentrate."
+   ],
+   "answer": 2,
+   "why": [
+    "Pragmatic describes a practical, realistic approach. It does not describe a sunset.",
+    "Pragmatic means practical and realistic, which contradicts dreaming about impossible goals.",
+    null,
+    "Pragmatic does not describe a noise."
+   ],
+   "explain": "Pragmatic means practical and focused on what works in reality. Only the third sentence uses it in that sense.",
+   "hint": "Pragmatic means practical. Which sentence describes someone being practical?"
+  },
+  {
+   "id": "e9-b04-04",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The two witnesses' accounts contained a <i>discrepancy</i>: one said the car was blue, and the other said it was green. What does <i>discrepancy</i> mean?",
+   "choices": [
+    "a strong agreement between accounts",
+    "a difference or inconsistency between things that should match",
+    "a mistake in spelling",
+    "a clear and complete explanation"
+   ],
+   "answer": 1,
+   "why": [
+    "The accounts disagree (blue and green), so it is the opposite of agreement.",
+    null,
+    "The sentence is about the accounts differing, not about spelling.",
+    "The accounts differ and conflict, so they are not a clear explanation."
+   ],
+   "explain": "The two witnesses should have described the same car, but their accounts differ. A discrepancy is an inconsistency between facts or accounts that should match.",
+   "hint": "What is different about the two accounts?"
+  },
+  {
+   "id": "e9-b04-05",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which word means \"to support or confirm a statement with additional evidence or testimony\"?",
+   "choices": [
+    "corroborate",
+    "contradict",
+    "exaggerate",
+    "postpone"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Contradict means to say the opposite of something.",
+    "Exaggerate means to make something seem larger or greater than it is.",
+    "Postpone means to delay."
+   ],
+   "explain": "To corroborate is to confirm or support with additional evidence, as when a second witness corroborates a first witness's story.",
+   "hint": "Which word is about confirming a claim with more evidence?"
+  },
+  {
+   "id": "e9-b04-06",
+   "skill": "ELA.9.V.1.1",
+   "standard": "ELA.9.V.1.1",
+   "difficulty": 3,
+   "type": "multi",
+   "stem": "Select TWO sentences in which the italicized word is used correctly.",
+   "choices": [
+    "The new policy would <i>undermine</i> the team's confidence by criticizing every effort.",
+    "The <i>inherent</i> risks of mountain climbing cannot be removed entirely.",
+    "She <i>advocated</i> against her own proposal by arguing for it passionately.",
+    "The <i>paradox</i> was perfectly clear and logical, with no hint of contradiction.",
+    "The judge <i>validated</i> the claim by rejecting all of the evidence for it."
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "why": [
+    null,
+    null,
+    "To advocate is to argue in favor of something. Arguing passionately for a proposal is not advocating against it.",
+    "A paradox is a statement that seems contradictory but may still be true. \"No hint of contradiction\" does not fit.",
+    "To validate is to confirm that something is sound. Rejecting all of the evidence would not validate a claim."
+   ],
+   "explain": "To undermine is to weaken gradually, and inherent means a permanent, built-in part of something. The other sentences contradict the meaning of the italicized word.",
+   "hint": "Check whether each sentence is logical with the word's actual meaning."
+  },
+  {
+   "id": "e9-b04-07",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "The Latin root <i>scrib</i> (or <i>script</i>) means \"to write.\" Which word most likely relates to writing?",
+   "choices": [
+    "manicure",
+    "scrimmage",
+    "manuscript",
+    "scream"
+   ],
+   "answer": 2,
+   "why": [
+    "Manicure comes from roots meaning \"hand\" and \"care.\"",
+    "A scrimmage is a practice game. It is not related to the root for writing.",
+    null,
+    "Scream comes from a different origin and has nothing to do with writing."
+   ],
+   "explain": "A manuscript is a document written by hand or typed (manu = hand + script = write).",
+   "hint": "Look for the word that contains script."
+  },
+  {
+   "id": "e9-b04-08",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The prefix <i>mal-</i> means \"bad\" and the root <i>vol</i> means \"wish.\" What does the word <i>malevolent</i> most likely mean?",
+   "choices": [
+    "wishing good for others",
+    "wishing harm on others",
+    "having no wishes at all",
+    "wishing to be alone"
+   ],
+   "answer": 1,
+   "why": [
+    "That would be benevolent (bene = good). Mal means bad.",
+    null,
+    "Nothing in the word parts suggests having no wishes.",
+    "The parts mean bad and wish, not alone."
+   ],
+   "explain": "mal (bad) + vol (wish) + -ent (having the quality of) = having a bad wish, or wishing harm on others.",
+   "hint": "Combine \"bad\" and \"wish.\""
+  },
+  {
+   "id": "e9-b04-09",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The Greek root <i>anthrop</i> means \"human\" and the suffix <i>-ology</i> means \"the study of.\" What does <i>anthropology</i> mean?",
+   "choices": [
+    "the study of human beings and their societies",
+    "the study of ants",
+    "the study of the Earth's rocks",
+    "the study of ancient writing"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Anthrop means human, not ant.",
+    "That would be geology (geo = Earth).",
+    "Anthrop means human, not writing."
+   ],
+   "explain": "anthrop (human) + -ology (study of) = the study of humans, including their cultures and societies.",
+   "hint": "Combine \"human\" and \"the study of.\""
+  },
+  {
+   "id": "e9-b04-10",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The prefix <i>anti-</i> means \"against\" and the root <i>bio</i> means \"life.\" Which meaning best fits the word <i>antibiotic</i>?",
+   "choices": [
+    "a substance that helps living things grow",
+    "a study of life",
+    "a living creature that fights disease on its own",
+    "a substance that acts against living microorganisms"
+   ],
+   "answer": 3,
+   "why": [
+    "Anti- means against, so the substance works against life (of microbes), not for it.",
+    "A study of life is biology. The prefix anti- means against.",
+    "An antibiotic is a substance. The word parts say it acts against life (microorganisms).",
+    null
+   ],
+   "explain": "anti (against) + bio (life) + -tic (relating to) = acting against life. In medicine, an antibiotic acts against living bacteria.",
+   "hint": "Combine \"against\" and \"life.\""
+  },
+  {
+   "id": "e9-b04-11",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 3,
+   "type": "multi",
+   "stem": "The root <i>spect</i> means \"to look.\" Select TWO words that contain this root.",
+   "choices": [
+    "inspect",
+    "spirit",
+    "retrospect",
+    "spinach",
+    "sparrow"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "why": [
+    null,
+    "Spirit comes from a Latin root meaning \"to breathe.\"",
+    null,
+    "Spinach is the name of a vegetable and has nothing to do with the root meaning to look.",
+    "Sparrow is a bird name and is unrelated to looking."
+   ],
+   "explain": "Inspect = in + spect (to look into carefully). Retrospect = retro (backward) + spect (look), looking back. The other words merely look similar.",
+   "hint": "Check whether each word really means something connected to looking."
+  },
+  {
+   "id": "e9-b04-12",
+   "skill": "ELA.9.V.1.2",
+   "standard": "ELA.9.V.1.2",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "The prefix <i>circum-</i> means \"around\" and the root <i>locut</i> means \"to speak.\" What does <i>circumlocution</i> most likely mean?",
+   "choices": [
+    "a speech given in front of a large crowd",
+    "using many words to talk around a point instead of saying it directly",
+    "speaking so quietly that no one can hear",
+    "a written summary of a long conversation"
+   ],
+   "answer": 1,
+   "why": [
+    "A public speech does not involve the \"around\" idea.",
+    null,
+    "The word parts mean around and speak, not quietly.",
+    "Locut refers to speaking, and nothing in the parts suggests writing or summarizing."
+   ],
+   "explain": "circum (around) + locut (speak) + -ion (act of) = speaking around something. A person who uses circumlocution avoids getting straight to the point.",
+   "hint": "Combine \"around\" and \"speak.\""
+  },
+  {
+   "id": "e9-b04-13",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Mina was so <i>meticulous</i> that she checked every figure three times and re-labeled every graph. What does <i>meticulous</i> mean?",
+   "choices": [
+    "extremely careful about details",
+    "careless and quick",
+    "proud and boastful",
+    "easily bored"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Checking every figure three times is the opposite of careless.",
+    "The sentence describes her careful work, not her pride.",
+    "There is no clue that Mina is bored."
+   ],
+   "explain": "The examples (checking every figure three times, re-labeling every graph) show extreme care about details, which is the meaning of meticulous.",
+   "hint": "What do the examples have in common?"
+  },
+  {
+   "id": "e9-b04-14",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which word is an antonym of <i>benevolent</i>?",
+   "choices": [
+    "kind",
+    "generous",
+    "charitable",
+    "malevolent"
+   ],
+   "answer": 3,
+   "why": [
+    "Kind is a synonym of benevolent.",
+    "Generous is similar in meaning to benevolent.",
+    "Charitable is similar in meaning to benevolent.",
+    null
+   ],
+   "explain": "Benevolent means wishing to do good. Malevolent means wishing to do harm, so it is the opposite.",
+   "hint": "Which word means the opposite of well-wishing?"
+  },
+  {
+   "id": "e9-b04-15",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "<p><b>bear</b> (verb) 1. to carry or hold up. 2. to endure or tolerate. 3. to give birth to. 4. to produce, as a tree produces fruit.</p><p>Which meaning is used in this sentence? <i>She could not bear the constant noise in the library.</i></p>",
+   "choices": [
+    "Meaning 1",
+    "Meaning 3",
+    "Meaning 2",
+    "Meaning 4"
+   ],
+   "answer": 2,
+   "why": [
+    "\"Carry\" doesn't fit with noise. You can't carry a noise.",
+    "Giving birth to doesn't fit with noise.",
+    null,
+    "Producing fruit does not fit the sentence."
+   ],
+   "explain": "\"Could not bear the noise\" means she could not tolerate or endure it. Meaning 2 fits.",
+   "hint": "Substitute each meaning into the sentence."
+  },
+  {
+   "id": "e9-b04-16",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Although the critics expected the film to be <i>lackluster</i>, its dazzling visuals and sharp script thrilled audiences. What does <i>lackluster</i> mean?",
+   "choices": [
+    "exciting and original",
+    "dull or uninspiring",
+    "expensive to make",
+    "very long"
+   ],
+   "answer": 1,
+   "why": [
+    "\"Although\" signals a contrast. The film thrilled audiences, so critics must have expected the opposite.",
+    null,
+    "Nothing in the sentence is about cost.",
+    "Nothing in the sentence is about length."
+   ],
+   "explain": "\"Although\" shows contrast: critics expected one thing, but the audiences were thrilled. So lackluster means the opposite of dazzling, which is dull.",
+   "hint": "What does \"although\" tell you?"
+  },
+  {
+   "id": "e9-b04-17",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "The senator's rhetoric was <i>incendiary</i>. Within hours, the crowd outside was shouting, and a few windows were broken. What does <i>incendiary</i> most nearly mean?",
+   "choices": [
+    "tending to stir up anger or conflict",
+    "calm and soothing",
+    "confusing and unclear",
+    "brief and polite"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "A calming speech would not lead to shouting and broken windows.",
+    "The effect described is anger and unrest, not confusion.",
+    "Nothing suggests the speech was brief or polite."
+   ],
+   "explain": "The result of the rhetoric was a shouting crowd and broken windows. Incendiary words are those that inflame emotions and stir up conflict. (The word literally relates to fire.)",
+   "hint": "What happened after the speech?"
+  },
+  {
+   "id": "e9-b04-18",
+   "skill": "ELA.9.V.1.3",
+   "standard": "ELA.9.V.1.3",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "A thesaurus lists these synonyms for <i>cautious</i>: careful, wary, circumspect, timid. Which word best completes the sentence? The lawyer was ______ about making promises, weighing every possible consequence before she answered.",
+   "choices": [
+    "timid",
+    "careless",
+    "hasty",
+    "circumspect"
+   ],
+   "answer": 3,
+   "why": [
+    "Timid suggests fearfulness. The lawyer is described as thoughtfully weighing consequences, not as being afraid.",
+    "Careless is the opposite of weighing every consequence.",
+    "Hasty means acting too quickly, the opposite of weighing every consequence.",
+    null
+   ],
+   "explain": "Circumspect means careful to consider all circumstances and consequences before acting, which matches \"weighing every possible consequence.\" Timid has a fearful connotation that doesn't fit.",
+   "hint": "Which synonym matches the careful weighing of consequences without suggesting fear?"
+  }
+ ]
+}

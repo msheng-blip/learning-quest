@@ -1,0 +1,273 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.LT.4",
+      "strand": "Algebraic Reasoning",
+      "name": "Logic: statements & arguments",
+      "desc": "Interpret conditional statements, write converses, inverses and contrapositives, judge arguments, and use counterexamples."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.LT.4",
+      "title": "Conditional Statements, Arguments and Counterexamples",
+      "bigIdea": "A conditional statement and its contrapositive always say the same thing, and a single counterexample disproves a general claim.",
+      "html": "<p>A <b>conditional statement</b> has the form <b>\"If p, then q.\"</b> The part after \"if\" is the <b>hypothesis</b> (p), and the part after \"then\" is the <b>conclusion</b> (q).</p><div class=\"callout\">For \"If p, then q\":<br>• <b>Converse:</b> If q, then p (swap).<br>• <b>Inverse:</b> If not p, then not q (negate both).<br>• <b>Contrapositive:</b> If not q, then not p (swap AND negate).<br>The <b>contrapositive</b> is logically equivalent to the original. The converse and inverse are NOT necessarily true.</div><p><b>All, some and not:</b> \"All A are B\" is false if even <i>one</i> A is not a B. The <b>negation</b> of \"All students passed\" is \"At least one student did not pass.\"</p><p>An <b>argument</b> is <b>valid</b> if the conclusion must follow from the premises. \"All dogs are mammals. Fido is a dog. So Fido is a mammal\" is valid. \"All cats have fur. Max has fur. So Max is a cat\" is <b>invalid</b>, since other animals have fur.</p><p>To disprove a general claim, give a <b>counterexample</b>: one case where the hypothesis is true but the conclusion is false. For \"All prime numbers are odd,\" the number 2 is a counterexample. Examples can never <i>prove</i> a general claim, but one counterexample can disprove it.</p>",
+      "example": {
+        "problem": "What is the contrapositive of \"If a shape is a square, then it is a rectangle\"?",
+        "steps": [
+          "Original: p = \"a shape is a square,\" q = \"it is a rectangle.\"",
+          "Contrapositive: If not q, then not p.",
+          "Not q: the shape is not a rectangle. Not p: it is not a square.",
+          "\"If a shape is not a rectangle, then it is not a square.\""
+        ],
+        "answer": "If a shape is not a rectangle, then it is not a square."
+      },
+      "tips": [
+        "Contrapositive: swap AND negate.",
+        "A contrapositive has the same truth value as the original.",
+        "One counterexample is enough to disprove a claim."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b12-01",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "In the statement \"If a number is even, then it is divisible by 2,\" what is the hypothesis?",
+      "choices": [
+        "A number is even.",
+        "It is divisible by 2.",
+        "A number is odd.",
+        "If a number is even, then it is divisible by 2."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is the conclusion, the part after \"then.\"",
+        "That is not part of the statement.",
+        "That is the whole conditional statement. The hypothesis is the part after \"if.\""
+      ],
+      "explain": "In \"If p, then q,\" the hypothesis p follows \"if.\" Here it is \"a number is even.\"",
+      "hint": "The hypothesis comes right after the word \"if.\""
+    },
+    {
+      "id": "m9-b12-02",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the converse of \"If it rains, then the ground is wet\"?",
+      "choices": [
+        "If it does not rain, then the ground is not wet.",
+        "If the ground is not wet, then it does not rain.",
+        "If it rains, then the ground is dry.",
+        "If the ground is wet, then it rains."
+      ],
+      "answer": 3,
+      "why": [
+        "That is the inverse. You negated both parts without switching them.",
+        "That is the contrapositive. It switches AND negates.",
+        "That changes the conclusion to its opposite. The converse just switches the two parts.",
+        null
+      ],
+      "explain": "The converse switches the hypothesis and the conclusion: \"If the ground is wet, then it rains.\" (This isn't necessarily true: a sprinkler could wet the ground.)",
+      "hint": "Swap the two parts."
+    },
+    {
+      "id": "m9-b12-03",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the contrapositive of \"If a shape is a square, then it is a rectangle\"?",
+      "choices": [
+        "If a shape is a rectangle, then it is a square.",
+        "If a shape is not a square, then it is not a rectangle.",
+        "If a shape is not a rectangle, then it is not a square.",
+        "If a shape is a square, then it is not a rectangle."
+      ],
+      "answer": 2,
+      "why": [
+        "That is the converse (swapped but not negated).",
+        "That is the inverse (negated but not swapped).",
+        null,
+        "That changes the conclusion to its opposite."
+      ],
+      "explain": "The contrapositive both switches and negates: \"If a shape is not a rectangle, then it is not a square.\" It is true whenever the original statement is true.",
+      "hint": "Swap the parts and negate each one."
+    },
+    {
+      "id": "m9-b12-04",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the inverse of \"If x &gt; 5, then x &gt; 3\"?",
+      "choices": [
+        "If x &gt; 3, then x &gt; 5.",
+        "If x is not greater than 5, then x is not greater than 3.",
+        "If x is not greater than 3, then x is not greater than 5.",
+        "If x &gt; 5, then x is not greater than 3."
+      ],
+      "answer": 1,
+      "why": [
+        "That is the converse (switched).",
+        null,
+        "That is the contrapositive (switched and negated).",
+        "That negates only the conclusion, which isn't any of the forms."
+      ],
+      "explain": "The inverse negates both the hypothesis and the conclusion: \"If x is not greater than 5, then x is not greater than 3.\" (This is false: x = 4 makes the hypothesis true but the conclusion false.)",
+      "hint": "Negate both parts. Keep their order."
+    },
+    {
+      "id": "m9-b12-05",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Select TWO statements that are logically equivalent to \"If a figure is a triangle, then it has three sides.\"",
+      "choices": [
+        "If a figure does not have three sides, then it is not a triangle.",
+        "If a figure has three sides, then it is a triangle.",
+        "If a figure is not a triangle, then it does not have three sides.",
+        "Every triangle has three sides.",
+        "A figure is a triangle and does not have three sides."
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": [
+        null,
+        "This is the converse. It isn't necessarily equivalent to the original.",
+        "This is the inverse. It isn't necessarily equivalent to the original.",
+        null,
+        "This is the negation of the original statement, so it has the opposite truth value."
+      ],
+      "explain": "The contrapositive is always equivalent to the original. And \"Every triangle has three sides\" says the same thing in different words: any figure that is a triangle has three sides.",
+      "hint": "The contrapositive and a restatement in words mean the same as the original."
+    },
+    {
+      "id": "m9-b12-06",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.10",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which number is a counterexample to the statement \"All prime numbers are odd\"?",
+      "choices": [
+        "3",
+        "9",
+        "4",
+        "2"
+      ],
+      "answer": 3,
+      "why": [
+        "3 is prime and odd, so it fits the statement. It is not a counterexample.",
+        "9 is not prime (9 = 3 · 3), so it cannot be a counterexample to a statement about primes.",
+        "4 is even but not prime. A counterexample must be prime AND even.",
+        null
+      ],
+      "explain": "A counterexample must make the hypothesis true (the number is prime) and the conclusion false (the number is not odd). 2 is prime and even.",
+      "hint": "Find a prime number that is not odd."
+    },
+    {
+      "id": "m9-b12-07",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.10",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which value of x is a counterexample to the statement \"If x<sup>2</sup> &gt; x, then x &gt; 1\"?",
+      "choices": [
+        "x = 2",
+        "x = 3",
+        "x = −2",
+        "x = 0"
+      ],
+      "answer": 2,
+      "why": [
+        "x = 2: x<sup>2</sup> = 4 &gt; 2 and x &gt; 1. Both are true, so it isn't a counterexample.",
+        "x = 3: x<sup>2</sup> = 9 &gt; 3 and x &gt; 1. Both are true.",
+        null,
+        "x = 0: x<sup>2</sup> = 0 is not greater than 0. The hypothesis is false, so it can't be a counterexample."
+      ],
+      "explain": "For x = −2: x<sup>2</sup> = 4, and 4 &gt; −2, so the hypothesis is true. But −2 is not greater than 1, so the conclusion is false. That makes x = −2 a counterexample.",
+      "hint": "Find an x that makes the hypothesis true and the conclusion false."
+    },
+    {
+      "id": "m9-b12-08",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.10",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which argument is INVALID?",
+      "choices": [
+        "All dogs are mammals. Fido is a dog. Therefore, Fido is a mammal.",
+        "All cats have fur. Max has fur. Therefore, Max is a cat.",
+        "All squares are rectangles. Shape A is a square. Therefore, Shape A is a rectangle.",
+        "If it rains, the ground is wet. It rained. Therefore, the ground is wet."
+      ],
+      "answer": 1,
+      "why": [
+        "This is valid: Fido belongs to the group of dogs, and all dogs are mammals.",
+        null,
+        "This is valid. If A is a square, it must be a rectangle.",
+        "This is valid. The conclusion follows from the conditional and the fact that it rained."
+      ],
+      "explain": "Having fur doesn't make an animal a cat. Dogs, bears and many other animals also have fur, so the conclusion doesn't have to follow from the premises. The argument is invalid.",
+      "hint": "Could the premises be true while the conclusion is false?"
+    },
+    {
+      "id": "m9-b12-09",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.10",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which pair of numbers is a counterexample to the statement \"The sum of two numbers is always greater than either number\"?",
+      "choices": [
+        "3 and −2",
+        "3 and 2",
+        "4 and 6",
+        "1 and 1"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "3 + 2 = 5, which is greater than both. This supports the statement.",
+        "4 + 6 = 10 is greater than both. This supports the statement.",
+        "1 + 1 = 2, which is greater than both. This supports the statement."
+      ],
+      "explain": "3 + (−2) = 1. The sum, 1, is not greater than 3, so the statement fails for this pair.",
+      "hint": "Try a negative number."
+    },
+    {
+      "id": "m9-b12-10",
+      "skill": "MA.912.LT.4",
+      "standard": "MA.912.LT.4.10",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A student notices that n<sup>2</sup> + n + 11 is prime for n = 0, 1, 2, ..., 9, and concludes that it is prime for every whole number n. Which value of n shows that the conclusion is false?",
+      "choices": [
+        "n = 5",
+        "n = 7",
+        "n = 9",
+        "n = 10"
+      ],
+      "answer": 3,
+      "why": [
+        "n = 5: 25 + 5 + 11 = 41, which is prime. It isn't a counterexample.",
+        "n = 7: 49 + 7 + 11 = 67, which is prime.",
+        "n = 9: 81 + 9 + 11 = 101, which is prime.",
+        null
+      ],
+      "explain": "For n = 10: 100 + 10 + 11 = 121 = 11 · 11, which is not prime. One counterexample is enough to show the general claim is false, even though the pattern worked for ten values.",
+      "hint": "Test each value in n<sup>2</sup> + n + 11. Which one gives a number that is not prime?"
+    }
+  ]
+}

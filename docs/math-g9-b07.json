@@ -1,0 +1,545 @@
+{
+ "subject": "math",
+ "grade": 9,
+ "skills": [
+  {
+   "id": "MA.912.DP.3",
+   "strand": "Data & Probability",
+   "name": "Two-way tables & frequencies",
+   "desc": "Build two-way frequency tables and interpret joint, marginal and conditional frequencies."
+  }
+ ],
+ "lessons": [
+  {
+   "skill": "MA.912.DP.3",
+   "title": "Two-Way Frequency Tables",
+   "bigIdea": "A two-way table organizes counts for two categorical variables, and its totals and ratios answer questions about how the variables are related.",
+   "html": "<p>A <b>two-way frequency table</b> shows how many individuals fall into each combination of two categories. Each inside cell is a <b>joint frequency</b> (both things at once). The totals in the margins are <b>marginal frequencies</b> (one category on its own).</p><div class=\"callout\"><b>Example:</b> 100 students are sorted by <i>plays a sport</i> (yes/no) and <i>prefers pizza or salad</i>. The number who play a sport AND prefer pizza is a joint frequency. The total who prefer pizza (no matter whether they play a sport) is a marginal frequency.</div><p>A <b>relative frequency</b> is a frequency divided by a total, written as a fraction, decimal or percent. In a <b>joint relative frequency table</b>, every cell is divided by the grand total, so all cells add to 1 (or 100%).</p><p>You can build a table from <b>marginal and conditional frequencies</b> by multiplying: joint = (marginal) × (conditional). If 40% of customers are online, and 25% of online customers use a coupon, then 0.40 × 0.25 = 0.10 of all customers are online coupon users.</p><p><b>Conditional relative frequency</b> restricts to one row or column: divide a cell by the total of just that row or column. Always check what the denominator should be.</p>",
+   "example": {
+    "problem": "A survey of 100 students: 35 play a sport and prefer pizza, 15 play a sport and prefer salad, 20 don't play a sport and prefer pizza, and 30 don't play a sport and prefer salad. How many students prefer salad?",
+    "steps": [
+     "Preferring salad is a marginal frequency: add the salad column.",
+     "Students who play a sport and prefer salad: 15.",
+     "Students who do not play a sport and prefer salad: 30.",
+     "15 + 30 = 45 students prefer salad."
+    ],
+    "answer": "45"
+   },
+   "tips": [
+    "Joint = both categories. Marginal = one category's total.",
+    "Relative frequency = frequency ÷ a total.",
+    "Joint relative frequency = marginal × conditional."
+   ]
+  }
+ ],
+ "passages": [],
+ "items": [
+  {
+   "id": "m9-b07-01",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.6",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "A correlation coefficient of r = −0.9 describes which type of linear relationship?",
+   "choices": [
+    "A strong negative linear relationship",
+    "A strong positive linear relationship",
+    "A weak negative linear relationship",
+    "No linear relationship"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The negative sign means that as x increases, y tends to decrease.",
+    "A value of −0.9 is close to −1, so the relationship is strong.",
+    "A value near 0 would mean no linear relationship."
+   ],
+   "explain": "The sign shows the direction (negative: y decreases as x increases). The size, 0.9, is close to 1, so the relationship is strong.",
+   "hint": "The sign gives the direction. The distance from 0 gives the strength."
+  },
+  {
+   "id": "m9-b07-02",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.6",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which correlation coefficient indicates the strongest linear relationship?",
+   "choices": [
+    "0.2",
+    "0.5",
+    "−0.1",
+    "−0.85"
+   ],
+   "answer": 3,
+   "why": [
+    "0.2 is close to 0, which is a weak relationship.",
+    "0.5 is moderate. −0.85 is stronger.",
+    "−0.1 is very close to 0, which is a very weak relationship.",
+    null
+   ],
+   "explain": "The strength depends on how close |r| is to 1. |−0.85| = 0.85 is the largest of the four.",
+   "hint": "Compare the absolute values."
+  },
+  {
+   "id": "m9-b07-03",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.6",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "<p>Which is the best estimate of the correlation coefficient for the scatter plot shown?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with points rising closely along a line'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='196.2' x2='218.0' y2='196.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='174.4' x2='218.0' y2='174.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='130.9' x2='218.0' y2='130.9' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='109.1' x2='218.0' y2='109.1' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='65.6' x2='218.0' y2='65.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.8' x2='218.0' y2='43.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='46.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='71.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='95.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='120.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='144.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='169.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='193.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='199.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='177.4' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='133.9' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='112.1' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='68.6' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='46.8' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='46.5' cy='174.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='71.0' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='95.5' cy='141.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='109.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='144.5' cy='98.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='169.0' cy='65.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='193.5' cy='54.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+   "choices": [
+    "r ≈ 0.3",
+    "r ≈ −0.95",
+    "r ≈ 0.95",
+    "r ≈ 0"
+   ],
+   "answer": 2,
+   "why": [
+    "The points follow a clear upward line. A correlation of 0.3 would show a lot of scatter.",
+    "The points rise from left to right, so the correlation is positive.",
+    null,
+    "r ≈ 0 would mean no linear pattern. These points fall very close to a line."
+   ],
+   "explain": "The points rise from left to right (positive) and lie very close to a straight line (strong), so r is close to +1, such as 0.95.",
+   "hint": "Direction: up or down? Strength: tightly around a line, or scattered?"
+  },
+  {
+   "id": "m9-b07-04",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.6",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The correlation between hours of practice and number of free throws made is r = 0.72. Which statement is correct?",
+   "choices": [
+    "Practice causes 72% of the free throws to be made.",
+    "There is a moderately strong positive linear association between hours of practice and free throws made.",
+    "There is a strong negative linear association.",
+    "There is almost no linear association."
+   ],
+   "answer": 1,
+   "why": [
+    "r is not a percent of anything, and a correlation does not prove causation.",
+    null,
+    "The value is positive, so the association is positive.",
+    "0.72 is fairly far from 0, so there is a clear linear association."
+   ],
+   "explain": "r = 0.72 is positive (y tends to increase with x) and fairly close to 1 (moderately strong). It describes association, not cause.",
+   "hint": "Look at the sign and the size of r."
+  },
+  {
+   "id": "m9-b07-05",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.6",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "<p>A scatter plot shows a clear U-shaped pattern, and the correlation coefficient is r ≈ 0. Which is the best conclusion?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with points forming a U shape'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.4' x2='218.0' y2='198.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='178.8' x2='218.0' y2='178.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='159.2' x2='218.0' y2='159.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='139.6' x2='218.0' y2='139.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.4' x2='218.0' y2='100.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='80.8' x2='218.0' y2='80.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='61.2' x2='218.0' y2='61.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='41.6' x2='218.0' y2='41.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.4' x2='218.0' y2='198.4' stroke='#000' stroke-width='1.6'/><text x='22.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='46.5' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='71.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='95.5' y='209.4' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='144.5' y='209.4' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='169.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='193.5' y='209.4' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='218.0' y='209.4' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='116.0' y='221.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='116.0' y='181.8' font-size='9' text-anchor='end' fill='#000'>1</text><text x='116.0' y='162.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='116.0' y='142.6' font-size='9' text-anchor='end' fill='#000'>3</text><text x='116.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='116.0' y='103.4' font-size='9' text-anchor='end' fill='#000'>5</text><text x='116.0' y='83.8' font-size='9' text-anchor='end' fill='#000'>6</text><text x='116.0' y='64.2' font-size='9' text-anchor='end' fill='#000'>7</text><text x='116.0' y='44.6' font-size='9' text-anchor='end' fill='#000'>8</text><text x='116.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='46.5' cy='41.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='71.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='95.5' cy='178.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='198.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='144.5' cy='178.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='169.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='193.5' cy='41.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+   "choices": [
+    "The variables have a strong nonlinear relationship, but r only measures linear association.",
+    "The variables are not related at all, because r is close to 0.",
+    "A linear model is the best way to describe the data.",
+    "The data must contain errors, because r cannot be this small."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "r is near 0 because the relationship is curved, not linear. The variables are clearly related.",
+    "A line would fit poorly, since the data forms a curve.",
+    "r can be near 0 even when a relationship exists, if the relationship is not linear."
+   ],
+   "explain": "The correlation coefficient measures only linear association. A U-shaped pattern is a strong relationship that is not linear, so r can be near 0 even though the variables are clearly related. A quadratic model would fit better.",
+   "hint": "What kind of relationship does r measure?"
+  },
+  {
+   "id": "m9-b07-06",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.8",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which pattern in a scatter plot suggests that a quadratic model might fit the data well?",
+   "choices": [
+    "The points lie close to a straight line that rises.",
+    "The points are scattered randomly with no pattern.",
+    "The points form a horizontal line.",
+    "The points rise and then fall (or fall and then rise) in a curve."
+   ],
+   "answer": 3,
+   "why": [
+    "That pattern suggests a linear model.",
+    "Random scatter suggests no relationship.",
+    "That suggests a constant (no relationship).",
+    null
+   ],
+   "explain": "A quadratic function makes a parabola, which rises then falls (or falls then rises). Data that follows that curved pattern suggests a quadratic model.",
+   "hint": "What shape is the graph of a quadratic function?"
+  },
+  {
+   "id": "m9-b07-07",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.8",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "A quadratic model for the height h, in feet, of a thrown ball after t seconds is h = −16t<sup>2</sup> + 40t + 6. What does the constant 6 represent?",
+   "choices": [
+    "The maximum height of the ball",
+    "The time when the ball hits the ground",
+    "The height of the ball when it is thrown (t = 0)",
+    "The speed of the ball when it is thrown"
+   ],
+   "answer": 2,
+   "why": [
+    "The maximum is at the vertex, not the constant term.",
+    "The constant is a height, not a time.",
+    null,
+    "The speed is related to the coefficient 40, not the constant 6."
+   ],
+   "explain": "At t = 0, h = 6. The constant term gives the starting height: the ball is thrown from 6 feet above the ground.",
+   "hint": "Find h when t = 0."
+  },
+  {
+   "id": "m9-b07-08",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.8",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "A quadratic model for the height h, in feet, of a thrown ball after t seconds is h = −16t<sup>2</sup> + 40t + 6. What is the maximum height of the ball, in feet? Enter your answer as a number.",
+   "answer": "31",
+   "explain": "The vertex occurs at t = −40 ÷ (2 · (−16)) = 1.25 seconds. h(1.25) = −16(1.5625) + 40(1.25) + 6 = −25 + 50 + 6 = 31. The maximum height is 31 feet.",
+   "hint": "Find the t-value of the vertex first."
+  },
+  {
+   "id": "m9-b07-09",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.8",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "The revenue R, in dollars, from selling an item at price p dollars is modeled by R = −2p<sup>2</sup> + 40p. What does the vertex (10, 200) mean in this context?",
+   "choices": [
+    "A price of $10 gives the maximum revenue of $200.",
+    "A price of $200 gives the maximum revenue of $10.",
+    "The revenue is always $200, no matter what price is used.",
+    "The item should be sold for $200 each."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The first coordinate is the price (p) and the second is the revenue (R).",
+    "The vertex is just one point on the graph. It is the maximum revenue.",
+    "The point (10, 200) means price = $10 and revenue = $200."
+   ],
+   "explain": "The parabola opens down (a &lt; 0), so the vertex is the maximum point. In the point (p, R) = (10, 200), the price is $10 and the revenue is $200.",
+   "hint": "Which variable is on the x-axis? What does the maximum point show?"
+  },
+  {
+   "id": "m9-b07-10",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.8",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "A quadratic model for a ball's height is h = −16t<sup>2</sup> + 40t + 6, where h is in feet and t is in seconds. For which values of t does the model realistically describe the ball's flight?",
+   "choices": [
+    "0 ≤ t ≤ 1.25",
+    "t ≥ 0",
+    "0 ≤ t ≤ 31",
+    "0 ≤ t ≤ about 2.6"
+   ],
+   "answer": 3,
+   "why": [
+    "t = 1.25 is when the ball reaches its maximum height. It continues to fall after that.",
+    "After the ball hits the ground (when h = 0), the model gives negative heights, which isn't possible.",
+    "31 is the maximum height, not a time.",
+    null
+   ],
+   "explain": "Time starts at t = 0. The ball hits the ground when h = 0: −16t<sup>2</sup> + 40t + 6 = 0, which gives t ≈ 2.64. So the model makes sense for 0 ≤ t ≤ about 2.6.",
+   "hint": "When does the ball hit the ground? Set h = 0."
+  },
+  {
+   "id": "m9-b07-11",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.9",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which pattern in a scatter plot suggests that an exponential growth model might fit the data well?",
+   "choices": [
+    "The values increase by the same amount each time.",
+    "The values rise and then fall.",
+    "The values start small, and the increases get larger and larger.",
+    "The values stay about the same."
+   ],
+   "answer": 2,
+   "why": [
+    "A constant increase suggests a linear model.",
+    "That pattern suggests a quadratic model.",
+    null,
+    "That suggests a constant, not growth."
+   ],
+   "explain": "In exponential growth, the output is multiplied by the same factor each step, so the increases keep getting larger. The scatter plot curves upward more and more steeply.",
+   "hint": "Does the data grow by a constant amount or by a constant factor?"
+  },
+  {
+   "id": "m9-b07-12",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.9",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "An exponential model for the amount of money y in an account after x years is y = 50(1.2)<sup>x</sup>. What does the 1.2 represent?",
+   "choices": [
+    "The amount increases by $1.20 each year.",
+    "The amount is multiplied by 1.2 each year, which is a 20% increase.",
+    "The starting amount is $1.20.",
+    "The amount increases by 120% each year."
+   ],
+   "answer": 1,
+   "why": [
+    "The amount is multiplied by 1.2. It does not add $1.20.",
+    null,
+    "The starting amount is 50, the value when x = 0.",
+    "1.2 = 100% + 20%, so the increase is 20%, not 120%."
+   ],
+   "explain": "In y = a · b<sup>x</sup>, b is the growth factor. 1.2 = 1 + 0.20, so each year the amount is 120% of the previous year, which is a 20% increase.",
+   "hint": "1.2 = 1 + 0.2. What does the 0.2 mean as a percent?"
+  },
+  {
+   "id": "m9-b07-13",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.9",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "A bacteria population is modeled by P = 100(2)<sup>t</sup>, where t is the time in hours. What is the population after 5 hours? Enter your answer as a number.",
+   "answer": "3200",
+   "explain": "P = 100(2)<sup>5</sup> = 100 · 32 = 3,200.",
+   "hint": "Evaluate 2<sup>5</sup> first."
+  },
+  {
+   "id": "m9-b07-14",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.9",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "A car's value is modeled by V = 25,000(0.85)<sup>t</sup>, where t is the number of years. After how many whole years does the value first fall below $12,500, which is half of the original value?",
+   "choices": [
+    "4 years",
+    "6 years",
+    "3 years",
+    "5 years"
+   ],
+   "answer": 3,
+   "why": [
+    "V(4) = 25,000(0.85)<sup>4</sup> ≈ $13,050, which is still above $12,500.",
+    "The value is already below $12,500 at year 5 (V(5) ≈ $11,093), so 6 is not the first year.",
+    "V(3) = 25,000(0.85)<sup>3</sup> ≈ $15,353, which is well above $12,500.",
+    null
+   ],
+   "explain": "Test whole years: V(4) ≈ 13,050 (above 12,500) and V(5) = 25,000(0.85)<sup>5</sup> ≈ 11,093 (below 12,500). The value first falls below half after 5 years.",
+   "hint": "Calculate V(t) for t = 3, 4, 5 and compare each with 12,500."
+  },
+  {
+   "id": "m9-b07-15",
+   "skill": "MA.912.DP.2",
+   "standard": "MA.912.DP.2.9",
+   "difficulty": 3,
+   "type": "numeric",
+   "stem": "Data: (0, 5), (1, 10), (2, 20), (3, 40). An exponential model y = a · b<sup>x</sup> fits the data. What does the model predict when x = 6? Enter your answer as a number.",
+   "answer": "320",
+   "explain": "The y-values double each time, so b = 2, and a = 5 (the value at x = 0). The model is y = 5(2)<sup>x</sup>. At x = 6: y = 5 · 64 = 320.",
+   "hint": "Find the common ratio and the starting value."
+  },
+  {
+   "id": "m9-b07-16",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "<table class=\"data\"><tr><th></th><th>Prefers pizza</th><th>Prefers salad</th><th>Total</th></tr><tr><th>Plays a sport</th><td>35</td><td>15</td><td>50</td></tr><tr><th>Does not play a sport</th><td>20</td><td>30</td><td>50</td></tr><tr><th>Total</th><td>55</td><td>45</td><td>100</td></tr></table><p>The two-way table shows the results of a survey of 100 students. What is the joint frequency of students who play a sport AND prefer pizza?</p>",
+   "choices": [
+    "50",
+    "35",
+    "55",
+    "20"
+   ],
+   "answer": 1,
+   "why": [
+    "50 is the marginal frequency of students who play a sport (no matter their food preference).",
+    null,
+    "55 is the marginal frequency of students who prefer pizza (no matter whether they play a sport).",
+    "20 is the number who prefer pizza but do NOT play a sport."
+   ],
+   "explain": "The joint frequency is the cell where the row \"Plays a sport\" and the column \"Prefers pizza\" meet: 35.",
+   "hint": "Find the cell for both categories."
+  },
+  {
+   "id": "m9-b07-17",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.1",
+   "difficulty": 1,
+   "type": "numeric",
+   "stem": "<table class=\"data\"><tr><th></th><th>Prefers pizza</th><th>Prefers salad</th><th>Total</th></tr><tr><th>Plays a sport</th><td>35</td><td>15</td><td>50</td></tr><tr><th>Does not play a sport</th><td>20</td><td>30</td><td>50</td></tr><tr><th>Total</th><td>55</td><td>45</td><td>100</td></tr></table><p>How many of the 100 students surveyed prefer salad? (This is a marginal frequency.) Enter your answer as a number.</p>",
+   "answer": "45",
+   "explain": "The total for the \"Prefers salad\" column is 15 + 30 = 45. This marginal frequency ignores whether students play a sport.",
+   "hint": "Look at the total for the salad column."
+  },
+  {
+   "id": "m9-b07-18",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "<table class=\"data\"><tr><th></th><th>Prefers pizza</th><th>Prefers salad</th><th>Total</th></tr><tr><th>Plays a sport</th><td>35</td><td>15</td><td>50</td></tr><tr><th>Does not play a sport</th><td>20</td><td>30</td><td>50</td></tr><tr><th>Total</th><td>55</td><td>45</td><td>100</td></tr></table><p>Which statement about the table is true?</p>",
+   "choices": [
+    "45 students play a sport and prefer salad.",
+    "20 students prefer pizza.",
+    "15 students do not play a sport.",
+    "30 students do not play a sport and prefer salad."
+   ],
+   "answer": 3,
+   "why": [
+    "45 is the total who prefer salad. Only 15 of them play a sport.",
+    "20 prefer pizza and don't play a sport. In total, 55 prefer pizza.",
+    "50 students don't play a sport. 15 is the number who play a sport and prefer salad.",
+    null
+   ],
+   "explain": "The cell for \"Does not play a sport\" and \"Prefers salad\" is 30, so 30 students are in both categories.",
+   "hint": "Check both the row and the column for each statement."
+  },
+  {
+   "id": "m9-b07-19",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.1",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "In a class of 80 students, 50 are in band and 45 play a sport. A total of 30 students are in band AND play a sport. How many students are NOT in band and do NOT play a sport? Enter your answer as a number.",
+   "answer": "15",
+   "explain": "Fill in the table. Band and sport: 30. Band, no sport: 50 − 30 = 20. Sport, no band: 45 − 30 = 15. Neither: 80 − (30 + 20 + 15) = 15.",
+   "hint": "Build a two-way table and use the totals to fill in the missing cells."
+  },
+  {
+   "id": "m9-b07-20",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.1",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "A survey of 150 students: 90 are in 9th grade and 60 are in 10th grade. Of the 9th graders, 54 ride the bus. Of the 10th graders, 24 ride the bus. Which two-way table of joint frequencies is correct?",
+   "choices": [
+    "9th grade: bus 36, no bus 54; 10th grade: bus 36, no bus 24",
+    "9th grade: bus 54, no bus 36; 10th grade: bus 24, no bus 36",
+    "9th grade: bus 54, no bus 90; 10th grade: bus 24, no bus 60",
+    "9th grade: bus 54, no bus 36; 10th grade: bus 24, no bus 24"
+   ],
+   "answer": 1,
+   "why": [
+    "You switched the bus and no-bus counts. 54 of the 9th graders ride the bus.",
+    null,
+    "No-bus counts are the total minus the bus riders: 90 − 54 = 36 and 60 − 24 = 36.",
+    "10th graders who don't ride the bus: 60 − 24 = 36, not 24."
+   ],
+   "explain": "9th grade: bus 54, so no bus = 90 − 54 = 36. 10th grade: bus 24, so no bus = 60 − 24 = 36. The totals: 54 + 24 = 78 ride the bus and 36 + 36 = 72 do not, which add to 150. ✓",
+   "hint": "Subtract the bus riders from each grade's total to find the no-bus counts."
+  },
+  {
+   "id": "m9-b07-21",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "In a survey of 100 students, 35 play a sport and prefer pizza. What is the joint relative frequency of playing a sport and preferring pizza?",
+   "choices": [
+    "0.35, or 35%",
+    "0.65",
+    "3.5",
+    "0.035"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "0.65 is the relative frequency of students who do NOT fall in that category (1 − 0.35).",
+    "A relative frequency is between 0 and 1. Divide the frequency by the total: 35 ÷ 100.",
+    "35 ÷ 100 = 0.35, not 0.035."
+   ],
+   "explain": "Relative frequency = frequency ÷ total = 35 ÷ 100 = 0.35, or 35%.",
+   "hint": "Divide the frequency by the grand total."
+  },
+  {
+   "id": "m9-b07-22",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.2",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "<table class=\"data\"><tr><th></th><th>Prefers pizza</th><th>Prefers salad</th><th>Total</th></tr><tr><th>Plays a sport</th><td>35</td><td>15</td><td>50</td></tr><tr><th>Does not play a sport</th><td>20</td><td>30</td><td>50</td></tr><tr><th>Total</th><td>55</td><td>45</td><td>100</td></tr></table><p>What is the joint relative frequency, as a decimal, of students who do NOT play a sport and prefer salad? Enter your answer as a decimal.</p>",
+   "answer": "0.3",
+   "accept": [
+    "0.30",
+    "30%"
+   ],
+   "explain": "The joint frequency is 30 out of 100 students. 30 ÷ 100 = 0.30.",
+   "hint": "Divide the cell by the grand total."
+  },
+  {
+   "id": "m9-b07-23",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "In a school, 60% of the students are in 9th grade. Of the 9th graders, 40% take art. What percent of ALL the students are 9th graders who take art?",
+   "choices": [
+    "40%",
+    "100%",
+    "24%",
+    "20%"
+   ],
+   "answer": 2,
+   "why": [
+    "40% of the 9th graders take art, but 9th graders are only part of the school.",
+    "Percents of different groups can't simply be added. Multiply the marginal by the conditional.",
+    null,
+    "60% × 40% = 0.60 × 0.40 = 0.24, not 0.20."
+   ],
+   "explain": "Joint relative frequency = marginal × conditional = 0.60 × 0.40 = 0.24, or 24%.",
+   "hint": "Multiply the marginal relative frequency by the conditional relative frequency."
+  },
+  {
+   "id": "m9-b07-24",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "<table class=\"data\"><tr><th></th><th>Used a coupon</th><th>No coupon</th></tr><tr><th>Online</th><td>0.10</td><td>0.30</td></tr><tr><th>In store</th><td>0.20</td><td>0.40</td></tr></table><p>The table gives joint relative frequencies for customers. What is the marginal relative frequency of customers who used a coupon?</p>",
+   "choices": [
+    "0.10",
+    "0.30",
+    "0.40",
+    "0.70"
+   ],
+   "answer": 1,
+   "why": [
+    "0.10 is the joint relative frequency of online customers who used a coupon. Add the in-store coupon users too.",
+    null,
+    "0.40 is the relative frequency of in-store customers who did not use a coupon.",
+    "0.70 is the marginal relative frequency of customers who did NOT use a coupon (0.30 + 0.40). The coupon column is 0.10 + 0.20."
+   ],
+   "explain": "Add the two cells in the \"Used a coupon\" column: 0.10 + 0.20 = 0.30. So 30% of all customers used a coupon.",
+   "hint": "Add the cells in the coupon column."
+  },
+  {
+   "id": "m9-b07-25",
+   "skill": "MA.912.DP.3",
+   "standard": "MA.912.DP.3.2",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "In a school, 70% of students ride a bus. Of the bus riders, 60% are underclassmen. Of the students who do not ride a bus, 50% are underclassmen. Which table correctly shows the joint relative frequencies?",
+   "choices": [
+    "Bus and underclassmen 0.42; bus and upperclassmen 0.28; no bus and underclassmen 0.15; no bus and upperclassmen 0.15",
+    "Bus and underclassmen 0.60; bus and upperclassmen 0.40; no bus and underclassmen 0.50; no bus and upperclassmen 0.50",
+    "Bus and underclassmen 0.42; bus and upperclassmen 0.28; no bus and underclassmen 0.30; no bus and upperclassmen 0.30",
+    "Bus and underclassmen 0.70; bus and upperclassmen 0.30; no bus and underclassmen 0.30; no bus and upperclassmen 0.70"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "These are conditional relative frequencies. For a joint table, multiply by the marginal (0.70 or 0.30).",
+    "Non-riders are only 30% of students, so the two no-bus cells must add to 0.30: 0.15 + 0.15.",
+    "These aren't products of marginal and conditional frequencies. All four joint cells must add to 1."
+   ],
+   "explain": "Bus riders are 0.70 of students: underclassmen 0.70 × 0.60 = 0.42 and upperclassmen 0.70 × 0.40 = 0.28. Non-riders are 0.30: underclassmen 0.30 × 0.50 = 0.15 and upperclassmen 0.30 × 0.50 = 0.15. Check: 0.42 + 0.28 + 0.15 + 0.15 = 1. ✓",
+   "hint": "Joint = marginal × conditional. Make sure the four cells add to 1."
+  }
+ ]
+}

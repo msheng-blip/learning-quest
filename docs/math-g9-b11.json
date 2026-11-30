@@ -1,0 +1,231 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.FL.3",
+      "strand": "Algebraic Reasoning",
+      "name": "Interest & financial growth",
+      "desc": "Solve simple, compound and continuous interest problems and relate them to linear and exponential growth."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.FL.3",
+      "title": "Simple, Compound and Continuous Interest",
+      "bigIdea": "Simple interest grows in a straight line, while compound interest grows exponentially because interest earns interest.",
+      "html": "<p>When you put money in an account, the original amount is the <b>principal (P)</b>, the yearly <b>rate (r)</b> is written as a decimal (4% = 0.04), and the time <b>t</b> is in years.</p><div class=\"callout\"><b>Simple interest:</b> I = P · r · t, so the total amount is A = P + Prt = P(1 + rt).<br><b>Compound interest:</b> A = P(1 + r ÷ n)<sup>nt</sup>, where n is the number of times per year the interest is compounded (annually n = 1, quarterly n = 4, monthly n = 12).<br><b>Continuous compounding:</b> A = Pe<sup>rt</sup>, where e ≈ 2.718.</div><p><b>Linear vs. exponential:</b> with simple interest, the same dollar amount is added every year (a constant rate of change), so the balance is a <b>linear</b> function of time. With compound interest, each year's interest is earned on the new, larger balance, so the balance is multiplied by the same factor each period, which is an <b>exponential</b> function.</p><p>Compound interest starts out the same as simple interest in the first year but pulls ahead afterward, and the gap grows larger with time.</p><p>Common mistakes: using 4 instead of 0.04 for the rate, forgetting to multiply n and t in the exponent, and mixing up the interest earned (A − P) with the total amount A.</p>",
+      "example": {
+        "problem": "How much is in an account after 2 years if $1,000 is invested at 5% interest compounded annually?",
+        "steps": [
+          "Use A = P(1 + r ÷ n)<sup>nt</sup> with P = 1000, r = 0.05, n = 1, t = 2.",
+          "A = 1000(1 + 0.05)<sup>2</sup> = 1000(1.05)<sup>2</sup>.",
+          "1.05<sup>2</sup> = 1.1025, so A = 1000 · 1.1025 = 1102.50."
+        ],
+        "answer": "$1,102.50"
+      },
+      "tips": [
+        "Convert the rate to a decimal.",
+        "Simple = linear. Compound = exponential.",
+        "Interest earned = A − P."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b11-01",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "How much simple interest is earned on $500 invested at 4% for 3 years?",
+      "choices": [
+        "$60",
+        "$20",
+        "$560",
+        "$6,000"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You multiplied 500 by 4% only (once). Simple interest is I = Prt, and the time is 3 years.",
+        "$560 is the total amount (500 + 60). The question asks for the interest earned.",
+        "The rate must be written as a decimal: 4% = 0.04, not 4."
+      ],
+      "explain": "I = Prt = 500 · 0.04 · 3 = 60. The account earns $60 in simple interest.",
+      "hint": "I = Prt, with the rate as a decimal."
+    },
+    {
+      "id": "m9-b11-02",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.2",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "An account with $2,000 earns 5% simple interest per year. What is the total amount in the account after 2 years, in dollars? Enter your answer as a number.",
+      "answer": "2200",
+      "explain": "I = Prt = 2000 · 0.05 · 2 = 200. The total amount is 2000 + 200 = $2,200.",
+      "hint": "Find the interest, then add it to the principal."
+    },
+    {
+      "id": "m9-b11-03",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "$1,000 is invested at 5% interest compounded annually. What is the balance after 2 years?",
+      "choices": [
+        "$1,100.00",
+        "$1,050.00",
+        "$1,102.50",
+        "$1,157.63"
+      ],
+      "answer": 2,
+      "why": [
+        "That is the balance with SIMPLE interest. With compound interest, the second year's interest is also earned on the first year's interest.",
+        "That is the balance after 1 year. The question asks about 2 years.",
+        null,
+        "That is the balance after 3 years. Use t = 2."
+      ],
+      "explain": "A = 1000(1.05)<sup>2</sup> = 1000(1.1025) = $1,102.50.",
+      "hint": "Use A = P(1 + r ÷ n)<sup>nt</sup> with n = 1."
+    },
+    {
+      "id": "m9-b11-04",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "$800 is invested at 6% interest compounded quarterly. To the nearest dollar, what is the balance after 1 year? Enter your answer as a number.",
+      "answer": "849",
+      "explain": "Quarterly compounding means n = 4: A = 800(1 + 0.06 ÷ 4)<sup>4·1</sup> = 800(1.015)<sup>4</sup> ≈ 800 · 1.0614 ≈ $849.09, which rounds to $849.",
+      "hint": "n = 4, so the rate per period is 0.06 ÷ 4 and there are 4 periods."
+    },
+    {
+      "id": "m9-b11-05",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "$2,000 is invested at 3% interest compounded continuously. Which is the balance after 5 years?",
+      "choices": [
+        "$2,323.67",
+        "$2,300.00",
+        "$2,318.55",
+        "$2,060.91"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is the balance with simple interest (2,000 + 2,000 · 0.03 · 5).",
+        "That is the balance with interest compounded ANNUALLY: 2000(1.03)<sup>5</sup>. Continuous compounding uses Pe<sup>rt</sup>.",
+        "You used t = 1. The exponent is rt = 0.03 · 5 = 0.15."
+      ],
+      "explain": "A = Pe<sup>rt</sup> = 2000e<sup>0.03 · 5</sup> = 2000e<sup>0.15</sup> ≈ 2000(1.1618) ≈ $2,323.67.",
+      "hint": "Use A = Pe<sup>rt</sup> and calculate rt first."
+    },
+    {
+      "id": "m9-b11-06",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which type of growth is modeled by simple interest?",
+      "choices": [
+        "Exponential growth, because the account keeps growing",
+        "Quadratic growth, because interest depends on time",
+        "No growth, because the interest is fixed",
+        "Linear growth, because the same amount of interest is added each year"
+      ],
+      "answer": 3,
+      "why": [
+        "Exponential growth multiplies by the same factor each year. With simple interest, the same amount is added.",
+        "The balance changes by a constant amount per year, which is linear.",
+        "The balance does grow. It grows by a fixed amount each year.",
+        null
+      ],
+      "explain": "With simple interest, the same dollar amount (Pr) is added each year, so the balance changes at a constant rate: a linear function.",
+      "hint": "Is the same amount added each year, or is the balance multiplied by the same factor?"
+    },
+    {
+      "id": "m9-b11-07",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "$1,000 is invested at 5% for 10 years, once with simple interest and once with interest compounded annually. Which account has the greater balance, and why?",
+      "choices": [
+        "The simple interest account, because the interest rate is fixed.",
+        "They are equal, because the rate and time are the same.",
+        "The compound account, because interest is earned on the previous interest as well as on the principal.",
+        "The simple interest account, because it grows linearly."
+      ],
+      "answer": 2,
+      "why": [
+        "Both have the same rate, but compound interest earns interest on interest.",
+        "After the first year they differ. The compound account earns interest on the interest.",
+        null,
+        "A linear function is not greater than an exponential one over a long time. After 10 years, compound has more."
+      ],
+      "explain": "Simple: 1000 + 1000(0.05)(10) = $1,500. Compound: 1000(1.05)<sup>10</sup> ≈ $1,628.89. Compound interest earns interest on interest, so it grows faster.",
+      "hint": "Which account earns interest on the interest?"
+    },
+    {
+      "id": "m9-b11-08",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A simple interest account is modeled by A = 1000 + 50t. A compound interest account is modeled by A = 1000(1.05)<sup>t</sup>. Which statement is correct?",
+      "choices": [
+        "Both models are linear.",
+        "The simple interest model is linear and the compound interest model is exponential.",
+        "Both models are exponential.",
+        "The simple interest model is exponential and the compound interest model is linear."
+      ],
+      "answer": 1,
+      "why": [
+        "A = 1000(1.05)<sup>t</sup> has the variable in the exponent, so it is exponential.",
+        null,
+        "A = 1000 + 50t adds the same amount each year, so it is linear.",
+        "They are reversed. Adding a constant is linear, and multiplying by a constant factor is exponential."
+      ],
+      "explain": "A = 1000 + 50t adds $50 each year (a constant rate of change, linear). A = 1000(1.05)<sup>t</sup> multiplies by 1.05 each year (exponential).",
+      "hint": "Is the variable in the exponent?"
+    },
+    {
+      "id": "m9-b11-09",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "$1,000 is invested at 5% for 3 years. To the nearest dollar, how much MORE interest does compound interest (compounded annually) earn than simple interest? Enter your answer as a number.",
+      "answer": "8",
+      "explain": "Simple: 1000(0.05)(3) = $150. Compound: 1000(1.05)<sup>3</sup> = $1,157.63, so the interest earned is $157.63. The difference is 157.63 − 150 = 7.63, which rounds to $8.",
+      "hint": "Find the interest earned in each case and subtract."
+    },
+    {
+      "id": "m9-b11-10",
+      "skill": "MA.912.FL.3",
+      "standard": "MA.912.FL.3.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "$1,000 is invested at 5% interest per year. In which year does the balance with compound interest first become greater than the balance with simple interest?",
+      "choices": [
+        "Year 1",
+        "Year 5",
+        "It never becomes greater.",
+        "Year 2"
+      ],
+      "answer": 3,
+      "why": [
+        "After year 1, both balances are $1,050.",
+        "The compound balance is already greater after year 2.",
+        "Compound interest earns interest on interest, so it does eventually pull ahead.",
+        null
+      ],
+      "explain": "After year 1, both are $1,050. After year 2: simple = $1,100, compound = 1000(1.05)<sup>2</sup> = $1,102.50. Compound is first greater in year 2, and the gap keeps growing.",
+      "hint": "Compare the balances after year 1, year 2, year 3, ..."
+    }
+  ]
+}

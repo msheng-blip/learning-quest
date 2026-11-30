@@ -1,0 +1,358 @@
+{
+ "subject": "math",
+ "grade": 9,
+ "skills": [
+  {
+   "id": "MA.912.NSO.1",
+   "strand": "Number Sense & Operations",
+   "name": "Exponents, radicals & expressions",
+   "desc": "Use rational exponents, exponent properties and operations with radicals."
+  }
+ ],
+ "lessons": [
+  {
+   "skill": "MA.912.NSO.1",
+   "title": "Rational Exponents, Exponent Properties and Radicals",
+   "bigIdea": "A fractional exponent is a root and a power at once, and the same exponent rules work for all of them.",
+   "html": "<p><b>Rational exponents:</b> a<sup>1/n</sup> is the n-th root of a, and a<sup>m/n</sup> = (n-th root of a)<sup>m</sup>. For example, 8<sup>1/3</sup> = 2 and 27<sup>2/3</sup> = (3)<sup>2</sup> = 9. Take the root first because it makes the numbers smaller.</p><div class=\"callout\"><b>Exponent properties (same base):</b><br>• a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup><br>• a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup><br>• (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup><br>• (ab)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup><br>• a<sup>−n</sup> = 1 ÷ a<sup>n</sup> and a<sup>0</sup> = 1</div><p>These rules also work with fractional exponents: x<sup>1/2</sup> · x<sup>3/2</sup> = x<sup>2</sup>, and (8x<sup>6</sup>)<sup>1/3</sup> = 2x<sup>2</sup> (take the cube root of 8 AND multiply 6 by {{1/3}}).</p><p><b>Radicals:</b> √a · √b = √(ab), and √(a ÷ b) = √a ÷ √b. To simplify, pull out perfect-square factors: √72 = √(36 · 2) = 6√2. You can only <b>add or subtract like radicals</b> (same number under the root): 2√5 + 3√5 = 5√5, but 2√5 + 3√2 cannot be combined.</p><p>Common mistakes: treating a<sup>1/2</sup> as a ÷ 2, forgetting to apply the exponent to the coefficient, and adding the numbers under radicals.</p>",
+   "example": {
+    "problem": "Simplify √72.",
+    "steps": [
+     "Find the largest perfect square that divides 72: 36.",
+     "√72 = √(36 · 2) = √36 · √2.",
+     "√36 = 6, so √72 = 6√2."
+    ],
+    "answer": "6√2"
+   },
+   "tips": [
+    "a<sup>1/n</sup> is a root, not a division.",
+    "Add exponents when multiplying, multiply exponents for a power of a power.",
+    "Only like radicals can be added."
+   ]
+  }
+ ],
+ "passages": [],
+ "items": [
+  {
+   "id": "m9-b13-01",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "What is the value of 25<sup>1/2</sup>?",
+   "choices": [
+    "5",
+    "12.5",
+    "625",
+    "50"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "An exponent of {{1/2}} means the square root, not half of the number.",
+    "You squared 25. The exponent {{1/2}} means the square root.",
+    "You multiplied by 2. A fractional exponent means a root."
+   ],
+   "explain": "25<sup>1/2</sup> is the square root of 25, which is 5.",
+   "hint": "An exponent of {{1/2}} means square root."
+  },
+  {
+   "id": "m9-b13-02",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.1",
+   "difficulty": 1,
+   "type": "numeric",
+   "stem": "What is the value of 8<sup>1/3</sup>? Enter your answer as a number.",
+   "answer": "2",
+   "explain": "8<sup>1/3</sup> is the cube root of 8. Since 2 · 2 · 2 = 8, the cube root of 8 is 2.",
+   "hint": "An exponent of {{1/3}} means cube root."
+  },
+  {
+   "id": "m9-b13-03",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "What is the value of 27<sup>2/3</sup>?",
+   "choices": [
+    "18",
+    "6",
+    "9",
+    "729"
+   ],
+   "answer": 2,
+   "why": [
+    "You multiplied 27 by {{2/3}}. A fractional exponent means a root and a power.",
+    "You took the cube root (3) and multiplied by 2. The numerator 2 is a power: 3<sup>2</sup>.",
+    null,
+    "You squared 27 but didn't take the cube root. 27<sup>2/3</sup> = (the cube root of 27)<sup>2</sup>."
+   ],
+   "explain": "27<sup>2/3</sup> = (27<sup>1/3</sup>)<sup>2</sup> = 3<sup>2</sup> = 9.",
+   "hint": "The denominator 3 is the root, and the numerator 2 is the power."
+  },
+  {
+   "id": "m9-b13-04",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "What is the value of 16<sup>−1/2</sup>?",
+   "choices": [
+    "−4",
+    "{{1/4}}",
+    "4",
+    "{{1/8}}"
+   ],
+   "answer": 1,
+   "why": [
+    "A negative exponent means a reciprocal, not a negative number.",
+    null,
+    "You ignored the negative sign in the exponent. 16<sup>−1/2</sup> = 1 ÷ 16<sup>1/2</sup>.",
+    "You found 16 ÷ 2 = 8 and then took the reciprocal. The exponent {{1/2}} means the square root (4), so 16<sup>−1/2</sup> = {{1/4}}."
+   ],
+   "explain": "16<sup>−1/2</sup> = 1 ÷ 16<sup>1/2</sup> = 1 ÷ 4 = {{1/4}}.",
+   "hint": "A negative exponent means reciprocal."
+  },
+  {
+   "id": "m9-b13-05",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.1",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "What is the value of 4<sup>3/2</sup> · 4<sup>−1/2</sup>?",
+   "choices": [
+    "4",
+    "8",
+    "2",
+    "16"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "4<sup>3/2</sup> = 8, but multiplying by 4<sup>−1/2</sup> = {{1/2}} gives 4. Or add the exponents: 3/2 − 1/2 = 1.",
+    "Add the exponents: {{3/2}} + (−{{1/2}}) = 1, so the result is 4<sup>1</sup> = 4.",
+    "You multiplied the exponents. When multiplying powers with the same base, ADD the exponents."
+   ],
+   "explain": "Same base, multiply: add the exponents. 3/2 + (−1/2) = 2/2 = 1. So 4<sup>3/2</sup> · 4<sup>−1/2</sup> = 4<sup>1</sup> = 4.",
+   "hint": "Add the exponents."
+  },
+  {
+   "id": "m9-b13-06",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which expression is equivalent to x<sup>3</sup> · x<sup>4</sup>?",
+   "choices": [
+    "x<sup>12</sup>",
+    "2x<sup>7</sup>",
+    "x<sup>1</sup>",
+    "x<sup>7</sup>"
+   ],
+   "answer": 3,
+   "why": [
+    "You multiplied the exponents. When multiplying, add them.",
+    "There is no 2 in front. You are multiplying powers, not adding terms.",
+    "You subtracted the exponents. That is for division.",
+    null
+   ],
+   "explain": "Multiply powers with the same base by adding the exponents: x<sup>3+4</sup> = x<sup>7</sup>.",
+   "hint": "Same base, multiply: add the exponents."
+  },
+  {
+   "id": "m9-b13-07",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (2x<sup>3</sup>)<sup>2</sup>?",
+   "choices": [
+    "2x<sup>6</sup>",
+    "4x<sup>5</sup>",
+    "4x<sup>6</sup>",
+    "2x<sup>5</sup>"
+   ],
+   "answer": 2,
+   "why": [
+    "The exponent 2 applies to the coefficient as well: 2<sup>2</sup> = 4.",
+    "For a power of a power, multiply the exponents: 3 · 2 = 6.",
+    null,
+    "Two mistakes: the coefficient must be squared (4), and the exponents are multiplied (6)."
+   ],
+   "explain": "Apply the exponent to each factor: 2<sup>2</sup> · (x<sup>3</sup>)<sup>2</sup> = 4 · x<sup>6</sup> = 4x<sup>6</sup>.",
+   "hint": "Square the 2 and multiply the exponents."
+  },
+  {
+   "id": "m9-b13-08",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to x<sup>1/2</sup> · x<sup>3/2</sup>?",
+   "choices": [
+    "x<sup>3/4</sup>",
+    "x<sup>2</sup>",
+    "x<sup>1</sup>",
+    "x<sup>4</sup>"
+   ],
+   "answer": 1,
+   "why": [
+    "You multiplied the exponents. When multiplying powers with the same base, add them.",
+    null,
+    "{{3/2}} − {{1/2}} = 1, but multiplication means add: {{1/2}} + {{3/2}} = 2.",
+    "{{1/2}} + {{3/2}} = {{4/2}} = 2, not 4."
+   ],
+   "explain": "Add the exponents: {{1/2}} + {{3/2}} = {{4/2}} = 2. So x<sup>1/2</sup> · x<sup>3/2</sup> = x<sup>2</sup>.",
+   "hint": "Add the fractions."
+  },
+  {
+   "id": "m9-b13-09",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (x<sup>5</sup>y<sup>−2</sup>) ÷ (x<sup>2</sup>y)?",
+   "choices": [
+    "x<sup>3</sup>y<sup>−3</sup>",
+    "x<sup>3</sup>y<sup>−1</sup>",
+    "x<sup>7</sup>y<sup>−3</sup>",
+    "x<sup>3</sup>y<sup>3</sup>"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Subtract the exponents of y: −2 − 1 = −3, not −1.",
+    "When dividing, subtract the exponents of x: 5 − 2 = 3.",
+    "−2 − 1 = −3. The exponent of y stays negative."
+   ],
+   "explain": "Divide each base separately by subtracting exponents: x<sup>5−2</sup> = x<sup>3</sup> and y<sup>−2−1</sup> = y<sup>−3</sup>. The result is x<sup>3</sup>y<sup>−3</sup>.",
+   "hint": "Subtract exponents for each variable. The y in the denominator has an exponent of 1."
+  },
+  {
+   "id": "m9-b13-10",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.2",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (8x<sup>6</sup>)<sup>1/3</sup>?",
+   "choices": [
+    "8x<sup>2</sup>",
+    "2x<sup>18</sup>",
+    "2x<sup>3</sup>",
+    "2x<sup>2</sup>"
+   ],
+   "answer": 3,
+   "why": [
+    "The exponent {{1/3}} applies to the 8 as well: the cube root of 8 is 2.",
+    "You multiplied 6 by 3. The exponent {{1/3}} means to multiply by {{1/3}}: 6 · {{1/3}} = 2.",
+    "6 · {{1/3}} = 2, not 3.",
+    null
+   ],
+   "explain": "Apply the exponent to each factor: 8<sup>1/3</sup> = 2 and (x<sup>6</sup>)<sup>1/3</sup> = x<sup>6 · 1/3</sup> = x<sup>2</sup>. The result is 2x<sup>2</sup>.",
+   "hint": "Take the cube root of the coefficient and multiply the exponent by {{1/3}}."
+  },
+  {
+   "id": "m9-b13-11",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.4",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "What is √3 · √12?",
+   "choices": [
+    "√15",
+    "36",
+    "6",
+    "15"
+   ],
+   "answer": 2,
+   "why": [
+    "You added under the radical. To multiply radicals, multiply the numbers: √3 · √12 = √36.",
+    "√36 = 6. You must take the square root.",
+    null,
+    "You added the numbers under the radicals. Multiply them: 3 · 12 = 36."
+   ],
+   "explain": "√3 · √12 = √(3 · 12) = √36 = 6.",
+   "hint": "√a · √b = √(ab)."
+  },
+  {
+   "id": "m9-b13-12",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.4",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which is √72 in simplest form?",
+   "choices": [
+    "2√6",
+    "6√2",
+    "36√2",
+    "8√9"
+   ],
+   "answer": 1,
+   "why": [
+    "2√6 = √24. Check: 72 = 36 · 2, so √72 = 6√2.",
+    null,
+    "√36 = 6, not 36. Take the square root of the perfect square.",
+    "That equals 24. 72 = 36 · 2, so √72 = √36 · √2 = 6√2."
+   ],
+   "explain": "The largest perfect square factor of 72 is 36. √72 = √(36 · 2) = √36 · √2 = 6√2.",
+   "hint": "Find the largest perfect square that divides 72."
+  },
+  {
+   "id": "m9-b13-13",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.4",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "What is 2√5 + 3√5?",
+   "choices": [
+    "5√5",
+    "5√10",
+    "6√5",
+    "5√25"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "You added the numbers under the radicals. Like radicals are added by adding the coefficients, and the radical stays the same.",
+    "You multiplied the coefficients. When adding, add the coefficients: 2 + 3 = 5.",
+    "√5 doesn't change when you add. 2√5 + 3√5 = (2 + 3)√5."
+   ],
+   "explain": "2√5 and 3√5 are like radicals (both have √5), so add the coefficients: (2 + 3)√5 = 5√5.",
+   "hint": "Treat √5 like a variable: 2x + 3x = 5x."
+  },
+  {
+   "id": "m9-b13-14",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.4",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "What is (3√2)(2√6) in simplest form?",
+   "choices": [
+    "6√8",
+    "5√8",
+    "12√6",
+    "12√3"
+   ],
+   "answer": 3,
+   "why": [
+    "Multiply the radicals: √2 · √6 = √12, not √8. And √12 simplifies further.",
+    "You added the coefficients and the radicands. For multiplication, multiply the coefficients (3 · 2 = 6) and the radicands (2 · 6 = 12).",
+    "6√12 simplifies: √12 = 2√3, so 6 · 2√3 = 12√3, not 12√6.",
+    null
+   ],
+   "explain": "Multiply the coefficients: 3 · 2 = 6. Multiply the radicals: √2 · √6 = √12 = 2√3. So the product is 6 · 2√3 = 12√3.",
+   "hint": "Multiply the outside numbers and the inside numbers separately, then simplify."
+  },
+  {
+   "id": "m9-b13-15",
+   "skill": "MA.912.NSO.1",
+   "standard": "MA.912.NSO.1.4",
+   "difficulty": 3,
+   "type": "numeric",
+   "stem": "√50 + √18 = a√2. What is the value of a? Enter your answer as a number.",
+   "answer": "8",
+   "explain": "√50 = √(25 · 2) = 5√2 and √18 = √(9 · 2) = 3√2. Then 5√2 + 3√2 = 8√2, so a = 8.",
+   "hint": "Simplify each radical first so they are like radicals."
+  }
+ ]
+}

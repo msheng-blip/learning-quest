@@ -1,0 +1,475 @@
+{
+ "subject": "ela",
+ "grade": 9,
+ "skills": [
+  {
+   "id": "ELA.9.R.1.1",
+   "strand": "Literary Text",
+   "name": "Key elements & layers of meaning",
+   "desc": "Explain how key elements (symbol, motif, imagery, structure, diction) enhance meaning and style in a literary text."
+  },
+  {
+   "id": "ELA.9.R.1.2",
+   "strand": "Literary Text",
+   "name": "Universal themes",
+   "desc": "Analyze universal themes and how they develop throughout a literary text."
+  },
+  {
+   "id": "ELA.9.R.1.3",
+   "strand": "Literary Text",
+   "name": "Narrator's perspective",
+   "desc": "Analyze the influence of the narrator's perspective and point of view on a literary text."
+  },
+  {
+   "id": "ELA.9.R.1.4",
+   "strand": "Literary Text",
+   "name": "Poetic forms, structures & devices",
+   "desc": "Analyze how poets use forms, structures and devices to create meaning."
+  }
+ ],
+ "lessons": [
+  {
+   "skill": "ELA.9.R.1.1",
+   "title": "How Key Elements Add Layers of Meaning",
+   "bigIdea": "Writers use symbols, motifs, imagery, setting and structure so that a text means more than its literal surface.",
+   "html": "<p>Literary texts work on two levels: the <b>literal</b> level (what happens) and the <b>deeper</b> level (what it suggests). Authors build the deeper level with <b>key elements</b>:</p><ul><li><b>Symbol:</b> an object or image that stands for an idea.</li><li><b>Motif:</b> a repeated image, phrase or idea that grows in meaning.</li><li><b>Setting and imagery:</b> details that create mood and echo a character's situation.</li><li><b>Diction and syntax:</b> word choice and sentence patterns that shape tone and <b>style</b>.</li><li><b>Structure and irony:</b> how events are ordered, and the gap between expectation and result.</li></ul><div class=\"callout\">To analyze, answer three questions: <b>1) What is the element? 2) What does it literally show? 3) What larger idea does it add, and how does the meaning change as the text goes on?</b></div><p>Strong analysis traces a <b>change</b>: a motif might mean \"protection\" at first and \"control\" by the end. Avoid saying only \"the author uses a symbol to add meaning.\" Say what meaning, and give evidence.</p>",
+   "example": {
+    "problem": "\"The house had one clock, and it was always eleven minutes slow. My father refused to fix it. 'It's the only thing here,' he said, 'that is not in a hurry.'\" What layers of meaning does the clock add?",
+    "steps": [
+     "Literal level: a slow clock that the father will not fix.",
+     "The father says it is the only thing not in a hurry, so the clock stands for slowness and resistance to hurry.",
+     "It suggests the family is pressured by time or change, and the father wants to hold back.",
+     "Layered meaning: the clock symbolizes his wish to slow down life and resist change."
+    ],
+    "answer": "The slow clock symbolizes the father's wish to resist time and change."
+   },
+   "tips": [
+    "Name the element, its literal meaning and what it suggests.",
+    "Trace how a repeated element changes meaning.",
+    "Use evidence, not just labels."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.1.2",
+   "title": "Universal Themes and Their Development",
+   "bigIdea": "A universal theme speaks to people across time and cultures, and the author builds it step by step through the whole text.",
+   "html": "<p>A <b>universal theme</b> is an idea about human experience that matters in every culture and era: love and sacrifice, identity and belonging, loss and memory, courage and fear, power and responsibility. A theme is stated as a full <b>claim</b>, not a single word: \"Protecting someone can quietly shrink them.\"</p><p>Themes <b>develop</b> across a text. Look at how <b>conflict</b>, <b>character change</b>, <b>repeated images</b> and the <b>turning point and ending</b> deepen the idea. A text may develop <b>more than one</b> theme, and themes can interact or complicate each other.</p><div class=\"callout\">Test a theme with the <b>3-place rule</b>: can you point to details in the <b>beginning</b>, the <b>middle</b>, and the <b>end</b> that support it? If you can only find one place, it is probably a detail, not a theme.</div><p>Avoid lessons that the text does not support, and avoid plot summary. Explain <i>how</i> a detail contributes to the theme: what does it show, and how does the idea grow or change?</p>",
+   "example": {
+    "problem": "\"Years later, Mara still kept the broken compass. It no longer pointed north, but she'd stopped wanting it to. It pointed, she decided, to wherever she was needed.\" What theme is developed?",
+    "steps": [
+     "The compass no longer works for direction, but Mara keeps it and changes what it means.",
+     "She redefines success: not finding north, but being needed.",
+     "That suggests a theme about redefining purpose after disappointment.",
+     "Theme: when plans fail, we can find meaning in a different purpose."
+    ],
+    "answer": "When plans fail, people can find meaning in a different purpose."
+   },
+   "tips": [
+    "State the theme as a full sentence.",
+    "Check the beginning, middle and end for support.",
+    "Show how the idea develops, not just that it appears."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.1.3",
+   "title": "Narrator's Perspective and Point of View",
+   "bigIdea": "Who tells a story, and what that narrator knows, shapes what readers see and what they believe.",
+   "html": "<p>A <b>narrator's point of view</b> (first person, third-person limited, third-person omniscient) controls what information readers get. A <b>narrator's perspective</b> is the attitude, beliefs and bias through which the narrator sees events.</p><div class=\"callout\">Ask: <b>What does the narrator know, and not know? What does the narrator believe? What might the narrator be missing, hiding or misjudging?</b></div><p>A <b>reliable</b> narrator gives an accurate account. An <b>unreliable</b> narrator may be biased, mistaken, young, or self-deceiving, and readers must read between the lines. Authors use this gap to create <b>irony</b>, <b>suspense</b> and <b>character insight</b>.</p><p>Perspective influences <b>tone</b> (word choice, what is emphasized), <b>characterization</b> (we may misjudge others because the narrator does), and <b>theme</b> (the narrator's realization may carry the message).</p><p>When you analyze, name the point of view, give evidence of the narrator's belief or limit, and explain the <b>effect</b> on the reader: what we believe at first, what changes, and why it matters.</p>",
+   "example": {
+    "problem": "\"My little brother cried over everything. I never understood it. Then I saw the bruise on his arm and I realized I had never once asked.\" How does the narrator's perspective affect the reader?",
+    "steps": [
+     "The narrator is first person and admits not understanding the brother.",
+     "At first, the narrator treats the brother as overly sensitive, and the reader may share that view.",
+     "The bruise reveals something the narrator missed.",
+     "Effect: the reader sees the narrator's limited perspective and feels the weight of the realization."
+    ],
+    "answer": "The narrator's limited view makes us misjudge the brother until the bruise reveals what was missed."
+   },
+   "tips": [
+    "Name the point of view and what the narrator doesn't see.",
+    "Look for moments when the narrator's belief is challenged.",
+    "Explain how the perspective shapes the reader's understanding."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.1.4",
+   "title": "Poetic Forms, Structures and Devices",
+   "bigIdea": "A poem's meaning lives in how it is built: its stanzas, line breaks, repetition and sound, as well as its words.",
+   "html": "<p>Poets choose a <b>form</b> (sonnet, free verse, ballad, list or inventory poem) and a <b>structure</b> (how lines, stanzas and sentences are arranged). They also use <b>devices</b>:</p><ul><li><b>Anaphora:</b> repetition at the start of lines.</li><li><b>Enjambment:</b> a sentence continuing across a line break; <b>caesura:</b> a pause inside a line.</li><li><b>Imagery, simile, metaphor, personification</b> and <b>symbol</b>.</li><li><b>Sound devices:</b> alliteration, assonance, rhyme and rhythm.</li><li><b>Volta (turn):</b> a shift in time, tone or idea.</li></ul><div class=\"callout\">Never just name a device. <b>Quote it, say what it does, and connect it to the poem's meaning:</b> \"The repeated 'Here is' turns the poem into an inventory, which makes the speaker's memory feel like something being carefully counted before it is lost.\"</div><p>Look also for <b>circular structure</b> (an ending that echoes the opening), changes in <b>line length</b>, and the use of <b>white space</b>. Ask what would be lost if the structure were different.</p>",
+   "example": {
+    "problem": "\"I will not weep. / I will not. / (The rain, though, / has already begun.)\" What do the structure and devices contribute?",
+    "steps": [
+     "The short lines and repeated 'I will not' create a tense, controlled voice.",
+     "The parenthetical shift (rain, though) undercuts that control, like a quiet turn.",
+     "Rain is a symbol or image of tears, so the speaker is weeping despite denial.",
+     "The structure shows a speaker trying to resist emotion and failing."
+    ],
+    "answer": "The tight repetition and parenthetical turn show a speaker denying tears the rain reveals."
+   },
+   "tips": [
+    "Quote the device and explain its effect.",
+    "Look for shifts (turns) in tone or structure.",
+    "Connect form to meaning, not just to technique."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "e9-b01-p1",
+   "title": "The Interpreter",
+   "genre": "literary",
+   "author": "Original",
+   "html": "<p><b>1</b> At the pharmacy on Alder Street, I am not Lian. I am a bridge, and bridges are supposed to be invisible. People walk across them without a thought, which is exactly how I like it.</p><p><b>2</b> I started at eleven, when the doctor's office needed someone to explain \"twice daily\" to my mother and the nurse pointed at me. Now, at fourteen, I know the vocabulary of every pill in our cabinet. Ma works nights cleaning offices downtown, and by the time she picks up her prescriptions she smells like lemon polish and exhaustion, and her shoulders sag as though her coat were made of wet sand.</p><p><b>3</b> The pharmacy counter has a plastic partition with a half-moon cut into the bottom, and every Thursday we stand on one side of it while Mr. Kessler stands on the other. I think of it as a border crossing. My job is to carry words back and forth safely, and I take pride in the fact that I have never dropped one.</p><p><b>4</b> Mostly, that is true. But I have a habit I have never confessed to anyone. I sand the words. When Mr. Kessler says, \"Ma'am, I need her to listen,\" I tell Ma, \"He says it is important.\" When he sighs at the line behind us, I translate the sigh into nothing. Rough edges, I have decided, are what hurt people, and Ma has had enough edges for one lifetime.</p><p><b>5</b> Last Thursday, Mr. Kessler slid a bottle across the counter without looking up. \"Tell her that if she keeps missing her refills, the insurance won't cover it, and honestly, we can't keep chasing this. It's her health.\"</p><p><b>6</b> I felt the words arrive like small stones. I smoothed them in my mouth. \"He says the pills work best if you take them every day, Ma. It's important.\"</p><p><b>7</b> Ma nodded slowly, and I thought I had done my job. Then she turned, set both palms flat on the counter, and spoke to Mr. Kessler directly in English. Her English is a careful structure, each word placed like a brick. \"I miss because the bus. Night work. Bus stop closed. I try.\" She paused. \"I am not asking for chasing.\"</p><p><b>8</b> The partition seemed to hum. Mr. Kessler looked up for the first time, and something in his face rearranged itself. \"I'm sorry,\" he said, and I realized I had never once heard him say it. \"We can deliver these. No charge. I should have offered.\"</p><p><b>9</b> I stood between them, a bridge with nothing left to carry.</p><p><b>10</b> Outside, the wind pushed paper cups along the gutter. Ma did not speak until we reached the corner. Then she said, in our language, \"I understand more than I speak, Lian. I always have.\"</p><p><b>11</b> \"You heard what he said? All of it?\" My voice cracked. \"The refills, the chasing?\"</p><p><b>12</b> \"Every edge.\" She almost smiled. \"You make them soft. You think this is kindness, and it is. But those are my edges. Even the sharp ones should be mine to hold.\"</p><p><b>13</b> I wanted to argue. I had a defense ready, polished, with numbers: all the times I had saved her from a rude clerk, all the nights I had turned bills into calm. But I could hear how it sounded, even inside my own head, like someone insisting that a person needed to stay small.</p><p><b>14</b> Ma put her hand on my shoulder, and I noticed how light it was, as though she were afraid the weight might be too much. \"You are a good bridge,\" she said. \"But you are also my daughter, and a daughter is allowed to walk beside.\"</p><p><b>15</b> We crossed Alder Street together, side by side, and for once I did not step ahead to catch the door.</p>"
+  },
+  {
+   "id": "e9-b01-p2",
+   "title": "Inventory of the Summer House",
+   "genre": "poem",
+   "author": "Original",
+   "html": "<p class=\"poem\"><b>1</b> Here is the screen door that never learned to close,<br>its mesh torn in the shape of a small continent,<br>its spring singing one flat note<br>each time someone came in, or went out,<br>or came in again because they had forgotten<br>a towel, a sweater, the reason for leaving.<br>Once my cousins forced a mattress through it,<br>and no one was punished, because the mattress survived.</p><p class=\"poem\"><b>2</b> Here is the kitchen, where the light arrived at four<br>and lay down on the table like a tired dog.<br>Here is the kettle, dented from the winter<br>my grandmother threw it, laughing, at the stove.<br>Here is the drawer of unmatched keys,<br>each one certain it still opened something.<br>Here is the calendar still turned to August,<br>its days crossed out in a stubby pencil.</p><p class=\"poem\"><b>3</b> Here is the porch, with its three chairs<br>and its one rule: no one speaks until the moths arrive.<br>Here are the moths, soft as torn envelopes,<br>tapping the lamp with their small, dusty news.<br>Here is my uncle's laugh, which began as a cough<br>and ended, always, somewhere above the trees.<br>Here is the swing, rusted to a creak,<br>still holding the outline of every child who leaned too far.</p><p class=\"poem\"><b>4</b> Here is the shelf of paperbacks swollen with rain,<br>their spines cracked into the shapes of other people's afternoons.<br>Here is the one I never finished.<br>Here is the bookmark, a postcard of a city<br>none of us had visited, and all of us claimed to know.<br>Here is a pressed violet, brittle as a held breath.</p><p class=\"poem\"><b>5</b> Here are the stairs, which counted us:<br>fourteen steps, and the ninth one told on anyone<br>sneaking down for water.<br>Here is the banister, worn pale in the places<br>where a hundred hands had decided to hold on.<br>Here is the landing window, where I once watched<br>the whole summer pour itself into the lake.</p><p class=\"poem\"><b>6</b> Here is the garden, mostly weeds<br>that my grandmother called \"volunteers.\"<br>She never pulled them. \"Let them try,\" she said,<br>as though everything wishing to grow<br>deserved at least one summer to prove itself.<br>Here is the tomato nobody planted, red as an unexpected answer.</p><p class=\"poem\"><b>7</b> Here is the lake, which keeps no photographs,<br>which swallowed our footprints within the hour<br>and gave back only the sky, repeated, repeated,<br>a mirror that has never once been asked<br>what it remembers.</p><p class=\"poem\"><b>8</b> Then the letter from the lawyers, folded in thirds.<br>Then the realtor in her bright blazer,<br>saying \"good bones\" the way people say it<br>about the houses of the dead.<br>Then the signing, which took less time<br>than the screen door's single sentence.<br>Then the boxes, labeled in marker,<br>as though a life could be sorted into KEEP and OTHER.</p><p class=\"poem\"><b>9</b> Here is the list of what remains:<br>the door, which someone else will fix;<br>the kettle, which someone else will straighten;<br>the lake, which will go on mistaking the sky for itself;<br>the moths, who do not know the porch has changed hands<br>and will arrive, tapping, at the new lamp.</p><p class=\"poem\"><b>10</b> I have taken nothing but the unmatched key,<br>the one that opened, I think, nothing at all.<br>It sits on my desk now, small and stubborn,<br>a metal reminder that something once fit,<br>and that the lock, wherever it is,<br>is still waiting, still certain, still shut.</p>"
+  }
+ ],
+ "items": [
+  {
+   "id": "e9-b01-01",
+   "skill": "ELA.9.R.1.1",
+   "standard": "ELA.9.R.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "In paragraph 1, the narrator calls herself \"a bridge,\" and in paragraph 9 she is \"a bridge with nothing left to carry.\" How does this metaphor add layers of meaning to the story?",
+   "choices": [
+    "It shows her role connecting two languages, but it also suggests she is walked over and hidden, and that her identity depends on being useful.",
+    "It shows that the narrator is proud of building things.",
+    "It shows that the narrator wants to leave the neighborhood.",
+    "It shows that the narrator is physically strong enough to carry her mother."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The metaphor is not about construction. It is about her role as a link between two people who do not share a language.",
+    "Nothing in the metaphor or the story suggests she wants to leave. It is about her role and her identity.",
+    "The bridge is a figurative comparison for her role as translator, not a literal description of strength."
+   ],
+   "explain": "On the literal level, Lian carries words between Ma and the pharmacist. On a deeper level, \"bridges are supposed to be invisible\" and \"walked across\" suggest she has hidden her own identity behind her role. By paragraph 9, with \"nothing left to carry,\" the metaphor shows that her usefulness has been questioned.",
+   "hint": "What does a bridge do? What does it mean for a bridge to be invisible?"
+  },
+  {
+   "id": "e9-b01-02",
+   "skill": "ELA.9.R.1.1",
+   "standard": "ELA.9.R.1.1",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "The narrator says, \"I sand the words\" (paragraph 4), and Ma later says, \"Those are my edges\" (paragraph 12). How does this motif of edges and sanding develop the story's meaning?",
+   "choices": [
+    "It shows that the narrator is good at woodworking and wants to repair the partition.",
+    "It shows that Mr. Kessler's words were not actually harsh.",
+    "It shows that Ma is too fragile to hear the truth.",
+    "It shifts from suggesting protective kindness to suggesting control, because smoothing the truth also takes away Ma's chance to face reality herself."
+   ],
+   "answer": 3,
+   "why": [
+    "The sanding is figurative. It refers to the way she softens harsh words.",
+    "Mr. Kessler's words in paragraph 5 are blunt and impatient. The point is that Lian softens them.",
+    "Ma shows that she understands the \"edges\" and wants to hold them herself, so she is not fragile.",
+    null
+   ],
+   "explain": "At first, \"sanding\" seems like kindness. Ma's reply reframes it: edges are part of her own experience and dignity, so removing them means deciding for her. The same image moves from protection to control, which adds a second layer of meaning.",
+   "hint": "Compare what \"sanding\" seems to mean in paragraph 4 with what Ma's words in paragraph 12 suggest."
+  },
+  {
+   "id": "e9-b01-03",
+   "skill": "ELA.9.R.1.1",
+   "standard": "ELA.9.R.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "In paragraph 3, the narrator describes the pharmacy counter's plastic partition as \"a border crossing.\" How does this setting detail contribute to the story?",
+   "choices": [
+    "It shows that the pharmacy is a dangerous place for Lian and her mother.",
+    "It shows that Mr. Kessler is hiding from Ma behind the plastic.",
+    "It makes the barrier between two languages and two worlds physical, so that Ma's decision to put her \"palms flat on the counter\" becomes a symbolic crossing.",
+    "It shows that the story takes place in another country."
+   ],
+   "answer": 2,
+   "why": [
+    "The partition is a barrier, not a danger. The conflict is about communication and control.",
+    "The partition is a standard counter feature. The narrator reads it as a border to describe her role.",
+    null,
+    "The border crossing is a figure of speech for crossing the gap between two languages."
+   ],
+   "explain": "The partition (setting) is a physical barrier that stands for the language gap. When Ma sets \"both palms flat on the counter\" and speaks to Mr. Kessler directly (paragraph 7), she crosses it herself, which makes the setting part of the turning point.",
+   "hint": "What does a border do? What happens to the \"border\" when Ma speaks in paragraph 7?"
+  },
+  {
+   "id": "e9-b01-04",
+   "skill": "ELA.9.R.1.2",
+   "standard": "ELA.9.R.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "Which statement best expresses a universal theme developed in the story?",
+   "choices": [
+    "Children should always speak for their parents.",
+    "Trying to protect people we love can quietly limit them if we decide for them what they can handle.",
+    "Strangers are more helpful than family members.",
+    "Learning a second language is the key to success."
+   ],
+   "answer": 1,
+   "why": [
+    "The story questions this idea. Ma says a daughter is \"allowed to walk beside,\" not ahead.",
+    null,
+    "The story does not compare strangers and family. Mr. Kessler's apology is a minor detail.",
+    "Ma's English matters, but the story is about identity and protection, not about language as a path to success."
+   ],
+   "explain": "Lian's \"sanding\" (¶4), Ma's words (¶12) and Lian's realization (¶13) develop this theme: love that protects can also diminish when it removes someone's choice.",
+   "hint": "What does Lian realize about her \"kindness\" in paragraph 13?"
+  },
+  {
+   "id": "e9-b01-05",
+   "skill": "ELA.9.R.1.2",
+   "standard": "ELA.9.R.1.2",
+   "difficulty": 3,
+   "type": "multi",
+   "passage": "e9-b01-p1",
+   "stem": "Select TWO details that most clearly develop the theme that protecting someone can unintentionally make them smaller.",
+   "choices": [
+    "Lian turns Mr. Kessler's blunt words into \"He says it is important\" (paragraph 4).",
+    "Ma smells like \"lemon polish and exhaustion\" after her night work (paragraph 2).",
+    "Mr. Kessler says, \"I'm sorry,\" and offers free delivery (paragraph 8).",
+    "Lian hears her own defense as \"someone insisting that a person needed to stay small\" (paragraph 13).",
+    "The wind pushes paper cups along the gutter (paragraph 10)."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "why": [
+    null,
+    "This detail shows Ma's tiredness and her hard work, which supports a different idea about sacrifice.",
+    "Mr. Kessler's apology shows that a direct statement changes the exchange, but it does not show the effect of protecting someone.",
+    null,
+    "This is an image of the setting. It does not develop the theme of protecting someone."
+   ],
+   "explain": "Paragraph 4 shows the protective act (softening the words), and paragraph 13 shows Lian recognizing its effect: it kept her mother \"small.\" Together they develop the theme.",
+   "hint": "Which details show the protective act, and which show its consequences?"
+  },
+  {
+   "id": "e9-b01-06",
+   "skill": "ELA.9.R.1.3",
+   "standard": "ELA.9.R.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "How does the first-person point of view shape the reader's understanding of Ma in the first half of the story?",
+   "choices": [
+    "Readers learn that Ma is uneducated because the narrator says so.",
+    "Readers know all along that Ma understands English, because the narrator tells them.",
+    "Readers see Ma from several characters' viewpoints.",
+    "Readers see Ma through Lian's assumption that she is fragile and does not understand, so Ma's English in paragraph 7 comes as a surprise."
+   ],
+   "answer": 3,
+   "why": [
+    "The narrator never says this. Instead, Lian assumes Ma needs protection from \"edges.\"",
+    "The narrator reveals this only after Ma speaks (paragraph 7). Until then, the narration suggests that Ma depends on translation.",
+    "The story is told only by Lian, so we only see what she sees and believes.",
+    null
+   ],
+   "explain": "Because the story is told by Lian, we see only her view: Ma as exhausted and in need of protection (paragraph 2) and words as \"rough edges\" that hurt (paragraph 4). When Ma speaks, readers must revise that image along with Lian.",
+   "hint": "Whose thoughts do we get? What does Lian believe about her mother before paragraph 7?"
+  },
+  {
+   "id": "e9-b01-07",
+   "skill": "ELA.9.R.1.3",
+   "standard": "ELA.9.R.1.3",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b01-p1",
+   "stem": "Which statement best describes the narrator's reliability in the story?",
+   "choices": [
+    "She is dishonest, because she deliberately lies to the reader about what happens.",
+    "She is completely reliable, because everything she believes turns out to be true.",
+    "She is sincere but mistaken: her belief that Ma needs protection from the truth is shown to be flawed, and she gradually recognizes this.",
+    "She is unreliable because she is too young to understand English."
+   ],
+   "answer": 2,
+   "why": [
+    "Lian is honest with the reader. She even confesses the \"habit\" of sanding the words. Her limitation is in how she interprets Ma.",
+    "Ma's reply shows that Lian's belief about her mother was wrong.",
+    null,
+    "Lian understands English very well. What she misjudges is her mother's understanding and needs."
+   ],
+   "explain": "Lian reports events accurately but misjudges her mother's needs. Her own confession (\"I sand the words\") and her reflection in paragraph 13 show a narrator who learns to see beyond her limited view, which gives the story its irony and emotional power.",
+   "hint": "Is Lian lying to the reader, or is she mistaken about something?"
+  },
+  {
+   "id": "e9-b01-08",
+   "skill": "ELA.9.R.1.4",
+   "standard": "ELA.9.R.1.4",
+   "difficulty": 1,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "What is the effect of the repeated phrase \"Here is\" at the beginning of many lines?",
+   "choices": [
+    "It creates a rhyme scheme that gives the poem a musical sound.",
+    "It makes the poem feel like an inventory, as if the speaker is carefully counting and pointing out each object before it is gone.",
+    "It shows that the speaker is giving someone a guided tour of a museum.",
+    "It shows that the speaker is unsure what is in the house."
+   ],
+   "answer": 1,
+   "why": [
+    "Repeating a phrase at the start of lines is anaphora, not rhyme. The poem is in free verse.",
+    null,
+    "The speaker is cataloging a family house. The repetition creates a sense of careful remembering.",
+    "The speaker names objects confidently. The repetition emphasizes presence and detail."
+   ],
+   "explain": "This device is anaphora. By starting so many lines with \"Here is,\" the poem becomes a list or inventory, as if the speaker is recording every object. This gives the memory a sense of care and prepares for the sadness of stanza 8, when the house is sold.",
+   "hint": "What does it feel like when someone says \"Here is ... here is ...\" over and over?"
+  },
+  {
+   "id": "e9-b01-09",
+   "skill": "ELA.9.R.1.4",
+   "standard": "ELA.9.R.1.4",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "In stanza 8, the lines begin with \"Then\" instead of \"Here is.\" How does this change in structure contribute to the poem's meaning?",
+   "choices": [
+    "It shifts the poem from a calm catalog of what exists to a quick sequence of events, mirroring how fast and impersonal the sale of the house feels.",
+    "It shows that the speaker is now describing a dream instead of a memory.",
+    "It shows that the speaker has stopped caring about the house.",
+    "It shows that the poem is switching from first person to third person."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Nothing in the stanza suggests a dream. The \"Then\" lines describe the lawyers, the realtor and the signing.",
+    "The speaker's emotion is shown by the contrast: \"less time than the screen door's single sentence.\"",
+    "The speaker uses personal memories throughout the poem. The change in stanza 8 is about the repeated word and the tone."
+   ],
+   "explain": "The anaphora changes from the lingering \"Here is\" to the brisk \"Then,\" suggesting events moving quickly. The final comparison, the signing took \"less time than the screen door's single sentence,\" shows how small the sale seems next to the years of memory.",
+   "hint": "Compare how stanza 8 begins its lines with how stanzas 1–7 do."
+  },
+  {
+   "id": "e9-b01-10",
+   "skill": "ELA.9.R.1.4",
+   "standard": "ELA.9.R.1.4",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "In stanza 2, the keys are \"each one certain it still opened something,\" and in the final stanza the lock is \"still waiting, still certain, still shut.\" How does this echo contribute to the poem's meaning?",
+   "choices": [
+    "It shows that the speaker is a locksmith who wants to repair the house.",
+    "It shows that the speaker plans to return to the house and open the door.",
+    "It shows that the key is valuable and will be sold.",
+    "It links the beginning and end, using the key and lock as a symbol of memory and longing: something once fit, and the speaker keeps waiting for what it will open."
+   ],
+   "answer": 3,
+   "why": [
+    "The key is a symbol. The speaker is not planning to repair anything.",
+    "The house has been sold, and the key \"opened, I think, nothing at all.\" The ending is about longing, not a plan.",
+    "The speaker keeps the key as a memento. Its value is symbolic.",
+    null
+   ],
+   "explain": "The personified keys, \"certain,\" in stanza 2 anticipate the final image. Repeating \"certain\" in stanza 10 creates a circular structure and turns the key into a symbol: it holds on to the memory of belonging, and \"still shut\" suggests that the loss remains unresolved.",
+   "hint": "Compare the words used about the keys in stanza 2 and the lock in stanza 10. What do they share?"
+  },
+  {
+   "id": "e9-b01-11",
+   "skill": "ELA.9.R.1.2",
+   "standard": "ELA.9.R.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "Which universal theme is developed in the poem?",
+   "choices": [
+    "Old houses are always worth more than new houses.",
+    "Families should never sell their property.",
+    "Memories attach to ordinary objects, so letting go of a place means letting go of pieces of ourselves.",
+    "Nature is more important than people."
+   ],
+   "answer": 2,
+   "why": [
+    "The realtor's \"good bones\" comment is mentioned, but the poem is about memory, not property values.",
+    "The poem does not argue against selling. It expresses the feelings of loss that come with it.",
+    null,
+    "The lake and moths are images that support the theme of memory, but the poem does not rank nature above people."
+   ],
+   "explain": "Each stanza attaches a memory to an object (the screen door, the kettle, the keys). The sale in stanza 8 takes the house, but the speaker keeps one object, showing how memory and identity are bound up with objects.",
+   "hint": "What does the speaker keep at the end? Why might it matter more than a valuable object?"
+  },
+  {
+   "id": "e9-b01-12",
+   "skill": "ELA.9.R.1.2",
+   "standard": "ELA.9.R.1.2",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "How does stanza 6, in which the grandmother calls the weeds \"volunteers\" and says \"Let them try,\" contribute to the development of the poem's theme?",
+   "choices": [
+    "It shows that the grandmother was a poor gardener who neglected the house.",
+    "It adds a view of life as open to growth and impermanence, which both prepares for the loss in stanza 8 and contrasts with the speaker's final clinging to the key.",
+    "It shows that the speaker disliked the garden and was glad it was sold.",
+    "It shows that the weeds took over the house after the family left."
+   ],
+   "answer": 1,
+   "why": [
+    "The grandmother's statement is deliberate and generous, not neglectful.",
+    null,
+    "The speaker presents the garden with affection, as part of the inventory of what is loved.",
+    "The garden stanza describes the past, with the grandmother alive."
+   ],
+   "explain": "The grandmother's attitude (\"everything wishing to grow deserved at least one summer\") accepts change and the passing of seasons. That makes the speaker's final holding on to the key more poignant, because she has not fully absorbed that acceptance. The stanza adds depth to the theme of memory and loss.",
+   "hint": "How does the grandmother seem to feel about things that don't last? How does the speaker feel at the end?"
+  },
+  {
+   "id": "e9-b01-13",
+   "skill": "ELA.9.R.1.1",
+   "standard": "ELA.9.R.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "In stanza 7, the lake is described as one \"which keeps no photographs\" and \"a mirror that has never once been asked / what it remembers.\" How does this imagery enhance the poem's meaning?",
+   "choices": [
+    "The lake's lack of memory contrasts with the speaker's careful remembering, which makes the speaker's inventory feel like an effort to preserve what nature will not.",
+    "It shows that the lake is dirty and that people stopped swimming in it.",
+    "It shows that the family took many photographs of the lake.",
+    "It shows that the lake is the most important object in the house."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The lake is described as reflecting the sky and swallowing footprints. It is a symbol of forgetting.",
+    "The lake \"keeps no photographs,\" so it is the opposite. The family's memories are carried by the speaker.",
+    "The lake is outside the house. It is a contrast to the inventory of objects."
+   ],
+   "explain": "The personified lake forgets everything (\"swallowed our footprints within the hour\"). In contrast, the speaker keeps counting objects and memories. This contrast makes the poem's inventory itself an act of remembering against forgetting.",
+   "hint": "What does the lake keep, and what does the speaker keep?"
+  },
+  {
+   "id": "e9-b01-14",
+   "skill": "ELA.9.R.1.3",
+   "standard": "ELA.9.R.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b01-p2",
+   "stem": "How does the speaker's perspective in the final stanza (\"I have taken nothing but...\") change the reader's understanding of the earlier inventory?",
+   "choices": [
+    "It shows that the speaker was a stranger to the house and was only describing it.",
+    "It shows that the speaker was being sarcastic about the house throughout the poem.",
+    "It shows that the speaker wants to return to the house in the future.",
+    "The final stanza shows the speaker keeping only a useless key, which reveals that the whole careful inventory has been a way of holding on to a place they cannot let go of."
+   ],
+   "answer": 3,
+   "why": [
+    "The speaker refers to \"my grandmother\" and \"my uncle,\" so the speaker belongs to the family.",
+    "The imagery and tone are affectionate and wistful, not sarcastic.",
+    "The speaker says the key \"opened, I think, nothing at all,\" so the focus is on memory rather than returning.",
+    null
+   ],
+   "explain": "From the start the speaker names family memories (\"my cousins,\" \"my grandmother\"), but the list sounds calm and orderly. When the final stanza shows the speaker has taken nothing but a key that opens nothing, readers realize the inventory was the speaker’s way of holding on. The orderly list becomes an emotional act of keeping the house.",
+   "hint": "When does the speaker first say \"I\" in a way that matters? How does that change the earlier stanzas?"
+  }
+ ]
+}

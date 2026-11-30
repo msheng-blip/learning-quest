@@ -1,0 +1,116 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [],
+  "lessons": [],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b08-01",
+      "skill": "MA.912.DP.3",
+      "standard": "MA.912.DP.3.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>A survey asked people whether they prefer texting or calling to contact friends. The table shows the joint and marginal relative frequencies for the people surveyed.</p><table class=\"data\"><tr><th></th><th>Prefers texting</th><th>Prefers calling</th><th>Total</th></tr><tr><th>Teen</th><td>0.30</td><td>0.10</td><td>0.40</td></tr><tr><th>Adult</th><td>0.24</td><td>0.36</td><td>0.60</td></tr><tr><th>Total</th><td>0.54</td><td>0.46</td><td>1.00</td></tr></table><p>What does the joint relative frequency 0.30 mean in this context?</p>",
+      "choices": [
+        "30% of all the people surveyed are teens who prefer texting.",
+        "30% of the teens prefer texting.",
+        "30% of the people who prefer texting are teens.",
+        "30% of the people surveyed prefer texting."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That would be a conditional relative frequency, found by dividing 0.30 by the teen total of 0.40. The joint 0.30 is out of ALL people surveyed.",
+        "That would divide 0.30 by the texting total of 0.54. The joint frequency is out of everyone surveyed.",
+        "The marginal relative frequency of preferring texting is 0.54. The 0.30 is only the teens."
+      ],
+      "explain": "A joint relative frequency is out of the whole group. The cell \"Teen\" and \"Prefers texting\" is 0.30, so 30% of all people surveyed are teens who prefer texting.",
+      "hint": "Joint relative frequencies use the grand total as the denominator."
+    },
+    {
+      "id": "m9-b08-02",
+      "skill": "MA.912.DP.3",
+      "standard": "MA.912.DP.3.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>A survey asked people whether they prefer texting or calling to contact friends. The table shows the joint and marginal relative frequencies for the people surveyed.</p><table class=\"data\"><tr><th></th><th>Prefers texting</th><th>Prefers calling</th><th>Total</th></tr><tr><th>Teen</th><td>0.30</td><td>0.10</td><td>0.40</td></tr><tr><th>Adult</th><td>0.24</td><td>0.36</td><td>0.60</td></tr><tr><th>Total</th><td>0.54</td><td>0.46</td><td>1.00</td></tr></table><p>What percent of all the people surveyed prefer calling?</p>",
+      "choices": [
+        "10%",
+        "36%",
+        "54%",
+        "46%"
+      ],
+      "answer": 3,
+      "why": [
+        "10% are teens who prefer calling. Add the adults who prefer calling as well.",
+        "36% are adults who prefer calling. Add the teens who prefer calling as well.",
+        "54% prefer texting. The question asks about calling.",
+        null
+      ],
+      "explain": "The marginal relative frequency for \"Prefers calling\" is the column total: 0.10 + 0.36 = 0.46, or 46%.",
+      "hint": "Use the total of the calling column."
+    },
+    {
+      "id": "m9-b08-03",
+      "skill": "MA.912.DP.3",
+      "standard": "MA.912.DP.3.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "<p>A survey asked people whether they prefer texting or calling to contact friends. The table shows the joint and marginal relative frequencies for the people surveyed.</p><table class=\"data\"><tr><th></th><th>Prefers texting</th><th>Prefers calling</th><th>Total</th></tr><tr><th>Teen</th><td>0.30</td><td>0.10</td><td>0.40</td></tr><tr><th>Adult</th><td>0.24</td><td>0.36</td><td>0.60</td></tr><tr><th>Total</th><td>0.54</td><td>0.46</td><td>1.00</td></tr></table><p>Among the teens surveyed, what percent prefer texting? Enter your answer as a number (without the percent sign).</p>",
+      "answer": "75",
+      "accept": [
+        "75%",
+        "0.75"
+      ],
+      "explain": "This is a conditional relative frequency. Restrict to teens (total 0.40) and divide: 0.30 ÷ 0.40 = 0.75, or 75%.",
+      "hint": "The denominator is the teen total, not the grand total."
+    },
+    {
+      "id": "m9-b08-04",
+      "skill": "MA.912.DP.3",
+      "standard": "MA.912.DP.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>A survey asked people whether they prefer texting or calling to contact friends. The table shows the joint and marginal relative frequencies for the people surveyed.</p><table class=\"data\"><tr><th></th><th>Prefers texting</th><th>Prefers calling</th><th>Total</th></tr><tr><th>Teen</th><td>0.30</td><td>0.10</td><td>0.40</td></tr><tr><th>Adult</th><td>0.24</td><td>0.36</td><td>0.60</td></tr><tr><th>Total</th><td>0.54</td><td>0.46</td><td>1.00</td></tr></table><p>Which statement is correct?</p>",
+      "choices": [
+        "40% of the people surveyed are adults who prefer texting.",
+        "Among adults, 40% prefer texting.",
+        "Among the people who prefer texting, 24% are adults.",
+        "Among the teens, 30% prefer calling."
+      ],
+      "answer": 1,
+      "why": [
+        "The joint relative frequency for adults who prefer texting is 0.24, or 24%. The 40% is a conditional: 0.24 ÷ 0.60.",
+        null,
+        "Among texting-preferrers (0.54), the adults are 0.24 ÷ 0.54 ≈ 44%. The 24% is out of everyone surveyed.",
+        "Among teens, 0.10 ÷ 0.40 = 25% prefer calling. The 0.30 is for texting and is out of everyone."
+      ],
+      "explain": "Among adults (total 0.60), those who prefer texting make up 0.24, so the conditional relative frequency is 0.24 ÷ 0.60 = 0.40 = 40%.",
+      "hint": "Which total should each percent be out of?"
+    },
+    {
+      "id": "m9-b08-05",
+      "skill": "MA.912.DP.3",
+      "standard": "MA.912.DP.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>A survey asked people whether they prefer texting or calling to contact friends. The table shows the joint and marginal relative frequencies for the people surveyed.</p><table class=\"data\"><tr><th></th><th>Prefers texting</th><th>Prefers calling</th><th>Total</th></tr><tr><th>Teen</th><td>0.30</td><td>0.10</td><td>0.40</td></tr><tr><th>Adult</th><td>0.24</td><td>0.36</td><td>0.60</td></tr><tr><th>Total</th><td>0.54</td><td>0.46</td><td>1.00</td></tr></table><p>Based on the conditional relative frequencies, which conclusion is best supported?</p>",
+      "choices": [
+        "Teens are more likely than adults to prefer texting: 75% of teens prefer texting compared with 40% of adults.",
+        "Adults are more likely than teens to prefer texting, because there are more adults.",
+        "Age group and preference are not associated, because both groups have people who prefer each method.",
+        "Texting causes people to become teens."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The size of the group doesn't matter. Compare the percent WITHIN each group: 40% of adults and 75% of teens.",
+        "The groups have very different percentages (75% vs. 40%), which suggests an association.",
+        "This reverses cause and effect, and a table of associations can't show causation."
+      ],
+      "explain": "Among teens, 0.30 ÷ 0.40 = 75% prefer texting. Among adults, 0.24 ÷ 0.60 = 40% prefer texting. The percents are quite different, which suggests an association: teens are more likely to prefer texting.",
+      "hint": "Compare the conditional relative frequencies of preferring texting for each group."
+    }
+  ]
+}

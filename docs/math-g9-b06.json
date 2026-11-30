@@ -1,0 +1,609 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.DP.1",
+      "strand": "Data & Probability",
+      "name": "Data displays & correlation",
+      "desc": "Choose displays, interpret distributions, and tell the difference between correlation and causation."
+    },
+    {
+      "id": "MA.912.DP.2",
+      "strand": "Data & Probability",
+      "name": "Modeling bivariate data",
+      "desc": "Fit linear, quadratic and exponential models to data, assess fit with residuals, and interpret correlation."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.DP.1",
+      "title": "Data Displays, Distributions and Causation",
+      "bigIdea": "Choose the display that fits the kind of data, read the shape and spread, and never assume that a correlation proves one thing causes another.",
+      "html": "<p><b>Choosing a display:</b> use a <b>bar graph</b> for categorical data, a <b>histogram</b> or <b>dot plot</b> for the distribution of one numerical variable, a <b>box plot</b> to show the median, quartiles and outliers, a <b>line graph</b> for change over time, a <b>scatter plot</b> for two numerical variables, and a <b>two-way table</b> for two categorical variables.</p><div class=\"callout\"><b>Reading distributions:</b> look at <b>center</b> (mean or median), <b>spread</b> (range, IQR), <b>shape</b> (symmetric, skewed left, skewed right) and <b>outliers</b>. The IQR = Q3 − Q1 and covers the middle 50% of the data. If the mean is greater than the median, the data is usually <b>skewed right</b>. When comparing groups, use the median and IQR for skewed data.</div><p><b>Correlation vs. causation:</b> a <b>correlation</b> means two variables move together. <b>Causation</b> means a change in one variable <i>produces</i> a change in the other. A correlation alone does not prove causation, because of:</p><ul><li>a <b>confounding (lurking) variable</b> that affects both (hot weather raises ice cream sales AND sunburns),</li><li><b>reverse causation</b> (maybe Y causes X), or</li><li><b>coincidence</b>.</li></ul><p>To show causation, you generally need a well-designed <b>controlled experiment</b> with random assignment.</p>",
+      "example": {
+        "problem": "Ice cream sales and sunburns are both higher in summer months. Does this show that ice cream causes sunburn?",
+        "steps": [
+          "The two variables are positively correlated.",
+          "But there is a third variable: hot, sunny weather leads to more ice cream sales AND more sun exposure.",
+          "That is a confounding variable, so the correlation does not show a cause-and-effect link.",
+          "No: the correlation does not prove ice cream causes sunburn."
+        ],
+        "answer": "No. A third variable (hot, sunny weather) explains both."
+      },
+      "tips": [
+        "Match the display to the type of data.",
+        "IQR = Q3 − Q1.",
+        "Look for confounding variables before claiming causation."
+      ]
+    },
+    {
+      "skill": "MA.912.DP.2",
+      "title": "Modeling Data with Functions and Residuals",
+      "bigIdea": "A model is a function that approximates the data, and residuals tell you how well it fits.",
+      "html": "<p>When data on a scatter plot follows a trend, you can fit a <b>model</b>, a function that describes the pattern. A <b>line of best fit</b> y = mx + b can be found with technology or estimated from two points. In context, the <b>slope</b> is the predicted change in y for each 1-unit increase in x, and the <b>y-intercept</b> is the predicted y when x = 0 (which may or may not make sense).</p><div class=\"callout\"><b>Residual</b> = actual y − predicted y. A positive residual means the point is above the line. A <b>residual plot</b> graphs the residuals. If the residuals are <b>randomly scattered</b> around 0, the model is a good fit. If they show a <b>pattern</b> (like a U shape), a different type of model fits better.</div><p><b>Correlation coefficient r</b> is between −1 and 1. The <b>sign</b> gives direction (positive or negative), and the <b>size</b> gives strength (|r| near 1 is strong, near 0 is weak). r measures <i>linear</i> association only.</p><p>Be careful with <b>extrapolation</b>, predicting outside the range of the data, since the model may no longer hold. Predicting inside the range is <b>interpolation</b>.</p><p>When data curves, try a <b>quadratic</b> (rises then falls, or the reverse) or an <b>exponential</b> (grows or decays by a constant factor) model.</p>",
+      "example": {
+        "problem": "A line of best fit is y = 2x + 3. For the data point (4, 14), what is the residual?",
+        "steps": [
+          "Predicted y at x = 4: 2(4) + 3 = 11.",
+          "Actual y = 14.",
+          "Residual = actual − predicted = 14 − 11 = 3.",
+          "The point is 3 units above the line."
+        ],
+        "answer": "3"
+      },
+      "tips": [
+        "Residual = actual − predicted.",
+        "Random residuals mean a good fit, and patterns mean a poor fit.",
+        "Don't extrapolate far beyond the data."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b06-01",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which display is best for showing how many students chose each of four favorite sports?",
+      "choices": [
+        "A bar graph",
+        "A scatter plot",
+        "A line graph",
+        "A box plot"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A scatter plot needs two numerical variables. Favorite sport is categorical.",
+        "A line graph shows change over time. These categories have no order in time.",
+        "A box plot summarizes numerical data (median, quartiles). The sports are categories."
+      ],
+      "explain": "Favorite sport is categorical data. A bar graph shows the count (frequency) for each category.",
+      "hint": "Is the data in categories or numbers?"
+    },
+    {
+      "id": "m9-b06-02",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A teacher records the hours each student studied and the student's test score. Which display best shows whether more study time goes with higher scores?",
+      "choices": [
+        "A bar graph",
+        "A circle graph",
+        "A box plot of only the scores",
+        "A scatter plot"
+      ],
+      "answer": 3,
+      "why": [
+        "A bar graph compares categories. Both variables here are numerical.",
+        "A circle graph shows parts of a whole. It does not show the relationship between two variables.",
+        "A box plot of one variable doesn't show how scores change with study time.",
+        null
+      ],
+      "explain": "Hours studied and test score are two numerical variables for each student. A scatter plot (hours on the x-axis, score on the y-axis) shows the relationship.",
+      "hint": "You need to compare two numerical variables for each student."
+    },
+    {
+      "id": "m9-b06-03",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A teacher wants a display of 30 test scores that clearly shows the median, the quartiles and any outliers. Which display is best?",
+      "choices": [
+        "A circle graph",
+        "A bar graph with each student's name",
+        "A box plot",
+        "A line graph of scores in the order the tests were collected"
+      ],
+      "answer": 2,
+      "why": [
+        "A circle graph does not show medians or quartiles.",
+        "A bar graph of individual scores doesn't summarize the quartiles.",
+        null,
+        "A line graph shows trends over time. It does not show quartiles."
+      ],
+      "explain": "A box plot is built from the five-number summary (minimum, Q1, median, Q3, maximum) and marks outliers, so it shows exactly these features.",
+      "hint": "Which display is built from the median and quartiles?"
+    },
+    {
+      "id": "m9-b06-04",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A school records the grade level (9, 10, 11, 12) and the favorite lunch (pizza, salad, sandwich) of 200 students. Which display best shows how both categorical variables are related?",
+      "choices": [
+        "A scatter plot",
+        "A two-way frequency table",
+        "A histogram",
+        "A box plot"
+      ],
+      "answer": 1,
+      "why": [
+        "A scatter plot is for two numerical variables. Grade level and lunch choice here are categories.",
+        null,
+        "A histogram shows the distribution of ONE numerical variable.",
+        "A box plot summarizes one numerical variable."
+      ],
+      "explain": "To show how two categorical variables are related, use a two-way frequency table (or a segmented bar graph). Each cell counts the students in one grade who chose one lunch.",
+      "hint": "Both variables are categories. Which display handles two categorical variables?"
+    },
+    {
+      "id": "m9-b06-05",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which display would be LEAST appropriate for showing how a city's temperature changed each hour over one day?",
+      "choices": [
+        "A circle graph",
+        "A line graph",
+        "A scatter plot of temperature versus time",
+        "A table of temperature by hour"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A line graph is one of the best choices for showing change over time.",
+        "A scatter plot of temperature against time shows the pattern, so it is appropriate.",
+        "A table is appropriate because it lists each hour's temperature exactly."
+      ],
+      "explain": "A circle graph shows how parts make up a whole. Temperatures at different hours are not parts of a whole, and a circle graph can't show the change over time.",
+      "hint": "Which display can't show a trend over time?"
+    },
+    {
+      "id": "m9-b06-06",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Age (years)</th><td>0–9</td><td>10–19</td><td>20–29</td><td>30–39</td><td>40–49</td></tr><tr><th>Frequency</th><td>3</td><td>8</td><td>12</td><td>5</td><td>2</td></tr></table><p>The table gives the data shown in a histogram of the ages of people at a youth center. Which age interval contains the most people?</p>",
+      "choices": [
+        "10–19",
+        "0–9",
+        "40–49",
+        "20–29"
+      ],
+      "answer": 3,
+      "why": [
+        "10–19 has a frequency of 8. The interval 20–29 has 12.",
+        "0–9 has the second smallest frequency (3).",
+        "40–49 has the smallest frequency (2).",
+        null
+      ],
+      "explain": "The tallest bar in a histogram is the interval with the greatest frequency. The frequency for 20–29 is 12, which is the greatest.",
+      "hint": "Which interval has the biggest frequency?"
+    },
+    {
+      "id": "m9-b06-07",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Minimum</th><th>Q1</th><th>Median</th><th>Q3</th><th>Maximum</th></tr><tr><td>12</td><td>20</td><td>25</td><td>34</td><td>50</td></tr></table><p>The table gives the five-number summary of a data set. What is the interquartile range (IQR)?</p>",
+      "choices": [
+        "38",
+        "25",
+        "14",
+        "9"
+      ],
+      "answer": 2,
+      "why": [
+        "38 is the range (50 − 12). The IQR is Q3 − Q1.",
+        "25 is the median. The IQR is the difference between Q3 and Q1.",
+        null,
+        "9 is Q3 − median (34 − 25). The IQR is Q3 − Q1 = 34 − 20."
+      ],
+      "explain": "IQR = Q3 − Q1 = 34 − 20 = 14. It tells how spread out the middle 50% of the data is.",
+      "hint": "IQR = Q3 − Q1."
+    },
+    {
+      "id": "m9-b06-08",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The mean of a data set is 62 and the median is 55. What does this most likely indicate about the shape of the distribution?",
+      "choices": [
+        "It is skewed left, with some small values pulling the mean up.",
+        "It is skewed right, with some large values pulling the mean up.",
+        "It is symmetric, because the mean and median are close.",
+        "It has no outliers, because the mean is larger than the median."
+      ],
+      "answer": 1,
+      "why": [
+        "Small values pull the mean down, not up.",
+        null,
+        "In a symmetric distribution the mean and median are about the same. Here the mean is noticeably greater.",
+        "A mean that is larger than the median often suggests large values (a right skew or high outliers)."
+      ],
+      "explain": "Large values pull the mean toward them more than the median. When the mean is greater than the median, the distribution is typically skewed right.",
+      "hint": "Which is more affected by very large values: the mean or the median?"
+    },
+    {
+      "id": "m9-b06-09",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "In a box plot, the first quartile is 62 and the third quartile is 78. What percent of the data values lie between 62 and 78? Enter your answer as a number.",
+      "answer": "50",
+      "explain": "Q1 and Q3 mark the 25th and 75th percentiles, so the box (between Q1 and Q3) contains the middle 75% − 25% = 50% of the data.",
+      "hint": "The quartiles divide the data into four equal groups."
+    },
+    {
+      "id": "m9-b06-10",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Class A's test scores have a median of 78 and an IQR of 6. Class B's test scores have a median of 80 and an IQR of 20. Which statement is best supported by the data?",
+      "choices": [
+        "Class B performed better than Class A, because its median is higher.",
+        "Class A's scores are more spread out, because its median is lower.",
+        "The two classes performed exactly the same.",
+        "Class B has a slightly higher median, but its scores are much more spread out."
+      ],
+      "answer": 3,
+      "why": [
+        "The medians are close (78 and 80), and Class B's much larger IQR shows its scores vary a lot. Higher median alone doesn't mean it performed better overall.",
+        "Spread is measured by the IQR, not the median. Class A's IQR (6) is smaller than Class B's (20).",
+        "The medians and the spreads are different, so the performances are not the same.",
+        null
+      ],
+      "explain": "The median measures the center: 80 is a bit higher than 78. The IQR measures spread: 20 is much larger than 6, so Class B's scores vary much more. Class A is more consistent.",
+      "hint": "Use the median for the center and the IQR for the spread."
+    },
+    {
+      "id": "m9-b06-11",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A study finds that ice cream sales and the number of sunburns are positively correlated. Which statement is best?",
+      "choices": [
+        "Ice cream causes sunburns, because the two increase together.",
+        "Sunburns cause people to buy more ice cream.",
+        "The correlation does not show that ice cream causes sunburns, because a third variable such as hot weather may affect both.",
+        "There is no relationship, because ice cream has nothing to do with sunburns."
+      ],
+      "answer": 2,
+      "why": [
+        "Two variables increasing together shows a correlation, not causation.",
+        "There is no evidence for this. A third variable (weather) is a better explanation.",
+        null,
+        "There IS a correlation. It is just not caused by one variable producing the other."
+      ],
+      "explain": "Hot, sunny weather leads to both more ice cream sales and more sun exposure. This confounding variable explains the correlation without either variable causing the other.",
+      "hint": "Is there another variable that could affect both?"
+    },
+    {
+      "id": "m9-b06-12",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which situation provides the strongest evidence of causation?",
+      "choices": [
+        "A survey shows that students who use the new study method have higher scores.",
+        "Researchers randomly assign 200 students to use a new study method or the usual method, and then compare test scores.",
+        "A news story reports that a famous student used the new method and did well.",
+        "Teachers say the method seems to work."
+      ],
+      "answer": 1,
+      "why": [
+        "A survey only shows an association. Students who choose the method may differ in other ways.",
+        null,
+        "A single example does not show a cause-and-effect relationship.",
+        "Opinions are not evidence of causation."
+      ],
+      "explain": "Random assignment in a controlled experiment makes the groups similar except for the method, so a difference in scores can be attributed to the method.",
+      "hint": "Which situation controls for other factors?"
+    },
+    {
+      "id": "m9-b06-13",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "In a study of exercise and heart health, age affects both how much people exercise and their heart health. What is age in this study?",
+      "choices": [
+        "A confounding variable",
+        "The response variable",
+        "The correlation coefficient",
+        "The residual"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The response variable is the outcome being measured (heart health).",
+        "The correlation coefficient is a number from −1 to 1 that measures the strength of a linear relationship.",
+        "A residual is the difference between an actual and a predicted value."
+      ],
+      "explain": "A confounding (lurking) variable affects both of the variables being studied and can create a misleading association between them.",
+      "hint": "Which term describes a variable that influences both of the variables being studied?"
+    },
+    {
+      "id": "m9-b06-14",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A survey finds that students who sleep more hours tend to have higher grades. Which conclusion is best justified?",
+      "choices": [
+        "More sleep causes higher grades, because the data show a clear association.",
+        "Higher grades cause students to sleep more, because they are less stressed.",
+        "There is no association, because correlation never shows anything.",
+        "There is an association between sleep and grades, but this survey alone does not show that more sleep causes higher grades."
+      ],
+      "answer": 3,
+      "why": [
+        "An association does not prove causation. Other factors (study habits, stress) may play a role.",
+        "This is just another possible cause, and the survey provides no evidence for it.",
+        "A correlation shows that the variables are associated. It just doesn't prove causation.",
+        null
+      ],
+      "explain": "The survey shows an association. To claim causation, you would need an experiment that controls other factors. Study habits or health could affect both sleep and grades.",
+      "hint": "What does the survey show, and what does it NOT show?"
+    },
+    {
+      "id": "m9-b06-15",
+      "skill": "MA.912.DP.1",
+      "standard": "MA.912.DP.1.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "A scatter plot shows a strong positive correlation between two variables X and Y. Select TWO explanations that could account for the correlation even if X does NOT cause Y.",
+      "choices": [
+        "Both variables are affected by a third variable.",
+        "Y might actually cause X (reverse causation).",
+        "The correlation coefficient is exactly 1.",
+        "The data were displayed in a scatter plot.",
+        "The sample size is large."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "A high correlation coefficient shows strength of the association, not its cause.",
+        "How the data are displayed does not create or explain a correlation.",
+        "A larger sample makes the correlation more reliable. It doesn't explain how it arose."
+      ],
+      "explain": "A confounding variable can cause both X and Y to change together. And the direction could be reversed: Y might cause X. Either of these produces a correlation without X causing Y.",
+      "hint": "What other things can create an association between two variables?"
+    },
+    {
+      "id": "m9-b06-16",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A line of best fit for the data is y = 2.5x + 40, where x is the number of hours studied and y is the test score. What does the slope 2.5 represent?",
+      "choices": [
+        "The predicted score for a student who studied 0 hours is 2.5.",
+        "For each additional hour studied, the predicted score increases by 2.5 points.",
+        "A student who studies 2.5 hours will get a perfect score.",
+        "The predicted score for 40 hours of study is 2.5."
+      ],
+      "answer": 1,
+      "why": [
+        "The predicted score at 0 hours is the y-intercept, 40.",
+        null,
+        "The slope is a rate of change. It does not give a perfect score.",
+        "The numbers 2.5 and 40 are the slope and the intercept. They are not a point on the line."
+      ],
+      "explain": "The slope is the change in y for each 1-unit change in x. Each extra hour of studying goes with an increase of 2.5 points on the test, according to the model.",
+      "hint": "The slope tells how much y changes for a 1-unit increase in x."
+    },
+    {
+      "id": "m9-b06-17",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A line of best fit for the data is y = 2.5x + 40, where x is the number of hours studied and y is the test score. What does the y-intercept 40 represent?",
+      "choices": [
+        "The predicted score for a student who studies 0 hours",
+        "The predicted number of hours needed for a score of 100",
+        "The amount the score increases per hour",
+        "The highest possible score"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The y-intercept is the predicted y when x = 0, a score, not hours.",
+        "That is the slope, 2.5.",
+        "The model doesn't say 40 is a maximum. It is the predicted score at x = 0."
+      ],
+      "explain": "When x = 0, y = 2.5(0) + 40 = 40. So the model predicts a score of 40 for a student who studies 0 hours.",
+      "hint": "Substitute x = 0."
+    },
+    {
+      "id": "m9-b06-18",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The line of best fit y = 2.5x + 40 models test score y for x hours of study. What score does the model predict for 6 hours of study? Enter your answer as a number.",
+      "answer": "55",
+      "explain": "y = 2.5(6) + 40 = 15 + 40 = 55. The model predicts a score of 55.",
+      "hint": "Substitute x = 6."
+    },
+    {
+      "id": "m9-b06-19",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>y</th><td>3</td><td>5</td><td>8</td><td>9</td><td>12</td></tr></table><p>Which equation is the line of best fit for the data?</p>",
+      "choices": [
+        "y = 0.8x + 2.2",
+        "y = −2.2x + 0.8",
+        "y = 2.2x + 0.8",
+        "y = 3x"
+      ],
+      "answer": 2,
+      "why": [
+        "You swapped the slope and the y-intercept. The data rises by about 2.2 for each 1 in x.",
+        "The data goes up as x increases, so the slope must be positive.",
+        null,
+        "This line passes through (1, 3), but at x = 5 it gives 15, which is far above the data's 12."
+      ],
+      "explain": "Using technology (or the least-squares formulas) gives a slope of 22 ÷ 10 = 2.2 and a y-intercept of 7.4 − 2.2(3) = 0.8. The line is y = 2.2x + 0.8, which passes close to all five points.",
+      "hint": "The y-values rise as x rises. Test each line at a couple of points."
+    },
+    {
+      "id": "m9-b06-20",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The line of best fit y = 2.4x + 30 models the height y, in inches, of children of age x years, based on data for ages 5 to 15. Which statement correctly interprets the y-intercept?",
+      "choices": [
+        "Every child is born 30 inches tall.",
+        "At age 0 the model predicts a height of 30 inches, but this is outside the range of the data, so it may not be meaningful.",
+        "Children grow 30 inches each year.",
+        "Age has no effect on height."
+      ],
+      "answer": 1,
+      "why": [
+        "The model is based on ages 5–15. It doesn't give reliable information about newborns.",
+        null,
+        "The growth rate is the slope, 2.4 inches per year.",
+        "The slope is 2.4, which shows that height increases with age in the data."
+      ],
+      "explain": "The y-intercept is the predicted height at x = 0. Since the data covers only ages 5 to 15, predicting at age 0 is extrapolation, and the result may not make sense.",
+      "hint": "Is x = 0 inside the range of the data?"
+    },
+    {
+      "id": "m9-b06-21",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which formula gives the residual for a data point?",
+      "choices": [
+        "residual = actual y-value − predicted y-value",
+        "residual = predicted y-value − actual y-value",
+        "residual = actual x-value − predicted x-value",
+        "residual = actual y-value + predicted y-value"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "This is the opposite order. A residual is the actual value minus the predicted value.",
+        "Residuals compare y-values, not x-values.",
+        "A residual is a difference, not a sum."
+      ],
+      "explain": "A residual measures how far a data point is from the model: actual y minus predicted y. A positive residual means the point is above the line.",
+      "hint": "Residual: actual minus predicted."
+    },
+    {
+      "id": "m9-b06-22",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.5",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The line of best fit is y = 2x + 3. For the data point (4, 14), what is the residual? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "Predicted: 2(4) + 3 = 11. Residual = actual − predicted = 14 − 11 = 3.",
+      "hint": "Find the predicted y first."
+    },
+    {
+      "id": "m9-b06-23",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The residual plot for a linear model is shown. What does it suggest?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Residual plot with points scattered randomly above and below zero'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='185.3' x2='218.0' y2='185.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='54.7' x2='218.0' y2='54.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#000' stroke-width='1.6'/><text x='46.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='71.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='95.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='120.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='144.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='169.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='193.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='218.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='221.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='18.0' y='188.3' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='57.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>3</text><circle cx='46.5' cy='103.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='71.0' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='95.5' cy='110.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='133.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='144.5' cy='93.9' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='169.0' cy='139.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='193.5' cy='113.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The pattern shows that a linear model is a poor fit.",
+        "All of the residuals are positive, so the model underestimates every point.",
+        "The residuals are randomly scattered around 0, so a linear model is a good fit.",
+        "The residuals prove that x causes y."
+      ],
+      "answer": 2,
+      "why": [
+        "A poor fit would show a pattern in the residuals. Here the residuals are scattered randomly.",
+        "The residuals are both positive and negative.",
+        null,
+        "Residuals show how well a model fits. They don't show causation."
+      ],
+      "explain": "When the residuals have no pattern and are spread above and below 0, the linear model captures the trend well.",
+      "hint": "Is there a pattern in the residuals?"
+    },
+    {
+      "id": "m9-b06-24",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The residual plot for a linear model is shown. What does the U-shaped pattern suggest?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Residual plot with a U-shaped pattern'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='185.3' x2='218.0' y2='185.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='54.7' x2='218.0' y2='54.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#000' stroke-width='1.6'/><text x='46.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='71.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='95.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='120.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='144.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='169.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='193.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='218.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='221.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='18.0' y='188.3' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='57.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>3</text><circle cx='46.5' cy='54.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='71.0' cy='93.9' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='95.5' cy='136.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='144.5' cy='133.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='169.0' cy='90.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='193.5' cy='51.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A linear model is a very good fit.",
+        "A linear model is not appropriate, and a curved model (such as a quadratic) may fit better.",
+        "The data has no association.",
+        "There are no outliers, so the model is perfect."
+      ],
+      "answer": 1,
+      "why": [
+        "A good fit would have randomly scattered residuals. A clear pattern signals a problem.",
+        null,
+        "The pattern in the residuals shows that the model is missing something. It does not mean there is no association.",
+        "A pattern in the residuals means the model is not perfect."
+      ],
+      "explain": "A clear curved pattern in the residuals means the data has a curved trend that the line does not capture, so a nonlinear model may be better.",
+      "hint": "A good model leaves random residuals. What does this one leave?"
+    },
+    {
+      "id": "m9-b06-25",
+      "skill": "MA.912.DP.2",
+      "standard": "MA.912.DP.2.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>4</td><td>7</td><td>8</td><td>13</td></tr></table><p>A model for the data is y = 2.5x + 1. Which data point has the greatest residual?</p>",
+      "choices": [
+        "(4, 13)",
+        "(1, 4)",
+        "(2, 7)",
+        "(3, 8)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Predicted: 3.5, residual 4 − 3.5 = 0.5.",
+        "Predicted: 6, residual 7 − 6 = 1.",
+        "Predicted: 8.5, residual 8 − 8.5 = −0.5."
+      ],
+      "explain": "Residuals: (1, 4): 4 − 3.5 = 0.5. (2, 7): 7 − 6 = 1. (3, 8): 8 − 8.5 = −0.5. (4, 13): 13 − 11 = 2. The greatest residual is 2, at (4, 13).",
+      "hint": "Find the predicted y for each point and subtract."
+    }
+  ]
+}

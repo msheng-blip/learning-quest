@@ -1,0 +1,565 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.F.1",
+      "strand": "Algebraic Reasoning",
+      "name": "Function types, notation & rates",
+      "desc": "Classify functions, use function notation, find average rate of change, and compare linear and nonlinear functions."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.F.1",
+      "title": "Function Types, Notation and Rate of Change",
+      "bigIdea": "You can recognize a function's type from its pattern, evaluate it with function notation, and measure how fast it changes.",
+      "html": "<p><b>Classifying from a table:</b> look at how y changes when x goes up by 1. If y changes by the <b>same amount</b> (constant differences), the function is <b>linear</b>. If the <b>differences of the differences</b> are constant (second differences), it is <b>quadratic</b>. If y is multiplied by the <b>same factor</b> (constant ratio), it is <b>exponential</b>.</p><p><b>From an equation:</b> y = mx + b is linear, y = ax² + bx + c is quadratic, and y = a · b<sup>x</sup> (x in the exponent) is exponential.</p><div class=\"callout\"><b>Function notation:</b> f(3) means \"the output when the input is 3.\" To evaluate, replace x with the input and simplify. In context, f(150) = 55 might mean \"driving 150 miles costs $55.\"</div><p><b>Average rate of change</b> on an interval [a, b] is <b>(f(b) − f(a)) ÷ (b − a)</b>. It is the slope of the line connecting the two points. For linear functions it is constant. For nonlinear functions it depends on the interval. (For f(x) = x², it is 2 on [0, 2] but 6 on [2, 4].)</p><p><b>Comparing functions:</b> compare intercepts, rates of change, maximum or minimum values, and end behavior. A growing exponential eventually passes any linear or quadratic function, even if it starts lower.</p>",
+      "example": {
+        "problem": "Find the average rate of change of f(x) = x² on the interval [1, 4].",
+        "steps": [
+          "Find f(1) = 1 and f(4) = 16.",
+          "Change in output: 16 − 1 = 15.",
+          "Change in input: 4 − 1 = 3.",
+          "Average rate of change = 15 ÷ 3 = 5."
+        ],
+        "answer": "5"
+      },
+      "tips": [
+        "Subtract in the same order on the top and bottom.",
+        "Constant differences: linear. Constant ratios: exponential.",
+        "f(a) means substitute a for x."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b09-01",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which type of function is represented by y = 3x − 2?",
+      "choices": [
+        "Linear",
+        "Quadratic",
+        "Exponential",
+        "Absolute value"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A quadratic has an x<sup>2</sup> term. This equation has only x to the first power.",
+        "An exponential function has the variable in the exponent. Here x is multiplied by 3.",
+        "There are no absolute value bars in this equation."
+      ],
+      "explain": "y = 3x − 2 has the form y = mx + b, which is a linear function.",
+      "hint": "Look at the power of x."
+    },
+    {
+      "id": "m9-b09-02",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which type of function is represented by y = 2x<sup>2</sup> + 1?",
+      "choices": [
+        "Linear",
+        "Exponential",
+        "Cubic",
+        "Quadratic"
+      ],
+      "answer": 3,
+      "why": [
+        "A linear equation has x only to the first power. Here there is an x<sup>2</sup>.",
+        "An exponential function has x in the exponent, like 2<sup>x</sup>. Here the x is squared (the base).",
+        "The highest power of x is 2, so it is quadratic, not cubic.",
+        null
+      ],
+      "explain": "The highest power of x is 2, so y = 2x<sup>2</sup> + 1 is a quadratic function.",
+      "hint": "Find the highest power of x."
+    },
+    {
+      "id": "m9-b09-03",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>1</td><td>3</td><td>9</td><td>27</td></tr></table><p>Which type of function does the table represent?</p>",
+      "choices": [
+        "Linear",
+        "Quadratic",
+        "Exponential",
+        "Absolute value"
+      ],
+      "answer": 2,
+      "why": [
+        "The y-values do not change by the same amount. The differences are 2, 6, 18.",
+        "The second differences aren't constant (the differences 2, 6, 18 change by 4, then 12).",
+        null,
+        "An absolute value function is V-shaped. Its values go down and then up."
+      ],
+      "explain": "Each y-value is 3 times the one before it (3 ÷ 1 = 3, 9 ÷ 3 = 3, 27 ÷ 9 = 3), so there is a constant ratio. That is an exponential function, y = 3<sup>x</sup>.",
+      "hint": "Subtract consecutive y-values, then try dividing them."
+    },
+    {
+      "id": "m9-b09-04",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>5</td><td>2</td><td>1</td><td>2</td><td>5</td></tr></table><p>Which type of function does the table represent?</p>",
+      "choices": [
+        "Linear",
+        "Quadratic",
+        "Exponential",
+        "Constant"
+      ],
+      "answer": 1,
+      "why": [
+        "The first differences (−3, −1, 1, 3) are not constant.",
+        null,
+        "The ratios are not constant. 2 ÷ 5, 1 ÷ 2, 2 ÷ 1, 5 ÷ 2 are all different.",
+        "The y-values change, so the function is not constant."
+      ],
+      "explain": "The first differences are −3, −1, 1, 3, which are not constant. The second differences are 2, 2, 2, which are constant. A constant second difference means the function is quadratic. The values fall to a minimum and then rise.",
+      "hint": "Find the differences between consecutive y-values, then the differences of those."
+    },
+    {
+      "id": "m9-b09-05",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which equation represents an exponential function?",
+      "choices": [
+        "y = 7(0.4)<sup>x</sup>",
+        "y = 7x<sup>3</sup>",
+        "y = 7x + 0.4",
+        "y = 0.4x<sup>2</sup> + 7"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The variable is the base, with a fixed exponent. That is a power (polynomial) function, not exponential.",
+        "This is linear.",
+        "This is quadratic."
+      ],
+      "explain": "An exponential function has the form y = a · b<sup>x</sup>, with the variable in the exponent. y = 7(0.4)<sup>x</sup> fits, with a = 7 and b = 0.4 (exponential decay).",
+      "hint": "Where is the variable: in the base or in the exponent?"
+    },
+    {
+      "id": "m9-b09-06",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "If f(x) = 3x − 2, what is f(4)?",
+      "choices": [
+        "12",
+        "14",
+        "1",
+        "10"
+      ],
+      "answer": 3,
+      "why": [
+        "12 is 3 · 4 without subtracting 2.",
+        "3(4) + 2 = 14, but the function subtracts 2.",
+        "You may have used 3 − 2 and then 4. Substitute 4 for x: 3(4) − 2.",
+        null
+      ],
+      "explain": "Replace x with 4: f(4) = 3(4) − 2 = 12 − 2 = 10.",
+      "hint": "Substitute 4 for x."
+    },
+    {
+      "id": "m9-b09-07",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "If g(x) = x<sup>2</sup> − 3x + 1, what is g(−2)? Enter your answer as a number.",
+      "answer": "11",
+      "explain": "g(−2) = (−2)<sup>2</sup> − 3(−2) + 1 = 4 + 6 + 1 = 11.",
+      "hint": "Be careful with signs: (−2)<sup>2</sup> = 4 and −3(−2) = +6."
+    },
+    {
+      "id": "m9-b09-08",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The cost C(m), in dollars, to rent a car and drive it m miles is C(m) = 25 + 0.2m. What does C(150) = 55 mean in this context?",
+      "choices": [
+        "Driving 55 miles costs $150.",
+        "Driving 150 miles costs $55.",
+        "The rental fee is $150.",
+        "The cost per mile is $55."
+      ],
+      "answer": 1,
+      "why": [
+        "C(150) means the input is 150 miles and the output is $55.",
+        null,
+        "The fee for 0 miles is C(0) = 25.",
+        "The cost per mile is the slope, $0.20."
+      ],
+      "explain": "In function notation, C(150) = 55 says that when the input m = 150 miles, the output cost is $55.",
+      "hint": "In f(x) = y, x is the input and y is the output."
+    },
+    {
+      "id": "m9-b09-09",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "If f(x) = 2(3)<sup>x</sup>, what is f(3)?",
+      "choices": [
+        "54",
+        "216",
+        "18",
+        "27"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "216 is (2 · 3)<sup>3</sup>. The exponent applies only to the 3: 2 · 3<sup>3</sup>.",
+        "18 is 2 · 3 · 3. 3<sup>3</sup> = 27, so 2 · 27 = 54.",
+        "27 is 3<sup>3</sup>. Multiply by the 2: 2 · 27 = 54."
+      ],
+      "explain": "f(3) = 2(3)<sup>3</sup> = 2 · 27 = 54. (Evaluate the exponent first, then multiply.)",
+      "hint": "Order of operations: exponent first, then multiply."
+    },
+    {
+      "id": "m9-b09-10",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "If f(x) = 2x + 5, which expression is equal to f(a + 1)?",
+      "choices": [
+        "2a + 6",
+        "2a + 5 + 1",
+        "2a + 2",
+        "2a + 7"
+      ],
+      "answer": 3,
+      "why": [
+        "Distribute the 2: 2(a + 1) = 2a + 2. Then add 5 to get 2a + 7.",
+        "Replace x with the entire expression (a + 1) before multiplying by 2.",
+        "You forgot the + 5 at the end.",
+        null
+      ],
+      "explain": "Replace x with (a + 1): f(a + 1) = 2(a + 1) + 5 = 2a + 2 + 5 = 2a + 7.",
+      "hint": "Substitute the whole expression a + 1 for x, in parentheses."
+    },
+    {
+      "id": "m9-b09-11",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A car is 20 miles from home at t = 1 hour and 80 miles from home at t = 3 hours. What is the average rate of change in distance from t = 1 to t = 3?",
+      "choices": [
+        "60 miles per hour",
+        "100 miles per hour",
+        "30 miles per hour",
+        "{{1/30}} hour per mile"
+      ],
+      "answer": 2,
+      "why": [
+        "60 is the change in distance. Divide by the change in time (2 hours).",
+        "You added the distances. The rate of change is the CHANGE in distance divided by the change in time.",
+        null,
+        "You flipped the ratio. Rate of change is change in distance ÷ change in time."
+      ],
+      "explain": "Average rate of change = (80 − 20) ÷ (3 − 1) = 60 ÷ 2 = 30 miles per hour.",
+      "hint": "Change in distance ÷ change in time."
+    },
+    {
+      "id": "m9-b09-12",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the average rate of change of f(x) = x<sup>2</sup> on the interval from x = 1 to x = 4? Enter your answer as a number.",
+      "answer": "5",
+      "explain": "f(1) = 1 and f(4) = 16. Average rate of change = (16 − 1) ÷ (4 − 1) = 15 ÷ 3 = 5.",
+      "hint": "(f(b) − f(a)) ÷ (b − a)."
+    },
+    {
+      "id": "m9-b09-13",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>3</td><td>6</td><td>12</td><td>24</td></tr></table><p>What is the average rate of change of f over the interval from x = 1 to x = 3?</p>",
+      "choices": [
+        "9",
+        "18",
+        "7",
+        "6"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "18 is the change in f(x) (24 − 6). Divide by the change in x, which is 2.",
+        "You used the interval from x = 0 to x = 3: (24 − 3) ÷ 3 = 7.",
+        "6 is f(1). The average rate of change is (f(3) − f(1)) ÷ (3 − 1)."
+      ],
+      "explain": "(f(3) − f(1)) ÷ (3 − 1) = (24 − 6) ÷ 2 = 18 ÷ 2 = 9.",
+      "hint": "Use the values at x = 1 and x = 3."
+    },
+    {
+      "id": "m9-b09-14",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "The temperature at 2 p.m. is 80°F. The average rate of change of the temperature from 2 p.m. to 6 p.m. is −3°F per hour. What is the temperature at 6 p.m., in °F? Enter your answer as a number.",
+      "answer": "68",
+      "explain": "The change in temperature is the rate times the time: −3 × 4 hours = −12°F. So the temperature at 6 p.m. is 80 − 12 = 68°F.",
+      "hint": "How many hours are there from 2 p.m. to 6 p.m.? Multiply the rate by the time."
+    },
+    {
+      "id": "m9-b09-15",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Let f(x) = 2x + 1 and g(x) = 2<sup>x</sup>. Which statement compares their average rates of change on the interval from x = 0 to x = 4?",
+      "choices": [
+        "f has the greater average rate of change: 3.75 compared with 2.",
+        "They have the same average rate of change.",
+        "g has the greater average rate of change: 3.75 compared with 2.",
+        "g has the greater average rate of change: 4 compared with 2."
+      ],
+      "answer": 2,
+      "why": [
+        "f(x) = 2x + 1 has a constant rate of change of 2. g's average rate is (16 − 1) ÷ 4 = 3.75.",
+        "f's rate is 2: (9 − 1) ÷ 4 = 2. g's is (16 − 1) ÷ 4 = 3.75. They are not equal.",
+        null,
+        "g's average rate of change is (16 − 1) ÷ (4 − 0) = 15 ÷ 4 = 3.75, not 4."
+      ],
+      "explain": "For f: (f(4) − f(0)) ÷ 4 = (9 − 1) ÷ 4 = 2. For g: (g(4) − g(0)) ÷ 4 = (16 − 1) ÷ 4 = 3.75. g's average rate of change is greater.",
+      "hint": "Compute (value at 4 − value at 0) ÷ 4 for each function."
+    },
+    {
+      "id": "m9-b09-16",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Function f is f(x) = 3x + 2. Function g is shown in the table. Which function has the greater y-intercept?<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td></tr><tr><th>g(x)</th><td>5</td><td>7</td><td>9</td></tr></table>",
+      "choices": [
+        "f, because the slope of f is greater",
+        "g, because g(0) = 5 and f(0) = 2",
+        "f, because f(0) = 3",
+        "They have the same y-intercept."
+      ],
+      "answer": 1,
+      "why": [
+        "The slope is not the y-intercept. The y-intercept is the output at x = 0.",
+        null,
+        "f(0) = 3(0) + 2 = 2, not 3.",
+        "f(0) = 2 but g(0) = 5."
+      ],
+      "explain": "The y-intercept is the output when x = 0. f(0) = 2 and g(0) = 5 (from the table), so g has the greater y-intercept.",
+      "hint": "Find f(0) and g(0)."
+    },
+    {
+      "id": "m9-b09-17",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Function f is f(x) = 3x + 2. Function g is shown in the table. Which function has the greater rate of change?<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td></tr><tr><th>g(x)</th><td>5</td><td>7</td><td>9</td></tr></table>",
+      "choices": [
+        "f, because its slope is 3 and g's is 2",
+        "g, because its y-values are greater",
+        "g, because g(0) is greater than f(0)",
+        "They are the same."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The rate of change is how fast y changes, not how large it is. g goes up by 2 per step and f by 3.",
+        "The y-intercept is not the rate of change.",
+        "f changes by 3 per step. g changes by 2 per step."
+      ],
+      "explain": "f(x) = 3x + 2 has a slope of 3. The table for g increases by 2 each time x increases by 1, so its slope is 2. Therefore f has the greater rate of change.",
+      "hint": "Find the slope of each function."
+    },
+    {
+      "id": "m9-b09-18",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Function f is f(x) = (x − 2)<sup>2</sup> + 1. Function g has its vertex at (1, −3) and opens upward. Which statement is true?",
+      "choices": [
+        "f has the lower minimum value, because 2 &gt; 1.",
+        "f has the lower minimum value, because its vertex is at (2, 1).",
+        "They have the same minimum value.",
+        "g has the lower minimum value, because −3 &lt; 1."
+      ],
+      "answer": 3,
+      "why": [
+        "The minimum value is the y-coordinate of the vertex. f's is 1 and g's is −3.",
+        "f's minimum value is 1. g's is −3, which is lower.",
+        "f's minimum is 1 and g's minimum is −3.",
+        null
+      ],
+      "explain": "f(x) = (x − 2)<sup>2</sup> + 1 has its vertex at (2, 1), so its minimum value is 1. g's vertex is (1, −3), so its minimum value is −3. Since −3 &lt; 1, g has the lower minimum.",
+      "hint": "The minimum value of an upward parabola is the y-coordinate of its vertex."
+    },
+    {
+      "id": "m9-b09-19",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Function f is f(x) = 5(2)<sup>x</sup>. Function g is shown in the table. Which statement is true?<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td></tr><tr><th>g(x)</th><td>8</td><td>12</td><td>18</td></tr></table>",
+      "choices": [
+        "f has the greater initial value, and f grows faster.",
+        "g has the greater initial value, and g grows faster.",
+        "g has the greater initial value, but f grows faster.",
+        "f has the greater initial value, and g grows faster."
+      ],
+      "answer": 2,
+      "why": [
+        "f(0) = 5 and g(0) = 8, so g has the greater initial value.",
+        "g multiplies by 1.5 each step (12 ÷ 8 = 1.5), while f multiplies by 2. f grows faster.",
+        null,
+        "Both parts are reversed. g starts higher (8 vs 5), and f has the greater growth factor (2 vs 1.5)."
+      ],
+      "explain": "f(0) = 5 and g(0) = 8, so g starts higher. f's growth factor is 2. g's is 12 ÷ 8 = 1.5, so f grows faster.",
+      "hint": "Compare the starting values and the growth factors."
+    },
+    {
+      "id": "m9-b09-20",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Function f is f(x) = −2x + 10. Function g is shown in the table. Which statement about the x-intercepts is true?<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>g(x)</th><td>−4</td><td>−2</td><td>0</td><td>2</td></tr></table>",
+      "choices": [
+        "g has the greater x-intercept: 2 compared with 0.",
+        "f has the greater x-intercept: 5 compared with 2.",
+        "f has the greater x-intercept: 10 compared with 2.",
+        "They have the same x-intercept."
+      ],
+      "answer": 1,
+      "why": [
+        "g's x-intercept is at x = 2 (where g(x) = 0). f's is 5.",
+        null,
+        "10 is f's y-intercept. To find the x-intercept, solve −2x + 10 = 0, so x = 5.",
+        "f's x-intercept is 5, and g's is 2."
+      ],
+      "explain": "For f, solve −2x + 10 = 0, so x = 5. For g, the table shows g(2) = 0, so the x-intercept is 2. Since 5 &gt; 2, f has the greater x-intercept.",
+      "hint": "The x-intercept is where the output is 0."
+    },
+    {
+      "id": "m9-b09-21",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which statement is true for every linear function but NOT for every nonlinear function?",
+      "choices": [
+        "The rate of change is the same between any two points.",
+        "The graph passes through the origin.",
+        "The function is always increasing.",
+        "The function has a maximum value."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Only proportional linear functions pass through the origin.",
+        "Linear functions can decrease (negative slope).",
+        "Most linear functions have no maximum or minimum."
+      ],
+      "explain": "A linear function has a constant rate of change (its slope). For a nonlinear function, the rate of change varies from interval to interval.",
+      "hint": "What stays constant for a line?"
+    },
+    {
+      "id": "m9-b09-22",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Let f(x) = 2x + 3 and g(x) = x<sup>2</sup>. Which statement is true when x = 10?",
+      "choices": [
+        "f(10) is greater than g(10).",
+        "f(10) is equal to g(10).",
+        "g(10) is 20, which is less than f(10).",
+        "g(10) is greater than f(10)."
+      ],
+      "answer": 3,
+      "why": [
+        "f(10) = 23 and g(10) = 100, so g(10) is greater.",
+        "f(10) = 23 and g(10) = 100.",
+        "g(10) = 10<sup>2</sup> = 100, not 20.",
+        null
+      ],
+      "explain": "f(10) = 2(10) + 3 = 23 and g(10) = 10<sup>2</sup> = 100. So g(10) &gt; f(10). For large x, a quadratic grows faster than a linear function.",
+      "hint": "Evaluate both functions at x = 10."
+    },
+    {
+      "id": "m9-b09-23",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "For f(x) = x<sup>2</sup>, which statement about the average rates of change is true?",
+      "choices": [
+        "The average rate of change on [0, 2] is greater than on [2, 4], so the function is not linear.",
+        "The average rates of change on [0, 2] and [2, 4] are equal, so the function is linear.",
+        "The average rate of change on [2, 4] is greater than on [0, 2], so the function is not linear.",
+        "The average rate of change on [0, 2] and [2, 4] cannot be calculated."
+      ],
+      "answer": 2,
+      "why": [
+        "On [0, 2] it is (4 − 0) ÷ 2 = 2. On [2, 4] it is (16 − 4) ÷ 2 = 6.",
+        "They are 2 and 6, which are not equal.",
+        null,
+        "Both can be calculated using (f(b) − f(a)) ÷ (b − a)."
+      ],
+      "explain": "On [0, 2]: (4 − 0) ÷ 2 = 2. On [2, 4]: (16 − 4) ÷ 2 = 6. A linear function would have the same rate of change on every interval, so f(x) = x<sup>2</sup> is nonlinear.",
+      "hint": "Compute the average rate of change on each interval and compare."
+    },
+    {
+      "id": "m9-b09-24",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.6",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the average rate of change of f(x) = 2<sup>x</sup> from x = 3 to x = 5? Enter your answer as a number.",
+      "answer": "12",
+      "explain": "f(3) = 8 and f(5) = 32. Average rate of change = (32 − 8) ÷ (5 − 3) = 24 ÷ 2 = 12.",
+      "hint": "Find f(3) and f(5), then use (f(5) − f(3)) ÷ 2."
+    },
+    {
+      "id": "m9-b09-25",
+      "skill": "MA.912.F.1",
+      "standard": "MA.912.F.1.6",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A linear function is f(x) = 50 + 5x and an exponential function is g(x) = 10(1.5)<sup>x</sup>. Which statement is true?",
+      "choices": [
+        "f is greater for x = 0 to 4, but g becomes greater starting at x = 5.",
+        "f is always greater than g, because f starts at a higher value.",
+        "g is always greater than f, because exponential functions grow faster.",
+        "f and g are equal at every value of x."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "g(5) ≈ 75.9 and f(5) = 75. By x = 5, g has passed f, and it keeps growing faster.",
+        "At x = 0, f(0) = 50 but g(0) = 10. Exponential growth eventually passes a line, but not right away.",
+        "At x = 0 they are 50 and 10, so they are not equal."
+      ],
+      "explain": "At x = 0: f = 50 and g = 10. At x = 4: f = 70 and g ≈ 50.6. At x = 5: f = 75 and g ≈ 75.9. So f is greater through x = 4, and g overtakes f at x = 5. After that, the exponential keeps growing faster.",
+      "hint": "Make a table of values for x = 0 to 6."
+    }
+  ]
+}

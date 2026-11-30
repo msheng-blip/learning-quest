@@ -1,0 +1,475 @@
+{
+ "subject": "ela",
+ "grade": 9,
+ "skills": [
+  {
+   "id": "ELA.9.R.2.1",
+   "strand": "Informational Text",
+   "name": "Text structures & features",
+   "desc": "Analyze how multiple text structures and features convey purpose and meaning."
+  },
+  {
+   "id": "ELA.9.R.2.2",
+   "strand": "Informational Text",
+   "name": "Central ideas & development",
+   "desc": "Analyze central ideas, stated or implied, and how they develop through a text."
+  },
+  {
+   "id": "ELA.9.R.2.3",
+   "strand": "Informational Text",
+   "name": "Language, rhetoric & perspective",
+   "desc": "Analyze how an author's language and rhetorical choices convey purpose and perspective."
+  },
+  {
+   "id": "ELA.9.R.2.4",
+   "strand": "Informational Text",
+   "name": "Evaluating arguments",
+   "desc": "Evaluate an argument's claims, reasoning, and the relevance and sufficiency of its evidence."
+  }
+ ],
+ "lessons": [
+  {
+   "skill": "ELA.9.R.2.1",
+   "title": "Layered Text Structures and Features",
+   "bigIdea": "Authors often combine structures and features, and each choice shapes what readers notice and how they understand the author's purpose.",
+   "html": "<p>Informational texts rarely use just one organization. A single article might use a <b>problem-and-solution</b> structure overall, <b>chronological order</b> in one section, and <b>cause and effect</b> or <b>compare and contrast</b> in another. These structures can be <b>layered</b>.</p><p><b>Text features</b> (headings, subheadings, tables, graphs, captions, sidebars, bold terms) also carry meaning. A <b>heading</b> signals a section's function. A <b>table</b> compresses data so readers can compare quickly. A <b>graph</b> shows a trend. A <b>caption</b> tells readers how to interpret an image.</p><div class=\"callout\">To analyze, ask: <b>What structure or feature is used? What does it help the reader see or do? How does it support the author's purpose (to inform, explain, persuade)?</b></div><p>Go beyond \"it organizes the information.\" Name the effect: \"The table places the dates side by side, so readers can see for themselves how short the gap is between a drug's introduction and resistance. This supports the author's argument that bacteria adapt quickly.\"</p><p>Also notice <b>emphasis</b>: what the author puts first or last, and how the opening and closing paragraphs frame the whole text.</p>",
+   "example": {
+    "problem": "An article about a flood has the headings \"What Happened,\" \"Why It Happened\" and \"How Towns Can Prepare.\" What structure does this create, and why?",
+    "steps": [
+     "The headings move from events, to causes, to solutions.",
+     "That is a combination: chronological or descriptive, then cause and effect, then problem and solution.",
+     "The sequence guides readers from understanding the event to acting on it.",
+     "Effect: the structure builds toward the article's purpose of encouraging preparation."
+    ],
+    "answer": "The headings layer description, cause and effect, and solutions to lead readers toward preparing."
+   },
+   "tips": [
+    "Name the structure, then say what it does for the reader.",
+    "Tie the choice to the author's purpose.",
+    "Notice how the beginning and ending frame the text."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.2.2",
+   "title": "Explicit and Implied Central Ideas",
+   "bigIdea": "A central idea can be stated directly or implied through the details an author chooses, and it develops as the text builds.",
+   "html": "<p>A <b>central idea</b> is the main point an author develops. It is more than the topic and more than a summary of events. Some texts state it directly (<b>explicit</b>). Others only <b>imply</b> it through patterns in the details, examples, word choice and organization.</p><div class=\"callout\">To find an <b>implied</b> central idea: <b>1) List the key details and examples. 2) Ask what they have in common. 3) Ask what the author seems to want you to understand. 4) State it as a full sentence and check that the text supports it.</b></div><p>A text can have <b>two or more</b> central ideas that interact. To analyze <b>development</b>, trace the idea paragraph by paragraph: how is it introduced, supported with evidence or examples, qualified or complicated, and finally concluded or extended?</p><p>Watch out for an <b>interesting detail</b> that is not central. A central idea is supported by many parts of the text, not just one. And an implied idea is not just your opinion: you must be able to point to evidence for it.</p>",
+   "example": {
+    "problem": "An article describes three different cities that each redesigned their streets and then saw fewer accidents, more cyclists and more shop visits. It never states a conclusion. What is an implied central idea?",
+    "steps": [
+     "Key details: three cities, redesign, fewer accidents, more cyclists, more shoppers.",
+     "What they share: the redesign led to positive results across different places.",
+     "The author wants readers to see that street redesign can improve safety and local business.",
+     "Implied central idea: redesigning streets can make cities safer and more lively."
+    ],
+    "answer": "Redesigning streets can make cities safer and more lively."
+   },
+   "tips": [
+    "Look at what the examples have in common.",
+    "State the idea as a full sentence supported by the text.",
+    "Trace how each paragraph adds to the idea."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.2.3",
+   "title": "Language, Rhetoric and Perspective",
+   "bigIdea": "An author's choice of words, images and appeals shows the author's purpose and point of view.",
+   "html": "<p>Authors reveal their <b>purpose</b> (inform, explain, persuade) and <b>perspective</b> (attitude toward the subject) through <b>language</b> and <b>rhetoric</b>.</p><ul><li><b>Diction and connotation:</b> \"swarm\" feels different from \"group.\"</li><li><b>Figurative language:</b> a metaphor like \"an arms race\" frames an issue as a battle.</li><li><b>Tone:</b> urgent, balanced, ironic, hopeful.</li><li><b>Rhetorical devices:</b> repetition, parallelism, rhetorical questions, analogy, understatement.</li></ul><div class=\"callout\"><b>Rhetorical appeals:</b> <b>logos</b> (logic: facts, statistics, reasoning), <b>ethos</b> (credibility: experts, authoritative sources, fairness) and <b>pathos</b> (emotion: vivid images, high stakes, shared values).</div><p>To analyze, quote the language, name the device or appeal, and explain the <b>effect on the reader</b> and what it shows about the author's purpose or perspective. A balanced perspective often uses measured diction and considers more than one side. A persuasive perspective often uses urgent diction, strong metaphors and emotional appeals.</p>",
+   "example": {
+    "problem": "\"We stand at a crossroads. The longer we wait, the heavier the bill will become, and our children will be left to pay it.\" What rhetorical choices does the author make?",
+    "steps": [
+     "\"Crossroads\" is a metaphor for a major decision point.",
+     "\"The heavier the bill\" is a metaphor and an appeal to practical consequences.",
+     "\"Our children will be left to pay\" is a pathos appeal to values and fear for family.",
+     "Effect: the urgent tone and emotional appeal pressure readers to act soon, so the purpose is to persuade."
+    ],
+    "answer": "Metaphors and an emotional appeal create urgency and aim to persuade readers to act."
+   },
+   "tips": [
+    "Quote the words, name the device, and explain the effect.",
+    "Match the appeal (logos, ethos, pathos) to the evidence.",
+    "Connect the language to the author's purpose."
+   ]
+  },
+  {
+   "skill": "ELA.9.R.2.4",
+   "title": "Evaluating Claims, Reasoning and Evidence",
+   "bigIdea": "A strong argument has a clear claim, valid reasoning, and evidence that is relevant, sufficient and credible, and a weak one leaps beyond its evidence.",
+   "html": "<p>An <b>argument</b> includes a <b>claim</b>, <b>reasoning</b> that links evidence to the claim, and <b>evidence</b>. To <b>evaluate</b> it, check:</p><ul><li><b>Relevance:</b> does the evidence actually relate to the claim?</li><li><b>Sufficiency:</b> is there <i>enough</i> evidence, from enough examples?</li><li><b>Credibility:</b> is the source reliable, current and unbiased?</li><li><b>Reasoning:</b> does the conclusion follow, or is there a gap?</li></ul><div class=\"callout\"><b>Common reasoning problems:</b> <b>hasty generalization</b> (concluding about all from one or a few cases), <b>false cause</b>, <b>false dilemma</b> (only two choices), <b>slippery slope</b>, <b>emotional appeal in place of evidence</b>, and <b>ignoring counterclaims</b>.</div><p>For example, \"One school adopted later start times and its grades rose, so every school should do the same\" is a hasty generalization. A better argument would use data from many schools and would explain other possible factors.</p><p>To <b>track</b> an argument's development, follow the claim from introduction to conclusion and ask whether each paragraph adds support, answers a counterclaim, or just repeats the claim.</p>",
+   "example": {
+    "problem": "\"A study in one town found that crime fell after streetlights were installed. Therefore, streetlights prevent crime everywhere.\" Evaluate the reasoning.",
+    "steps": [
+     "Claim: streetlights prevent crime everywhere.",
+     "Evidence: one study in one town.",
+     "One town is not enough to support \"everywhere,\" and other factors might explain the drop.",
+     "Evaluation: hasty generalization, since the evidence is insufficient for the claim."
+    ],
+    "answer": "It is a hasty generalization: one town is not sufficient evidence for \"everywhere.\""
+   },
+   "tips": [
+    "Check relevance, sufficiency and credibility.",
+    "Watch for words like \"always,\" \"everywhere\" and \"clearly.\"",
+    "Ask whether other explanations were ruled out."
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "id": "e9-b02-p1",
+   "title": "Running Out of Medicines That Work",
+   "genre": "informational",
+   "author": "Original",
+   "html": "<h4>A Quiet Emergency</h4><p><b>1</b> In his 1945 Nobel Prize lecture, Alexander Fleming, the discoverer of penicillin, warned that careless use of the drug could teach bacteria to resist it. Nearly eighty years later, his warning has become reality. According to the Centers for Disease Control and Prevention, more than 2.8 million people in the United States are infected each year with bacteria that resist at least one antibiotic, and more than 35,000 of them die.</p><h4>How Resistance Spreads</h4><p><b>2</b> Bacteria reproduce quickly, sometimes dividing every twenty minutes. When a population is exposed to an antibiotic, most of the cells die. But if a few carry a mutation that lets them survive, those survivors multiply, and the next generation is resistant. This is natural selection, sped up to the pace of a bacterial life.</p><p><b>3</b> Bacteria can also share resistance genes directly, passing them to unrelated bacteria the way people trade files. A resistant organism picked up in one hospital ward may hand its defenses to species that have never met the drug. In a crowded hospital, where very sick patients and heavy antibiotic use meet, such transfers happen more easily.</p><p><b>4</b> Every use of an antibiotic, then, puts selective pressure on bacteria. Using the drug when it is needed saves lives. Using it when it is not needed, such as for a cold caused by a virus, gives the patient no benefit and gives bacteria one more chance to adapt.</p><h4>A Race We Keep Losing</h4><p><b>5</b> Researchers have tried to stay ahead, but the table below shows how quickly bacteria have caught up.</p><table class=\"data\"><tr><th>Antibiotic</th><th>Approximate year introduced</th><th>Resistance first reported</th></tr><tr><td>Penicillin</td><td>1943</td><td>1946</td></tr><tr><td>Methicillin</td><td>1960</td><td>1962</td></tr><tr><td>Vancomycin</td><td>1972</td><td>1988</td></tr><tr><td>Linezolid</td><td>2000</td><td>2001</td></tr><tr><td>Daptomycin</td><td>2003</td><td>2004</td></tr></table><p><b>6</b> The gaps range from one year to sixteen, and in recent decades they have often been short. Meanwhile, the supply of new antibiotics has thinned. Developing a new one costs hundreds of millions of dollars, and because antibiotics are taken for days rather than for a lifetime, drug companies earn far less from them than from medicines for chronic conditions. Many large firms have left the field, and fewer new drugs means fewer options when the old ones fail.</p><h4>What Can Be Done</h4><p><b>7</b> Doctors and public health experts call for <i>stewardship</i>, a coordinated effort to use antibiotics only when they are truly needed. Hospitals that have launched stewardship programs report meaningful reductions in unnecessary prescriptions.</p><p><b>8</b> The evidence is encouraging. One community hospital in the Midwest reported cutting antibiotic use by nearly a third in a single year without any increase in patient complications. If one hospital can do this, every hospital in the country can, and it is hard to see why any would refuse.</p><p><b>9</b> Individuals have a part to play as well: finishing prescribed courses, never demanding antibiotics for colds, and never using leftover pills. In agriculture, where large quantities of antibiotics have been used to help livestock grow, reducing routine use is a vital step.</p><p><b>10</b> The stakes could hardly be higher. Without effective antibiotics, routine surgeries, cancer chemotherapy and organ transplants would become dangerously risky, because they depend on antibiotics to prevent infection. We are not merely facing a problem for the future. We are in the middle of an arms race, and doing nothing means conceding the field to the enemy.</p><p><b>11</b> Fleming warned us in 1945. The question is whether we will finally listen.</p>"
+  },
+  {
+   "id": "e9-b02-p2",
+   "title": "The Map in Your Classroom Is Lying (a Little)",
+   "genre": "informational",
+   "author": "Original",
+   "html": "<p><b>1</b> Look at a standard classroom map of the world, and you will notice something odd: Greenland appears roughly as large as Africa. In reality, Africa is about fourteen times larger. The map is not wrong because of carelessness. It is wrong because it must be.</p><p><b>2</b> The problem is geometric. The Earth is a sphere, and a sphere cannot be flattened onto a rectangle without stretching, tearing or squeezing something. Mapmakers call each method of flattening a projection, and every projection distorts at least one of four properties: shape, area, distance or direction.</p><p><b>3</b> The most famous projection was published in 1569 by the Flemish geographer Gerardus Mercator. Mercator designed his map for sailors. On it, a line of constant compass bearing is a straight line on the page, which let navigators plot a course with a ruler and a compass. To achieve this, Mercator stretched the map more and more toward the poles, so that lands near the top and bottom look far larger than they are.</p><p><b>4</b> For navigation, the trade was worth it. For teaching, critics argue, it is not. Beginning in the nineteenth century, and with greater force in the 1970s, some cartographers and historians argued that the Mercator map quietly shrinks the tropical regions of Africa, South America and South Asia while enlarging Europe and North America. A map on a classroom wall, they said, teaches children whose lands look important.</p><p><b>5</b> One answer was the Gall–Peters projection, popularized by the German historian Arno Peters in the 1970s. It preserves area, so Africa appears at its true size next to Greenland. But it pays for this with shape: continents look stretched vertically, as if pulled like taffy. Supporters see a more honest picture of the world's relative sizes. Critics say the shapes look so unfamiliar that readers struggle to recognize them.</p><p><b>6</b> In 1998, the National Geographic Society adopted the Winkel tripel projection, a compromise that balances small errors in area, direction and distance rather than eliminating any one of them. It looks less dramatic, and mapmakers like it for exactly that reason: nothing is perfect, but nothing is badly broken.</p><p><b>7</b> The debate has since moved from the classroom to the internet. Web mapping services use a version of Mercator because it keeps angles true, so streets look correct at any zoom level. In 2017, Boston Public Schools announced that it would replace its Mercator maps with Gall–Peters maps, hoping that students would see the world's regions more fairly. And more recently, the African Union endorsed a campaign urging institutions to adopt maps that show Africa at its true scale.</p><p><b>8</b> Neither side is simply right. Mercator is not a villain, and the new projections are not a cure. A map that helps a ship's navigator may not help a social studies student, and a map that shows true area may not help a pilot. Every projection is an answer to a question, and a mapmaker has to choose which question matters most.</p><p><b>9</b> That choice is worth noticing, because maps feel like facts. We rarely stop to ask who decided what to preserve and what to sacrifice. Learning to read a map, then, means learning to ask what it was built to do, and what it was willing to distort to do it.</p>"
+  }
+ ],
+ "items": [
+  {
+   "id": "e9-b02-01",
+   "skill": "ELA.9.R.2.1",
+   "standard": "ELA.9.R.2.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "The headings \"How Resistance Spreads,\" \"A Race We Keep Losing\" and \"What Can Be Done\" divide the passage into sections. How does this structure support the author's purpose?",
+   "choices": [
+    "It builds a problem-and-solution structure that moves from explaining the cause, to showing the urgency, to proposing action, which guides readers toward the author's call to act.",
+    "It tells the story in strict chronological order from Fleming's lecture to today.",
+    "It compares two different drugs and decides which is better.",
+    "It lists unrelated facts so that readers can pick what interests them."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The passage opens with 1945 but is organized by topic (causes, race, solutions), not strictly by time.",
+    "The passage discusses many antibiotics in general. It doesn't compare two drugs for the purpose of choosing a better one.",
+    "The sections are connected in a logical sequence that builds the author's argument."
+   ],
+   "explain": "The headings move from the cause (how resistance spreads), to the urgency (the race), to the solution (what can be done). This sequence gives the structure of problem and solution and leads the reader toward the author's call for stewardship.",
+   "hint": "Look at what each section does, and what order they come in."
+  },
+  {
+   "id": "e9-b02-02",
+   "skill": "ELA.9.R.2.1",
+   "standard": "ELA.9.R.2.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "How does the table in paragraph 5 contribute to the author's purpose?",
+   "choices": [
+    "It proves that every new antibiotic fails within a year.",
+    "It explains how stewardship programs work in hospitals.",
+    "It lists the side effects of each antibiotic.",
+    "It lets readers see for themselves how soon bacteria developed resistance after each antibiotic was introduced, which supports the claim that bacteria adapt quickly."
+   ],
+   "answer": 3,
+   "why": [
+    "The table shows gaps from one to sixteen years, so it doesn't show that every antibiotic fails within a year.",
+    "The table is about dates of introduction and resistance. Stewardship is discussed in other paragraphs.",
+    "The table does not mention side effects.",
+    null
+   ],
+   "explain": "The table puts the introduction dates and the first resistance reports side by side. Readers can quickly compare the gaps, which gives concrete evidence for the idea that bacteria catch up with new drugs, supporting the section's title, \"A Race We Keep Losing.\"",
+   "hint": "What does the table let the reader compare?"
+  },
+  {
+   "id": "e9-b02-03",
+   "skill": "ELA.9.R.2.3",
+   "standard": "ELA.9.R.2.3",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "In paragraph 10, the author writes, \"We are in the middle of an arms race, and doing nothing means conceding the field to the enemy.\" What is the effect of this language?",
+   "choices": [
+    "It shows that the author thinks antibiotics should be used as weapons.",
+    "It makes the passage more objective by avoiding emotional language.",
+    "The military metaphor frames the problem as a battle and creates urgency, appealing to readers' emotions to push them toward action.",
+    "It shows that the author wants readers to fight with doctors."
+   ],
+   "answer": 2,
+   "why": [
+    "The metaphor is about the race between drugs and bacteria. It does not suggest using antibiotics as weapons.",
+    "\"Arms race\" and \"the enemy\" are emotional, vivid words, so the effect is the opposite of objectivity.",
+    null,
+    "The metaphor is figurative. It urges people to support stewardship and responsible use."
+   ],
+   "explain": "\"Arms race,\" \"conceding the field\" and \"the enemy\" draw on military imagery. This makes the issue feel like an urgent struggle that can be lost, and the appeal to emotion (pathos) supports the author's persuasive purpose.",
+   "hint": "What kind of images does \"arms race\" and \"the enemy\" bring to mind?"
+  },
+  {
+   "id": "e9-b02-04",
+   "skill": "ELA.9.R.2.3",
+   "standard": "ELA.9.R.2.3",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "Which statement best describes how the author uses rhetorical appeals across the passage?",
+   "choices": [
+    "The author relies only on emotional appeals, because the passage includes no facts.",
+    "The author combines logos (statistics and a table), ethos (the Nobel lecture and the CDC), and pathos (the high stakes) to persuade readers that action is urgent.",
+    "The author relies only on logos, because the passage never mentions an expert.",
+    "The author avoids persuasion, because the passage has a neutral, objective tone."
+   ],
+   "answer": 1,
+   "why": [
+    "The passage includes CDC statistics and a table of dates, which are logical appeals.",
+    null,
+    "The passage cites Fleming and the CDC, which are appeals to credibility.",
+    "The urgent language and the call to action in paragraphs 10–11 show a persuasive purpose."
+   ],
+   "explain": "Logos: the statistics in paragraph 1 and the table. Ethos: Fleming (a Nobel laureate) and the CDC. Pathos: the threat to surgeries and chemotherapy and the \"arms race\" metaphor. Together they build a persuasive case.",
+   "hint": "Find an example of facts, an example of credible sources, and an example of emotion."
+  },
+  {
+   "id": "e9-b02-05",
+   "skill": "ELA.9.R.2.4",
+   "standard": "ELA.9.R.2.4",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "Which statement best identifies the author's central claim?",
+   "choices": [
+    "Antibiotic resistance is a growing threat that requires stewardship and urgent action to preserve effective medicines.",
+    "Antibiotics should no longer be developed, because bacteria always become resistant.",
+    "Alexander Fleming was wrong to discover penicillin.",
+    "Hospitals are the only places where resistance spreads."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The author calls for careful use and mentions the thinning supply of new antibiotics as a problem, not as a reason to stop developing them.",
+    "The author uses Fleming's warning as support. The passage does not criticize his discovery.",
+    "The passage also discusses individuals and agriculture."
+   ],
+   "explain": "The author explains how resistance spreads, shows how quickly bacteria adapt, and proposes stewardship (paragraphs 7–9). The conclusion urges action: \"The question is whether we will finally listen.\" The central claim is that the threat is serious and demands responsible use.",
+   "hint": "What does the author want readers to do by the end?"
+  },
+  {
+   "id": "e9-b02-06",
+   "skill": "ELA.9.R.2.4",
+   "standard": "ELA.9.R.2.4",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b02-p1",
+   "stem": "In paragraph 8, the author argues, \"If one hospital can do this, every hospital in the country can, and it is hard to see why any would refuse.\" How sound is this reasoning?",
+   "choices": [
+    "It is strong, because the hospital reported no increase in patient complications.",
+    "It is strong, because the evidence comes from the CDC.",
+    "It is irrelevant, because stewardship has nothing to do with the claim.",
+    "It is weak, because one hospital's result is not sufficient evidence that every hospital can achieve the same outcome, which is a hasty generalization."
+   ],
+   "answer": 3,
+   "why": [
+    "That detail is useful, but one hospital does not show that all hospitals, with different patients and resources, will get the same results.",
+    "The evidence in this paragraph comes from \"one community hospital in the Midwest,\" not the CDC.",
+    "The evidence is relevant to the claim about stewardship. The problem is that one example is not sufficient.",
+    null
+   ],
+   "explain": "The example is relevant to the claim, but a single hospital is not enough to show that all hospitals can do the same. Hospitals differ in size, patients and resources, so the generalization (\"every hospital\") goes beyond the evidence.",
+   "hint": "How many hospitals does the evidence include? How many does the claim cover?"
+  },
+  {
+   "id": "e9-b02-07",
+   "skill": "ELA.9.R.2.4",
+   "standard": "ELA.9.R.2.4",
+   "difficulty": 3,
+   "type": "multi",
+   "passage": "e9-b02-p1",
+   "stem": "Select TWO statements that accurately evaluate the evidence in the passage.",
+   "choices": [
+    "The CDC statistics in paragraph 1 are relevant to the claim and come from an authoritative source.",
+    "The table supports the claim that resistance often appears soon after a drug is introduced, although the gap for vancomycin (16 years) shows the pattern is not consistent.",
+    "The Midwest hospital example is sufficient proof that stewardship works in every hospital.",
+    "The author provides no evidence about the harm that resistant infections cause.",
+    "Fleming's 1945 warning proves that the CDC statistics are correct."
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "why": [
+    null,
+    null,
+    "One hospital is not enough to prove that stewardship works everywhere.",
+    "Paragraph 1 gives the number of infections and deaths from resistant bacteria, which is evidence of harm.",
+    "A 1945 warning can't prove the accuracy of present-day statistics."
+   ],
+   "explain": "The CDC figures are relevant and credible. The table supports the idea of quick adaptation but shows exceptions (16 years for vancomycin), so a careful reader notes the pattern is not uniform. The other statements misjudge the evidence.",
+   "hint": "Check each statement against what the passage actually provides."
+  },
+  {
+   "id": "e9-b02-08",
+   "skill": "ELA.9.R.2.1",
+   "standard": "ELA.9.R.2.1",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "How does the author organize paragraphs 3–6 to develop the discussion of map projections?",
+   "choices": [
+    "The author lists the projections in alphabetical order.",
+    "The author presents a series of projections, each with its advantages and costs, so that readers can compare the trade-offs.",
+    "The author tells the life story of Gerardus Mercator.",
+    "The author describes only the problems of each projection, without any advantages."
+   ],
+   "answer": 1,
+   "why": [
+    "The projections are presented in roughly historical order, with advantages and costs.",
+    null,
+    "Only paragraph 3 describes Mercator's map. The passage is about projections and trade-offs.",
+    "Each projection is described with a benefit (for example, navigation or true area) and a cost."
+   ],
+   "explain": "Mercator (accurate angles, distorted size), Gall–Peters (accurate area, distorted shape) and Winkel tripel (a compromise) are each presented with their strengths and weaknesses. This comparison structure supports the idea that every projection is a trade-off.",
+   "hint": "What do paragraphs 3, 5 and 6 each describe about a projection?"
+  },
+  {
+   "id": "e9-b02-09",
+   "skill": "ELA.9.R.2.1",
+   "standard": "ELA.9.R.2.1",
+   "difficulty": 1,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "Why does the author open the passage by describing the size of Greenland compared with Africa?",
+   "choices": [
+    "It begins with a concrete, surprising observation that hooks readers and introduces the idea that maps distort the world.",
+    "It proves that the Gall–Peters projection is better than Mercator's.",
+    "It shows that Greenland is more important than Africa.",
+    "It lists the dates of the most important maps in history."
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "The opening does not compare projections. It introduces the problem.",
+    "The point is about distortion in size, not importance.",
+    "The opening paragraph contains no dates of maps. It describes a visible distortion."
+   ],
+   "explain": "The surprise (\"Greenland appears roughly as large as Africa\" when Africa is fourteen times larger) draws the reader in and introduces the passage's main question: why do maps distort, and what does that mean?",
+   "hint": "What does the opening paragraph make readers notice?"
+  },
+  {
+   "id": "e9-b02-10",
+   "skill": "ELA.9.R.2.2",
+   "standard": "ELA.9.R.2.2",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "Which statement best expresses a central idea that is stated directly in the passage?",
+   "choices": [
+    "The Mercator projection is the best map ever created.",
+    "Mapmakers made mistakes because they were careless.",
+    "The Gall–Peters projection solves all problems with maps.",
+    "Every map projection distorts something, so each one reflects a choice about what to preserve and what to sacrifice."
+   ],
+   "answer": 3,
+   "why": [
+    "The author says that \"Mercator is not a villain,\" but also that it has real drawbacks, so the author doesn't call it the best.",
+    "Paragraph 1 states that the distortion happens \"because it must\" (a sphere can't be flattened).",
+    "Paragraph 8 says the new projections are \"not a cure.\"",
+    null
+   ],
+   "explain": "Paragraph 2 explains that every projection distorts at least one property, and paragraph 8 says that \"every projection is an answer to a question\" and that a mapmaker must choose which one matters most.",
+   "hint": "Look for a statement in paragraphs 2 and 8 about what all projections have in common."
+  },
+  {
+   "id": "e9-b02-11",
+   "skill": "ELA.9.R.2.2",
+   "standard": "ELA.9.R.2.2",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "Which statement best expresses a central idea that is IMPLIED in the passage?",
+   "choices": [
+    "People should stop using maps because they can never be accurate.",
+    "Only experts in geography can understand how maps work.",
+    "Technical choices that seem neutral can shape how people see the world, so it is worth questioning who made them and why.",
+    "Computers have made classroom maps unnecessary."
+   ],
+   "answer": 2,
+   "why": [
+    "The passage says maps are useful for different purposes, and urges readers to ask questions, not to stop using maps.",
+    "The passage explains the ideas in accessible terms and encourages every reader to ask questions.",
+    null,
+    "The passage mentions web maps but doesn't argue that classroom maps are unnecessary."
+   ],
+   "explain": "The details (the classroom map making Africa look small, the 2017 decision in Boston, the African Union campaign, and the final paragraph's \"maps feel like facts\") imply that something that looks neutral has effects on perception. The author never states this directly, but the evidence supports it.",
+   "hint": "What do the examples about classrooms, Boston and the African Union have in common?"
+  },
+  {
+   "id": "e9-b02-12",
+   "skill": "ELA.9.R.2.2",
+   "standard": "ELA.9.R.2.2",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "How does the author develop the idea that no map projection is perfect, in paragraphs 2–8?",
+   "choices": [
+    "The author argues that the first projection was the best and shows how others failed.",
+    "The author explains why distortion is unavoidable, then gives three projections with different trade-offs, and concludes that each is an answer to a different question.",
+    "The author tells how each mapmaker was punished for making mistakes.",
+    "The author only states the idea in the first and last paragraphs and gives no support in between."
+   ],
+   "answer": 1,
+   "why": [
+    "The author doesn't rank the projections. Paragraph 8 says neither side is \"simply right.\"",
+    null,
+    "The passage doesn't discuss any punishment of mapmakers.",
+    "Paragraphs 2–7 give a reason (geometry), three examples and a recent debate, which all support the idea."
+   ],
+   "explain": "Paragraph 2 gives the reason (a sphere cannot be flattened without distortion). Paragraphs 3–6 show three examples with different trade-offs. Paragraph 7 shows the debate continuing. Paragraph 8 states the conclusion, that each projection answers a different question.",
+   "hint": "What does each group of paragraphs add to the idea?"
+  },
+  {
+   "id": "e9-b02-13",
+   "skill": "ELA.9.R.2.3",
+   "standard": "ELA.9.R.2.3",
+   "difficulty": 2,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "Which sentence from the passage best shows the author's balanced perspective on the debate about map projections?",
+   "choices": [
+    "\"Mercator is not a villain, and the new projections are not a cure.\"",
+    "\"The map is not wrong because of carelessness.\"",
+    "\"A map on a classroom wall, they said, teaches children whose lands look important.\"",
+    "\"In 2017, Boston Public Schools announced that it would replace its Mercator maps.\""
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "This sentence explains why distortion happens. It doesn't show how the author views both sides of the debate.",
+    "This is the critics' claim, attributed to them. It is not the author's own balanced view.",
+    "This is a factual report of an event. It doesn't express a perspective."
+   ],
+   "explain": "The sentence defends neither side completely: it says Mercator is not to blame, and the new projections do not solve everything. This shows a fair-minded, balanced perspective.",
+   "hint": "Which sentence considers both sides at once?"
+  },
+  {
+   "id": "e9-b02-14",
+   "skill": "ELA.9.R.2.4",
+   "standard": "ELA.9.R.2.4",
+   "difficulty": 3,
+   "type": "mc",
+   "passage": "e9-b02-p2",
+   "stem": "The author implies that map choices are not neutral. Which evidence from the passage best supports this claim?",
+   "choices": [
+    "The Earth is a sphere that cannot be flattened without distortion.",
+    "Web mapping services use a version of Mercator because it keeps angles true.",
+    "Mercator published his map in 1569.",
+    "A school district replaced Mercator maps because it believed they gave students an unfair view of the world's regions, and an African organization campaigned for maps at true scale."
+   ],
+   "answer": 3,
+   "why": [
+    "This explains why distortion exists, but it doesn't show that choices have social effects.",
+    "This shows a technical reason for a choice. It doesn't show that people consider choices to be unfair.",
+    "The date is a fact about history, and it doesn't show that map choices affect perception.",
+    null
+   ],
+   "explain": "Boston Public Schools and the African Union acted because they believed the projection affected how people see regions of the world. This evidence directly links map choices to social effects, which is relevant to the claim.",
+   "hint": "Which example shows people acting because they believe a map choice matters?"
+  }
+ ]
+}
