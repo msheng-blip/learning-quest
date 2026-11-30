@@ -1,0 +1,475 @@
+{
+  "subject": "ela",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "ELA.8.R.1.1",
+      "strand": "Literary Text",
+      "name": "Character, setting & plot",
+      "desc": "Analyze how character development, setting, and plot interact in a literary text."
+    },
+    {
+      "id": "ELA.8.R.1.2",
+      "strand": "Literary Text",
+      "name": "Developing themes",
+      "desc": "Analyze two or more themes and how they develop throughout a literary text."
+    },
+    {
+      "id": "ELA.8.R.1.3",
+      "strand": "Literary Text",
+      "name": "Point of view & contrast",
+      "desc": "Analyze how an author develops and contrasts the points of view of characters or narrators."
+    },
+    {
+      "id": "ELA.8.R.1.4",
+      "strand": "Literary Text",
+      "name": "Poetic forms & structures",
+      "desc": "Analyze how poetic forms and structures (stanzas, line length, repetition, shifts) contribute to meaning in poetry."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "ELA.8.R.1.1",
+      "title": "How Character, Setting and Plot Work Together",
+      "bigIdea": "Setting and plot create pressure, and a character's choices under that pressure show how the character grows.",
+      "html": "<p>In a strong story, character, setting and plot are like three strands of one rope. The <b>setting</b> is more than a place and time. It can create problems, change the mood, and test the people in the story. <b>Plot</b> events push characters to make choices, and those choices <b>develop</b> the characters by revealing or changing them.</p><div class=\"callout\">To analyze the interaction, ask three questions: <b>What does the setting force or allow? What does the character choose to do? How is the character different afterward?</b></div><p>Look for weather, place and time details that match a character's feelings, for events that create pressure, and for moments when a character reacts in a new way. A strong answer names <i>both</i> parts and explains the link: \"The storm (setting) forces two rivals to work together (plot), which changes how Marisol sees her grandfather (character).\"</p><p>Careful! Do not just list story parts. A good answer says how one part <i>causes</i> or <i>changes</i> another.</p>",
+      "example": {
+        "problem": "\"The ferry had stopped running, so Ben had to walk the whole length of the fogged-in causeway alone. At first he hugged the railing and jumped at every sound. By the far end, he was striding down the middle of the road, humming.\" How does the setting help develop Ben's character?",
+        "steps": [
+          "Setting: a long, foggy causeway with no ferry. It is lonely and a little scary.",
+          "Plot: Ben has no choice but to walk it alone.",
+          "Character change: at first he is nervous (hugging the railing), but by the end he is confident (humming, in the middle of the road).",
+          "Link: the frightening setting forces Ben to face his fear, and facing it makes him braver."
+        ],
+        "answer": "The foggy causeway forces Ben to cross alone, and doing it changes him from nervous to confident."
+      },
+      "tips": [
+        "Name the setting detail, the event, and the change in the character.",
+        "Use words like \"forces,\" \"leads to,\" or \"causes\" to show the connection.",
+        "Compare how the character acts at the beginning and at the end."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.1.2",
+      "title": "Tracking Themes as They Develop",
+      "bigIdea": "A theme is a message about life that grows through the story's events, and one text can have more than one.",
+      "html": "<p>A <b>theme</b> is a message or lesson about life that a story suggests. A <b>topic</b> is just the subject (like \"friendship\"). A theme is a full statement about that subject: \"True friendship is tested when it costs you something.\"</p><p>Stories often develop <b>two or more themes</b> at once. To find them, watch for:</p><ul><li><b>Conflicts</b> the characters face and how they are resolved.</li><li><b>Changes</b> in what a character believes or does.</li><li><b>Repeated ideas, images or symbols.</b></li><li>Key moments near the turning point and the ending.</li></ul><div class=\"callout\">A theme <b>develops</b>: it starts small, gets tested by events, and becomes clear at the end. Use evidence from different parts of the text, not just one line.</div><p>When you write a theme, avoid one-word answers and avoid giving advice that the text does not support. Check: <i>Can I point to at least two places in the text that prove this theme?</i></p>",
+      "example": {
+        "problem": "\"Lena found a wallet with $80 in it. She spent a long night arguing with herself, then walked it to the address on the license. The owner, an older man, wept with relief. On the way home, Lena felt lighter than she had all week.\" What is a theme?",
+        "steps": [
+          "Topic: honesty. But a theme must be a full statement.",
+          "Lena struggles, makes the honest choice, and feels better afterward.",
+          "That suggests: doing the right thing can be hard, but it brings its own reward.",
+          "Evidence: her night of struggle, the man's relief, and her lighter feeling at the end."
+        ],
+        "answer": "Doing the right thing can be hard, but it brings its own reward."
+      },
+      "tips": [
+        "Write a theme as a complete sentence.",
+        "Support it with details from more than one part of the text.",
+        "Ask whether the theme fits the whole story, not just one scene."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.1.3",
+      "title": "Point of View and How Authors Contrast It",
+      "bigIdea": "Authors show how different characters see the same events, and the contrast helps readers understand both of them.",
+      "html": "<p><b>Point of view</b> is the perspective from which a story is told. A <b>narrator</b> can speak in first person (\"I\") or third person (\"he/she\"). Third-person narrators can stay with one character (limited) or move between characters. A <b>character's point of view</b> is how that character thinks and feels about what happens.</p><p>Authors <b>develop</b> point of view through a character's thoughts, words, actions and what they notice. They <b>contrast</b> points of view by showing two characters reacting differently to the same event, or by letting the reader know something one character doesn't.</p><div class=\"callout\">Ask: <b>Whose thoughts do we see? What does each person want or fear? How does seeing both views change what I understand?</b></div><p>Contrasting points of view can build sympathy for both sides, create tension (when the reader knows a secret), or reveal a theme. In your answer, name each point of view, give a detail for each, and explain the effect.</p>",
+      "example": {
+        "problem": "\"Mia had planned the surprise party for weeks, and she watched the door with a racing heart. Across town, Mia's brother Theo was walking home, annoyed that everyone seemed to have forgotten his birthday.\" How do the points of view contrast?",
+        "steps": [
+          "Mia's view: excited and nervous. She knows about the party.",
+          "Theo's view: disappointed. He thinks he's been forgotten.",
+          "The reader knows both views, so we see the gap between what Theo believes and what is really happening.",
+          "Effect: builds tension and a hopeful feeling, since we know his disappointment is about to end."
+        ],
+        "answer": "Mia is excited about the secret party while Theo feels forgotten, and the reader sees both, which creates tension."
+      },
+      "tips": [
+        "Name each character's point of view with a detail.",
+        "Ask what the reader knows that a character does not.",
+        "Explain the effect of the contrast, not just the difference."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.1.4",
+      "title": "How a Poem's Form Shapes Its Meaning",
+      "bigIdea": "The way a poem is built (its stanzas, line lengths, repetition and shifts) is part of what the poem means.",
+      "html": "<p>In a poem, <i>how</i> something is said is as important as <i>what</i> is said. Poets choose a <b>form</b> (such as free verse, a sonnet or a haiku) and a <b>structure</b> (how the lines and stanzas are arranged).</p><div class=\"callout\"><b>Structure tools to notice:</b><br>• <b>Stanzas:</b> groups of lines, like paragraphs.<br>• <b>Line length:</b> long lines can feel flowing; short lines can feel abrupt.<br>• <b>Enjambment:</b> a sentence that runs past the end of a line.<br>• <b>Repetition or a refrain:</b> repeated words that stress an idea.<br>• <b>A shift (turn):</b> a change in time, tone or focus.<br>• <b>Circular structure:</b> an ending that echoes the beginning.</div><p>To analyze, do not just name the tool. Say <b>what it does</b>: \"The short, clipped lines make the moment feel sudden.\" Ask yourself: <i>Why did the poet break the line here? Why does the poem change direction?</i></p><p>Poems can also tell a story, and the structure helps shape how we feel as it moves forward.</p>",
+      "example": {
+        "problem": "\"The clock ticks. / Ticks. / Stops. / The house holds its breath.\" What effect do the short lines have?",
+        "steps": [
+          "The lines get shorter and shorter: \"The clock ticks.\" then \"Ticks.\" then \"Stops.\"",
+          "Short lines are quick and abrupt, and they slow the reader at each break.",
+          "The last line returns to a full sentence about holding breath, a quiet pause.",
+          "Effect: the structure mimics the clock slowing and stopping, creating a tense silence."
+        ],
+        "answer": "The shrinking lines copy the clock winding down, creating a tense, silent moment."
+      },
+      "tips": [
+        "Name the tool and then explain its effect.",
+        "Ask what changes when the line, stanza or tense changes.",
+        "Connect the structure to the poem's big idea."
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "e8-b01-p1",
+      "title": "What the Tide Carries",
+      "genre": "literary",
+      "author": "Original",
+      "html": "<p><b>1</b> Marisol had practiced her speech all week. The <i>Paloma</i> had to be sold, and she was going to say so plainly, with numbers: the engine repairs, the price of diesel, the nets that came up empty three days out of four. Her grandfather was not a man who listened to feelings. Maybe he would listen to arithmetic.</p><p><b>2</b> She found him on the dock at dusk, as she always did, mending a net that had no more holes to mend. Out at the mooring, the old boat rocked in the gray water, her blue paint peeling like sunburned skin.</p><p><b>3</b> \"Abuelo,\" Marisol began, \"the buyer is coming Saturday.\"</p><p><b>4</b> Teodoro did not look up. His fingers kept working, knot over knot, as they had for sixty years. He had known about the buyer for a week and had said nothing, because saying it aloud would make it true. Everything he was, his father's hands, the dark departures before dawn, the smell of salt in his collar, was tied to that boat. To him, selling her was not arithmetic. It was erasing.</p><p><b>5</b> \"It's just a boat,\" Marisol said, more softly than she meant to.</p><p><b>6</b> \"Nothing is <i>just</i> a boat,\" he answered. \"She is the reason your mother went to college. She is the reason you have shoes.\" He held the net up to the fading light. \"But you are right about the numbers. The numbers are always right. That is what makes them so cruel.\"</p><p><b>7</b> Marisol had prepared for an argument. She had no plan for agreement. She stood there while her speech crumbled in her mouth like dry bread.</p><p><b>8</b> Then the wind changed. It came hard from the southwest, smelling of rain and metal, and the halyards on every boat in the harbor began to clang like warning bells. Teodoro lifted his face. Sixty years had taught him to read the sky the way other people read print. \"Squall line,\" he said. \"Fast. The mooring at the cove is too shallow for her to ride this out. She will drag into the mangroves.\"</p><p><b>9</b> \"Let her,\" Marisol said, before she could stop herself. \"On Saturday she's gone anyway.\"</p><p><b>10</b> The words hung between them. Teodoro turned slowly, and she saw something in his face she had never seen there: not anger, but a tired kind of hurt, as if she had said she did not care whether the sun came up. Then he picked up the oars of the skiff and said only, \"I will go alone.\"</p><p><b>11</b> He could not go alone. Marisol knew it the moment she looked at him: seventy-four years old, a bad knee, and a rising chop that would make the skiff buck like a horse. She grabbed the second oar. \"Move over,\" she said.</p><p><b>12</b> They rowed in silence while the sky turned the color of a bruise. Marisol's arms burned. She was terrified, and it surprised her to discover that the fear had a strange clarity to it, like cold water. Each stroke asked a single question, <i>Can you do this?</i>, and with each stroke she answered yes.</p><p><b>13</b> Aboard the <i>Paloma</i>, Teodoro moved with the speed of a younger man, setting a second anchor, doubling the lines, shouting instructions that Marisol obeyed without thinking. Watching her haul the heavy chain hand over hand, he felt a pride so sharp it was almost pain. For months he had been afraid that the boat would die with him. It had never occurred to him that something could be handed down without being owned.</p><p><b>14</b> The squall hit at full dark. For twenty minutes the world was nothing but wind and water, and the two of them crouched in the wheelhouse while the <i>Paloma</i> tugged at her lines like a dog on a leash. When it finally passed, the stars came out, washed clean, and the boat was still exactly where they had left her.</p><p><b>15</b> Marisol sat down on the deck, shaking and laughing. For the first time, she understood that what her grandfather had been holding on to was not wood and diesel. It was this: the feeling of being exactly as strong as the moment demanded.</p><p><b>16</b> \"We still have to sell her,\" she said quietly.</p><p><b>17</b> \"Yes,\" said Teodoro. He rested a hand on the rail. \"But now, when I tell people about the <i>Paloma</i>, I will tell them about this night. A boat is only a place for a story to happen. A good one carries more than fish.\"</p><p><b>18</b> Marisol looked out at the calm, black water, and for once she did not feel like arguing with the tide.</p>"
+    },
+    {
+      "id": "e8-b01-p2",
+      "title": "The Lamplighter of Fenner Street",
+      "genre": "poem",
+      "author": "Original",
+      "html": "<p class=\"poem\"><b>1</b> At dusk, when the sky had faded to the color of weak tea,<br>Mr. Abbot came down Fenner Street, ladder over one shoulder,<br>a long brass pole in his free hand, a blue flame at its tip.<br>The whole street seemed to lean in to watch him,<br>the way a crowd leans toward a magician,<br>though he never once looked up or said a word to us.</p><p class=\"poem\"><b>2</b> He lifted the glass. He turned the little key.<br>He touched the flame to the hungry wick, and light<br>spilled out in a warm, wobbling circle on the stones.<br>Then down the ladder, and on to the next lamp,<br>the tap of his boots, the creak of the rungs,<br>a slow, steady rhythm, like a clock learning to walk.</p><p class=\"poem\"><b>3</b> I was seven, and I believed that he was making the evening.<br>I believed that if he ever forgot a single lamp,<br>the dark would crawl across the street like spilled ink,<br>and Mrs. Pell's cat would be lost, and my brother's bicycle,<br>and the walk home from the bakery would turn<br>into something I could not finish by myself.</p><p class=\"poem\"><b>4</b> So every night I stood at our gate and counted:<br>eleven lamps from the baker's to the corner.<br>He never missed one. Not in rain, not in the cold weeks<br>when his breath hung before him like a second flame,<br>not the night the fever kept half the street in bed.<br>I loved him the way a child loves the weather, without ever saying so.</p><p class=\"poem\"><b>5</b> Then, the year I turned ten, the men came with their wires.<br>They strung them along tall gray poles down the street,<br>and one night, with a click I felt in my teeth,<br>every lamp on Fenner Street blinked awake at once.<br>No hands. No ladder. No flame.<br>Only a hard white glare that made the shadows jump back and the faces look tired.</p><p class=\"poem\"><b>6</b> Everyone clapped. The mayor made a speech about the future.<br>Mrs. Pell said she could finally read on her porch.<br>I looked for Mr. Abbot in the crowd and could not find him,<br>and later, at the far end of the street,<br>I found him sitting on the curb, his ladder across his knees,<br>holding the brass pole as if he had forgotten what it was for.</p><p class=\"poem\"><b>7</b> He did not look sad. That is what I remember.<br>He looked like a man listening for a sound that had stopped.<br>\"They don't need me now,\" he said, though I had not asked,<br>plainly, the way he might have said it was Tuesday.<br>I wanted to tell him about the dark and the cat and the ink,<br>but I was ten, and had no words. I sat down beside him instead.</p><p class=\"poem\"><b>8</b> That was forty years ago. The street has changed twice since:<br>the white lamps gave way to orange, and the orange to blue.<br>There is a bank on the corner now, and a gym,<br>and no one who walks there knows his name.<br>No plaque, no photograph, no ladder in a museum,<br>only the old stones, which still seem warm at dusk, I swear.</p><p class=\"poem\"><b>9</b> But last night, driving home through a street bright as noon,<br>I slowed down for no reason, and I saw<br>a boy of seven at an upstairs window, counting the lights.<br>He did not know that I was watching. He counted out loud,<br>his lips moving, his finger touching the glass,<br>making sure, one by one, that none of them had been forgotten.</p><p class=\"poem\"><b>10</b> And I understood that the work was never only the flame.<br>Someone has always stood in the gathering dark<br>to make sure the way home stays lit.<br>The lamps may change, and the hands that tend them,<br>but somewhere a child is counting, and somewhere<br>someone is climbing the ladder, one rung at a time.</p>"
+    }
+  ],
+  "items": [
+    {
+      "id": "e8-b01-01",
+      "skill": "ELA.8.R.1.1",
+      "standard": "ELA.8.R.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "How does the squall in paragraphs 8–14 most directly affect the plot?",
+      "choices": [
+        "It forces Marisol and her grandfather to stop arguing and work together to save the boat.",
+        "It convinces Marisol that the boat should not be sold.",
+        "It causes Teodoro to agree to sell the <i>Paloma</i> right away.",
+        "It destroys the <i>Paloma</i>, which ends the conflict over selling her."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Marisol still says, \"We still have to sell her\" in paragraph 16. The storm changes how she feels, not the decision.",
+        "Teodoro already knew about the buyer. The storm makes him think about what the boat means, not about whether to sell.",
+        "The <i>Paloma</i> survives: the boat is \"still exactly where they had left her\" (paragraph 14)."
+      ],
+      "explain": "The squall (setting) is a problem that must be solved, so it forces the argument to stop. Teodoro and Marisol row out together and save the boat, which moves the plot from conflict to cooperation.",
+      "hint": "Ask what the characters have to do when the storm arrives. Who has to do it?"
+    },
+    {
+      "id": "e8-b01-02",
+      "skill": "ELA.8.R.1.1",
+      "standard": "ELA.8.R.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "In paragraph 2, the boat's \"blue paint peeling like sunburned skin\" is part of the setting. How does this detail connect to the characters' conflict?",
+      "choices": [
+        "It shows that Teodoro has been careless with the boat on purpose.",
+        "It shows that the harbor is too dangerous for fishing.",
+        "It shows that the boat was recently repainted for the buyer.",
+        "It shows the boat's age and wear, which supports Marisol's practical argument and hints at the many years Teodoro has spent with it."
+      ],
+      "answer": 3,
+      "why": [
+        "Nothing in the story says he was careless. He has cared for the boat for sixty years.",
+        "The detail describes the boat, not the harbor. The danger comes later, with the squall.",
+        "The paint is peeling, so the boat has not been recently painted.",
+        null
+      ],
+      "explain": "A peeling, worn boat supports Marisol's view that the repairs cost too much. The simile also suggests the boat has aged along with Teodoro, who has worked on her for sixty years, so the detail connects to both characters' views.",
+      "hint": "What does peeling paint tell you about the boat? Who benefits from that fact in the argument?"
+    },
+    {
+      "id": "e8-b01-03",
+      "skill": "ELA.8.R.1.1",
+      "standard": "ELA.8.R.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "Which statement best explains how the setting and events change Marisol from the beginning of the story to the end?",
+      "choices": [
+        "She begins by hating her grandfather, and the storm shows her that he was right about the buyer.",
+        "She begins by loving the boat, and the storm shows her that it is too dangerous to keep.",
+        "She begins by seeing the boat only through numbers, and rowing through the storm lets her understand what the boat means to her grandfather.",
+        "She begins by being brave, and the storm makes her afraid of the sea."
+      ],
+      "answer": 2,
+      "why": [
+        "Marisol does not hate her grandfather, and the story never says he was right about the buyer. She still plans to sell.",
+        "Marisol starts out wanting to sell the boat. She does not love it at the beginning.",
+        null,
+        "She is afraid during the storm, but the fear gives her clarity, and she ends the story calm."
+      ],
+      "explain": "At the start, Marisol treats the boat as a money problem (\"arithmetic\"). The squall (setting) puts her in a situation where she must act, and by paragraph 15 she understands that her grandfather was holding on to \"the feeling of being exactly as strong as the moment demanded.\" The events change her understanding.",
+      "hint": "Compare what Marisol thinks in paragraph 1 with what she understands in paragraph 15. What happened in between?"
+    },
+    {
+      "id": "e8-b01-04",
+      "skill": "ELA.8.R.1.2",
+      "standard": "ELA.8.R.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "Which statement best expresses a theme of the story?",
+      "choices": [
+        "Practical numbers matter more than feelings when making decisions.",
+        "What we value most can be passed on through shared experience, even when we no longer own it.",
+        "Older people should not make important decisions for their families.",
+        "Storms are the best way for people to learn to get along."
+      ],
+      "answer": 1,
+      "why": [
+        "Teodoro says the numbers are right, but the story shows that feelings and shared experience also matter. The ending does not say numbers matter more.",
+        null,
+        "The story never suggests that. Teodoro and Marisol decide together.",
+        "A storm happens, but it is not presented as a lesson about storms in general. The theme is about what the boat and the night mean."
+      ],
+      "explain": "Paragraphs 13 and 17 develop this theme: Teodoro realizes \"something could be handed down without being owned,\" and he plans to keep telling the story of the night even after the boat is sold.",
+      "hint": "Look at the last few paragraphs. What do Teodoro and Marisol keep even though the boat will be sold?"
+    },
+    {
+      "id": "e8-b01-05",
+      "skill": "ELA.8.R.1.2",
+      "standard": "ELA.8.R.1.2",
+      "difficulty": 3,
+      "type": "multi",
+      "passage": "e8-b01-p1",
+      "stem": "Select TWO details that most clearly develop the theme that people can find strength they didn't know they had when a moment demands it.",
+      "choices": [
+        "Marisol is terrified in the skiff, but the fear brings a \"strange clarity,\" and she answers yes to each stroke (paragraph 12).",
+        "Marisol says, \"It's just a boat\" (paragraph 5).",
+        "The boat's blue paint is peeling \"like sunburned skin\" (paragraph 2).",
+        "Marisol understands that her grandfather loved \"the feeling of being exactly as strong as the moment demanded\" (paragraph 15).",
+        "Teodoro says that a boat is \"only a place for a story to happen\" (paragraph 17)."
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": [
+        null,
+        "This shows how she sees the boat at first. It does not show her discovering strength.",
+        "This is a setting detail about the boat's age. It does not develop the theme about strength.",
+        null,
+        "This supports a different theme, about stories and memories lasting. It does not show someone finding strength."
+      ],
+      "explain": "Paragraph 12 shows Marisol finding strength despite her fear, and paragraph 15 states the idea directly: the feeling of being as strong as the moment demands. Both support this theme.",
+      "hint": "Which details show someone becoming strong or brave when it matters?"
+    },
+    {
+      "id": "e8-b01-06",
+      "skill": "ELA.8.R.1.3",
+      "standard": "ELA.8.R.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "How do Marisol's and Teodoro's points of view toward the <i>Paloma</i> differ at the beginning of the story?",
+      "choices": [
+        "Marisol sees the boat as a treasure, while Teodoro sees it as a burden.",
+        "Marisol wants to keep the boat, while Teodoro wants to sell it.",
+        "Both want to sell the boat, but they disagree about the price.",
+        "Marisol sees the boat as a money problem to be solved, while Teodoro sees it as part of who he is and of his family's history."
+      ],
+      "answer": 3,
+      "why": [
+        "This reverses their views. Marisol wants to sell, and Teodoro feels the boat is tied to everything he is.",
+        "Marisol is the one who has prepared a speech to convince Teodoro to sell.",
+        "Teodoro does not want to sell. The disagreement is about whether to sell, not the price.",
+        null
+      ],
+      "explain": "Paragraph 1 shows Marisol thinking in terms of repairs, diesel and \"arithmetic.\" Paragraph 4 shows Teodoro's view: \"Everything he was ... was tied to that boat,\" and selling it is \"erasing.\"",
+      "hint": "Compare what each character thinks about in paragraph 1 and paragraph 4."
+    },
+    {
+      "id": "e8-b01-07",
+      "skill": "ELA.8.R.1.3",
+      "standard": "ELA.8.R.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b01-p1",
+      "stem": "In paragraph 13, the narrator describes Teodoro's thoughts as he watches Marisol work. What is the effect of this shift in point of view?",
+      "choices": [
+        "It shows that Teodoro now agrees that the boat should be sold immediately.",
+        "It reveals that Marisol is afraid of the storm, which Teodoro cannot see.",
+        "It lets readers see his hidden pride and relief, which Marisol cannot see, and shows how the storm has changed his view of the boat's future.",
+        "It shows that Teodoro is ashamed of his bad knee and wants to hide it."
+      ],
+      "answer": 2,
+      "why": [
+        "Paragraph 13 shows his pride and a new idea about passing things down. It does not say he wants to sell immediately.",
+        "Marisol's fear is described in paragraph 12 from her point of view. Paragraph 13 is about Teodoro's feelings.",
+        null,
+        "His knee is mentioned in paragraph 11, but paragraph 13 is about his pride in Marisol, not shame."
+      ],
+      "explain": "Most of the story stays near Marisol, but paragraph 13 lets the reader inside Teodoro's mind. We learn he feels \"a pride so sharp it was almost pain\" and that he realizes things can be \"handed down without being owned.\" Marisol cannot know this, so the shift helps readers understand both characters.",
+      "hint": "Whose thoughts do we see in paragraph 13? What do we learn that the other character doesn't know?"
+    },
+    {
+      "id": "e8-b01-08",
+      "skill": "ELA.8.R.1.4",
+      "standard": "ELA.8.R.1.4",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "In stanza 5, the poem shifts with the words \"Then, the year I turned ten.\" How does this shift contribute to the poem's meaning?",
+      "choices": [
+        "It introduces a new speaker who disagrees with the first speaker.",
+        "It moves the poem from a comforting routine to a change that brings loss, showing how progress can replace something warm with something cold.",
+        "It proves that electric lights are better than gas lamps.",
+        "It marks the end of the poem's story and begins a list of facts."
+      ],
+      "answer": 1,
+      "why": [
+        "The speaker is the same person throughout. The shift is in time and in tone.",
+        null,
+        "The poem describes the \"hard white glare\" and tired faces, so it does not simply praise the new lights.",
+        "The story continues in stanzas 6–10. The shift begins a turning point, not an ending."
+      ],
+      "explain": "Stanzas 1–4 describe a warm, steady routine. The shift in stanza 5 introduces the \"men with their wires\" and a \"hard white glare.\" This turn changes the poem's tone from warm to cold and sets up the idea of loss.",
+      "hint": "Compare the lights and tone before and after stanza 5."
+    },
+    {
+      "id": "e8-b01-09",
+      "skill": "ELA.8.R.1.4",
+      "standard": "ELA.8.R.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "In stanza 5 the poet uses short, clipped phrases: \"No hands. No ladder. No flame.\" How does this structure support the poem's meaning?",
+      "choices": [
+        "The short fragments sound abrupt and cold, matching the sudden arrival of the electric lights and the loss of what came before.",
+        "They slow the poem down to show gentle nostalgia.",
+        "They show that the speaker does not understand the new lights.",
+        "They make the poem easier to read aloud."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Short, choppy phrases make the rhythm quick and abrupt, not slow and gentle.",
+        "The speaker explains clearly what is missing: the hands, the ladder and the flame.",
+        "The change in line length serves meaning. It is not simply about reading ease."
+      ],
+      "explain": "Earlier stanzas use long, flowing lines about Mr. Abbot's routine. Here the lines break into three short phrases that each name something lost. The abrupt rhythm mirrors the sudden, harsh change.",
+      "hint": "Compare the length and rhythm of these phrases with the lines before them."
+    },
+    {
+      "id": "e8-b01-10",
+      "skill": "ELA.8.R.1.4",
+      "standard": "ELA.8.R.1.4",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "The poem begins with a child watching a lamp being lit and ends with a child counting lights. How does this circular structure contribute to the poem's meaning?",
+      "choices": [
+        "It suggests that nothing on Fenner Street has changed over time.",
+        "It suggests that the speaker never grew up and still thinks like a child.",
+        "It suggests that the lamps were never replaced by electric lights.",
+        "It suggests that the care Mr. Abbot gave continues in new forms from generation to generation."
+      ],
+      "answer": 3,
+      "why": [
+        "Stanza 8 lists many changes: new lamps, a bank, a gym. The circle is about care continuing, not nothing changing.",
+        "The speaker looks back as an adult in stanzas 8–10. The final child is a different person.",
+        "Stanza 5 describes the electric lights taking over, and stanza 8 describes later changes.",
+        null
+      ],
+      "explain": "The first child (the speaker) counted lamps and trusted that someone was making sure the dark did not win. The last child counts lights from a window. The echo shows that watching and caring are passed on even when \"the lamps may change, and the hands that tend them.\"",
+      "hint": "Compare the child in stanzas 3–4 with the child in stanza 9. What stays the same?"
+    },
+    {
+      "id": "e8-b01-11",
+      "skill": "ELA.8.R.1.2",
+      "standard": "ELA.8.R.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "Which pair of themes is developed in the poem?",
+      "choices": [
+        "Hard work always leads to success; children are often wiser than adults.",
+        "Technology is dangerous; old ways are always better.",
+        "Progress can leave behind people whose work once mattered; acts of care can carry forward across generations.",
+        "Courage matters more than safety; everyone must leave home someday."
+      ],
+      "answer": 2,
+      "why": [
+        "Mr. Abbot works hard but loses his job to progress, so the poem does not say hard work always leads to success.",
+        "The poem is wistful but does not say technology is dangerous or that old ways are always better. Mrs. Pell enjoys the new light.",
+        null,
+        "Neither idea is developed. The poem is about work, change and caring."
+      ],
+      "explain": "Stanzas 5–8 develop the theme of progress leaving a worker behind (\"They don't need me now\"; no plaque or photograph). Stanzas 9–10 develop the theme that care is passed on (the boy counting lights, \"someone is climbing the ladder\").",
+      "hint": "Which ideas are developed in the first half, and which are developed in the last stanzas?"
+    },
+    {
+      "id": "e8-b01-12",
+      "skill": "ELA.8.R.1.2",
+      "standard": "ELA.8.R.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "How does stanza 10 develop a theme introduced earlier in the poem?",
+      "choices": [
+        "It concludes that electric lights are the only way to keep children safe.",
+        "It widens the idea of caring for others from one lamplighter to anyone who makes sure \"the way home stays lit,\" showing that care continues even as the tools change.",
+        "It argues that Mr. Abbot should have been honored with a statue.",
+        "It reveals that the boy at the window is Mr. Abbot's grandson."
+      ],
+      "answer": 1,
+      "why": [
+        "The stanza says the lamps and hands change, but it does not say that electric lights are the only way.",
+        null,
+        "Stanza 8 mentions that there is no plaque, but stanza 10 does not argue for a statue.",
+        "Nothing in the poem says who the boy is. The point is that someone is counting the lights."
+      ],
+      "explain": "In stanza 3 the child believed Mr. Abbot was protecting the way home. In stanza 10 the speaker says \"the work was never only the flame\" and that \"someone has always stood in the gathering dark.\" The theme of care broadens from one man to all who tend the way home.",
+      "hint": "Compare what the speaker believes about Mr. Abbot's work in stanza 3 with what he says in stanza 10."
+    },
+    {
+      "id": "e8-b01-13",
+      "skill": "ELA.8.R.1.3",
+      "standard": "ELA.8.R.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "How does the adult speaker's perspective in stanzas 8–10 differ from the child's perspective in stanza 3?",
+      "choices": [
+        "The child believes Mr. Abbot is \"making the evening,\" while the adult understands that his work was an act of care that mattered beyond the lamps.",
+        "The child sees the lamplighter as a magician, while the adult thinks the lamplighter was foolish.",
+        "The child feels afraid of the dark, while the adult feels afraid of progress.",
+        "The child and the adult have the same view, which is that lamps keep the dark away."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The adult does not think Mr. Abbot was foolish. Stanza 10 says \"the work was never only the flame.\"",
+        "The adult is wistful but does not say he is afraid of progress.",
+        "The adult's view has deepened: it is now about care, not just about lamps."
+      ],
+      "explain": "In stanza 3 the child thinks that if Mr. Abbot forgot a lamp, \"the dark would crawl across the street like spilled ink.\" In stanza 10 the adult says \"the work was never only the flame,\" showing a deeper understanding of what the lamplighter did.",
+      "hint": "Compare what the child believes in stanza 3 with what the adult understands in stanza 10."
+    },
+    {
+      "id": "e8-b01-14",
+      "skill": "ELA.8.R.1.1",
+      "standard": "ELA.8.R.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b01-p2",
+      "stem": "In stanza 7, Mr. Abbot says, \"They don't need me now.\" How does this statement develop his character in relation to the change in the setting?",
+      "choices": [
+        "It shows that he is angry about the electric lights and plans to fight them.",
+        "It shows that he is proud that the lights work without him.",
+        "It shows that he is unaware that the street has changed.",
+        "It shows that he accepts the change calmly, without bitterness, even though it ends the work that gave his days meaning."
+      ],
+      "answer": 3,
+      "why": [
+        "The speaker says \"He did not look sad,\" and Mr. Abbot says it \"plainly.\" He does not show anger.",
+        "He is described as \"listening for a sound that had stopped,\" which suggests loss, not pride.",
+        "He sits on the curb holding his pole \"as if he had forgotten what it was for,\" which shows he knows his job has changed.",
+        null
+      ],
+      "explain": "The new electric lights (setting) end Mr. Abbot's job (plot). His plain statement, said \"the way he might have said it was Tuesday,\" reveals a calm, accepting character, but his posture on the curb shows what the loss means to him.",
+      "hint": "How does Mr. Abbot say the words? What does he do after the lights come on?"
+    }
+  ]
+}

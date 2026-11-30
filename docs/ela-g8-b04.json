@@ -1,0 +1,515 @@
+{
+  "subject": "ela",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "ELA.8.V.1.1",
+      "strand": "Vocabulary",
+      "name": "Academic vocabulary",
+      "desc": "Integrate academic vocabulary appropriate to grade level in speaking and writing."
+    },
+    {
+      "id": "ELA.8.V.1.2",
+      "strand": "Vocabulary",
+      "name": "Greek & Latin roots and affixes",
+      "desc": "Apply knowledge of Greek and Latin roots and affixes to determine word meanings."
+    },
+    {
+      "id": "ELA.8.V.1.3",
+      "strand": "Vocabulary",
+      "name": "Context clues & word relationships",
+      "desc": "Use context clues, word relationships, and reference materials to determine the meaning of unknown words."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "ELA.8.V.1.1",
+      "title": "Using Academic Vocabulary",
+      "bigIdea": "Academic words are precise, formal words that appear across school subjects, and using them correctly makes your speaking and writing clearer.",
+      "html": "<p><b>Academic vocabulary</b> means words that show up in many school subjects and in formal writing: <i>analyze, evidence, consequence, significant, contrast, factor, infer, conclude, impact, sufficient</i>. They are more precise than everyday words like \"look at,\" \"big\" or \"enough.\"</p><div class=\"callout\">To really <b>own</b> a word: <b>1) learn its meaning, 2) learn its part of speech (noun, verb, adjective), 3) use it in a sentence of your own, and 4) learn its word family</b> (analyze, analysis, analytical).</div><p>Choose the word whose meaning and <b>tone</b> fit. \"Sufficient evidence\" sounds formal and precise, while \"enough stuff\" sounds casual. Check that the word fits the sentence grammatically: you can <i>conduct</i> an experiment, but you cannot <i>consequence</i> a form.</p><p>Be careful with words that look similar or are used incorrectly. If a sentence sounds strange when you say it out loud, the word may be wrong. Try replacing the word with a simple meaning: if the sentence stops making sense, it was not the right choice.</p>",
+      "example": {
+        "problem": "In a formal essay, which word could replace \"big\" in: \"Social media has had a big effect on how teens communicate\"?",
+        "steps": [
+          "The word must mean \"large in importance,\" and fit the formal tone.",
+          "\"Significant\" means important or noticeable.",
+          "Try it: \"Social media has had a significant effect on how teens communicate.\" It makes sense and sounds formal."
+        ],
+        "answer": "significant"
+      },
+      "tips": [
+        "Check the meaning, the part of speech, and the tone.",
+        "Say the sentence out loud to see if it sounds right.",
+        "Try replacing the word with its meaning."
+      ]
+    },
+    {
+      "skill": "ELA.8.V.1.2",
+      "title": "Greek and Latin Roots, Prefixes and Suffixes",
+      "bigIdea": "Many English words are built from word parts, and knowing the parts lets you figure out words you have never seen before.",
+      "html": "<p>Many English words come from <b>Greek and Latin roots</b>. A <b>root</b> carries the core meaning. A <b>prefix</b> is added to the front and a <b>suffix</b> is added to the end, and both change the meaning.</p><div class=\"callout\"><b>Roots:</b> <i>aqua</i> = water, <i>bio</i> = life, <i>chron</i> = time, <i>dict</i> = say, <i>graph</i> = write, <i>spect</i> = look, <i>port</i> = carry, <i>struct</i> = build, <i>ject</i> = throw, <i>bene</i> = good, <i>mal</i> = bad.<br><b>Prefixes:</b> <i>re-</i> again, <i>pre-</i> before, <i>trans-</i> across, <i>syn-</i> together, <i>anti-</i> against.<br><b>Suffixes:</b> <i>-ology</i> study of, <i>-able</i> able to be, <i>-ous</i> full of.</div><p><b>Strategy:</b> split the word into parts, define each part, put the meanings together, and then check that your meaning fits the sentence. Example: <i>benefactor</i> = bene (good) + fact (do/make) + -or (person) = a person who does good.</p><p>Be careful: letters that look like a prefix may not be one. <i>Bison</i> starts with \"bi,\" but it has nothing to do with the number two. Always check that the word's meaning fits the parts.</p>",
+      "example": {
+        "problem": "What does the word \"unbreakable\" mean, using its parts?",
+        "steps": [
+          "Break the word into parts: un- + break + -able.",
+          "un- means \"not,\" break is the base word, and -able means \"able to be.\"",
+          "Put together: \"not able to be broken.\"",
+          "That fits a sentence like \"The unbreakable glass survived the fall.\""
+        ],
+        "answer": "not able to be broken"
+      },
+      "tips": [
+        "Split the word into prefix, root and suffix.",
+        "Define each part, then combine the meanings.",
+        "Check that your meaning fits the context."
+      ]
+    },
+    {
+      "skill": "ELA.8.V.1.3",
+      "title": "Context Clues, Word Relationships and Reference Tools",
+      "bigIdea": "When you meet an unknown word, the sentences around it, the relationships between words, and reference books can all help you find its meaning.",
+      "html": "<p>Authors often leave <b>context clues</b> near an unfamiliar word:</p><ul><li><b>Definition:</b> the sentence tells you what it means.</li><li><b>Synonym:</b> a word with a similar meaning nearby.</li><li><b>Antonym/contrast:</b> clues like \"unlike\" or \"but\" signal an opposite.</li><li><b>Example:</b> examples that show the meaning.</li><li><b>Inference:</b> the overall situation points to the meaning.</li></ul><div class=\"callout\">Use <b>word relationships</b> too: <b>synonyms</b> (similar), <b>antonyms</b> (opposite), <b>part to whole</b>, <b>degree</b> (warm : hot), and <b>cause and effect</b>. For analogies, work out how the first pair is related and then find the pair with the same relationship.</div><p>When context isn't enough, use a <b>dictionary</b> (meaning, part of speech, multiple meanings), a <b>thesaurus</b> (similar words, but check the exact shade of meaning) or a <b>glossary</b>. When a word has several meanings, <b>test each meaning</b> in the sentence to see which fits.</p>",
+      "example": {
+        "problem": "\"Unlike her gregarious brother, who loved big parties, Imani preferred to read alone.\" What does gregarious mean?",
+        "steps": [
+          "The word \"unlike\" signals a contrast between brother and Imani.",
+          "Imani likes reading alone, so her brother must be the opposite.",
+          "The brother loves big parties, which suggests he enjoys being with people.",
+          "So gregarious means sociable, liking to be with others."
+        ],
+        "answer": "sociable, enjoying being with other people"
+      },
+      "tips": [
+        "Look for signal words like \"unlike,\" \"but,\" \"for example.\"",
+        "Test your meaning by putting it back into the sentence.",
+        "With multiple-meaning words, check each meaning."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "e8-b04-01",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which word best completes the sentence? The scientist presented ______ that the new fertilizer helped the plants grow faster.",
+      "choices": [
+        "evidence",
+        "sympathy",
+        "ancestry",
+        "ambition"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Sympathy means feeling sorry for someone. It doesn't fit a scientific claim.",
+        "Ancestry means family background. It doesn't fit the sentence.",
+        "Ambition is a strong desire to succeed. A scientist presents facts, not ambition, to support a claim."
+      ],
+      "explain": "\"Evidence\" means facts or information that show something is true. A scientist presents evidence to support a claim.",
+      "hint": "What would a scientist show to prove that fertilizer worked?"
+    },
+    {
+      "id": "e8-b04-02",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which word means \"to examine something carefully in order to understand it\"?",
+      "choices": [
+        "evade",
+        "inflate",
+        "abandon",
+        "analyze"
+      ],
+      "answer": 3,
+      "why": [
+        "Evade means to avoid or escape from something.",
+        "Inflate means to fill with air or to make something seem larger than it is.",
+        "Abandon means to leave something behind.",
+        null
+      ],
+      "explain": "To analyze is to study something carefully, often by looking at its parts, in order to understand it.",
+      "hint": "Which word is about studying something closely?"
+    },
+    {
+      "id": "e8-b04-03",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which sentence uses the word <i>consequence</i> correctly?",
+      "choices": [
+        "The consequence of the sandwich was ham and cheese.",
+        "Please consequence the form before you leave.",
+        "One consequence of skipping breakfast was that Mei felt tired before lunch.",
+        "The teacher gave each student a consequence of crayons."
+      ],
+      "answer": 2,
+      "why": [
+        "A consequence is a result of an action. Ham and cheese are ingredients, not a result.",
+        "\"Consequence\" is a noun. It cannot be used as a verb in this way.",
+        null,
+        "A consequence is not a collection of objects. It is a result."
+      ],
+      "explain": "A consequence is a result or effect of something that happened. Feeling tired is a result of skipping breakfast.",
+      "hint": "A consequence is a result. Which sentence names a result?"
+    },
+    {
+      "id": "e8-b04-04",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which word best completes the sentence? The new bike lane had a significant ______ on the number of students who rode to school.",
+      "choices": [
+        "legend",
+        "impact",
+        "adjective",
+        "hobby"
+      ],
+      "answer": 1,
+      "why": [
+        "A legend is a traditional story. It doesn't fit the sentence.",
+        null,
+        "An adjective is a word that describes a noun. It doesn't fit the meaning.",
+        "A hobby is an activity people do for fun. It doesn't mean an effect on something."
+      ],
+      "explain": "An impact is a strong effect that one thing has on another. The bike lane affected how many students rode.",
+      "hint": "Which word means a strong effect?"
+    },
+    {
+      "id": "e8-b04-05",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "In a formal essay, which word is the best replacement for the underlined word? <i>There is <u>enough</u> evidence to support the author's claim.</i>",
+      "choices": [
+        "sufficient",
+        "enormous",
+        "temporary",
+        "mandatory"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Enormous means very large in size. It doesn't mean \"as much as needed.\"",
+        "Temporary means lasting for a short time. It doesn't fit the meaning.",
+        "Mandatory means required. Evidence isn't described as required."
+      ],
+      "explain": "\"Sufficient\" means as much as is needed, and it has a formal tone that fits academic writing.",
+      "hint": "Which word means \"as much as is needed\"?"
+    },
+    {
+      "id": "e8-b04-06",
+      "skill": "ELA.8.V.1.1",
+      "standard": "ELA.8.V.1.1",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Select TWO sentences in which the italicized word is used correctly.",
+      "choices": [
+        "The author's claim is <i>ambiguous</i>; it can be understood in two different ways.",
+        "The <i>coherent</i> essay jumped randomly from one topic to another.",
+        "The scientists <i>conducted</i> an experiment to test their hypothesis.",
+        "The <i>inevitable</i> sunrise was a complete surprise to everyone.",
+        "He <i>substantiated</i> his claim by giving no reasons at all."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": [
+        null,
+        "Coherent means logical and well connected. An essay that jumps randomly is not coherent.",
+        null,
+        "Inevitable means certain to happen. Something certain to happen is not a surprise.",
+        "Substantiate means to support with evidence. Giving no reasons does not substantiate a claim."
+      ],
+      "explain": "Ambiguous means having more than one possible meaning, and conduct can mean carry out (an experiment). The other sentences contradict the meaning of the italicized words.",
+      "hint": "Check each sentence: does the sentence match the meaning of the italicized word?"
+    },
+    {
+      "id": "e8-b04-07",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The root <i>aqua</i> means \"water.\" Which word probably has something to do with water?",
+      "choices": [
+        "audience",
+        "autograph",
+        "aquarium",
+        "astronomy"
+      ],
+      "answer": 2,
+      "why": [
+        "Audience comes from a root meaning \"to hear,\" not water.",
+        "Autograph comes from roots meaning \"self\" and \"write.\"",
+        null,
+        "Astronomy comes from roots meaning \"star.\""
+      ],
+      "explain": "An aquarium is a tank of water for fish and plants, and it contains the root <i>aqua</i>.",
+      "hint": "Look for the word that contains aqua."
+    },
+    {
+      "id": "e8-b04-08",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The root <i>bene</i> means \"good\" and the root <i>vol</i> means \"wish.\" Which meaning is most likely for the word <i>benevolent</i>?",
+      "choices": [
+        "wishing to cause harm to others",
+        "wishing to do good for others",
+        "wishing to be left alone",
+        "having great power"
+      ],
+      "answer": 1,
+      "why": [
+        "Bene means good, not bad. The root for bad is mal.",
+        null,
+        "Nothing in the roots suggests being alone.",
+        "The roots mean good and wish, not power."
+      ],
+      "explain": "bene (good) + vol (wish) + -ent (adjective) = wishing good, so a benevolent person is kind and wants to do good for others.",
+      "hint": "Combine \"good\" and \"wish.\""
+    },
+    {
+      "id": "e8-b04-09",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The prefix <i>mal-</i> means \"bad\" or \"badly.\" Which word most likely means \"to work badly\"?",
+      "choices": [
+        "malfunction",
+        "benefit",
+        "function",
+        "mention"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The root bene means good, so benefit is the opposite idea.",
+        "Function means to work. It has no prefix meaning badly.",
+        "Mention comes from a different root meaning \"to bring to mind.\""
+      ],
+      "explain": "mal- (badly) + function (to work) = to work badly. A machine that malfunctions doesn't work properly.",
+      "hint": "Which word has mal- plus something that means to work?"
+    },
+    {
+      "id": "e8-b04-10",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The root <i>chron</i> means \"time\" and the suffix <i>-ology</i> means \"the study of.\" Which meaning best fits the word <i>chronology</i>?",
+      "choices": [
+        "the study of rocks and the Earth",
+        "a fear of time running out",
+        "a machine used to measure time",
+        "an arrangement of events in the order in which they happened"
+      ],
+      "answer": 3,
+      "why": [
+        "That would be geology. Chron means time.",
+        "A fear would end in -phobia, not -ology.",
+        "A device that measures time is a chronometer. The suffix -ology means a study or an organized account.",
+        null
+      ],
+      "explain": "chron (time) + -ology (study or account) = an account of events in time order. A chronology lists events in the order they happened.",
+      "hint": "Combine \"time\" and \"the study of.\""
+    },
+    {
+      "id": "e8-b04-11",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "The root <i>bio</i> means \"life.\" Select TWO words that contain this root.",
+      "choices": [
+        "biography",
+        "bicycle",
+        "biology",
+        "bison",
+        "bisect"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": [
+        null,
+        "Bicycle begins with the prefix bi-, meaning \"two,\" for two wheels. It has nothing to do with life.",
+        null,
+        "Bison begins with the letters \"bi,\" but it is an animal name and has nothing to do with life.",
+        "Bisect begins with bi-, meaning \"two,\" and it means to cut into two parts."
+      ],
+      "explain": "Biography = bio (life) + graph (write): the written story of a life. Biology = bio (life) + -ology (study of): the study of living things. The other words begin with the same letters but come from different roots.",
+      "hint": "Check whether each word really has something to do with life."
+    },
+    {
+      "id": "e8-b04-12",
+      "skill": "ELA.8.V.1.2",
+      "standard": "ELA.8.V.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The prefix <i>syn-</i> means \"together\" and the root <i>chron</i> means \"time.\" What does the word <i>synchronize</i> most likely mean?",
+      "choices": [
+        "to measure how long something takes",
+        "to cause to happen at the same time",
+        "to put events in order from oldest to newest",
+        "to waste time on something"
+      ],
+      "answer": 1,
+      "why": [
+        "That is closer to timing. Syn- means together, so the word involves things happening together.",
+        null,
+        "That describes making a chronology. Syn- adds the idea of together.",
+        "Nothing in the word parts suggests wasting time."
+      ],
+      "explain": "syn (together) + chron (time) + -ize (to make) = to make happen at the same time. For example, swimmers who synchronize their movements move together.",
+      "hint": "Combine \"together\" and \"time.\""
+    },
+    {
+      "id": "e8-b04-13",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The desert was so <i>arid</i> that no rain fell for months, and the ground cracked like old pottery. What does <i>arid</i> mean?",
+      "choices": [
+        "very dry",
+        "very hot",
+        "very flat",
+        "very cold"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The desert may be hot, but the clues (no rain, cracked ground) point to dryness.",
+        "Nothing in the sentence is about shape or flatness.",
+        "No clue in the sentence suggests that it is cold."
+      ],
+      "explain": "The sentence says no rain fell for months and the ground cracked like old pottery. These clues show that arid means very dry.",
+      "hint": "What clues in the sentence tell you about water?"
+    },
+    {
+      "id": "e8-b04-14",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which word is an antonym of <i>scarce</i>?",
+      "choices": [
+        "rare",
+        "limited",
+        "tiny",
+        "abundant"
+      ],
+      "answer": 3,
+      "why": [
+        "Rare is a synonym of scarce, not an antonym.",
+        "Limited is similar in meaning to scarce.",
+        "Tiny describes size, and it is not the opposite of scarce.",
+        null
+      ],
+      "explain": "Scarce means hard to find or in short supply. Abundant means plentiful, so it is the opposite.",
+      "hint": "Scarce means there is very little. What is the opposite?"
+    },
+    {
+      "id": "e8-b04-15",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p><b>bank</b> (noun) 1. a business that keeps and lends money. 2. the sloping ground along the edge of a river or stream. 3. a set of similar things arranged in a row, such as a bank of switches.</p><p>Which meaning is used in this sentence? <i>The fisherman rested on the grassy bank of the stream.</i></p>",
+      "choices": [
+        "Meaning 1",
+        "Meaning 3",
+        "Meaning 2",
+        "None of the meanings fits."
+      ],
+      "answer": 2,
+      "why": [
+        "A business that lends money doesn't fit with a grassy area beside a stream.",
+        "A row of switches doesn't fit with a fisherman resting on grass.",
+        null,
+        "Meaning 2 fits: the grassy ground beside a stream."
+      ],
+      "explain": "The sentence mentions grass and a stream, so the meaning that fits is \"the sloping ground along the edge of a river or stream.\"",
+      "hint": "Try each meaning in the sentence. Which one makes sense with a stream?"
+    },
+    {
+      "id": "e8-b04-16",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Unlike her <i>gregarious</i> brother, who loved big parties, Imani preferred to read quietly by herself. What does <i>gregarious</i> mean?",
+      "choices": [
+        "shy and quiet",
+        "sociable, enjoying being around other people",
+        "greedy for attention",
+        "very smart"
+      ],
+      "answer": 1,
+      "why": [
+        "That describes Imani. \"Unlike\" signals that the brother is the opposite.",
+        null,
+        "The sentence doesn't say that he wants attention. It says he enjoys big parties.",
+        "Nothing in the sentence is about being smart."
+      ],
+      "explain": "The word \"unlike\" shows a contrast. Imani prefers to be alone, so her brother, who loves big parties, must be the opposite: he enjoys being with others.",
+      "hint": "What does the word \"unlike\" tell you?"
+    },
+    {
+      "id": "e8-b04-17",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The mayor's response was <i>laconic</i>. When reporters asked whether the project would be finished on time, she said only, \"Yes.\" When they asked about the cost, she said, \"Fine.\" What does <i>laconic</i> most nearly mean?",
+      "choices": [
+        "using very few words",
+        "long and detailed",
+        "dishonest",
+        "angry and loud"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "She gave one-word answers, which are the opposite of long and detailed.",
+        "Nothing suggests that she is lying. The clue is that she says very little.",
+        "There is no sign of anger. She simply answers in one word."
+      ],
+      "explain": "The examples show the mayor answering with single words (\"Yes,\" \"Fine\"). That means <i>laconic</i> describes using very few words.",
+      "hint": "What do her answers have in common?"
+    },
+    {
+      "id": "e8-b04-18",
+      "skill": "ELA.8.V.1.3",
+      "standard": "ELA.8.V.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A <i>drought</i> is a long period without enough rain. Which pair of words has the same relationship as <i>drought : rain</i>?",
+      "choices": [
+        "flood : water",
+        "storm : wind",
+        "harvest : crop",
+        "famine : food"
+      ],
+      "answer": 3,
+      "why": [
+        "A flood is too MUCH water. A drought is a shortage of rain.",
+        "A storm usually comes with wind. It is not a shortage of wind.",
+        "A harvest is the gathering of a crop. It is not a shortage of crops.",
+        null
+      ],
+      "explain": "A drought is a shortage of rain, and a famine is a shortage of food. Both pairs show a serious shortage.",
+      "hint": "Work out the relationship in the first pair, then find the same relationship in the choices."
+    }
+  ]
+}

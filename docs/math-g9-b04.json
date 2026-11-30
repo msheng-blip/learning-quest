@@ -1,0 +1,580 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.AR.4",
+      "strand": "Algebraic Reasoning",
+      "name": "Absolute value equations & functions",
+      "desc": "Solve absolute value equations and graph absolute value functions with their key features."
+    },
+    {
+      "id": "MA.912.AR.5",
+      "strand": "Algebraic Reasoning",
+      "name": "Exponential functions",
+      "desc": "Classify, write, and graph exponential functions and interpret growth and decay."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.AR.4",
+      "title": "Absolute Value Equations and Functions",
+      "bigIdea": "Absolute value measures distance from zero, so an absolute value equation usually has two solutions, and its graph is a V.",
+      "html": "<p>The <b>absolute value</b> |x| is the distance from x to 0, so it is never negative. |5| = 5 and |−5| = 5.</p><div class=\"callout\"><b>Solving |expression| = k:</b><br>1) <b>Isolate</b> the absolute value first.<br>2) If k &gt; 0, write <b>two equations</b>: expression = k and expression = −k, and solve both.<br>3) If k = 0, there is one equation. If k &lt; 0, there is <b>no solution</b>.<br>4) Check your answers.</div><p>Example: |2x − 3| = 7 means 2x − 3 = 7 (so x = 5) or 2x − 3 = −7 (so x = −2).</p><p><b>The absolute value function</b> f(x) = a|x − h| + k has a <b>V-shaped</b> graph with <b>vertex (h, k)</b>. If a &gt; 0, it opens up and the vertex is the minimum. If a &lt; 0, it opens down and the vertex is the maximum. The larger |a| is, the steeper the V. The axis of symmetry is x = h. The domain is all real numbers, and the range is y ≥ k (opens up) or y ≤ k (opens down).</p><p><b>Context:</b> \"within 0.5 cm of 12 cm\" is written |L − 12| ≤ 0.5. For the exact extremes, use |L − 12| = 0.5, so L = 11.5 or 12.5.</p><p>Common mistakes: forgetting the negative case, not isolating the absolute value first, and changing the sign of h in the vertex.</p>",
+      "example": {
+        "problem": "Solve |2x − 3| = 7.",
+        "steps": [
+          "The absolute value is already isolated. 7 is positive, so there are two cases.",
+          "Case 1: 2x − 3 = 7, so 2x = 10 and x = 5.",
+          "Case 2: 2x − 3 = −7, so 2x = −4 and x = −2.",
+          "Check: |2(5) − 3| = 7 ✓ and |2(−2) − 3| = |−7| = 7 ✓."
+        ],
+        "answer": "x = 5 or x = −2"
+      },
+      "tips": [
+        "Isolate the absolute value before splitting into cases.",
+        "|expression| = negative number has no solution.",
+        "In f(x) = |x − h| + k, the vertex is (h, k)."
+      ]
+    },
+    {
+      "skill": "MA.912.AR.5",
+      "title": "Exponential Growth and Decay",
+      "bigIdea": "In an exponential function, the output is multiplied by the same factor each time the input goes up by 1.",
+      "html": "<p>An <b>exponential function</b> has the form <b>y = a · b<sup>x</sup></b>, where a is the starting value (the y-intercept) and b is the <b>growth or decay factor</b>. Unlike a linear function (which adds the same amount each step), an exponential function <i>multiplies</i> by the same amount each step.</p><div class=\"callout\"><b>Classify by the base b:</b><br>• If b &gt; 1, the function shows <b>growth</b>.<br>• If 0 &lt; b &lt; 1, the function shows <b>decay</b>.<br>A growth of r% per period has b = 1 + r. A decay of r% has b = 1 − r. For example, 12% decay each year means b = 1 − 0.12 = 0.88.</div><p><b>From a table:</b> divide each y-value by the previous one. If you always get the same number (the common ratio), the function is exponential. A ratio greater than 1 is growth, and a ratio between 0 and 1 is decay.</p><p><b>Watch the exponent:</b> a negative exponent flips the base. 2<sup>−x</sup> = (1/2)<sup>x</sup>, so y = 10 · 2<sup>−x</sup> is decay.</p><p>Common mistakes: using the percent itself as the base (for 12% decay, the base is 0.88, not 0.12), and calling a function \"growth\" because a table has big numbers when it is actually decreasing.</p>",
+      "example": {
+        "problem": "Classify y = 400(0.9)<sup>x</sup> as growth or decay.",
+        "steps": [
+          "The function is in the form y = a · b<sup>x</sup> with a = 400 and b = 0.9.",
+          "b = 0.9 is between 0 and 1.",
+          "So each step multiplies by 0.9, a 10% decrease.",
+          "The function shows exponential decay."
+        ],
+        "answer": "decay"
+      },
+      "tips": [
+        "Look at the base: b &gt; 1 growth; 0 &lt; b &lt; 1 decay.",
+        "Rewrite negative exponents with a reciprocal base.",
+        "For r% decay, b = 1 − r (as a decimal)."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b04-01",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.7",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the vertex of the graph of f(x) = (x − 3)<sup>2</sup> + 2?",
+      "choices": [
+        "(3, 2)",
+        "(−3, 2)",
+        "(3, −2)",
+        "(2, 3)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "In vertex form a(x − h)<sup>2</sup> + k, the vertex is (h, k). Here x − 3 means h = +3.",
+        "The +2 means k = +2, so the y-coordinate is positive.",
+        "You swapped h and k. The x-coordinate is h = 3, and the y-coordinate is k = 2."
+      ],
+      "explain": "The function is in vertex form f(x) = a(x − h)<sup>2</sup> + k with h = 3 and k = 2. The vertex is (3, 2).",
+      "hint": "Compare with f(x) = a(x − h)<sup>2</sup> + k."
+    },
+    {
+      "id": "m9-b04-02",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.7",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "For the function f(x) = −2x<sup>2</sup> + 5, which statement is true?",
+      "choices": [
+        "The parabola opens up, and the y-intercept is (0, 5).",
+        "The parabola opens down, and the y-intercept is (0, −2).",
+        "The parabola opens up, and the y-intercept is (0, −2).",
+        "The parabola opens down, and the y-intercept is (0, 5)."
+      ],
+      "answer": 3,
+      "why": [
+        "The coefficient of x<sup>2</sup> is −2, which is negative, so the parabola opens down.",
+        "The y-intercept is f(0) = 5. The −2 is the coefficient of x<sup>2</sup>.",
+        "Both parts are wrong: a = −2 means it opens down, and f(0) = 5.",
+        null
+      ],
+      "explain": "The leading coefficient a = −2 is negative, so the parabola opens down. When x = 0, f(0) = −2(0) + 5 = 5, so the y-intercept is (0, 5).",
+      "hint": "Look at the sign of the x<sup>2</sup> coefficient. Find f(0)."
+    },
+    {
+      "id": "m9-b04-03",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the equation of the axis of symmetry of f(x) = x<sup>2</sup> − 6x + 5?",
+      "choices": [
+        "x = −3",
+        "x = 5",
+        "x = 3",
+        "x = 6"
+      ],
+      "answer": 2,
+      "why": [
+        "The axis of symmetry is x = −b ÷ (2a). Here b = −6, so −(−6) ÷ 2 = 3.",
+        "5 is the y-intercept (the constant term). The axis is x = −b ÷ (2a).",
+        null,
+        "You used −b without dividing by 2a. x = 6 ÷ 2 = 3."
+      ],
+      "explain": "For f(x) = ax<sup>2</sup> + bx + c, the axis of symmetry is x = −b ÷ (2a). With a = 1 and b = −6: x = 6 ÷ 2 = 3.",
+      "hint": "Use x = −b ÷ (2a)."
+    },
+    {
+      "id": "m9-b04-04",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.7",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the y-coordinate of the vertex of the graph of f(x) = x<sup>2</sup> − 6x + 5? Enter your answer as a number.",
+      "answer": "-4",
+      "explain": "The axis of symmetry is x = 3, so the vertex has x = 3. f(3) = 9 − 18 + 5 = −4. The vertex is (3, −4).",
+      "hint": "Find the x-coordinate of the vertex first, then substitute it into f."
+    },
+    {
+      "id": "m9-b04-05",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.7",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which statement is true about f(x) = −x<sup>2</sup> + 4x − 3?",
+      "choices": [
+        "The maximum value of the function is 1, and it occurs at x = 2.",
+        "The minimum value of the function is 1, and it occurs at x = 2.",
+        "The maximum value of the function is 2, and it occurs at x = 1.",
+        "The x-intercepts are x = −1 and x = −3."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The parabola opens down (a = −1), so the vertex is a maximum, not a minimum.",
+        "You swapped the coordinates of the vertex. The vertex is (2, 1).",
+        "Factor: −(x − 1)(x − 3) = 0 gives x = 1 and x = 3."
+      ],
+      "explain": "The axis of symmetry is x = −4 ÷ (2 · (−1)) = 2, and f(2) = −4 + 8 − 3 = 1, so the vertex is (2, 1). Since a &lt; 0, the parabola opens down, so the vertex is a maximum. The maximum value is 1 at x = 2.",
+      "hint": "Does the parabola open up or down? Find the vertex."
+    },
+    {
+      "id": "m9-b04-06",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.8",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A ball is thrown upward. Its height in feet after t seconds is h(t) = −16t<sup>2</sup> + 48t + 5. What does the 5 represent?",
+      "choices": [
+        "The maximum height of the ball",
+        "The time the ball is in the air",
+        "The speed of the ball when it is thrown",
+        "The height of the ball when it is thrown (at t = 0)"
+      ],
+      "answer": 3,
+      "why": [
+        "The maximum height is found at the vertex, not the constant term.",
+        "The constant 5 is a height, not a time.",
+        "The speed is related to the 48, not the 5.",
+        null
+      ],
+      "explain": "At t = 0, h(0) = 5. The constant term is the starting height: the ball is thrown from a height of 5 feet.",
+      "hint": "What is h(0)?"
+    },
+    {
+      "id": "m9-b04-07",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.8",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A ball's height in feet after t seconds is h(t) = −16t<sup>2</sup> + 64t. At what time t, in seconds, does the ball return to the ground? (Ignore t = 0.) Enter your answer as a number.",
+      "answer": "4",
+      "explain": "Set h(t) = 0: −16t<sup>2</sup> + 64t = 0. Factor: −16t(t − 4) = 0. So t = 0 (when it is thrown) or t = 4. The ball returns to the ground after 4 seconds.",
+      "hint": "Set h(t) = 0 and factor out −16t."
+    },
+    {
+      "id": "m9-b04-08",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.8",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A ball's height in feet after t seconds is h(t) = −16t<sup>2</sup> + 64t. What is the maximum height of the ball?",
+      "choices": [
+        "128 feet, after 2 seconds",
+        "64 feet, after 2 seconds",
+        "64 feet, after 4 seconds",
+        "32 feet, after 1 second"
+      ],
+      "answer": 1,
+      "why": [
+        "Check: h(2) = −16(4) + 64(2) = −64 + 128 = 64, not 128.",
+        null,
+        "The ball is at the ground again at 4 seconds. The maximum occurs halfway, at 2 seconds.",
+        "h(1) = −16 + 64 = 48. The maximum occurs at the vertex, t = 2."
+      ],
+      "explain": "The vertex occurs at t = −64 ÷ (2 · (−16)) = 2 seconds. h(2) = −16(2)<sup>2</sup> + 64(2) = −64 + 128 = 64. The maximum height is 64 feet.",
+      "hint": "Find the t-value of the vertex first, and then find h at that time."
+    },
+    {
+      "id": "m9-b04-09",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.8",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A store's weekly revenue, in dollars, from selling a product at price p dollars is R(p) = −5p<sup>2</sup> + 100p. Which price gives the maximum revenue, and what is the maximum revenue?",
+      "choices": [
+        "A price of $10 gives a maximum revenue of $500.",
+        "A price of $20 gives a maximum revenue of $0.",
+        "A price of $10 gives a maximum revenue of $1,000.",
+        "A price of $5 gives a maximum revenue of $375."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "p = 20 is where the revenue returns to $0 (an x-intercept), not the maximum.",
+        "R(10) = −5(100) + 100(10) = −500 + 1,000 = 500, not 1,000.",
+        "The vertex is at p = −100 ÷ (2 · (−5)) = 10, not 5."
+      ],
+      "explain": "The vertex is at p = −b ÷ (2a) = −100 ÷ (−10) = 10. R(10) = −5(10)<sup>2</sup> + 100(10) = −500 + 1,000 = 500. The maximum revenue is $500 at a price of $10.",
+      "hint": "The maximum of a downward-opening parabola is at its vertex."
+    },
+    {
+      "id": "m9-b04-10",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.8",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "A farmer has 80 meters of fence to build a rectangular pen against a barn, so only three sides need fence. If the sides perpendicular to the barn each have length x, the area is A(x) = x(80 − 2x). What is the maximum area, in square meters? Enter your answer as a number.",
+      "answer": "800",
+      "explain": "A(x) = 80x − 2x<sup>2</sup>. The vertex is at x = −80 ÷ (2 · (−2)) = 20. A(20) = 20(80 − 40) = 20 · 40 = 800. The maximum area is 800 square meters.",
+      "hint": "Find the x-value of the vertex, then substitute it into A(x)."
+    },
+    {
+      "id": "m9-b04-11",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What are the solutions of |x| = 7?",
+      "choices": [
+        "x = 7 only",
+        "x = −7 only",
+        "x = 7 and x = −7",
+        "x = 0"
+      ],
+      "answer": 2,
+      "why": [
+        "Both 7 and −7 are 7 units from 0, so both are solutions.",
+        "Both 7 and −7 are 7 units from 0.",
+        null,
+        "|0| = 0, not 7."
+      ],
+      "explain": "The distance from x to 0 is 7, so x = 7 or x = −7.",
+      "hint": "Which numbers are 7 units from zero?"
+    },
+    {
+      "id": "m9-b04-12",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What are the solutions of |x − 2| = 5?",
+      "choices": [
+        "x = 7 and x = −7",
+        "x = 7 and x = −3",
+        "x = 3 and x = −3",
+        "x = 5 and x = −5"
+      ],
+      "answer": 1,
+      "why": [
+        "Solve x − 2 = 5 and x − 2 = −5. The second gives x = −3, not −7.",
+        null,
+        "Add 2 to both sides in each case: x = 5 + 2 = 7 and x = −5 + 2 = −3.",
+        "The 2 matters. Solve x − 2 = 5 and x − 2 = −5."
+      ],
+      "explain": "Write two equations: x − 2 = 5, so x = 7. And x − 2 = −5, so x = −3. Check: |7 − 2| = 5 ✓ and |−3 − 2| = 5 ✓.",
+      "hint": "Write two cases: the expression equals 5, and the expression equals −5."
+    },
+    {
+      "id": "m9-b04-13",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What are the solutions of |2x + 3| = 11?",
+      "choices": [
+        "x = 4 and x = −7",
+        "x = 4 and x = −4",
+        "x = 4 only",
+        "x = 7 and x = −4"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Solve 2x + 3 = −11 separately: 2x = −14, so x = −7.",
+        "There are two cases. 2x + 3 = −11 gives x = −7 as well.",
+        "Check: 2(7) + 3 = 17, not 11. Solve 2x + 3 = 11 to get x = 4."
+      ],
+      "explain": "Case 1: 2x + 3 = 11, so 2x = 8 and x = 4. Case 2: 2x + 3 = −11, so 2x = −14 and x = −7.",
+      "hint": "Write the two cases and solve each."
+    },
+    {
+      "id": "m9-b04-14",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The equation |3x − 6| = 15 has two solutions. What is their sum? Enter your answer as a number.",
+      "answer": "4",
+      "explain": "Case 1: 3x − 6 = 15, so 3x = 21 and x = 7. Case 2: 3x − 6 = −15, so 3x = −9 and x = −3. The sum is 7 + (−3) = 4.",
+      "hint": "Solve both cases, then add the solutions."
+    },
+    {
+      "id": "m9-b04-15",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A machine part must be 12 cm long, with an allowed error of 0.5 cm. Which equation and solution gives the shortest and longest acceptable lengths L?",
+      "choices": [
+        "|L| − 12 = 0.5; L = 12.5 or L = −12.5",
+        "L − 12 = 0.5; L = 12.5 only",
+        "|L − 12| = 0.5; L = 11.5 or L = 12.5",
+        "|L + 12| = 0.5; L = −11.5 or L = −12.5"
+      ],
+      "answer": 2,
+      "why": [
+        "The distance from 12 is |L − 12|, not |L| − 12. A length can't be negative.",
+        "The part can be 0.5 cm too short or too long. You need both cases.",
+        null,
+        "The distance from 12 is |L − 12|. Adding 12 gives negative lengths."
+      ],
+      "explain": "The error is the distance between L and 12, so |L − 12| = 0.5. Then L − 12 = 0.5 (L = 12.5) or L − 12 = −0.5 (L = 11.5). The acceptable lengths run from 11.5 cm to 12.5 cm.",
+      "hint": "The part can be 0.5 cm longer OR shorter than 12 cm."
+    },
+    {
+      "id": "m9-b04-16",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the vertex of the graph of f(x) = |x − 4| + 1?",
+      "choices": [
+        "(−4, 1)",
+        "(4, 1)",
+        "(4, −1)",
+        "(1, 4)"
+      ],
+      "answer": 1,
+      "why": [
+        "In f(x) = |x − h| + k, the vertex is (h, k). x − 4 means h = +4.",
+        null,
+        "+1 means k = +1, so the y-coordinate of the vertex is 1.",
+        "You swapped the coordinates. The vertex is (h, k) = (4, 1)."
+      ],
+      "explain": "The function f(x) = |x − h| + k has vertex (h, k). Here h = 4 and k = 1, so the vertex is (4, 1).",
+      "hint": "Compare with f(x) = |x − h| + k."
+    },
+    {
+      "id": "m9-b04-17",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which function is graphed?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='V-shaped graph with vertex (2, -3) opening up'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='193.5' x2='218.0' y2='193.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='144.5' x2='218.0' y2='144.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='218.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='46.5' x2='218.0' y2='46.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='46.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='95.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='120.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='144.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='169.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='193.5' y='131.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='218.0' y='131.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='67.0' y='221.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='67.0' y='196.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='67.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='67.0' y='147.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='67.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='67.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='67.0' y='49.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='67.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>4</text><line x1='22.0' y1='95.5' x2='120.0' y2='193.5' stroke='#000' stroke-width='2'/><line x1='120.0' y1='193.5' x2='218.0' y2='95.5' stroke='#000' stroke-width='2'/><circle cx='120.0' cy='193.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "f(x) = |x − 2| − 3",
+        "f(x) = |x + 2| − 3",
+        "f(x) = |x − 2| + 3",
+        "f(x) = −|x − 2| − 3"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "|x + 2| has its vertex at x = −2. The graph's vertex is at x = 2.",
+        "+3 would put the vertex at y = 3. The vertex is at y = −3.",
+        "A negative sign makes the V open downward. This V opens upward."
+      ],
+      "explain": "The V opens up with its vertex at (2, −3), so h = 2 and k = −3: f(x) = |x − 2| − 3.",
+      "hint": "Find the vertex and the direction the V opens."
+    },
+    {
+      "id": "m9-b04-18",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Compared to the graph of f(x) = |x|, how does the graph of g(x) = −2|x| + 4 differ?",
+      "choices": [
+        "It opens upward, is steeper, and its vertex is at (0, 4).",
+        "It opens downward, is less steep, and its vertex is at (0, 4).",
+        "It opens downward, is steeper, and its vertex is at (4, 0).",
+        "It opens downward, is steeper, and its vertex is at (0, 4)."
+      ],
+      "answer": 3,
+      "why": [
+        "The negative coefficient (−2) reflects the graph over the x-axis, so it opens downward.",
+        "The factor 2 makes the graph steeper (the slopes are ±2), not less steep.",
+        "The +4 outside the absolute value moves the graph UP 4, so the vertex is (0, 4).",
+        null
+      ],
+      "explain": "The negative sign reflects the graph over the x-axis (opens down). The factor 2 stretches it vertically (steeper). The +4 shifts it up 4, so the vertex moves from (0, 0) to (0, 4).",
+      "hint": "Think about each change: the negative sign, the 2, and the +4."
+    },
+    {
+      "id": "m9-b04-19",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the maximum value of the function f(x) = −|x + 3| + 5? Enter your answer as a number.",
+      "answer": "5",
+      "explain": "The graph opens downward, so the vertex is the maximum point. The vertex is (−3, 5). So the maximum value is 5, and the range is y ≤ 5.",
+      "hint": "Which way does the V open? What is the vertex?"
+    },
+    {
+      "id": "m9-b04-20",
+      "skill": "MA.912.AR.4",
+      "standard": "MA.912.AR.4.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What are the x-intercepts of the graph of f(x) = |x − 1| − 4?",
+      "choices": [
+        "x = 5 and x = 3",
+        "x = 5 and x = −3",
+        "x = −5 and x = 3",
+        "x = 1 and x = −4"
+      ],
+      "answer": 1,
+      "why": [
+        "Solve |x − 1| = 4: x − 1 = 4 gives x = 5, and x − 1 = −4 gives x = −3.",
+        null,
+        "Add 1 in each case: x = 4 + 1 and x = −4 + 1. The signs are reversed.",
+        "1 and −4 come from the vertex coordinates (1, −4). The x-intercepts are where f(x) = 0."
+      ],
+      "explain": "Set f(x) = 0: |x − 1| − 4 = 0, so |x − 1| = 4. Then x − 1 = 4 (x = 5) or x − 1 = −4 (x = −3). The x-intercepts are (5, 0) and (−3, 0).",
+      "hint": "Set f(x) = 0, isolate the absolute value, and solve both cases."
+    },
+    {
+      "id": "m9-b04-21",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Is y = 3(1.5)<sup>x</sup> an exponential growth or decay function?",
+      "choices": [
+        "Growth, because the base 1.5 is greater than 1",
+        "Decay, because the starting value is 3",
+        "Decay, because 1.5 is not a whole number",
+        "Neither, because it has a decimal in it"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The starting value does not decide growth or decay. The base does.",
+        "Being a decimal has nothing to do with it. A base greater than 1 means growth.",
+        "The function y = a · b<sup>x</sup> is exponential with b = 1.5, and since b &gt; 1, it is growth."
+      ],
+      "explain": "In y = a · b<sup>x</sup>, if b &gt; 1, the function shows growth. Here b = 1.5 &gt; 1, so each increase of 1 in x multiplies y by 1.5.",
+      "hint": "Look at the base b."
+    },
+    {
+      "id": "m9-b04-22",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "For f(x) = 200(0.8)<sup>x</sup>, which statement is true?",
+      "choices": [
+        "The function shows exponential growth, and the value rises by 20% each time x increases by 1.",
+        "The function shows exponential decay, and the value drops by 80% each time x increases by 1.",
+        "The function shows exponential growth, and the value rises by 80% each time x increases by 1.",
+        "The function shows exponential decay, and the value drops by 20% each time x increases by 1."
+      ],
+      "answer": 3,
+      "why": [
+        "The base 0.8 is less than 1, so the values decrease.",
+        "The value is multiplied by 0.8, so 80% remains. That is a 20% decrease.",
+        "The base is 0.8, between 0 and 1, so this is decay, not growth.",
+        null
+      ],
+      "explain": "The base is 0.8, which is between 0 and 1, so the function is decay. Each step multiplies by 0.8, which keeps 80% of the value, so it drops by 20%.",
+      "hint": "A base of 0.8 means the value keeps 80%. How much does it lose?"
+    },
+    {
+      "id": "m9-b04-23",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>80</td><td>40</td><td>20</td><td>10</td></tr></table><p>The table shows an exponential relationship. Is it growth or decay?</p>",
+      "choices": [
+        "Growth, because the y-values are positive numbers",
+        "Growth, because x is increasing",
+        "Decay, because each y-value is {{1/2}} of the one before it",
+        "Neither, because the y-values are not changing by the same amount"
+      ],
+      "answer": 2,
+      "why": [
+        "Being positive doesn't make it growth. The y-values are getting smaller.",
+        "x increases in every table. Look at what happens to y.",
+        null,
+        "An exponential function does not change by the same AMOUNT. It changes by the same FACTOR: 40 ÷ 80 = 20 ÷ 40 = 10 ÷ 20 = {{1/2}}."
+      ],
+      "explain": "The ratio between consecutive y-values is constant: 40 ÷ 80 = {{1/2}}, 20 ÷ 40 = {{1/2}}, 10 ÷ 20 = {{1/2}}. A common ratio less than 1 means exponential decay (y = 80({{1/2}})<sup>x</sup>).",
+      "hint": "Divide each y-value by the one before it."
+    },
+    {
+      "id": "m9-b04-24",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which statement is true about f(x) = 10 · 2<sup>−x</sup>?",
+      "choices": [
+        "It shows exponential growth, because the base is 2.",
+        "It shows exponential decay, because 2<sup>−x</sup> = ({{1/2}})<sup>x</sup>.",
+        "It shows exponential growth, because the starting value is 10.",
+        "It is neither, because the exponent is negative."
+      ],
+      "answer": 1,
+      "why": [
+        "The exponent is −x. 2<sup>−x</sup> = 1 ÷ 2<sup>x</sup> = ({{1/2}})<sup>x</sup>, so the effective base is {{1/2}}.",
+        null,
+        "The starting value does not decide growth or decay. Rewrite the base.",
+        "A negative exponent just flips the base. f(x) = 10({{1/2}})<sup>x</sup> is still exponential."
+      ],
+      "explain": "Rewrite the negative exponent: 2<sup>−x</sup> = (2<sup>−1</sup>)<sup>x</sup> = ({{1/2}})<sup>x</sup>. So f(x) = 10({{1/2}})<sup>x</sup>, which has a base between 0 and 1, so it is exponential decay.",
+      "hint": "Use the rule b<sup>−x</sup> = (1 ÷ b)<sup>x</sup>."
+    },
+    {
+      "id": "m9-b04-25",
+      "skill": "MA.912.AR.5",
+      "standard": "MA.912.AR.5.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A car is bought for $20,000 and loses 12% of its value each year. Which function models its value V after t years, and is it growth or decay?",
+      "choices": [
+        "V(t) = 20,000(0.88)<sup>t</sup>; decay",
+        "V(t) = 20,000(1.12)<sup>t</sup>; growth",
+        "V(t) = 20,000(0.12)<sup>t</sup>; decay",
+        "V(t) = 20,000 − 0.12t; decay"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Losing value is decay. For a 12% loss, the base is 1 − 0.12 = 0.88.",
+        "The base is not the percent lost. It is the percent that remains: 100% − 12% = 88% = 0.88.",
+        "Losing 12% of the current value each year is a multiplication (exponential), not subtracting 0.12 each year."
+      ],
+      "explain": "Each year the car keeps 100% − 12% = 88% of its value, so the decay factor is 0.88. The function is V(t) = 20,000(0.88)<sup>t</sup>, and because 0.88 &lt; 1, it is exponential decay.",
+      "hint": "What percent of the value is kept each year? Convert it to a decimal."
+    }
+  ]
+}

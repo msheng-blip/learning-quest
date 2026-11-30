@@ -1,0 +1,103 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [],
+  "lessons": [],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b05-01",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A spinner lands on blue with probability {{1/4}}. If the spinner is spun 40 times, how many times would you predict it to land on blue?",
+      "choices": [
+        "10",
+        "30",
+        "4",
+        "{{1/4}}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is the number of times you'd predict it NOT to land on blue ({{3/4}} of 40). We want blue.",
+        "You divided 40 by 10, or used the denominator. Multiply the probability by the number of spins.",
+        "That is the probability, not the number of spins. Multiply it by 40."
+      ],
+      "explain": "Predicted number = probability × number of trials = {{1/4}} × 40 = 10.",
+      "hint": "Multiply the probability by the number of spins."
+    },
+    {
+      "id": "m8-b05-02",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A fair coin is flipped 3 times. What is the probability that it lands on heads all 3 times? Enter your answer as a fraction or a decimal.",
+      "answer": "1/8",
+      "accept": [
+        "0.125"
+      ],
+      "explain": "Each flip has probability {{1/2}} of heads, and the flips don't affect each other. P(3 heads) = {{1/2}} × {{1/2}} × {{1/2}} = {{1/8}}. (You can also list all 8 equally likely outcomes, HHH being one of them.)",
+      "hint": "Multiply the probabilities of the three flips, or list all the outcomes."
+    },
+    {
+      "id": "m8-b05-03",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A bag has 3 red marbles and 2 blue marbles. Kai draws a marble, puts it back, and then draws a second marble. What is the probability that he draws a red marble first and a blue marble second?",
+      "choices": [
+        "{{3/10}}",
+        "{{1/2}}",
+        "{{6/25}}",
+        "1"
+      ],
+      "answer": 2,
+      "why": [
+        "This is what you would get if the first marble was NOT put back ({{3/5}} × {{2/4}}). Here it is put back, so the bag still has 5 marbles.",
+        "You added the numerators and the denominators. To find the probability of two events in a row, multiply their probabilities.",
+        null,
+        "You added {{3/5}} + {{2/5}}. For \"first this, then that,\" multiply the probabilities."
+      ],
+      "explain": "Because the marble is put back, each draw has 5 marbles. P(red first) = {{3/5}} and P(blue second) = {{2/5}}. P(red, then blue) = {{3/5}} × {{2/5}} = {{6/25}}.",
+      "hint": "The marble is put back. Find the probability of each draw, then multiply."
+    },
+    {
+      "id": "m8-b05-04",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A bag has 4 red marbles and 6 blue marbles. A marble is drawn, replaced, and then a second marble is drawn. What is the probability that both marbles are red?",
+      "choices": [
+        "{{2/15}}",
+        "{{4/25}}",
+        "{{2/5}}",
+        "{{4/5}}"
+      ],
+      "answer": 1,
+      "why": [
+        "You treated the first marble as not replaced ({{4/10}} × {{3/9}}). It is replaced, so both draws have 10 marbles.",
+        null,
+        "That's the probability of red on just one draw. Multiply by the probability of red on the second draw.",
+        "You added {{2/5}} + {{2/5}}. To find the probability of two events both happening, multiply."
+      ],
+      "explain": "P(red) on each draw = {{4/10}} = {{2/5}}, since the marble is replaced. P(both red) = {{2/5}} × {{2/5}} = {{4/25}}.",
+      "hint": "Because the marble is replaced, the second draw has the same probability as the first."
+    },
+    {
+      "id": "m8-b05-05",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "A bag has 12 marbles. The probability of drawing a red marble is {{1/3}}, and the probability of drawing a blue marble is {{1/4}}. All of the other marbles are green. A marble is drawn and replaced 60 times. How many times would you predict a green marble to be drawn? Enter your answer as a number.",
+      "answer": "25",
+      "explain": "P(green) = 1 − {{1/3}} − {{1/4}} = {{12/12}} − {{4/12}} − {{3/12}} = {{5/12}}. Predicted number of green draws = {{5/12}} × 60 = 25.",
+      "hint": "Find P(green) first by subtracting the other probabilities from 1."
+    }
+  ]
+}

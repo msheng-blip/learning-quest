@@ -1,0 +1,528 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.GR.2",
+      "strand": "Geometric Reasoning",
+      "name": "Transformations & similar figures",
+      "desc": "Identify translations, reflections, rotations and dilations, use coordinate rules and scale factors, and solve similar-triangle problems."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.GR.2",
+      "title": "Transformations, Dilations and Similar Triangles",
+      "bigIdea": "Translations, reflections and rotations keep size and shape, while a dilation keeps the shape and changes the size by a scale factor.",
+      "html": "<p>A <b>transformation</b> moves or resizes a figure. The original is the <b>preimage</b> and the result is the <b>image</b> (named with a prime, like A′).</p><div class=\"callout\"><b>Coordinate rules:</b><br>• <b>Translation</b> (slide): add or subtract the same amounts, (x, y) → (x + a, y + b).<br>• <b>Reflection</b> over the x-axis: (x, y) → (x, −y). Over the y-axis: (x, y) → (−x, y).<br>• <b>Rotation</b> 90° counterclockwise about the origin: (x, y) → (−y, x). 90° clockwise: (x, y) → (y, −x). 180°: (x, y) → (−x, −y).<br>• <b>Dilation</b> (resize) from the origin with scale factor k: (x, y) → (kx, ky).</div><p>Translations, reflections and rotations produce <b>congruent</b> figures: same side lengths and angles. A dilation produces a <b>similar</b> figure: same angles, sides multiplied by the scale factor. Scale factor = image length ÷ preimage length, and it is greater than 1 for enlargements and between 0 and 1 for reductions.</p><p><b>Similar triangles:</b> corresponding sides are proportional, so you can set up a proportion like DE/AB = EF/BC and solve. Always match corresponding sides.</p><p><b>Polygon angles:</b> the interior angles of an n-sided polygon add to (n − 2) · 180°. For a regular polygon, divide by n for each angle.</p>",
+      "example": {
+        "problem": "Triangle ABC has a vertex at (2, 3). It is dilated by a scale factor of 3 from the origin. Where is the image of this vertex?",
+        "steps": [
+          "Use the rule (x, y) → (kx, ky) with k = 3.",
+          "3 · 2 = 6 and 3 · 3 = 9.",
+          "The image vertex is (6, 9)."
+        ],
+        "answer": "(6, 9)"
+      },
+      "tips": [
+        "Match corresponding sides when you build a proportion.",
+        "Reflection over the y-axis changes the sign of x; over the x-axis, the sign of y.",
+        "Scale factor = image ÷ preimage."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b08-01",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the sum of the interior angle measures of a hexagon (a 6-sided polygon)?",
+      "choices": [
+        "720°",
+        "540°",
+        "360°",
+        "1,080°"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is the sum for a pentagon (5 sides). For a hexagon, n = 6: (6 − 2) · 180°.",
+        "That is the sum for a quadrilateral (4 sides).",
+        "That is the sum for an octagon (8 sides). A hexagon has 6 sides."
+      ],
+      "explain": "The sum of the interior angles of an n-sided polygon is (n − 2) · 180°. For n = 6: (6 − 2) · 180° = 4 · 180° = 720°.",
+      "hint": "Use (n − 2) · 180°. How many sides does a hexagon have?"
+    },
+    {
+      "id": "m8-b08-02",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.6",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "What is the sum of the interior angle measures of an octagon (an 8-sided polygon), in degrees? Enter your answer as a number.",
+      "answer": "1080",
+      "explain": "(n − 2) · 180° = (8 − 2) · 180° = 6 · 180° = 1,080°.",
+      "hint": "Use (n − 2) · 180°."
+    },
+    {
+      "id": "m8-b08-03",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the measure of each interior angle of a regular pentagon?",
+      "choices": [
+        "540°",
+        "72°",
+        "108°",
+        "120°"
+      ],
+      "answer": 2,
+      "why": [
+        "540° is the SUM of all five angles. Divide by 5 to find one angle.",
+        "72° is the measure of each EXTERIOR angle of a regular pentagon (360° ÷ 5). The interior angle is 180° − 72°.",
+        null,
+        "120° is the interior angle of a regular hexagon. For a pentagon, divide 540° by 5."
+      ],
+      "explain": "The sum of the interior angles is (5 − 2) · 180° = 540°. A regular pentagon has 5 equal angles, so each is 540° ÷ 5 = 108°.",
+      "hint": "Find the sum first. Then divide by the number of angles."
+    },
+    {
+      "id": "m8-b08-04",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.6",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "Each interior angle of a regular polygon measures 140°. How many sides does the polygon have? Enter your answer as a number.",
+      "answer": "9",
+      "explain": "For a regular polygon with n sides, each angle is (n − 2) · 180 ÷ n = 140. So 180n − 360 = 140n, which gives 40n = 360 and n = 9. (Check: the exterior angle is 180 − 140 = 40°, and 360 ÷ 40 = 9.)",
+      "hint": "Each exterior angle is 180° − 140°. How many exterior angles add up to 360°?"
+    },
+    {
+      "id": "m8-b08-05",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.6",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "The interior angles of a polygon add up to 1,980°. How many sides does the polygon have?",
+      "choices": [
+        "13",
+        "11",
+        "12",
+        "14"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You divided 1,980 by 180 and got 11, but that equals (n − 2). Add 2 to find n.",
+        "Check: (12 − 2) · 180° = 1,800°, not 1,980°.",
+        "Check: (14 − 2) · 180° = 2,160°, not 1,980°."
+      ],
+      "explain": "Set (n − 2) · 180 = 1,980. Divide by 180: n − 2 = 11. Add 2: n = 13. Check: 11 · 180 = 1,980. ✓",
+      "hint": "Divide by 180 first. Remember what that quotient represents."
+    },
+    {
+      "id": "m8-b08-06",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>Triangle ABC (solid) is mapped to triangle A′B′C′ (dashed). Which single transformation maps ABC to A′B′C′?</p><svg viewBox='0 0 250 250' width='250' role='img' aria-label='Triangle moved right 3 and up 1'><line x1='22.0' y1='228.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.8' y1='228.0' x2='47.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='73.5' y1='228.0' x2='73.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='99.2' y1='228.0' x2='99.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='150.8' y1='228.0' x2='150.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.5' y1='228.0' x2='176.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='202.2' y1='228.0' x2='202.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='228.0' y1='228.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='228.0' x2='228.0' y2='228.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='202.2' x2='228.0' y2='202.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.5' x2='228.0' y2='176.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='150.8' x2='228.0' y2='150.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='99.2' x2='228.0' y2='99.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='73.5' x2='228.0' y2='73.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.8' x2='228.0' y2='47.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.8' y1='228.0' x2='47.8' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='202.2' x2='228.0' y2='202.2' stroke='#000' stroke-width='1.6'/><text x='22.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='73.5' y='213.2' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='99.2' y='213.2' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='125.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='150.8' y='213.2' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='176.5' y='213.2' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='202.2' y='213.2' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='228.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='43.8' y='231.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='43.8' y='179.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='43.8' y='153.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='43.8' y='128.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='43.8' y='102.2' font-size='9' text-anchor='end' fill='#000'>4</text><text x='43.8' y='76.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='43.8' y='50.8' font-size='9' text-anchor='end' fill='#000'>6</text><text x='43.8' y='25.0' font-size='9' text-anchor='end' fill='#000'>7</text><line x1='73.5' y1='176.5' x2='125.0' y2='176.5' stroke='#000' stroke-width='2'/><line x1='125.0' y1='176.5' x2='73.5' y2='125.0' stroke='#000' stroke-width='2'/><line x1='73.5' y1='125.0' x2='73.5' y2='176.5' stroke='#000' stroke-width='2'/><line x1='150.8' y1='150.8' x2='202.2' y2='150.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='202.2' y1='150.8' x2='150.8' y2='99.2' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='150.8' y1='99.2' x2='150.8' y2='150.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='73.5' cy='176.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='125.0' cy='176.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='73.5' cy='125.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='150.8' cy='150.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='202.2' cy='150.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='150.8' cy='99.2' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A reflection over the y-axis",
+        "A rotation 90° counterclockwise about the origin",
+        "A dilation with scale factor 2",
+        "A translation 3 units right and 1 unit up"
+      ],
+      "answer": 3,
+      "why": [
+        "A reflection flips the figure, and the image would be on the other side of the axis. Here the triangle faces the same way and has just slid.",
+        "A rotation turns the figure. The dashed triangle is facing the same direction as the solid one.",
+        "A dilation changes the size. The dashed triangle is exactly the same size as the solid one.",
+        null
+      ],
+      "explain": "The image has the same size, shape and orientation as the preimage. Each vertex moved 3 units right and 1 unit up (for example, (1, 1) → (4, 2)), so it is a translation.",
+      "hint": "Compare how one vertex moved. Do all the vertices move the same way?"
+    },
+    {
+      "id": "m8-b08-07",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Triangle ABC (solid) is mapped to triangle A′B′C′ (dashed). Which single transformation maps ABC to A′B′C′?</p><svg viewBox='0 0 250 250' width='250' role='img' aria-label='Triangle flipped across the y-axis'><line x1='22.0' y1='228.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.8' y1='228.0' x2='47.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='73.5' y1='228.0' x2='73.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='99.2' y1='228.0' x2='99.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='150.8' y1='228.0' x2='150.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.5' y1='228.0' x2='176.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='202.2' y1='228.0' x2='202.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='228.0' y1='228.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='228.0' x2='228.0' y2='228.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='202.2' x2='228.0' y2='202.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.5' x2='228.0' y2='176.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='150.8' x2='228.0' y2='150.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='99.2' x2='228.0' y2='99.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='73.5' x2='228.0' y2='73.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.8' x2='228.0' y2='47.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='47.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='73.5' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='99.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='150.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='176.5' y='136.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='202.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='228.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='121.0' y='231.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='121.0' y='205.2' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='121.0' y='179.5' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='121.0' y='153.8' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='121.0' y='102.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='121.0' y='76.5' font-size='9' text-anchor='end' fill='#000'>2</text><text x='121.0' y='50.8' font-size='9' text-anchor='end' fill='#000'>3</text><text x='121.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>4</text><line x1='150.8' y1='99.2' x2='202.2' y2='99.2' stroke='#000' stroke-width='2'/><line x1='202.2' y1='99.2' x2='150.8' y2='47.8' stroke='#000' stroke-width='2'/><line x1='150.8' y1='47.8' x2='150.8' y2='99.2' stroke='#000' stroke-width='2'/><line x1='99.2' y1='99.2' x2='47.8' y2='99.2' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='47.8' y1='99.2' x2='99.2' y2='47.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='99.2' y1='47.8' x2='99.2' y2='99.2' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='150.8' cy='99.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='202.2' cy='99.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='150.8' cy='47.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='99.2' cy='99.2' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='47.8' cy='99.2' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='99.2' cy='47.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A reflection over the x-axis",
+        "A translation 4 units left",
+        "A reflection over the y-axis",
+        "A dilation with scale factor −1"
+      ],
+      "answer": 2,
+      "why": [
+        "A reflection over the x-axis would move the triangle below the x-axis. The image here is to the left of the y-axis.",
+        "A translation by 4 left would put (1, 1) at (−3, 1), and the triangle would face the same way. Here (1, 1) → (−1, 1), and the triangle is flipped.",
+        null,
+        "A dilation changes size and (with −1) would send (1, 1) to (−1, −1). Here the y-coordinates stay the same."
+      ],
+      "explain": "Each vertex keeps its y-coordinate and changes the sign of its x-coordinate: (1, 1) → (−1, 1), (3, 1) → (−3, 1), (1, 3) → (−1, 3). That is a reflection over the y-axis.",
+      "hint": "Compare the coordinates of a vertex and its image. Which coordinate changed?"
+    },
+    {
+      "id": "m8-b08-08",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Triangle ABC (solid) is mapped to triangle A′B′C′ (dashed). Which single transformation maps ABC to A′B′C′?</p><svg viewBox='0 0 250 250' width='250' role='img' aria-label='Triangle rotated 90 degrees counterclockwise about the origin'><line x1='22.0' y1='228.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='42.6' y1='228.0' x2='42.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='63.2' y1='228.0' x2='63.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='83.8' y1='228.0' x2='83.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='104.4' y1='228.0' x2='104.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='145.6' y1='228.0' x2='145.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='166.2' y1='228.0' x2='166.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='186.8' y1='228.0' x2='186.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='207.4' y1='228.0' x2='207.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='228.0' y1='228.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='228.0' x2='228.0' y2='228.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='207.4' x2='228.0' y2='207.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='186.8' x2='228.0' y2='186.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.2' x2='228.0' y2='166.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='145.6' x2='228.0' y2='145.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.4' x2='228.0' y2='104.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='83.8' x2='228.0' y2='83.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.2' x2='228.0' y2='63.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.6' x2='228.0' y2='42.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='42.6' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='63.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='83.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='104.4' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='145.6' y='136.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='166.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='186.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='207.4' y='136.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='228.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='121.0' y='231.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='121.0' y='210.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='121.0' y='189.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='121.0' y='169.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='121.0' y='148.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='121.0' y='107.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='121.0' y='86.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='121.0' y='66.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='121.0' y='45.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='121.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='145.6' y1='104.4' x2='207.4' y2='104.4' stroke='#000' stroke-width='2'/><line x1='207.4' y1='104.4' x2='207.4' y2='63.2' stroke='#000' stroke-width='2'/><line x1='207.4' y1='63.2' x2='145.6' y2='104.4' stroke='#000' stroke-width='2'/><line x1='104.4' y1='104.4' x2='104.4' y2='42.6' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='104.4' y1='42.6' x2='63.2' y2='42.6' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='63.2' y1='42.6' x2='104.4' y2='104.4' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='145.6' cy='104.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='207.4' cy='104.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='207.4' cy='63.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='104.4' cy='104.4' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='104.4' cy='42.6' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='63.2' cy='42.6' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A reflection over the y-axis",
+        "A rotation 90° counterclockwise about the origin",
+        "A rotation 90° clockwise about the origin",
+        "A translation 5 units left"
+      ],
+      "answer": 1,
+      "why": [
+        "A reflection over the y-axis would send (4, 3) to (−4, 3). Here (4, 3) went to (−3, 4).",
+        null,
+        "A 90° clockwise rotation would send (x, y) to (y, −x), so (1, 1) → (1, −1). The image here is above the x-axis.",
+        "A translation would keep the triangle facing the same way. The triangle here has turned."
+      ],
+      "explain": "The rule for a 90° counterclockwise rotation about the origin is (x, y) → (−y, x). Check: (1, 1) → (−1, 1), (4, 1) → (−1, 4), (4, 3) → (−3, 4). These match the image.",
+      "hint": "Test a vertex with the rotation rule (x, y) → (−y, x)."
+    },
+    {
+      "id": "m8-b08-09",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Triangle ABC (solid) is mapped to triangle A′B′C′ (dashed). Which single transformation maps ABC to A′B′C′?</p><svg viewBox='0 0 250 250' width='250' role='img' aria-label='Triangle enlarged to twice the size from the origin'><line x1='22.0' y1='228.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.8' y1='228.0' x2='47.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='73.5' y1='228.0' x2='73.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='99.2' y1='228.0' x2='99.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='150.8' y1='228.0' x2='150.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.5' y1='228.0' x2='176.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='202.2' y1='228.0' x2='202.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='228.0' y1='228.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='228.0' x2='228.0' y2='228.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='202.2' x2='228.0' y2='202.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.5' x2='228.0' y2='176.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='150.8' x2='228.0' y2='150.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='99.2' x2='228.0' y2='99.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='73.5' x2='228.0' y2='73.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.8' x2='228.0' y2='47.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.8' y1='228.0' x2='47.8' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='202.2' x2='228.0' y2='202.2' stroke='#000' stroke-width='1.6'/><text x='22.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='73.5' y='213.2' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='99.2' y='213.2' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='125.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='150.8' y='213.2' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='176.5' y='213.2' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='202.2' y='213.2' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='228.0' y='213.2' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='43.8' y='231.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='43.8' y='179.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='43.8' y='153.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='43.8' y='128.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='43.8' y='102.2' font-size='9' text-anchor='end' fill='#000'>4</text><text x='43.8' y='76.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='43.8' y='50.8' font-size='9' text-anchor='end' fill='#000'>6</text><text x='43.8' y='25.0' font-size='9' text-anchor='end' fill='#000'>7</text><line x1='73.5' y1='176.5' x2='125.0' y2='176.5' stroke='#000' stroke-width='2'/><line x1='125.0' y1='176.5' x2='73.5' y2='150.8' stroke='#000' stroke-width='2'/><line x1='73.5' y1='150.8' x2='73.5' y2='176.5' stroke='#000' stroke-width='2'/><line x1='99.2' y1='150.8' x2='202.2' y2='150.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='202.2' y1='150.8' x2='99.2' y2='99.2' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='99.2' y1='99.2' x2='99.2' y2='150.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='73.5' cy='176.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='125.0' cy='176.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='73.5' cy='150.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='99.2' cy='150.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='202.2' cy='150.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='99.2' cy='99.2' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A dilation with a scale factor of 2 centered at the origin",
+        "A translation 1 unit right and 1 unit up",
+        "A reflection over the line y = x",
+        "A rotation 90° counterclockwise about the origin"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A translation would not change the size. The dashed triangle is twice as big.",
+        "A reflection does not change size. The dashed triangle is bigger than the solid one.",
+        "A rotation does not change size. The dashed triangle is bigger."
+      ],
+      "explain": "The image is the same shape but larger. Each coordinate is doubled: (1, 1) → (2, 2), (3, 1) → (6, 2), (1, 2) → (2, 4). That is a dilation with scale factor 2.",
+      "hint": "Is the image the same size as the preimage?"
+    },
+    {
+      "id": "m8-b08-10",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>Triangle ABC (solid) is mapped to triangle A′B′C′ (dashed). Which single transformation maps ABC to A′B′C′?</p><svg viewBox='0 0 250 250' width='250' role='img' aria-label='Triangle mapped through the origin to the opposite quadrant'><line x1='22.0' y1='228.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='42.6' y1='228.0' x2='42.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='63.2' y1='228.0' x2='63.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='83.8' y1='228.0' x2='83.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='104.4' y1='228.0' x2='104.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='145.6' y1='228.0' x2='145.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='166.2' y1='228.0' x2='166.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='186.8' y1='228.0' x2='186.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='207.4' y1='228.0' x2='207.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='228.0' y1='228.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='228.0' x2='228.0' y2='228.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='207.4' x2='228.0' y2='207.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='186.8' x2='228.0' y2='186.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.2' x2='228.0' y2='166.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='145.6' x2='228.0' y2='145.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.4' x2='228.0' y2='104.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='83.8' x2='228.0' y2='83.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.2' x2='228.0' y2='63.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.6' x2='228.0' y2='42.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='228.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='125.0' y1='228.0' x2='125.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='125.0' x2='228.0' y2='125.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='42.6' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='63.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='83.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='104.4' y='136.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='145.6' y='136.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='166.2' y='136.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='186.8' y='136.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='207.4' y='136.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='228.0' y='136.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='121.0' y='231.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='121.0' y='210.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='121.0' y='189.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='121.0' y='169.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='121.0' y='148.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='121.0' y='107.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='121.0' y='86.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='121.0' y='66.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='121.0' y='45.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='121.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='145.6' y1='104.4' x2='186.8' y2='104.4' stroke='#000' stroke-width='2'/><line x1='186.8' y1='104.4' x2='145.6' y2='63.2' stroke='#000' stroke-width='2'/><line x1='145.6' y1='63.2' x2='145.6' y2='104.4' stroke='#000' stroke-width='2'/><line x1='104.4' y1='145.6' x2='63.2' y2='145.6' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='63.2' y1='145.6' x2='104.4' y2='186.8' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><line x1='104.4' y1='186.8' x2='104.4' y2='145.6' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='145.6' cy='104.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='186.8' cy='104.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='145.6' cy='63.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='104.4' cy='145.6' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='63.2' cy='145.6' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/><circle cx='104.4' cy='186.8' r='3.6' fill='#fff' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "A reflection over the x-axis",
+        "A reflection over the y-axis",
+        "A dilation with a scale factor of 2",
+        "A rotation of 180° about the origin"
+      ],
+      "answer": 3,
+      "why": [
+        "A reflection over the x-axis would send (1, 1) to (1, −1). Here (1, 1) went to (−1, −1).",
+        "A reflection over the y-axis would send (1, 1) to (−1, 1). Here both coordinates changed sign.",
+        "A dilation by 2 would send (1, 1) to (2, 2) and make the triangle bigger. The triangles are the same size.",
+        null
+      ],
+      "explain": "Each point (x, y) maps to (−x, −y): (1, 1) → (−1, −1), (3, 1) → (−3, −1), (1, 3) → (−1, −3). Changing both signs is a 180° rotation about the origin.",
+      "hint": "Compare the coordinates of the vertices before and after. What happened to both signs?"
+    },
+    {
+      "id": "m8-b08-11",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A triangle with side lengths 3, 4 and 5 is dilated to form a triangle with side lengths 6, 8 and 10. What is the scale factor?",
+      "choices": [
+        "{{1/2}}",
+        "3",
+        "2",
+        "6"
+      ],
+      "answer": 2,
+      "why": [
+        "You flipped it. Scale factor = image ÷ preimage = 6 ÷ 3.",
+        "3 is one of the original side lengths. The scale factor is 6 ÷ 3 = 2.",
+        null,
+        "6 is a side length of the image. Divide it by the matching side of the preimage (3)."
+      ],
+      "explain": "Scale factor = image length ÷ preimage length = 6 ÷ 3 = 2. Check the others: 8 ÷ 4 = 2 and 10 ÷ 5 = 2. ✓",
+      "hint": "Divide a side of the image by the matching side of the preimage."
+    },
+    {
+      "id": "m8-b08-12",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.2",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "A 4 by 6 rectangle is dilated to form a 12 by 18 rectangle. What is the scale factor? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "Scale factor = image ÷ preimage: 12 ÷ 4 = 3 and 18 ÷ 6 = 3.",
+      "hint": "Divide a length of the image by the matching length of the original."
+    },
+    {
+      "id": "m8-b08-13",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A segment with length 10 is dilated, and the image has length 4. What is the scale factor?",
+      "choices": [
+        "{{2/5}}",
+        "{{5/2}}",
+        "6",
+        "14"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You divided preimage by image. Scale factor = image ÷ preimage = 4 ÷ 10.",
+        "You subtracted the lengths. Scale factor compares lengths by division, not subtraction.",
+        "You added the lengths. Scale factor is image length ÷ preimage length."
+      ],
+      "explain": "Scale factor = image ÷ preimage = 4 ÷ 10 = {{2/5}}. The scale factor is less than 1, so the figure shrank.",
+      "hint": "Divide the image length by the preimage length."
+    },
+    {
+      "id": "m8-b08-14",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Triangle ABC has vertices A(2, 4), B(6, 4) and C(2, 8). Its dilation has vertices A′(1, 2), B′(3, 2) and C′(1, 4). What is the scale factor of the dilation?",
+      "choices": [
+        "2",
+        "1",
+        "{{1/4}}",
+        "{{1/2}}"
+      ],
+      "answer": 3,
+      "why": [
+        "You divided preimage by image. The image coordinates are half the size of the preimage coordinates.",
+        "A scale factor of 1 would not change the figure. The image is smaller.",
+        "A scale factor of {{1/4}} would give A′(0.5, 1). A′ is (1, 2), which is half of (2, 4).",
+        null
+      ],
+      "explain": "Compare matching coordinates: A′(1, 2) comes from A(2, 4), and 1 ÷ 2 = {{1/2}} and 2 ÷ 4 = {{1/2}}. The scale factor is {{1/2}}, so the triangle is half the size.",
+      "hint": "Divide an image coordinate by the matching preimage coordinate."
+    },
+    {
+      "id": "m8-b08-15",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.2",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Triangle PQR is dilated to form triangle P′Q′R′. A side in the preimage measures 5 cm, and the matching side in the image measures 7.5 cm. Another side in the image measures 12 cm. How long is the matching side in the preimage? Enter your answer as a number.",
+      "answer": "8",
+      "explain": "Scale factor = 7.5 ÷ 5 = 1.5. The other side of the preimage is 12 ÷ 1.5 = 8 cm.",
+      "hint": "Find the scale factor from the first pair of sides. Then use it to work backward."
+    },
+    {
+      "id": "m8-b08-16",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Point A is at (−2, 3). It is translated 4 units right and 5 units down. What are the coordinates of A′?",
+      "choices": [
+        "(−6, −2)",
+        "(2, −2)",
+        "(2, 8)",
+        "(−2, −2)"
+      ],
+      "answer": 1,
+      "why": [
+        "Moving right means ADDING to x: −2 + 4 = 2, not −6.",
+        null,
+        "Moving down means SUBTRACTING from y: 3 − 5 = −2, not 8.",
+        "You only moved vertically. The point also moves 4 units right."
+      ],
+      "explain": "Right 4: x = −2 + 4 = 2. Down 5: y = 3 − 5 = −2. So A′ is (2, −2).",
+      "hint": "Right adds to x. Down subtracts from y."
+    },
+    {
+      "id": "m8-b08-17",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Point P is at (5, −2). It is reflected over the y-axis. What are the coordinates of P′?",
+      "choices": [
+        "(−5, −2)",
+        "(5, 2)",
+        "(−5, 2)",
+        "(−2, 5)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "That is a reflection over the x-axis. Reflecting over the y-axis changes the sign of x.",
+        "You changed both signs. A reflection over one axis changes just one coordinate.",
+        "You swapped the coordinates. That is a reflection over the line y = x."
+      ],
+      "explain": "A reflection over the y-axis changes the sign of the x-coordinate and keeps y: (x, y) → (−x, y). So (5, −2) → (−5, −2).",
+      "hint": "Reflecting over the y-axis flips left and right."
+    },
+    {
+      "id": "m8-b08-18",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Point Q is at (3, 1). It is rotated 90° clockwise about the origin. What are the coordinates of Q′?",
+      "choices": [
+        "(−1, 3)",
+        "(−3, −1)",
+        "(−1, −3)",
+        "(1, −3)"
+      ],
+      "answer": 3,
+      "why": [
+        "That is a 90° COUNTERclockwise rotation: (x, y) → (−y, x).",
+        "That is a 180° rotation: (x, y) → (−x, −y).",
+        "You changed both signs after swapping. For 90° clockwise, (x, y) → (y, −x), so only the new y changes sign.",
+        null
+      ],
+      "explain": "For a 90° clockwise rotation about the origin, (x, y) → (y, −x). So (3, 1) → (1, −3).",
+      "hint": "Think of the rotation rule (x, y) → (y, −x) for a clockwise turn."
+    },
+    {
+      "id": "m8-b08-19",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The point (4, 6) is dilated by a scale factor of {{3/2}} centered at the origin. What is the x-coordinate of the image? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "A dilation centered at the origin multiplies each coordinate by the scale factor: (4, 6) → ({{3/2}} · 4, {{3/2}} · 6) = (6, 9). The x-coordinate is 6.",
+      "hint": "Multiply each coordinate by the scale factor."
+    },
+    {
+      "id": "m8-b08-20",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Triangle ABC has vertices A(−2, 5), B(1, 3) and C(−1, 0). It is translated using the rule (x, y) → (x + 3, y − 4). What are the vertices of the image?",
+      "choices": [
+        "A′(1, 9), B′(4, 7), C′(2, 4)",
+        "A′(1, 1), B′(4, −1), C′(2, −4)",
+        "A′(−5, 1), B′(−2, −1), C′(−4, −4)",
+        "A′(−6, 8), B′(−3, 6), C′(−5, 3)"
+      ],
+      "answer": 1,
+      "why": [
+        "You added 4 to each y-coordinate. The rule says y − 4.",
+        null,
+        "You subtracted 3 from each x-coordinate. The rule says x + 3.",
+        "You swapped the signs of both numbers. The rule adds 3 to x and subtracts 4 from y."
+      ],
+      "explain": "Add 3 to each x and subtract 4 from each y: A(−2, 5) → (1, 1), B(1, 3) → (4, −1), C(−1, 0) → (2, −4).",
+      "hint": "Apply the rule to one vertex at a time."
+    },
+    {
+      "id": "m8-b08-21",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Two triangles are similar. The sides of the first are 3, 4 and 5. The shortest side of the second triangle is 9, and the corresponding longest side is x. What is x?",
+      "choices": [
+        "15",
+        "11",
+        "12",
+        "45"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You added: 5 + (9 − 3). Similar triangles are related by multiplying, not adding. The scale factor is 9 ÷ 3 = 3.",
+        "12 corresponds to the side of length 4 (4 · 3). The longest side is 5 · 3.",
+        "You multiplied 9 · 5. Use the scale factor 3: x = 5 · 3."
+      ],
+      "explain": "The scale factor from the first triangle to the second is 9 ÷ 3 = 3. The longest side is 5 · 3 = 15.",
+      "hint": "Find the scale factor from the shortest sides."
+    },
+    {
+      "id": "m8-b08-22",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "Triangle ABC is similar to triangle DEF. AB = 6, DE = 9 and BC = 8. What is the length of EF? Enter your answer as a number.",
+      "answer": "12",
+      "explain": "Corresponding sides are proportional: DE/AB = EF/BC, so {{9/6}} = EF/8. The scale factor is 1.5, so EF = 1.5 · 8 = 12.",
+      "hint": "Set up a proportion with corresponding sides: DE with AB, and EF with BC."
+    },
+    {
+      "id": "m8-b08-23",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A 6-foot-tall person casts a 4-foot shadow. At the same time, a tree casts a 24-foot shadow. How tall is the tree?",
+      "choices": [
+        "16 feet",
+        "20 feet",
+        "36 feet",
+        "144 feet"
+      ],
+      "answer": 2,
+      "why": [
+        "You subtracted the shadow lengths from the height. The triangles are similar, so the heights and shadows are proportional: {{6/4}} = h/24.",
+        "You subtracted: 24 − 4. Use a proportion instead: {{6/4}} = h/24.",
+        null,
+        "You multiplied 6 · 24. Divide by 4 as well: h = (6 · 24) ÷ 4 = 36."
+      ],
+      "explain": "The person and the tree with their shadows make similar right triangles. {{6/4}} = h/24. The shadow is 6 times as long, so the height is 6 times as great: 1.5 · 24 = 36 feet.",
+      "hint": "Write a proportion: person's height ÷ person's shadow = tree's height ÷ tree's shadow."
+    },
+    {
+      "id": "m8-b08-24",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "In triangle ABC, point D is on AB and point E is on AC so that DE is parallel to BC. AD = 4, DB = 6 and DE = 5. What is the length of BC?",
+      "choices": [
+        "7.5",
+        "12.5",
+        "11",
+        "{{10/3}}"
+      ],
+      "answer": 1,
+      "why": [
+        "You used DB (6) instead of AB (4 + 6 = 10). The similar triangles are ADE and ABC, with AB = AD + DB.",
+        null,
+        "You added DE + DB. Similar triangles are related by a scale factor, not by adding lengths.",
+        "You used AD/DB as the scale factor. The scale factor is AB/AD = {{10/4}}, because triangle ABC is the larger triangle."
+      ],
+      "explain": "Since DE ∥ BC, triangle ADE is similar to triangle ABC. AB = AD + DB = 4 + 6 = 10. The scale factor from ADE to ABC is {{10/4}} = 2.5. So BC = 2.5 · 5 = 12.5.",
+      "hint": "Find the full length AB first. Which two triangles are similar?"
+    },
+    {
+      "id": "m8-b08-25",
+      "skill": "MA.8.GR.2",
+      "standard": "MA.8.GR.2.4",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Triangle A has sides 5, 7 and 10. Triangle B is similar to triangle A, and the shortest side of triangle B is 15. What is the perimeter of triangle B? Enter your answer as a number.",
+      "answer": "66",
+      "explain": "The scale factor is 15 ÷ 5 = 3. The perimeter of triangle A is 5 + 7 + 10 = 22, and the perimeter of triangle B is 3 · 22 = 66. (Sides of B: 15, 21, 30, which add to 66.)",
+      "hint": "Find the scale factor first. Perimeters scale by the same factor."
+    }
+  ]
+}

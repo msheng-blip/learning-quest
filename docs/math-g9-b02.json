@@ -1,0 +1,534 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.AR.2",
+      "strand": "Algebraic Reasoning",
+      "name": "Linear equations & functions",
+      "desc": "Write and solve linear equations, write and graph linear functions, use parallel and perpendicular lines, and interpret linear models."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.AR.2",
+      "title": "Linear Equations and Linear Functions",
+      "bigIdea": "A linear function changes at a constant rate, and its slope and intercepts tell you what is happening in context.",
+      "html": "<p>A <b>linear function</b> can be written as f(x) = mx + b, where m is the <b>slope</b> (rate of change) and b is the <b>y-intercept</b> (the value when x = 0). To write one, find the slope from two points, then use a point to find b.</p><div class=\"callout\"><b>Parallel and perpendicular lines:</b> <b>Parallel</b> lines have the SAME slope. <b>Perpendicular</b> lines have slopes that are <i>negative reciprocals</i> (their product is −1). For example, the slope perpendicular to 2 is −{{1/2}}.</div><p><b>Key features:</b> The <b>y-intercept</b> is where x = 0. The <b>x-intercept</b> is where y = 0. The function is <b>increasing</b> if m &gt; 0 and <b>decreasing</b> if m &lt; 0. The <b>domain</b> is the set of inputs and the <b>range</b> is the set of outputs. In real situations, the domain and range may be <b>limited</b> (you cannot rent a canoe for a negative number of hours).</p><p><b>Modeling:</b> in a context like \"$20 fee plus $5 per hour,\" the slope (5) is the rate per hour and the y-intercept (20) is the starting amount. To solve a problem, write an equation or inequality from the situation, solve it, and check that the answer makes sense (a whole number of hours, not negative).</p><p>Common mistakes: mixing up slope and intercept, forgetting the negative sign in a perpendicular slope, and ignoring the limits of the real situation.</p>",
+      "example": {
+        "problem": "Write the equation of the line through (−3, 5) and (1, −3).",
+        "steps": [
+          "Slope: (−3 − 5) ÷ (1 − (−3)) = −8 ÷ 4 = −2.",
+          "Use y = mx + b with the point (1, −3): −3 = −2(1) + b, so b = −1.",
+          "The equation is y = −2x − 1.",
+          "Check with (−3, 5): −2(−3) − 1 = 6 − 1 = 5. ✓"
+        ],
+        "answer": "y = −2x − 1"
+      },
+      "tips": [
+        "Perpendicular slopes multiply to −1.",
+        "Use a point to find b after you find the slope.",
+        "Check that domain and range make sense in context."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b02-01",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Maria's phone plan costs $25 per month plus $0.10 per text message. She has $40 to spend this month. Which equation can be used to find t, the number of texts she can send?",
+      "choices": [
+        "25 + 0.10t = 40",
+        "25t + 0.10 = 40",
+        "0.10 + 25 = 40t",
+        "(25 + 0.10)t = 40"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You swapped the numbers. The $25 is a one-time monthly charge, and the $0.10 is the cost per text.",
+        "The number of texts goes with the $0.10, not with the $40 she has to spend.",
+        "The $25 is charged once, not once for every text. Only the $0.10 depends on t."
+      ],
+      "explain": "The total cost is the monthly charge plus the cost of t texts: 25 + 0.10t. Setting this equal to the amount she can spend gives 25 + 0.10t = 40.",
+      "hint": "Which amount is charged once, and which depends on the number of texts?"
+    },
+    {
+      "id": "m9-b02-02",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.1",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "A gym charges a $20 joining fee plus $15 per month. Mia paid a total of $110. For how many months has she been a member? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "Write 20 + 15m = 110. Subtract 20: 15m = 90. Divide by 15: m = 6.",
+      "hint": "Write an equation: fee + (monthly cost × months) = total."
+    },
+    {
+      "id": "m9-b02-03",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Plumber A charges $50 plus $30 per hour. Plumber B charges $20 plus $40 per hour. For how many hours do the plumbers charge the same total amount?",
+      "choices": [
+        "7 hours",
+        "0.3 hours",
+        "3 hours",
+        "5 hours"
+      ],
+      "answer": 2,
+      "why": [
+        "You added 30 and 40, or mixed up the operation. Set 50 + 30h = 20 + 40h and subtract 30h from both sides: 50 = 20 + 10h.",
+        "You divided in the wrong order. From 30 = 10h, divide 30 by 10.",
+        null,
+        "Check: 50 + 30(5) = 200 but 20 + 40(5) = 220, which are not equal."
+      ],
+      "explain": "Set the totals equal: 50 + 30h = 20 + 40h. Subtract 30h: 50 = 20 + 10h. Subtract 20: 30 = 10h. So h = 3. Check: 50 + 90 = 140 and 20 + 120 = 140. ✓",
+      "hint": "Write an expression for each plumber and set them equal."
+    },
+    {
+      "id": "m9-b02-04",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The perimeter of a rectangle is 56 cm. Its length is 4 cm more than twice its width. What is the width of the rectangle, in centimeters? Enter your answer as a number.",
+      "answer": "8",
+      "explain": "Let w be the width. The length is 2w + 4. Perimeter: 2(2w + 4) + 2w = 56, which is 6w + 8 = 56. So 6w = 48 and w = 8. (The length is 20 cm, and 2(20) + 2(8) = 56. ✓)",
+      "hint": "Write the length in terms of w, then use P = 2l + 2w."
+    },
+    {
+      "id": "m9-b02-05",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A taxi ride costs $4 plus $2.50 per mile. A $6 coupon is applied to the total. Jordan paid $28 after using the coupon. Which equation and solution show how many miles m Jordan rode?",
+      "choices": [
+        "4 + 2.5m − 6 = 28; m = 12",
+        "4 + 2.5m + 6 = 28; m = 7.2",
+        "2.5m − 6 = 28; m = 13.6",
+        "4m + 2.5 − 6 = 28; m = 7.875"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The coupon reduces the cost, so it is subtracted, not added.",
+        "You left out the $4 starting fee. The total is 4 + 2.5m − 6.",
+        "You swapped the numbers. The $2.50 is per mile, so it is multiplied by m."
+      ],
+      "explain": "Total cost = starting fee + cost for miles − coupon: 4 + 2.5m − 6 = 28. Combine: 2.5m − 2 = 28, so 2.5m = 30 and m = 12.",
+      "hint": "Which amounts are added to the cost and which are subtracted?"
+    },
+    {
+      "id": "m9-b02-06",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>3</td><td>5</td><td>7</td><td>9</td></tr></table><p>Which equation represents the linear relationship in the table?</p>",
+      "choices": [
+        "y = 3x + 2",
+        "y = 2x − 3",
+        "y = x + 3",
+        "y = 2x + 3"
+      ],
+      "answer": 3,
+      "why": [
+        "You swapped the slope and y-intercept. y increases by 2 each time, and y = 3 when x = 0.",
+        "When x = 0, y = +3, not −3.",
+        "y increases by 2 each time x increases by 1, so the slope is 2, not 1.",
+        null
+      ],
+      "explain": "y goes up 2 for each 1 increase in x, so m = 2. When x = 0, y = 3, so b = 3. The equation is y = 2x + 3.",
+      "hint": "Find how much y changes when x increases by 1. Then find y when x = 0."
+    },
+    {
+      "id": "m9-b02-07",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which equation represents the line shown in the graph?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Line through (0, 4) and (2, 0)'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.0' y1='208.0' x2='53.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='146.0' y1='208.0' x2='146.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='177.0' y1='208.0' x2='177.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='184.8' x2='208.0' y2='184.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='161.5' x2='208.0' y2='161.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='138.2' x2='208.0' y2='138.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='91.8' x2='208.0' y2='91.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='68.5' x2='208.0' y2='68.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='45.2' x2='208.0' y2='45.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.0' y1='208.0' x2='53.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='161.5' x2='208.0' y2='161.5' stroke='#000' stroke-width='1.6'/><text x='22.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='84.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='115.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='146.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='177.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='208.0' y='172.5' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='49.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='49.0' y='187.8' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='49.0' y='141.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='49.0' y='118.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='49.0' y='94.8' font-size='9' text-anchor='end' fill='#000'>3</text><text x='49.0' y='71.5' font-size='9' text-anchor='end' fill='#000'>4</text><text x='49.0' y='48.2' font-size='9' text-anchor='end' fill='#000'>5</text><text x='49.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='37.5' y1='45.2' x2='130.5' y2='184.8' stroke='#000' stroke-width='2'/><circle cx='53.0' cy='68.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='115.0' cy='161.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "y = 2x + 4",
+        "y = −{{1/2}}x + 4",
+        "y = −2x + 4",
+        "y = −2x − 4"
+      ],
+      "answer": 2,
+      "why": [
+        "The line goes down as you move right, so the slope is negative.",
+        "Slope is rise over run: from (0, 4) to (2, 0), you go down 4 and right 2, so m = −4 ÷ 2 = −2.",
+        null,
+        "The line crosses the y-axis at (0, 4), not (0, −4)."
+      ],
+      "explain": "The line crosses the y-axis at (0, 4), so b = 4. From (0, 4) to (2, 0), the line goes down 4 and right 2: m = −4 ÷ 2 = −2. So y = −2x + 4.",
+      "hint": "Find the y-intercept, then rise over run between two points."
+    },
+    {
+      "id": "m9-b02-08",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A candle is 20 cm tall when it is lit. It burns down 2.5 cm each hour. Which equation gives the height y of the candle after x hours?",
+      "choices": [
+        "y = 2.5x + 20",
+        "y = −2.5x + 20",
+        "y = −20x + 2.5",
+        "y = 20x − 2.5"
+      ],
+      "answer": 1,
+      "why": [
+        "The candle gets shorter, so the slope is negative.",
+        null,
+        "You swapped the starting height and the rate. The candle starts at 20 cm and shrinks 2.5 cm per hour.",
+        "The starting height is 20, and the rate of change is −2.5 per hour."
+      ],
+      "explain": "The starting height is the y-intercept, 20. The height decreases by 2.5 cm each hour, so the slope is −2.5. The equation is y = −2.5x + 20.",
+      "hint": "What is the height at x = 0? Is the height increasing or decreasing?"
+    },
+    {
+      "id": "m9-b02-09",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A line passes through the points (2, 7) and (5, 16). When its equation is written as y = mx + b, what is the value of b? Enter your answer as a number.",
+      "answer": "1",
+      "explain": "Slope: (16 − 7) ÷ (5 − 2) = 9 ÷ 3 = 3. Use (2, 7): 7 = 3(2) + b, so b = 1. The equation is y = 3x + 1.",
+      "hint": "Find the slope first. Then substitute a point to find b."
+    },
+    {
+      "id": "m9-b02-10",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A line passes through the points (−3, 5) and (1, −3). Which equation represents the line?",
+      "choices": [
+        "y = −2x + 5",
+        "y = 2x + 11",
+        "y = −{{1/2}}x − 1",
+        "y = −2x − 1"
+      ],
+      "answer": 3,
+      "why": [
+        "5 is the y-value of one point, not the y-intercept. Substitute a point to find b.",
+        "Check the slope: (−3 − 5) ÷ (1 − (−3)) = −8 ÷ 4 = −2, not +2.",
+        "You flipped the slope. Slope is change in y divided by change in x: −8 ÷ 4 = −2.",
+        null
+      ],
+      "explain": "Slope = (−3 − 5) ÷ (1 − (−3)) = −8 ÷ 4 = −2. Using (1, −3): −3 = −2(1) + b, so b = −1. The equation is y = −2x − 1. Check with (−3, 5): −2(−3) − 1 = 5. ✓",
+      "hint": "Find the slope, then use one of the points to find b."
+    },
+    {
+      "id": "m9-b02-11",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which equation represents a line that is parallel to y = 3x − 2?",
+      "choices": [
+        "y = −3x − 2",
+        "y = {{1/3}}x − 2",
+        "y = 3x + 5",
+        "y = −{{1/3}}x + 5"
+      ],
+      "answer": 2,
+      "why": [
+        "This line has the same y-intercept, but a slope of −3. Parallel lines must have the same slope: 3.",
+        "A slope of {{1/3}} is the reciprocal of 3. Parallel lines have equal slopes.",
+        null,
+        "A slope of −{{1/3}} is the negative reciprocal, which makes a perpendicular line, not a parallel one."
+      ],
+      "explain": "Parallel lines have the same slope. y = 3x − 2 has a slope of 3, so y = 3x + 5 is parallel (it has a different y-intercept).",
+      "hint": "Parallel lines have equal slopes."
+    },
+    {
+      "id": "m9-b02-12",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.3",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Select TWO equations that represent lines perpendicular to y = 2x + 1.",
+      "choices": [
+        "y = −{{1/2}}x + 3",
+        "x + 2y = 6",
+        "y = 2x − 5",
+        "y = {{1/2}}x",
+        "y = −2x + 1"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "This line has slope 2, the same as the original line. It is parallel, not perpendicular.",
+        "The slope {{1/2}} is the reciprocal but not the NEGATIVE reciprocal.",
+        "The slope −2 is the opposite but not the reciprocal. Perpendicular slopes multiply to −1."
+      ],
+      "explain": "The slope of y = 2x + 1 is 2, so a perpendicular line has slope −{{1/2}}. y = −{{1/2}}x + 3 works. x + 2y = 6 can be written y = −{{1/2}}x + 3, which also has slope −{{1/2}}.",
+      "hint": "Perpendicular slopes multiply to −1. Rewrite each equation as y = mx + b."
+    },
+    {
+      "id": "m9-b02-13",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which equation represents the line parallel to y = 4x − 1 that passes through the point (2, 5)?",
+      "choices": [
+        "y = 4x − 3",
+        "y = 4x + 5",
+        "y = −{{1/4}}x + 5.5",
+        "y = 4x + 3"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "5 is the y-coordinate of the point, not the y-intercept. Substitute the point to find b: 5 = 4(2) + b.",
+        "This has the negative reciprocal slope, so it is perpendicular. A parallel line has slope 4.",
+        "Check the point: 4(2) + 3 = 11, not 5."
+      ],
+      "explain": "A parallel line has the same slope, 4. Use the point (2, 5): 5 = 4(2) + b, so b = −3. The equation is y = 4x − 3.",
+      "hint": "Use the same slope. Substitute (2, 5) to find b."
+    },
+    {
+      "id": "m9-b02-14",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which equation represents the line perpendicular to y = −{{2/3}}x + 4 that passes through the point (6, −1)?",
+      "choices": [
+        "y = −{{3/2}}x + 8",
+        "y = {{2/3}}x − 5",
+        "y = {{3/2}}x − 1",
+        "y = {{3/2}}x − 10"
+      ],
+      "answer": 3,
+      "why": [
+        "You flipped the fraction but kept the negative sign. A perpendicular slope is the NEGATIVE reciprocal, so it should be positive.",
+        "You changed only the sign. The slope must also be flipped: {{3/2}}.",
+        "−1 is the y-coordinate of the point, not the y-intercept. Substitute to find b.",
+        null
+      ],
+      "explain": "The slope is −{{2/3}}, so the perpendicular slope is {{3/2}}. Use (6, −1): −1 = {{3/2}}(6) + b, so −1 = 9 + b and b = −10. The equation is y = {{3/2}}x − 10.",
+      "hint": "Flip the fraction and change the sign. Then use the point to find b."
+    },
+    {
+      "id": "m9-b02-15",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Line l passes through the points (1, 3) and (5, 11). A second line is perpendicular to line l and passes through the point (4, 2). What is the y-intercept of the second line? Enter your answer as a number.",
+      "answer": "4",
+      "explain": "Slope of l: (11 − 3) ÷ (5 − 1) = 8 ÷ 4 = 2. The perpendicular slope is −{{1/2}}. Use (4, 2): 2 = −{{1/2}}(4) + b, so 2 = −2 + b and b = 4.",
+      "hint": "Find the slope of line l, take the negative reciprocal, then find b."
+    },
+    {
+      "id": "m9-b02-16",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is the y-intercept of the graph of f(x) = −3x + 7?",
+      "choices": [
+        "(0, −3)",
+        "(0, 7)",
+        "(7, 0)",
+        "(−3, 7)"
+      ],
+      "answer": 1,
+      "why": [
+        "−3 is the slope, not the y-intercept.",
+        null,
+        "The y-intercept has an x-coordinate of 0. When x = 0, f(0) = 7, so the point is (0, 7).",
+        "A y-intercept is where the graph crosses the y-axis, so x must be 0."
+      ],
+      "explain": "The y-intercept is the point where x = 0: f(0) = −3(0) + 7 = 7. The point is (0, 7).",
+      "hint": "Find f(0)."
+    },
+    {
+      "id": "m9-b02-17",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.4",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "What is the x-intercept of the graph of f(x) = 2x − 8? Enter the x-coordinate as a number.",
+      "answer": "4",
+      "explain": "The x-intercept is where f(x) = 0: 2x − 8 = 0, so 2x = 8 and x = 4. The point is (4, 0).",
+      "hint": "Set f(x) = 0 and solve for x."
+    },
+    {
+      "id": "m9-b02-18",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which statement is true about the function graphed?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Line through (0, -2) and (3, 4)'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.0' y1='208.0' x2='53.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='146.0' y1='208.0' x2='146.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='177.0' y1='208.0' x2='177.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='187.3' x2='208.0' y2='187.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.7' x2='208.0' y2='166.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.3' x2='208.0' y2='125.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.7' x2='208.0' y2='104.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.0' x2='208.0' y2='84.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.3' x2='208.0' y2='63.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.7' x2='208.0' y2='42.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='125.3' x2='208.0' y2='125.3' stroke='#000' stroke-width='1.6'/><text x='22.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='115.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='146.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='177.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='208.0' y='136.3' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='80.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='80.0' y='190.3' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='80.0' y='169.7' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='80.0' y='149.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='80.0' y='107.7' font-size='9' text-anchor='end' fill='#000'>1</text><text x='80.0' y='87.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='80.0' y='66.3' font-size='9' text-anchor='end' fill='#000'>3</text><text x='80.0' y='45.7' font-size='9' text-anchor='end' fill='#000'>4</text><text x='80.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='53.0' y1='208.0' x2='192.5' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='84.0' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='177.0' cy='42.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The function is decreasing, has a slope of −2, and has a y-intercept of −2.",
+        "The function is increasing, has a slope of 2, and has a y-intercept of 2.",
+        "The function is increasing, has a slope of {{1/2}}, and has an x-intercept of −2.",
+        "The function is increasing, has a slope of 2, and has a y-intercept of −2."
+      ],
+      "answer": 3,
+      "why": [
+        "The line goes UP as you move right, so the function is increasing with a positive slope.",
+        "The line crosses the y-axis at (0, −2), not (0, 2).",
+        "From (0, −2) to (3, 4), the rise is 6 and the run is 3, so the slope is 2. The line crosses the x-axis at x = 1.",
+        null
+      ],
+      "explain": "The line passes through (0, −2) and (3, 4). The y-intercept is −2, and the slope is (4 − (−2)) ÷ 3 = 6 ÷ 3 = 2. Since the slope is positive, the function is increasing.",
+      "hint": "Find where the line crosses the y-axis, then rise over run."
+    },
+    {
+      "id": "m9-b02-19",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What are the domain and range of f(x) = 3x − 1, when no restrictions are given?",
+      "choices": [
+        "Domain: all real numbers; Range: y ≥ −1",
+        "Domain: x ≥ 0; Range: all real numbers",
+        "Domain: all real numbers; Range: all real numbers",
+        "Domain: all real numbers; Range: y = −1"
+      ],
+      "answer": 2,
+      "why": [
+        "A line with a nonzero slope goes up or down forever, so y takes every real value.",
+        "Nothing limits x to nonnegative values. x can be any real number.",
+        null,
+        "Only a horizontal line has a single y-value. This line has a slope of 3."
+      ],
+      "explain": "Any real number can be used as an input, and because the line is not horizontal, it reaches every output. So both the domain and the range are all real numbers.",
+      "hint": "Does the line stop anywhere? Is it horizontal?"
+    },
+    {
+      "id": "m9-b02-20",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Function f is f(x) = 3x + 2. Function g is shown in the table. Which statement is true?<table class=\"data\"><tr><th>x</th><td>0</td><td>2</td><td>4</td></tr><tr><th>g(x)</th><td>6</td><td>10</td><td>14</td></tr></table>",
+      "choices": [
+        "g has the greater slope, and f has the greater y-intercept.",
+        "f has the greater slope, and g has the greater y-intercept.",
+        "f has both the greater slope and the greater y-intercept.",
+        "g has both the greater slope and the greater y-intercept."
+      ],
+      "answer": 1,
+      "why": [
+        "The slope of f is 3. For g, the slope is (10 − 6) ÷ 2 = 2. f's y-intercept is 2 and g's is 6.",
+        null,
+        "f's y-intercept is 2, but g(0) = 6, which is greater.",
+        "g's slope is 2, which is less than f's slope of 3."
+      ],
+      "explain": "For f, the slope is 3 and the y-intercept is 2. For g, the slope is (10 − 6) ÷ (2 − 0) = 2 and g(0) = 6. So f has the greater slope (3 &gt; 2), and g has the greater y-intercept (6 &gt; 2).",
+      "hint": "Find the slope and y-intercept of each function."
+    },
+    {
+      "id": "m9-b02-21",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.5",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "A tank holds 60 gallons of water and drains at a constant rate of 4 gallons per minute, so the amount of water is f(x) = 60 − 4x after x minutes. After how many minutes is the tank empty? Enter your answer as a number.",
+      "answer": "15",
+      "explain": "The tank is empty when f(x) = 0: 60 − 4x = 0, so 4x = 60 and x = 15 minutes.",
+      "hint": "Set f(x) = 0 and solve."
+    },
+    {
+      "id": "m9-b02-22",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "For f(x) = 60 − 4x, the amount of water (in gallons) in the draining tank after x minutes, which is a reasonable domain?",
+      "choices": [
+        "x ≥ 0",
+        "All real numbers",
+        "0 ≤ x ≤ 60",
+        "0 ≤ x ≤ 15"
+      ],
+      "answer": 3,
+      "why": [
+        "Time can't go on forever. After 15 minutes the tank is empty, and the model stops making sense.",
+        "Negative minutes don't make sense, and neither do times after the tank is empty.",
+        "The tank is empty at x = 15. After that, the model would give negative amounts of water.",
+        null
+      ],
+      "explain": "Time cannot be negative, so x ≥ 0. The tank is empty at x = 15, so the model works only for 0 ≤ x ≤ 15.",
+      "hint": "When does the amount of water reach 0?"
+    },
+    {
+      "id": "m9-b02-23",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The cost of renting a canoe is C = 10 + 6h dollars for h hours. What does the point (4, 34) on the graph mean?",
+      "choices": [
+        "Renting the canoe for 34 hours costs $4.",
+        "The canoe's starting fee is $34.",
+        "Renting the canoe for 4 hours costs $34.",
+        "The cost increases by $4 for every 34 hours."
+      ],
+      "answer": 2,
+      "why": [
+        "The first coordinate is hours (h) and the second is cost (C).",
+        "The starting fee is the y-intercept, $10.",
+        null,
+        "The rate of change is the slope, $6 per hour."
+      ],
+      "explain": "In the point (h, C) = (4, 34), h = 4 hours and C = 34 dollars. Check: 10 + 6(4) = 34. ✓",
+      "hint": "Which variable is the x-coordinate, and which is the y-coordinate?"
+    },
+    {
+      "id": "m9-b02-24",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.5",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A plumber charges y = 45x + 30 dollars for x hours of work. Alex has $200 to spend. What is the greatest whole number of hours of work that Alex can pay for? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "Solve 45x + 30 ≤ 200: 45x ≤ 170, so x ≤ 3.78. The plumber must work a whole number of hours, so the greatest whole number is 3. (Check: 45(3) + 30 = 165 ≤ 200, and 45(4) + 30 = 210 &gt; 200.)",
+      "hint": "Write an inequality. Then round down to a whole number."
+    },
+    {
+      "id": "m9-b02-25",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Plan A costs y = 25 + 5x dollars for x visits. Plan B costs y = 10 + 8x dollars for x visits. For how many visits is Plan A cheaper than Plan B?",
+      "choices": [
+        "More than 5 visits",
+        "Fewer than 5 visits",
+        "More than 15 visits",
+        "Exactly 5 visits"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "For x &lt; 5, Plan B is cheaper. At x = 3: A = 40 and B = 34.",
+        "15 is the difference in the starting costs. The plans cost the same at 5 visits, and A is cheaper for more than 5.",
+        "At exactly 5 visits, both plans cost $50. Plan A is cheaper only after that."
+      ],
+      "explain": "Solve 25 + 5x &lt; 10 + 8x: subtract 5x to get 25 &lt; 10 + 3x, subtract 10 to get 15 &lt; 3x, so x &gt; 5. At 6 visits, A = 55 and B = 58. Plan A is cheaper for more than 5 visits.",
+      "hint": "Write 25 + 5x &lt; 10 + 8x and solve."
+    }
+  ]
+}

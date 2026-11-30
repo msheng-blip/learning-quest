@@ -1,0 +1,22 @@
+{
+  "math-8": {
+    "skills": [
+      { "id": "MA.8.AR.2", "strand": "Algebraic Reasoning", "name": "Solve equations, inequalities, x² = p",
+        "desc": "Solve multi-step linear equations (variables on both sides), two-step inequalities, and equations of the form x² = p and x³ = q." }
+    ],
+    "lessons": [
+      {
+        "skill": "MA.8.AR.2",
+        "title": "Undo It: Solving Equations (and x² = p)",
+        "bigIdea": "To solve an equation, undo what was done to x — in reverse order — and do the same thing to both sides so they stay balanced.",
+        "html": "<p>An equation is a balance. Whatever you do to one side, you must do to the other side.</p><ol><li><b>Clean up each side:</b> use the distributive property and combine like terms.</li><li><b>Get the x's on one side:</b> add or subtract an x-term from both sides.</li><li><b>Undo + and − next,</b> then <b>undo × and ÷</b>.</li><li><b>Check:</b> put your answer back into the original equation.</li></ol><div class=\"callout\"><b>Inequalities</b> work the same way — except when you <b>multiply or divide by a negative number, flip the inequality sign</b>.</div><p><b>Squares and cubes.</b> To undo a square, take the square root — and remember there are <b>two</b> answers: if x² = 49, then x = 7 or x = −7. To undo a cube, take the cube root — there is only <b>one</b> real answer: if x³ = −8, then x = −2. If p isn't a perfect square, leave the answer as a root, like x = ±√20.</p><p><b>Common mistakes:</b> forgetting the negative answer for x², forgetting to flip the sign when dividing by a negative, and only distributing to the first term inside parentheses.</p>",
+        "example": {
+          "problem": "Solve 3(x − 4) = x + 6.",
+          "steps": ["Distribute: 3x − 12 = x + 6.", "Subtract x from both sides: 2x − 12 = 6.", "Add 12 to both sides: 2x = 18.", "Divide both sides by 2: x = 9.", "Check: 3(9 − 4) = 15 and 9 + 6 = 15 ✓"],
+          "answer": "x = 9"
+        },
+        "tips": ["Write each step under the last one so you can find mistakes.", "x² = p has two answers (±); x³ = q has one.", "Dividing or multiplying an inequality by a negative? Flip the sign!"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "subject": "ela",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "ELA.8.R.3.1",
+      "strand": "Reading Across Genres",
+      "name": "Figurative language",
+      "desc": "Analyze how figurative language contributes to mood, tone, and meaning in texts."
+    },
+    {
+      "id": "ELA.8.R.3.2",
+      "strand": "Reading Across Genres",
+      "name": "Paraphrasing",
+      "desc": "Paraphrase content from grade-level texts."
+    },
+    {
+      "id": "ELA.8.R.3.3",
+      "strand": "Reading Across Genres",
+      "name": "Comparing texts",
+      "desc": "Compare and contrast how texts treat similar themes, topics, or events."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "ELA.8.R.3.1",
+      "title": "Figurative Language: Mood, Tone and Meaning",
+      "bigIdea": "Figurative language says one thing to mean another, and the comparison shapes the mood, tone and meaning of a text.",
+      "html": "<p><b>Figurative language</b> uses words in a non-literal way. Common types:</p><ul><li><b>Simile:</b> compares using \"like\" or \"as\" (\"a river of frost\").</li><li><b>Metaphor:</b> says one thing <i>is</i> another (\"the sky was a lid\").</li><li><b>Personification:</b> gives human qualities to non-human things (\"the dark leaned in\").</li><li><b>Hyperbole:</b> extreme exaggeration for effect.</li></ul><div class=\"callout\">To analyze figurative language, do three steps: <b>1) Say what is being compared. 2) Explain what it literally means. 3) Explain what it adds: mood (feeling), tone (attitude) or deeper meaning.</b></div><p>For example, \"a blanket of light smothered the stars\" compares light to a blanket. Literally, the light covered the stars. But \"smothered\" adds a heavy, suffocating feeling that makes the loss of stars seem harmful.</p><p>Do not stop at \"it is a metaphor.\" Always explain the effect on the reader: <i>What picture does it create? What feeling does it give?</i></p>",
+      "example": {
+        "problem": "\"The city lights were a lid pressed over the sky.\" What does this metaphor contribute?",
+        "steps": [
+          "Comparison: city lights are compared to a lid.",
+          "Literal meaning: the lights cover the sky and keep it hidden.",
+          "A lid also traps things inside, so it suggests something is being held down.",
+          "Effect: it makes the glow seem like a barrier that blocks the view of the stars."
+        ],
+        "answer": "The metaphor shows city lights covering and hiding the stars, like a barrier."
+      },
+      "tips": [
+        "Name the comparison, then explain the effect.",
+        "Think about the feelings that the words suggest.",
+        "Ask how the language changes your picture of the scene."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.3.2",
+      "title": "Paraphrasing: Same Meaning, New Words",
+      "bigIdea": "A good paraphrase keeps the meaning of the original but says it in your own words and sentence structure.",
+      "html": "<p>To <b>paraphrase</b> is to restate an idea in your own words. A paraphrase is not a summary (which is shorter and gives only the main points) and it is not a copy with a few words swapped.</p><div class=\"callout\"><b>A good paraphrase:</b><br>• keeps <b>all the important ideas</b> and facts,<br>• uses <b>different words and sentence structure</b>,<br>• does <b>not add</b> new ideas or opinions, and<br>• does <b>not change</b> the meaning (check negatives and details like \"some\" vs. \"all\").</div><p>Steps: <b>1)</b> Read the sentence and make sure you understand every word. <b>2)</b> Cover it and say the idea out loud. <b>3)</b> Write it using your own words. <b>4)</b> Compare it with the original: did you keep every key idea?</p><p>On a test, wrong answer choices often <b>change the meaning</b>, <b>leave out a key idea</b>, <b>add something not in the text</b>, or use the original words but in a way that means something different.</p>",
+      "example": {
+        "problem": "Paraphrase: \"Nocturnal animals, which are active mostly at night, depend on darkness to hunt and stay safe.\"",
+        "steps": [
+          "Key ideas: (1) nocturnal animals, (2) active at night, (3) need darkness for hunting and safety.",
+          "Replace words: \"nocturnal\" means active at night, so I can use \"animals that live at night.\"",
+          "Rewrite: \"Animals that live mainly at night need the dark in order to find food and avoid danger.\"",
+          "Check: all three key ideas are kept, with nothing added."
+        ],
+        "answer": "Animals that live mainly at night need the dark in order to find food and avoid danger."
+      },
+      "tips": [
+        "Keep every key idea, and add nothing.",
+        "Change the words and the sentence structure.",
+        "Watch out for answer choices that change the meaning."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.3.3",
+      "title": "Comparing and Contrasting Two Texts",
+      "bigIdea": "Two texts can treat the same topic in very different ways, depending on their genre, purpose, details and tone.",
+      "html": "<p>When two texts share a <b>topic, theme or event</b>, we can <b>compare</b> (how they are alike) and <b>contrast</b> (how they are different). The differences often come from the <b>genre</b>, the author's <b>purpose</b>, and the <b>choices</b> the author makes.</p><div class=\"callout\"><b>Things to compare:</b> the <b>message or theme</b>, the <b>tone</b>, the <b>kind of details</b> (facts and numbers vs. feelings and images), the <b>language</b>, the <b>point of view</b>, and the <b>structure</b>.</div><p>For example, a story about a flood might use a character's fear and vivid images to show how scary it is, while a news report might use dates, measurements and quotes from officials. Both are about the same event, but they treat it differently.</p><p>A strong answer uses words like <i>both</i>, <i>however</i> and <i>in contrast</i>, and gives a detail from <b>each</b> text. Don't just describe one text and forget the other.</p>",
+      "example": {
+        "problem": "Text A is a poem in which a lighthouse is described as a \"patient giant guarding the shore.\" Text B is an article explaining that lighthouses use lenses to focus light across miles of water. How do the texts treat the topic differently?",
+        "steps": [
+          "Both are about lighthouses and how they help ships.",
+          "Text A uses figurative language (\"patient giant\") to show feeling.",
+          "Text B uses facts and explanation to show how it works.",
+          "Contrast: the poem shows how a lighthouse feels, and the article explains how it works."
+        ],
+        "answer": "Both texts are about lighthouses, but the poem uses figurative language to create feeling while the article uses facts to explain how they work."
+      },
+      "tips": [
+        "Give a detail from each text.",
+        "Use \"both\" and \"however\" to organize your answer.",
+        "Think about genre and purpose when you explain differences."
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "e8-b03-p1",
+      "title": "The Night the Stars Came Back",
+      "genre": "literary",
+      "author": "Original",
+      "html": "<p><b>1</b> Dev had spent eleven years under a sky that never fully went dark, and he had never once thought of that as something missing. In the city, the night was a dim orange soup, and the few stars that floated in it looked like thumbtacks, small and lonely and easy to ignore.</p><p><b>2</b> So when his grandmother pointed up from the farmhouse porch and said, \"Look,\" he glanced at the sky, shrugged, and went back to his phone.</p><p><b>3</b> \"No,\" said Grandma Rosa. \"Look <i>properly</i>.\" She reached over and flicked off the porch light. Then she went inside and, one by one, turned off every lamp in the house.</p><p><b>4</b> The darkness poured in like water into an empty glass. Dev's first thought was that he did not like it. Back home, the city glow was a lid pressed over the sky, and he had never known what was underneath it.</p><p><b>5</b> \"Give your eyes ten minutes,\" Grandma Rosa said from somewhere beside him. \"The dark isn't empty, mijo. It's just quiet enough that you can hear the light.\"</p><p><b>6</b> Dev almost laughed. Light didn't make sounds. But he sat down on the porch steps because there was nothing else to do, and he waited. The crickets grew louder. A breeze carried the smell of cut hay. The dark leaned in, curious, as if it had been waiting all evening to meet him.</p><p><b>7</b> And then, slowly, the sky began to fill. First one star appeared, then ten, then a dozen more, as if someone were scattering sparks across black cloth. He blinked, and there were hundreds. He blinked again, and there were thousands, so many and so close that he felt he could brush the sky with his fingertips. Across the middle ran a pale smudge of light, the Milky Way, curling like a river of frost.</p><p><b>8</b> \"I didn't know,\" Dev whispered. His voice sounded small. \"I thought there were only, like, a few.\"</p><p><b>9</b> \"Most people think so,\" said his grandmother. \"They don't know what they've lost, because they never saw it. When I was a girl, the whole sky looked like this over every town in the county.\" She was quiet for a moment. \"Now it is a treasure you have to drive an hour to find.\"</p><p><b>10</b> Dev lay back on the cool boards and let the stars wheel overhead. A tiny light slid across the dark, a satellite, Grandma said, and then a streak of white flared and vanished, a meteor, gone in less than a second. His chest ached, not from sadness exactly, but from the strange feeling of being very small inside something very large.</p><p><b>11</b> Later, when the porch light came on again, the sky shrank back to a handful of dim dots, as though a curtain had been drawn. Dev stood at the screen door, unwilling to go in.</p><p><b>12</b> \"Tomorrow,\" Grandma Rosa promised, \"we'll do it again.\"</p><p><b>13</b> But Dev was already thinking about the city, and the thousand lights that burned all night above his school and his street, and he wondered who had decided that they should never go out.</p>"
+    },
+    {
+      "id": "e8-b03-p2",
+      "title": "Losing the Night: The Problem of Light Pollution",
+      "genre": "informational",
+      "author": "Original",
+      "html": "<p><b>1</b> For most of human history, a clear night meant a sky crowded with stars. Today, that view is vanishing. Scientists estimate that more than 80 percent of the world's people live under skies brightened by artificial light, and more than one-third of humanity can no longer see the Milky Way from their homes. The cause is called light pollution. It is a quiet kind of pollution: it does not smell, make noise or leave trash behind, so it is easy to overlook.</p><p><b>2</b> Light pollution is the excess or misdirected artificial light that brightens the night sky. Streetlights, parking lots, billboards and office buildings left lit all night send light upward as well as downward. The upward light scatters in the air and forms a hazy glow called skyglow, a blanket of light that smothers the stars above cities and spills far into the countryside.</p><p><b>3</b> The loss of stars is not the only cost. Many animals depend on darkness. Migrating birds, which often travel at night, can be drawn off course by brightly lit buildings, and thousands die each year when they collide with glass. Sea turtle hatchlings, which instinctively crawl toward the brightest horizon, may head toward streetlights instead of the ocean. On Florida beaches, communities protect nesting turtles by turning off or shielding lights near the shore during nesting season.</p><p><b>4</b> People are affected too. Our bodies follow a daily rhythm that responds to light and dark. Bright light at night can reduce the body's production of melatonin, a hormone that helps regulate sleep. Researchers have linked heavy exposure to light at night with poorer sleep and are continuing to study other possible health effects.</p><p><b>5</b> Light pollution also wastes energy and money. The International Dark-Sky Association estimates that a significant portion of outdoor lighting in the United States shines where it is not needed, such as up into the sky, and that this wasted light costs billions of dollars in electricity every year.</p><p><b>6</b> Fortunately, the problem can be solved without leaving streets in the dark. Simple changes can make a big difference: shielding fixtures so that they point downward, choosing warmer-colored bulbs, using dimmer lights, and installing motion sensors or timers so that lights are on only when they are needed. Some places have gone further. The International Dark-Sky Association, founded in 1988, certifies \"dark sky places,\" such as parks and communities that protect their night skies with careful lighting rules.</p><p><b>7</b> Supporters of dark skies stress that they are not against light. They are against waste. Every night that a light shines on an empty parking lot, they point out, is a night of electricity spent for no one. A well-designed light shines where it is needed, when it is needed, and nowhere else. As more people learn what has been lost, they say, more communities may choose to bring the stars back.</p>"
+    }
+  ],
+  "items": [
+    {
+      "id": "e8-b03-01",
+      "skill": "ELA.8.R.3.1",
+      "standard": "ELA.8.R.3.1",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "stem": "In paragraph 4, the city glow is described as \"a lid pressed over the sky.\" What does this metaphor suggest?",
+      "choices": [
+        "The city lights cover the sky and keep the stars hidden.",
+        "The city lights are keeping the sky warm.",
+        "The sky is a container for the city's light.",
+        "The stars are brightest in the city."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "A lid does not warm something. It covers it. The metaphor is about covering and hiding the sky.",
+        "The comparison is not about holding light. The lid is the city glow, and it presses on the sky from above.",
+        "The passage says Dev saw only a few dim stars in the city. The glow hides them."
+      ],
+      "explain": "Comparing the glow to a lid pressed over the sky suggests a covering that blocks something. In the city, that glow hides the stars, and Dev \"had never known what was underneath it.\"",
+      "hint": "What does a lid do to whatever is under it?"
+    },
+    {
+      "id": "e8-b03-02",
+      "skill": "ELA.8.R.3.1",
+      "standard": "ELA.8.R.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "stem": "In paragraph 6, the author writes, \"The dark leaned in, curious, as if it had been waiting all evening to meet him.\" What is the effect of this personification?",
+      "choices": [
+        "It makes the darkness seem threatening, creating a mood of fear.",
+        "It shows that Dev is lonely and wants someone to talk to.",
+        "It shows that the darkness is something Dev has known all his life.",
+        "It makes the darkness seem alive and friendly, creating a mood of welcome and wonder."
+      ],
+      "answer": 3,
+      "why": [
+        "The dark is described as \"curious\" and \"waiting to meet him.\" Those words are welcoming, not threatening.",
+        "The sentence is about the dark, not Dev's loneliness, and the mood is wonder.",
+        "Dev has never experienced real darkness before. The sentence says the dark was waiting \"to meet him.\"",
+        null
+      ],
+      "explain": "Giving the dark human qualities (leaning in, being curious, waiting) changes it from something scary into something welcoming. The mood shifts from Dev's discomfort in paragraph 4 to wonder.",
+      "hint": "What human actions or feelings are given to the dark? Are they friendly or frightening?"
+    },
+    {
+      "id": "e8-b03-03",
+      "skill": "ELA.8.R.3.1",
+      "standard": "ELA.8.R.3.1",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "stem": "In paragraph 7, the Milky Way is described as \"curling like a river of frost.\" How does this simile contribute to the meaning and tone of the passage?",
+      "choices": [
+        "It shows that the Milky Way is dangerous and cold, creating a mood of fear.",
+        "It shows that Dev is thinking about winter and wishes he were home.",
+        "It shows the Milky Way as a graceful, cool, quiet stream of light, adding a feeling of calm awe to the scene.",
+        "It explains scientifically how the Milky Way was formed."
+      ],
+      "answer": 2,
+      "why": [
+        "Rivers and frost can be cold, but the passage does not present them as dangerous. The tone is wondering and calm.",
+        "Nothing suggests Dev wants to go home. He is amazed and unwilling to go inside at the end.",
+        null,
+        "A simile creates a picture. It does not explain science."
+      ],
+      "explain": "Comparing the Milky Way to a river of frost creates an image of something pale, flowing and delicately beautiful. This adds to the sense of awe and calm in the scene, and fits Dev's feeling of being \"very small inside something very large.\"",
+      "hint": "What do rivers and frost make you picture? What feeling do they give?"
+    },
+    {
+      "id": "e8-b03-04",
+      "skill": "ELA.8.R.3.2",
+      "standard": "ELA.8.R.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 1? \"Dev had spent eleven years under a sky that never fully went dark, and he had never once thought of that as something missing.\"",
+      "choices": [
+        "Dev knew that the sky in the city never got dark, and he was upset that something was missing.",
+        "For his whole life, Dev had lived beneath a sky that was never truly dark, and it had never occurred to him that anything was lacking.",
+        "Dev lived in a city where it was always dark and never noticed the stars.",
+        "Dev had looked up at the sky for eleven years and wished it would get darker."
+      ],
+      "answer": 1,
+      "why": [
+        "The original says Dev never thought something was missing. This choice says the opposite.",
+        null,
+        "The original says the sky never fully went dark. This choice reverses that.",
+        "The original doesn't say Dev wished for anything. He hadn't thought about it at all."
+      ],
+      "explain": "The paraphrase keeps both ideas: the sky was never truly dark, and Dev had never thought anything was missing. It uses different words (\"whole life,\" \"beneath,\" \"lacking\") without changing the meaning.",
+      "hint": "Keep both ideas: what the sky was like, and what Dev thought about it."
+    },
+    {
+      "id": "e8-b03-05",
+      "skill": "ELA.8.R.3.3",
+      "standard": "ELA.8.R.3.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "passage2": "e8-b03-p2",
+      "stem": "How do the two passages treat darkness differently?",
+      "choices": [
+        "The story presents darkness as a source of wonder and beauty, while the article presents too much light as a problem that harms animals, people and the night sky.",
+        "The story presents darkness as frightening, while the article presents it as peaceful.",
+        "The story presents light as harmful, while the article says that light is always helpful.",
+        "Both passages present darkness as a danger that people should avoid."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "In the story, Dev feels uneasy at first but then amazed. The article is about the problem of losing darkness.",
+        "The article is about the harms of too much artificial light, so it does not say light is always helpful.",
+        "Neither passage says darkness is a danger to avoid. Both say its loss matters."
+      ],
+      "explain": "In the story, the darkness reveals thousands of stars and makes Dev feel awe. The article explains how artificial light (the loss of darkness) harms birds, turtles, sleep and our view of the stars.",
+      "hint": "Look at how each passage describes the dark and how each describes artificial light."
+    },
+    {
+      "id": "e8-b03-06",
+      "skill": "ELA.8.R.3.3",
+      "standard": "ELA.8.R.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "passage2": "e8-b03-p2",
+      "stem": "Which statement best describes a theme or idea that both passages share?",
+      "choices": [
+        "Cities should turn off all of their lights every night.",
+        "Children understand nature better than adults do.",
+        "Technology is the main reason people stop caring about nature.",
+        "People can lose something valuable, such as the view of the stars, without even realizing it is gone."
+      ],
+      "answer": 3,
+      "why": [
+        "The article says that the goal is to reduce waste, not to turn off all lights. The story doesn't say this either.",
+        "In the story, the grandmother understands the stars better than Dev does. The article is about people in general.",
+        "The story mentions Dev's phone briefly, but neither passage says technology is the main reason.",
+        null
+      ],
+      "explain": "In the story, Grandma Rosa says, \"They don't know what they've lost, because they never saw it.\" The article says more than one-third of people can no longer see the Milky Way. Both passages show that people can lose the night sky without noticing.",
+      "hint": "Find a line in each passage that says people are missing the stars."
+    },
+    {
+      "id": "e8-b03-07",
+      "skill": "ELA.8.R.3.1",
+      "standard": "ELA.8.R.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p2",
+      "stem": "In paragraph 2 of the article, skyglow is described as \"a blanket of light that smothers the stars.\" What does this figurative language suggest?",
+      "choices": [
+        "The artificial light keeps the stars warm and safe.",
+        "The stars are too bright and hurt people's eyes.",
+        "The artificial light covers and suppresses the stars, making them hard to see, as if they are being smothered.",
+        "The sky has become soft and comfortable."
+      ],
+      "answer": 2,
+      "why": [
+        "\"Smothers\" means to suffocate or cover completely, which is harmful, not protective.",
+        "The passage says the stars are hidden by light. They are not too bright.",
+        null,
+        "A blanket can be comfortable, but \"smothers\" makes it clear that the effect is harmful."
+      ],
+      "explain": "A blanket covers something. \"Smothers\" adds the idea of suffocating. Together they show the artificial light covering the stars and making them hard to see, and they suggest that this is harmful.",
+      "hint": "What does the word \"smothers\" mean? What does it add to the idea of a blanket?"
+    },
+    {
+      "id": "e8-b03-08",
+      "skill": "ELA.8.R.3.2",
+      "standard": "ELA.8.R.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p2",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 3? \"Sea turtle hatchlings, which instinctively crawl toward the brightest horizon, may head toward streetlights instead of the ocean.\"",
+      "choices": [
+        "Baby sea turtles dislike bright lights, so they crawl away from streetlights toward the ocean.",
+        "Baby sea turtles naturally move toward the brightest part of the horizon, so they may go toward streetlights rather than the sea.",
+        "Sea turtles that are fully grown are attracted to streetlights and leave the ocean.",
+        "Streetlights near the ocean are always bright enough to cause all hatchlings to get lost."
+      ],
+      "answer": 1,
+      "why": [
+        "The original says they move toward the brightest light, not away from it.",
+        null,
+        "The original is about hatchlings (babies), not full-grown turtles.",
+        "The original says hatchlings \"may\" head toward streetlights. It doesn't say all of them will."
+      ],
+      "explain": "The paraphrase keeps the key ideas: hatchlings (baby turtles), their instinct to crawl toward the brightest horizon, and the result (they may go toward streetlights instead of the ocean). It uses different words and does not change the meaning.",
+      "hint": "Check who the sentence is about, what they do by instinct, and what might happen."
+    },
+    {
+      "id": "e8-b03-09",
+      "skill": "ELA.8.R.3.2",
+      "standard": "ELA.8.R.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b03-p2",
+      "stem": "Which sentence best paraphrases this sentence from paragraph 6? \"Simple changes can make a big difference: shielding fixtures so that they point downward, choosing warmer-colored bulbs, using dimmer lights, and installing motion sensors or timers so that lights are on only when they are needed.\"",
+      "choices": [
+        "Communities can greatly reduce light pollution by covering lights so they shine down, using warmer or dimmer bulbs, and using sensors or timers so lights are on only when needed.",
+        "Communities must turn off all of their lights, because simple changes do not make a difference.",
+        "Communities can reduce light pollution only by installing motion sensors and timers.",
+        "Communities should use brighter bulbs so that people can see more clearly at night."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The original says simple changes DO make a big difference, and it does not say to turn off all lights.",
+        "The original lists several changes, not just sensors and timers. \"Only\" changes the meaning.",
+        "The original suggests warmer-colored and dimmer bulbs, not brighter ones."
+      ],
+      "explain": "The paraphrase keeps every key idea: simple changes make a big difference, and it lists the changes (shielding fixtures downward, warmer or dimmer bulbs, sensors and timers). It does not add anything or change the meaning.",
+      "hint": "Make sure the choice includes the main idea and the examples, with no changes to what they mean."
+    },
+    {
+      "id": "e8-b03-10",
+      "skill": "ELA.8.R.3.3",
+      "standard": "ELA.8.R.3.3",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "passage2": "e8-b03-p2",
+      "stem": "Which idea appears in BOTH passages?",
+      "choices": [
+        "Sea turtle hatchlings move toward the brightest horizon.",
+        "A satellite crossed the sky during the evening.",
+        "Towns have created certified \"dark sky places.\"",
+        "City lights make it hard to see most of the stars."
+      ],
+      "answer": 3,
+      "why": [
+        "This is only in the article.",
+        "This is only in the story.",
+        "This is only in the article.",
+        null
+      ],
+      "explain": "In the story, the city glow is \"a lid pressed over the sky\" and Dev saw only a few stars at home. In the article, skyglow \"smothers the stars above cities.\" Both passages say that city lights hide the stars.",
+      "hint": "Find an idea that appears in the story AND the article."
+    },
+    {
+      "id": "e8-b03-11",
+      "skill": "ELA.8.R.3.3",
+      "standard": "ELA.8.R.3.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "passage2": "e8-b03-p2",
+      "stem": "How does the way each passage presents information differ?",
+      "choices": [
+        "The story uses statistics and expert opinions, while the article uses a character's feelings.",
+        "The story uses facts about animals, while the article uses imagery about the stars.",
+        "The story uses a character's experience and figurative language to create feeling, while the article uses facts, estimates and examples to explain effects and solutions.",
+        "Both passages use mainly dialogue to explain the topic."
+      ],
+      "answer": 2,
+      "why": [
+        "This reverses the passages. The story has a character's feelings, and the article has the statistics.",
+        "The article, not the story, includes facts about animals. The story uses imagery about the stars.",
+        null,
+        "Only the story has dialogue. The article does not use any."
+      ],
+      "explain": "The story is told through Dev's experience, with similes, metaphors and personification (\"river of frost,\" \"the dark leaned in\"). The article explains light pollution with facts and estimates (80 percent, one-third, 1988) and gives solutions.",
+      "hint": "Compare the kinds of details each passage uses: feelings and images, or facts and numbers."
+    },
+    {
+      "id": "e8-b03-12",
+      "skill": "ELA.8.R.3.3",
+      "standard": "ELA.8.R.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b03-p1",
+      "passage2": "e8-b03-p2",
+      "stem": "How does the article extend or complicate the story's view of the night sky?",
+      "choices": [
+        "The article proves that the grandmother's memories of the sky are not true.",
+        "The story shows the beauty of the stars through one boy's experience, while the article adds that darkness also matters to animals, sleep and energy use, so losing it has wider consequences.",
+        "The article shows that stars are only important to scientists.",
+        "The article argues that the beauty of the stars is not important."
+      ],
+      "answer": 1,
+      "why": [
+        "The article says the view of the stars is vanishing, which supports the grandmother's memory.",
+        null,
+        "The article says light pollution affects wildlife and people, not just scientists.",
+        "The article does not say this. It says the loss of the night is a real problem."
+      ],
+      "explain": "Dev's experience shows how the dark sky feels. The article broadens this: artificial light harms migrating birds and sea turtles, can disturb sleep, and wastes billions of dollars. So the loss of darkness has practical effects as well as emotional ones.",
+      "hint": "What does the article add that the story doesn't mention?"
+    }
+  ]
+}

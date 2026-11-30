@@ -1,0 +1,565 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.AR.3",
+      "strand": "Algebraic Reasoning",
+      "name": "Quadratic equations & functions",
+      "desc": "Solve quadratic equations, write quadratic functions from graphs, tables and descriptions, and graph quadratics and interpret their features."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.AR.3",
+      "title": "Quadratic Equations and Functions",
+      "bigIdea": "A quadratic makes a parabola, and you can solve it by factoring, square roots or the quadratic formula, and write it in standard, factored or vertex form.",
+      "html": "<p>A <b>quadratic equation</b> has a term with x² as its highest power: ax² + bx + c = 0. To solve it, first get everything on one side so it equals 0. Then choose a method:</p><ul><li><b>Factoring:</b> use the Zero Product Property. If (x − p)(x − q) = 0, then x = p or x = q.</li><li><b>Square roots:</b> for x² = k, x = ±√k (two solutions!).</li><li><b>Quadratic formula:</b> x = (−b ± √(b² − 4ac)) ÷ (2a).</li></ul><div class=\"callout\"><b>Three forms of a quadratic function:</b><br>• Standard: f(x) = ax² + bx + c (y-intercept c)<br>• Factored: f(x) = a(x − p)(x − q) (x-intercepts p and q)<br>• Vertex: f(x) = a(x − h)² + k (vertex (h, k))</div><p>If a &gt; 0 the parabola opens up, and if a &lt; 0 it opens down. To <b>write</b> a quadratic from a graph, find the vertex or the x-intercepts, choose the matching form, and then use another point to find a. From a table, use a point (like the y-intercept) and the pattern of values to find a, b and c.</p><p>Common mistakes: forgetting the negative solution, not setting the equation equal to 0 before factoring, and forgetting that a sets the direction.</p>",
+      "example": {
+        "problem": "Solve x² − 4x = 12.",
+        "steps": [
+          "Set the equation equal to 0: x² − 4x − 12 = 0.",
+          "Find two numbers that multiply to −12 and add to −4: −6 and 2.",
+          "Factor: (x − 6)(x + 2) = 0.",
+          "By the Zero Product Property, x = 6 or x = −2."
+        ],
+        "answer": "x = 6 or x = −2"
+      },
+      "tips": [
+        "Always set the equation equal to 0 first.",
+        "Quadratics usually have two solutions. Check both.",
+        "a &gt; 0 opens up, and a &lt; 0 opens down."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b03-01",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Maya has $50 to spend on notebooks. Each notebook costs $4. Which inequality represents the number of notebooks, n, that she can buy?",
+      "choices": [
+        "4n ≤ 50",
+        "4n ≥ 50",
+        "n + 4 ≤ 50",
+        "50n ≤ 4"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "She cannot spend MORE than $50. The total cost must be at most $50.",
+        "The cost is $4 for EACH notebook, so multiply: 4n.",
+        "You swapped the numbers. The $50 is the budget and the $4 is the price of one notebook."
+      ],
+      "explain": "The cost of n notebooks is 4n. Maya can spend at most $50, so 4n ≤ 50.",
+      "hint": "What is the total cost of n notebooks? Is the total allowed to be larger than $50?"
+    },
+    {
+      "id": "m9-b03-02",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.6",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Solve the inequality: 3x − 5 &gt; 10",
+      "choices": [
+        "x &lt; 5",
+        "x &gt; {{5/3}}",
+        "x &gt; 15",
+        "x &gt; 5"
+      ],
+      "answer": 3,
+      "why": [
+        "You only reverse the inequality when you multiply or divide by a negative number. Here you divide by 3.",
+        "You subtracted 5 from 10 instead of adding 5 to both sides: 3x &gt; 15.",
+        "3x &gt; 15 isn't finished. Divide both sides by 3.",
+        null
+      ],
+      "explain": "Add 5 to both sides: 3x &gt; 15. Divide both sides by 3: x &gt; 5. We divided by a positive number, so the sign stays the same.",
+      "hint": "Undo the −5 first. Then undo the multiplication by 3."
+    },
+    {
+      "id": "m9-b03-03",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.6",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Solve the compound inequality: −3 &lt; 2x + 1 ≤ 9",
+      "choices": [
+        "−4 &lt; x ≤ 8",
+        "−2 ≤ x &lt; 4",
+        "−2 &lt; x ≤ 4",
+        "x &gt; −2 or x ≤ 4"
+      ],
+      "answer": 2,
+      "why": [
+        "You subtracted 1 from each part, but then forgot to divide each part by 2.",
+        "The inequality symbols got switched. The left side uses &lt; and the right side uses ≤.",
+        null,
+        "A compound inequality like this means both are true at the same time (\"and\"), not \"or.\""
+      ],
+      "explain": "Subtract 1 from all three parts: −4 &lt; 2x ≤ 8. Divide all three parts by 2: −2 &lt; x ≤ 4.",
+      "hint": "Do the same thing to all three parts of the inequality."
+    },
+    {
+      "id": "m9-b03-04",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.6",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the greatest integer x that satisfies the inequality 4x − 7 &lt; 21? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "Add 7: 4x &lt; 28. Divide by 4: x &lt; 7. The solutions are all numbers less than 7, so the greatest integer is 6. (7 is not included because the inequality is strict.)",
+      "hint": "Solve the inequality. Is 7 itself a solution?"
+    },
+    {
+      "id": "m9-b03-05",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.6",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A student has scores of 88, 92 and 85 on the first three tests. What score s on the fourth test will give an average of at least 90 on all four tests?",
+      "choices": [
+        "s ≥ 95",
+        "s ≥ 90",
+        "s ≥ 5",
+        "s ≤ 95"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The average of the four tests must be at least 90, but the first three scores are not all 90s. Set up (88 + 92 + 85 + s) ÷ 4 ≥ 90.",
+        "You subtracted 360 − 355. The sum of the first three scores is 265, so 265 + s ≥ 360.",
+        "The student needs a score of AT LEAST 95, not at most 95."
+      ],
+      "explain": "The average is (88 + 92 + 85 + s) ÷ 4 ≥ 90. Multiply by 4: 265 + s ≥ 360. Subtract 265: s ≥ 95. The student needs at least a 95.",
+      "hint": "Write (sum of all four scores) ÷ 4 ≥ 90, then solve."
+    },
+    {
+      "id": "m9-b03-06",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.7",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A video store sells DVDs for $3 each (x) and games for $2 each (y). A customer can spend at most $30. Which inequality represents this situation?",
+      "choices": [
+        "3x + 2y ≥ 30",
+        "2x + 3y ≤ 30",
+        "5xy ≤ 30",
+        "3x + 2y ≤ 30"
+      ],
+      "answer": 3,
+      "why": [
+        "\"At most $30\" means the total is less than or equal to 30.",
+        "The DVDs cost $3 each, so x goes with 3. The games cost $2, so y goes with 2.",
+        "The total cost is the sum of the two costs: 3x + 2y.",
+        null
+      ],
+      "explain": "DVDs cost 3x dollars and games cost 2y dollars. The total can be at most 30, so 3x + 2y ≤ 30.",
+      "hint": "Write the total cost, then decide on the inequality symbol from \"at most.\""
+    },
+    {
+      "id": "m9-b03-07",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows a solid boundary line with slope {{1/2}} and y-intercept 1, and the region above the line is shaded. Which inequality does it represent?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Solid line y = one half x plus 1 with the region above it shaded'><polygon points='22.0,142.9 208.0,49.9 208.0,22.0 22.0,22.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='40.6' y1='208.0' x2='40.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.2' y1='208.0' x2='59.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='77.8' y1='208.0' x2='77.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='96.4' y1='208.0' x2='96.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='133.6' y1='208.0' x2='133.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.2' y1='208.0' x2='152.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='170.8' y1='208.0' x2='170.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='189.4' y1='208.0' x2='189.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='189.4' x2='208.0' y2='189.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='170.8' x2='208.0' y2='170.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.2' x2='208.0' y2='152.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='133.6' x2='208.0' y2='133.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='96.4' x2='208.0' y2='96.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='77.8' x2='208.0' y2='77.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.2' x2='208.0' y2='59.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='40.6' x2='208.0' y2='40.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='40.6' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='59.2' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='77.8' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='96.4' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='133.6' y='126.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='152.2' y='126.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='170.8' y='126.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='189.4' y='126.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='208.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='111.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='111.0' y='192.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='111.0' y='173.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='111.0' y='155.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='111.0' y='136.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='111.0' y='99.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='111.0' y='80.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='111.0' y='62.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='111.0' y='43.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='111.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='142.9' x2='208.0' y2='49.9' stroke='#000' stroke-width='2'/></svg>",
+      "choices": [
+        "y ≤ {{1/2}}x + 1",
+        "y &gt; {{1/2}}x + 1",
+        "y ≥ {{1/2}}x + 1",
+        "y ≥ 2x + 1"
+      ],
+      "answer": 2,
+      "why": [
+        "The shading is ABOVE the line, so y is greater than the line's value.",
+        "The boundary line is solid, so points on the line are included. Use ≥.",
+        null,
+        "The slope is {{1/2}}: it rises 1 for every 2 units to the right."
+      ],
+      "explain": "The line is solid, so the symbol includes \"or equal to.\" The shaded region is above the line, so we use ≥. The line is y = {{1/2}}x + 1, so the inequality is y ≥ {{1/2}}x + 1.",
+      "hint": "Solid or dashed? Above or below?"
+    },
+    {
+      "id": "m9-b03-08",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows a dashed boundary line with slope −{{1/2}} and y-intercept 1, and the region below the line is shaded. Which inequality does it represent?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Dashed line y = negative one half x plus 1 with the region below it shaded'><polygon points='22.0,49.9 208.0,142.9 208.0,208.0 22.0,208.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='40.6' y1='208.0' x2='40.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.2' y1='208.0' x2='59.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='77.8' y1='208.0' x2='77.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='96.4' y1='208.0' x2='96.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='133.6' y1='208.0' x2='133.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.2' y1='208.0' x2='152.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='170.8' y1='208.0' x2='170.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='189.4' y1='208.0' x2='189.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='189.4' x2='208.0' y2='189.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='170.8' x2='208.0' y2='170.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.2' x2='208.0' y2='152.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='133.6' x2='208.0' y2='133.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='96.4' x2='208.0' y2='96.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='77.8' x2='208.0' y2='77.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.2' x2='208.0' y2='59.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='40.6' x2='208.0' y2='40.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='40.6' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='59.2' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='77.8' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='96.4' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='133.6' y='126.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='152.2' y='126.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='170.8' y='126.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='189.4' y='126.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='208.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='111.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='111.0' y='192.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='111.0' y='173.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='111.0' y='155.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='111.0' y='136.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='111.0' y='99.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='111.0' y='80.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='111.0' y='62.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='111.0' y='43.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='111.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='49.9' x2='208.0' y2='142.9' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>",
+      "choices": [
+        "y ≤ −{{1/2}}x + 1",
+        "y &lt; −{{1/2}}x + 1",
+        "y &gt; −{{1/2}}x + 1",
+        "y &lt; {{1/2}}x + 1"
+      ],
+      "answer": 1,
+      "why": [
+        "The boundary line is dashed, so points on the line are NOT included. Use &lt; (no equal sign).",
+        null,
+        "The shading is BELOW the line, so y is less than the line's value.",
+        "The line slopes down (negative slope), so the slope is −{{1/2}}."
+      ],
+      "explain": "The line is dashed, so we use a strict inequality (&lt;). The shading is below the line, so y is less than the line. The line is y = −{{1/2}}x + 1, so the inequality is y &lt; −{{1/2}}x + 1.",
+      "hint": "Dashed lines don't include equal signs. Which side is shaded?"
+    },
+    {
+      "id": "m9-b03-09",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A food truck sells tacos for $4 each (x) and burritos for $6 each (y). The owner wants sales of at least $120. Which inequality represents this goal?",
+      "choices": [
+        "4x + 6y ≥ 120",
+        "4x + 6y ≤ 120",
+        "6x + 4y ≥ 120",
+        "4x + 6y = 120"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "\"At least $120\" means the sales must be 120 or more.",
+        "Tacos cost $4, so x goes with 4. Burritos cost $6, so y goes with 6.",
+        "The owner wants to reach AT LEAST $120, so selling more than $120 is fine."
+      ],
+      "explain": "The sales are 4x + 6y dollars. At least $120 means 4x + 6y ≥ 120.",
+      "hint": "Write the total sales. Then decide which inequality symbol \"at least\" means."
+    },
+    {
+      "id": "m9-b03-10",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.7",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>The graph shows a solid line through (0, 4) and (6, 0). The region below the line, including the origin, is shaded. Which inequality does it represent?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Solid line through (0, 4) and (6, 0) with the region below it shaded'><polygon points='22.0,79.2 218.0,209.8 218.0,218.0 22.0,218.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='193.5' x2='218.0' y2='193.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='144.5' x2='218.0' y2='144.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='218.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='46.5' x2='218.0' y2='46.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='193.5' x2='218.0' y2='193.5' stroke='#000' stroke-width='1.6'/><text x='22.0' y='204.5' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='71.0' y='204.5' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='95.5' y='204.5' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='120.0' y='204.5' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='144.5' y='204.5' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='169.0' y='204.5' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='193.5' y='204.5' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='218.0' y='204.5' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='42.5' y='221.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='42.5' y='172.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='42.5' y='147.5' font-size='9' text-anchor='end' fill='#000'>2</text><text x='42.5' y='123.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='42.5' y='98.5' font-size='9' text-anchor='end' fill='#000'>4</text><text x='42.5' y='74.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='42.5' y='49.5' font-size='9' text-anchor='end' fill='#000'>6</text><text x='42.5' y='25.0' font-size='9' text-anchor='end' fill='#000'>7</text><line x1='22.0' y1='79.2' x2='218.0' y2='209.8' stroke='#000' stroke-width='2'/></svg>",
+      "choices": [
+        "2x + 3y ≥ 12",
+        "3x + 2y ≤ 12",
+        "2x + 3y &lt; 12",
+        "2x + 3y ≤ 12"
+      ],
+      "answer": 3,
+      "why": [
+        "The origin (0, 0) is in the shaded region, but 2(0) + 3(0) = 0 is not ≥ 12.",
+        "Check the intercepts: (6, 0) gives 3(6) + 2(0) = 18, not 12. The line's equation is 2x + 3y = 12.",
+        "The line is solid, so points on the line are solutions. Use ≤, not &lt;.",
+        null
+      ],
+      "explain": "The line through (0, 4) and (6, 0) has slope −{{2/3}} and equation y = −{{2/3}}x + 4, which is 2x + 3y = 12. Test the origin: 2(0) + 3(0) = 0 ≤ 12, which is true, and the origin is shaded. The line is solid, so the inequality is 2x + 3y ≤ 12.",
+      "hint": "Find the equation of the line, then test a point in the shaded region."
+    },
+    {
+      "id": "m9-b03-11",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.8",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which ordered pair is a solution of y &gt; 2x − 1?",
+      "choices": [
+        "(1, 1)",
+        "(2, 3)",
+        "(0, 0)",
+        "(−1, −4)"
+      ],
+      "answer": 2,
+      "why": [
+        "Substitute: 1 &gt; 2(1) − 1 = 1 is false, because 1 is not greater than 1.",
+        "Substitute: 3 &gt; 2(2) − 1 = 3 is false, because 3 is not greater than 3.",
+        null,
+        "Substitute: −4 &gt; 2(−1) − 1 = −3 is false, because −4 is less than −3."
+      ],
+      "explain": "Substitute (0, 0): 0 &gt; 2(0) − 1 = −1. This is true, so (0, 0) is a solution.",
+      "hint": "Substitute each point into the inequality."
+    },
+    {
+      "id": "m9-b03-12",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.8",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which graph shows the solution set of y ≤ {{1/2}}x − 2?",
+      "choices": [
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Dashed line with the region below shaded'><polygon points='22.0,141.7 148.0,78.7 148.0,148.0 22.0,148.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='34.6' y1='148.0' x2='34.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.2' y1='148.0' x2='47.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.8' y1='148.0' x2='59.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='72.4' y1='148.0' x2='72.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='97.6' y1='148.0' x2='97.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.2' y1='148.0' x2='110.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='122.8' y1='148.0' x2='122.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='135.4' y1='148.0' x2='135.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='135.4' x2='148.0' y2='135.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='122.8' x2='148.0' y2='122.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.2' x2='148.0' y2='110.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.6' x2='148.0' y2='97.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='72.4' x2='148.0' y2='72.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.8' x2='148.0' y2='59.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.2' x2='148.0' y2='47.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='34.6' x2='148.0' y2='34.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='34.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='47.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='59.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='72.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='97.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='122.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='135.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='138.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='125.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='113.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='100.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='75.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='62.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='50.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='37.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='141.7' x2='148.0' y2='78.7' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Solid line with the region below shaded'><polygon points='22.0,141.7 148.0,78.7 148.0,148.0 22.0,148.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='34.6' y1='148.0' x2='34.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.2' y1='148.0' x2='47.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.8' y1='148.0' x2='59.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='72.4' y1='148.0' x2='72.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='97.6' y1='148.0' x2='97.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.2' y1='148.0' x2='110.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='122.8' y1='148.0' x2='122.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='135.4' y1='148.0' x2='135.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='135.4' x2='148.0' y2='135.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='122.8' x2='148.0' y2='122.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.2' x2='148.0' y2='110.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.6' x2='148.0' y2='97.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='72.4' x2='148.0' y2='72.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.8' x2='148.0' y2='59.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.2' x2='148.0' y2='47.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='34.6' x2='148.0' y2='34.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='34.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='47.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='59.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='72.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='97.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='122.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='135.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='138.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='125.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='113.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='100.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='75.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='62.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='50.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='37.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='141.7' x2='148.0' y2='78.7' stroke='#000' stroke-width='2'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Solid line with the region above shaded'><polygon points='22.0,141.7 148.0,78.7 148.0,22.0 22.0,22.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='34.6' y1='148.0' x2='34.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.2' y1='148.0' x2='47.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.8' y1='148.0' x2='59.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='72.4' y1='148.0' x2='72.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='97.6' y1='148.0' x2='97.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.2' y1='148.0' x2='110.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='122.8' y1='148.0' x2='122.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='135.4' y1='148.0' x2='135.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='135.4' x2='148.0' y2='135.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='122.8' x2='148.0' y2='122.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.2' x2='148.0' y2='110.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.6' x2='148.0' y2='97.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='72.4' x2='148.0' y2='72.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.8' x2='148.0' y2='59.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.2' x2='148.0' y2='47.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='34.6' x2='148.0' y2='34.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='34.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='47.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='59.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='72.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='97.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='122.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='135.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='138.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='125.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='113.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='100.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='75.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='62.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='50.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='37.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='141.7' x2='148.0' y2='78.7' stroke='#000' stroke-width='2'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Dashed line with the region above shaded'><polygon points='22.0,141.7 148.0,78.7 148.0,22.0 22.0,22.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='34.6' y1='148.0' x2='34.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.2' y1='148.0' x2='47.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='59.8' y1='148.0' x2='59.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='72.4' y1='148.0' x2='72.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='97.6' y1='148.0' x2='97.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.2' y1='148.0' x2='110.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='122.8' y1='148.0' x2='122.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='135.4' y1='148.0' x2='135.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='135.4' x2='148.0' y2='135.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='122.8' x2='148.0' y2='122.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.2' x2='148.0' y2='110.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.6' x2='148.0' y2='97.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='72.4' x2='148.0' y2='72.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.8' x2='148.0' y2='59.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.2' x2='148.0' y2='47.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='34.6' x2='148.0' y2='34.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='34.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='47.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='59.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='72.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='97.6' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.2' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='122.8' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='135.4' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='138.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='125.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='113.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='100.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='75.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='62.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='50.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='37.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='141.7' x2='148.0' y2='78.7' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>"
+      ],
+      "answer": 1,
+      "why": [
+        "The inequality has \"or equal to\" (≤), so the boundary line must be solid, not dashed.",
+        null,
+        "y is LESS than or equal to the line, so the shading should be below the line.",
+        "Two errors: the line should be solid (≤ includes the line), and the shading should be below."
+      ],
+      "explain": "The boundary line y = {{1/2}}x − 2 is solid because of ≤. y ≤ means points below the line (test (0, 0): 0 ≤ −2 is false, so the origin should NOT be shaded). The correct graph has a solid line with shading below.",
+      "hint": "Solid or dashed? Test the origin to decide which side to shade."
+    },
+    {
+      "id": "m9-b03-13",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.8",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which statement describes the graph of y &gt; −2x + 3?",
+      "choices": [
+        "The boundary line is dashed, and the region above the line is shaded.",
+        "The boundary line is solid, and the region above the line is shaded.",
+        "The boundary line is dashed, and the region below the line is shaded.",
+        "The boundary line is solid, and the region below the line is shaded."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The inequality uses &gt; (not ≥), so the line is not included. Use a dashed line.",
+        "y &gt; means the y-values are greater than the line, so shade above.",
+        "Both the line type and the shading are wrong. Use a dashed line and shade above."
+      ],
+      "explain": "The symbol &gt; does not include equality, so the line y = −2x + 3 is dashed. y &gt; means above the line, so the region above is shaded.",
+      "hint": "Does the symbol include \"or equal to\"? Is y greater or less than the line?"
+    },
+    {
+      "id": "m9-b03-14",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.8",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which graph shows the solution set of 2x − 3y &gt; 6?",
+      "choices": [
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Dashed line sloping up with the region above shaded'><polygon points='22.0,148.0 148.0,64.0 148.0,22.0 22.0,22.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='32.5' y1='148.0' x2='32.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.0' y1='148.0' x2='43.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='74.5' y1='148.0' x2='74.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='148.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='127.0' y1='148.0' x2='127.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='137.5' y1='148.0' x2='137.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='137.5' x2='148.0' y2='137.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.0' x2='148.0' y2='127.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='148.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='74.5' x2='148.0' y2='74.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.0' x2='148.0' y2='43.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='32.5' x2='148.0' y2='32.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−6</text><text x='32.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='43.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='53.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='64.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='74.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='95.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='106.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='127.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='137.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−6</text><text x='81.0' y='140.5' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='130.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='119.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='77.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='46.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='35.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='148.0' x2='148.0' y2='64.0' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Solid line sloping up with the region below shaded'><polygon points='22.0,148.0 148.0,64.0 148.0,148.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='32.5' y1='148.0' x2='32.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.0' y1='148.0' x2='43.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='74.5' y1='148.0' x2='74.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='148.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='127.0' y1='148.0' x2='127.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='137.5' y1='148.0' x2='137.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='137.5' x2='148.0' y2='137.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.0' x2='148.0' y2='127.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='148.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='74.5' x2='148.0' y2='74.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.0' x2='148.0' y2='43.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='32.5' x2='148.0' y2='32.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−6</text><text x='32.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='43.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='53.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='64.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='74.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='95.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='106.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='127.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='137.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−6</text><text x='81.0' y='140.5' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='130.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='119.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='77.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='46.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='35.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='148.0' x2='148.0' y2='64.0' stroke='#000' stroke-width='2'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Dashed line sloping down with the region below shaded'><polygon points='22.0,64.0 148.0,148.0 22.0,148.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='32.5' y1='148.0' x2='32.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.0' y1='148.0' x2='43.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='74.5' y1='148.0' x2='74.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='148.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='127.0' y1='148.0' x2='127.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='137.5' y1='148.0' x2='137.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='137.5' x2='148.0' y2='137.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.0' x2='148.0' y2='127.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='148.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='74.5' x2='148.0' y2='74.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.0' x2='148.0' y2='43.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='32.5' x2='148.0' y2='32.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−6</text><text x='32.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='43.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='53.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='64.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='74.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='95.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='106.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='127.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='137.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−6</text><text x='81.0' y='140.5' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='130.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='119.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='77.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='46.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='35.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='64.0' x2='148.0' y2='148.0' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Dashed line sloping up with the region below shaded'><polygon points='22.0,148.0 148.0,64.0 148.0,148.0' fill='#000' fill-opacity='0.22'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='32.5' y1='148.0' x2='32.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.0' y1='148.0' x2='43.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='74.5' y1='148.0' x2='74.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='148.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='127.0' y1='148.0' x2='127.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='137.5' y1='148.0' x2='137.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='137.5' x2='148.0' y2='137.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.0' x2='148.0' y2='127.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='148.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='74.5' x2='148.0' y2='74.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.0' x2='148.0' y2='43.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='32.5' x2='148.0' y2='32.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−6</text><text x='32.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−5</text><text x='43.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−4</text><text x='53.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='64.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='74.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='95.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='106.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='127.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='137.5' y='96.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='148.0' y='96.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='81.0' y='151.0' font-size='9' text-anchor='end' fill='#000'>−6</text><text x='81.0' y='140.5' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='81.0' y='130.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='81.0' y='119.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='81.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='81.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='81.0' y='77.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='81.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='81.0' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='81.0' y='46.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='81.0' y='35.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='81.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='148.0' x2='148.0' y2='64.0' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/></svg>"
+      ],
+      "answer": 3,
+      "why": [
+        "When you solve 2x − 3y &gt; 6 for y, you divide by −3 and the inequality flips: y &lt; {{2/3}}x − 2. The shading should be below.",
+        "The inequality is &gt; (strict), so the line should be dashed, not solid.",
+        "The line has the wrong slope. Solving gives y = {{2/3}}x − 2, which slopes up, not down.",
+        null
+      ],
+      "explain": "Solve for y: −3y &gt; −2x + 6. Divide by −3 and flip the sign: y &lt; {{2/3}}x − 2. The line (slope {{2/3}}, y-intercept −2) is dashed, and the region below the line is shaded. Check (0, 0): 0 &gt; 6 is false, so the origin should not be shaded. ✓",
+      "hint": "Solve for y. Remember what happens when you divide by a negative."
+    },
+    {
+      "id": "m9-b03-15",
+      "skill": "MA.912.AR.2",
+      "standard": "MA.912.AR.2.8",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "How many of the points (0, 0), (3, 1), (4, −2), (−1, 5) and (2, 2) are solutions of 2x + y ≤ 6? Enter your answer as a number.",
+      "answer": "4",
+      "explain": "Test each point in 2x + y ≤ 6: (0, 0): 0 ✓. (3, 1): 7 ✗. (4, −2): 6 ✓ (equal counts, since ≤). (−1, 5): 3 ✓. (2, 2): 6 ✓. Four points satisfy the inequality.",
+      "hint": "Substitute each point. Remember that ≤ includes equality."
+    },
+    {
+      "id": "m9-b03-16",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What are the solutions of x<sup>2</sup> − 9 = 0?",
+      "choices": [
+        "x = 3 only",
+        "x = 3 and x = −3",
+        "x = 9 and x = −9",
+        "x = 4.5"
+      ],
+      "answer": 1,
+      "why": [
+        "Both 3 and −3 work, since (−3)<sup>2</sup> = 9.",
+        null,
+        "9 is x<sup>2</sup>, not x. Take the square root: x = ±3.",
+        "You divided 9 by 2. To undo a square, take the square root."
+      ],
+      "explain": "Add 9: x<sup>2</sup> = 9. Take the square root of both sides: x = ±3. (Or factor: (x − 3)(x + 3) = 0.)",
+      "hint": "x<sup>2</sup> = 9. What numbers squared give 9?"
+    },
+    {
+      "id": "m9-b03-17",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What are the solutions of x<sup>2</sup> + 5x + 6 = 0?",
+      "choices": [
+        "x = −2 and x = −3",
+        "x = 2 and x = 3",
+        "x = −1 and x = −6",
+        "x = 5 and x = 6"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The factors are (x + 2)(x + 3). Set each to 0 to get negative solutions.",
+        "(x + 1)(x + 6) = x<sup>2</sup> + 7x + 6. The numbers must add to 5.",
+        "The solutions are not the coefficients. Factor first: (x + 2)(x + 3) = 0."
+      ],
+      "explain": "Factor: (x + 2)(x + 3) = 0. Set each factor equal to 0: x = −2 or x = −3.",
+      "hint": "Find two numbers that multiply to 6 and add to 5."
+    },
+    {
+      "id": "m9-b03-18",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What are the solutions of x<sup>2</sup> − 4x = 12?",
+      "choices": [
+        "x = 4 and x = 12",
+        "x = −6 and x = 2",
+        "x = 2 and x = 6",
+        "x = 6 and x = −2"
+      ],
+      "answer": 3,
+      "why": [
+        "You can't solve by setting each side's factors to 0 unless one side is 0. Move 12 to the left side first.",
+        "(x + 6)(x − 2) = x<sup>2</sup> + 4x − 12. The signs are swapped.",
+        "(x − 2)(x − 6) = x<sup>2</sup> − 8x + 12. Check: x<sup>2</sup> − 4x − 12 = (x − 6)(x + 2).",
+        null
+      ],
+      "explain": "Set the equation equal to 0: x<sup>2</sup> − 4x − 12 = 0. Factor: (x − 6)(x + 2) = 0. So x = 6 or x = −2.",
+      "hint": "Subtract 12 from both sides first, then factor."
+    },
+    {
+      "id": "m9-b03-19",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A rectangle's length is 3 meters more than its width. Its area is 40 square meters. What is the width, in meters? Enter your answer as a number.",
+      "answer": "5",
+      "explain": "Let w be the width. Then w(w + 3) = 40, so w<sup>2</sup> + 3w − 40 = 0, which factors as (w + 8)(w − 5) = 0. So w = −8 or w = 5. A width cannot be negative, so w = 5. (Check: 5 · 8 = 40.)",
+      "hint": "Write area = width × length, set up a quadratic, and reject any negative width."
+    },
+    {
+      "id": "m9-b03-20",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What are the solutions of x<sup>2</sup> + 6x + 4 = 0?",
+      "choices": [
+        "x = 3 ± √5",
+        "x = −3 ± √5",
+        "x = −3 ± √13",
+        "x = −6 ± √5"
+      ],
+      "answer": 1,
+      "why": [
+        "Check the sign of b. The formula starts with −b = −6, so the first part is −6 ÷ 2 = −3.",
+        null,
+        "The discriminant is b<sup>2</sup> − 4ac = 36 − 16 = 20, and √20 ÷ 2 = √5.",
+        "Divide the whole numerator by 2a = 2: (−6 ± √20) ÷ 2 = −3 ± √5."
+      ],
+      "explain": "Use the quadratic formula with a = 1, b = 6, c = 4: x = (−6 ± √(36 − 16)) ÷ 2 = (−6 ± √20) ÷ 2 = (−6 ± 2√5) ÷ 2 = −3 ± √5.",
+      "hint": "The quadratic doesn't factor nicely. Use the quadratic formula."
+    },
+    {
+      "id": "m9-b03-21",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>y</th><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td></tr></table><p>Which quadratic function matches the table?</p>",
+      "choices": [
+        "y = x<sup>2</sup>",
+        "y = 2x<sup>2</sup>",
+        "y = x<sup>2</sup> + 1",
+        "y = −x<sup>2</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "At x = 1, 2x<sup>2</sup> = 2, but the table shows y = 1.",
+        "At x = 0, this gives y = 1, but the table shows y = 0.",
+        "This opens downward. The table's y-values are positive."
+      ],
+      "explain": "The table is symmetric around x = 0, and y = x<sup>2</sup> at each point: (−2)<sup>2</sup> = 4, (−1)<sup>2</sup> = 1, 0<sup>2</sup> = 0, 1<sup>2</sup> = 1, 2<sup>2</sup> = 4.",
+      "hint": "Test each function at a few x-values from the table."
+    },
+    {
+      "id": "m9-b03-22",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which function represents the parabola shown?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Parabola opening up with vertex (0, -4) and x-intercepts (-2, 0) and (2, 0)'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.0' y1='208.0' x2='53.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='146.0' y1='208.0' x2='146.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='177.0' y1='208.0' x2='177.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='189.4' x2='208.0' y2='189.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='170.8' x2='208.0' y2='170.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.2' x2='208.0' y2='152.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='133.6' x2='208.0' y2='133.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='96.4' x2='208.0' y2='96.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='77.8' x2='208.0' y2='77.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='59.2' x2='208.0' y2='59.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='40.6' x2='208.0' y2='40.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='53.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='84.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='146.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='177.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='208.0' y='126.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='111.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='111.0' y='192.4' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='111.0' y='173.8' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='111.0' y='155.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='111.0' y='136.6' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='111.0' y='99.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='111.0' y='80.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='111.0' y='62.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='111.0' y='43.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='111.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='22.0' x2='29.8' y2='48.7' stroke='#000' stroke-width='2'/><line x1='29.8' y1='48.7' x2='37.5' y2='73.1' stroke='#000' stroke-width='2'/><line x1='37.5' y1='73.1' x2='45.2' y2='95.2' stroke='#000' stroke-width='2'/><line x1='45.2' y1='95.2' x2='53.0' y2='115.0' stroke='#000' stroke-width='2'/><line x1='53.0' y1='115.0' x2='60.8' y2='132.4' stroke='#000' stroke-width='2'/><line x1='60.8' y1='132.4' x2='68.5' y2='147.6' stroke='#000' stroke-width='2'/><line x1='68.5' y1='147.6' x2='76.2' y2='160.3' stroke='#000' stroke-width='2'/><line x1='76.2' y1='160.3' x2='84.0' y2='170.8' stroke='#000' stroke-width='2'/><line x1='84.0' y1='170.8' x2='91.8' y2='178.9' stroke='#000' stroke-width='2'/><line x1='91.8' y1='178.9' x2='99.5' y2='184.8' stroke='#000' stroke-width='2'/><line x1='99.5' y1='184.8' x2='107.2' y2='188.2' stroke='#000' stroke-width='2'/><line x1='107.2' y1='188.2' x2='115.0' y2='189.4' stroke='#000' stroke-width='2'/><line x1='115.0' y1='189.4' x2='122.8' y2='188.2' stroke='#000' stroke-width='2'/><line x1='122.8' y1='188.2' x2='130.5' y2='184.8' stroke='#000' stroke-width='2'/><line x1='130.5' y1='184.8' x2='138.2' y2='178.9' stroke='#000' stroke-width='2'/><line x1='138.2' y1='178.9' x2='146.0' y2='170.8' stroke='#000' stroke-width='2'/><line x1='146.0' y1='170.8' x2='153.8' y2='160.3' stroke='#000' stroke-width='2'/><line x1='153.8' y1='160.3' x2='161.5' y2='147.6' stroke='#000' stroke-width='2'/><line x1='161.5' y1='147.6' x2='169.2' y2='132.4' stroke='#000' stroke-width='2'/><line x1='169.2' y1='132.4' x2='177.0' y2='115.0' stroke='#000' stroke-width='2'/><line x1='177.0' y1='115.0' x2='184.8' y2='95.2' stroke='#000' stroke-width='2'/><line x1='184.8' y1='95.2' x2='192.5' y2='73.1' stroke='#000' stroke-width='2'/><line x1='192.5' y1='73.1' x2='200.2' y2='48.7' stroke='#000' stroke-width='2'/><line x1='200.2' y1='48.7' x2='208.0' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='115.0' cy='189.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='53.0' cy='115.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='177.0' cy='115.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "y = −x<sup>2</sup> + 4",
+        "y = (x − 4)<sup>2</sup>",
+        "y = x<sup>2</sup> + 4",
+        "y = x<sup>2</sup> − 4"
+      ],
+      "answer": 3,
+      "why": [
+        "This parabola opens DOWN. The graph opens up.",
+        "This has its vertex at (4, 0). The graph's vertex is at (0, −4).",
+        "This has its vertex at (0, 4). The graph's vertex is at (0, −4).",
+        null
+      ],
+      "explain": "The vertex is (0, −4) and the parabola opens up, so y = x<sup>2</sup> − 4. Check: the x-intercepts are where x<sup>2</sup> − 4 = 0, so x = ±2. ✓",
+      "hint": "Find the vertex and the direction the parabola opens."
+    },
+    {
+      "id": "m9-b03-23",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A parabola has x-intercepts at (1, 0) and (5, 0) and a leading coefficient of 1. Which function represents it?",
+      "choices": [
+        "y = x<sup>2</sup> + 6x + 5",
+        "y = x<sup>2</sup> − 4x + 5",
+        "y = x<sup>2</sup> − 6x + 5",
+        "y = (x + 1)(x + 5)"
+      ],
+      "answer": 2,
+      "why": [
+        "(x + 1)(x + 5) has x-intercepts at −1 and −5. Use (x − 1)(x − 5).",
+        "Multiply out (x − 1)(x − 5): the middle term is −6x.",
+        null,
+        "The x-intercepts of this function are −1 and −5, not 1 and 5."
+      ],
+      "explain": "Write the factored form with the intercepts: y = (x − 1)(x − 5). Multiply: x<sup>2</sup> − 5x − x + 5 = x<sup>2</sup> − 6x + 5.",
+      "hint": "An x-intercept at p means (x − p) is a factor."
+    },
+    {
+      "id": "m9-b03-24",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A quadratic function has its vertex at (2, −3) and passes through the point (4, 1). It can be written as f(x) = a(x − 2)<sup>2</sup> − 3. What is the value of a? Enter your answer as a number.",
+      "answer": "1",
+      "explain": "Substitute the point (4, 1): 1 = a(4 − 2)<sup>2</sup> − 3. So 1 = 4a − 3, which gives 4a = 4 and a = 1.",
+      "hint": "Substitute x = 4 and f(x) = 1 into the vertex form."
+    },
+    {
+      "id": "m9-b03-25",
+      "skill": "MA.912.AR.3",
+      "standard": "MA.912.AR.3.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>3</td><td>5</td><td>3</td><td>−3</td></tr></table><p>Which quadratic function matches the table?</p>",
+      "choices": [
+        "f(x) = −2x<sup>2</sup> + 4x + 3",
+        "f(x) = 2x<sup>2</sup> − 4x + 3",
+        "f(x) = −2x<sup>2</sup> − 4x + 3",
+        "f(x) = −x<sup>2</sup> + 3x + 3"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "At x = 1, this gives 2 − 4 + 3 = 1, but the table shows 5. The parabola opens downward.",
+        "At x = 1, this gives −2 − 4 + 3 = −3, but the table shows 5.",
+        "At x = 2, this gives −4 + 6 + 3 = 5, but the table shows 3."
+      ],
+      "explain": "f(0) = 3 gives c = 3. Using f(1) = 5: a + b + 3 = 5, so a + b = 2. Using f(2) = 3: 4a + 2b + 3 = 3, so 4a + 2b = 0, or b = −2a. Then a − 2a = 2, so a = −2 and b = 4. Check f(3): −2(9) + 4(3) + 3 = −3. ✓",
+      "hint": "The y-intercept gives c. Use two more points to find a and b."
+    }
+  ]
+}

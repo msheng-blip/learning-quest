@@ -1,0 +1,570 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.DP.1",
+      "strand": "Data & Probability",
+      "name": "Scatter plots & lines of fit",
+      "desc": "Build scatter plots and line graphs, describe patterns of association, and informally fit a line to data."
+    },
+    {
+      "id": "MA.8.DP.2",
+      "strand": "Data & Probability",
+      "name": "Sample space & probability",
+      "desc": "List the sample space of a simple experiment and find the theoretical probability of an event."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.DP.1",
+      "title": "Scatter Plots and Lines of Fit",
+      "bigIdea": "A scatter plot shows how two numbers are related. Look for the overall pattern, then use a line that follows it to make predictions.",
+      "html": "<p>A <b>scatter plot</b> graphs pairs of numbers, one point per pair. Each ordered pair is (x, y), so go right x steps and up y steps. Use a <b>line graph</b> when you want to show how one quantity changes over time.</p><div class=\"callout\"><b>Describe the association:</b><br>• <b>Positive:</b> as x goes up, y tends to go up.<br>• <b>Negative:</b> as x goes up, y tends to go down.<br>• <b>No association:</b> the points have no pattern.<br>• <b>Linear</b> if the points follow a line, <b>nonlinear</b> if they follow a curve.</div><p>Also look for <b>clusters</b> (groups of points) and <b>outliers</b> (points far from the pattern).</p><p><b>Line of best fit:</b> when the pattern is linear, draw a line that follows the points. It does not have to touch them, but it should stay close, with about the same number of points above and below it. Don't just connect the first and last points!</p><p><b>Making predictions:</b> use the line. To predict y for a given x, find x on the graph, go up to the line, and read y. Or write the equation of the line and substitute.</p><p>Careful: association is not the same as cause. Two things can move together without one causing the other.</p>",
+      "example": {
+        "problem": "A line of best fit passes through (2, 66) and (6, 90). Predict y when x = 5.",
+        "steps": [
+          "Find the slope: (90 − 66) ÷ (6 − 2) = 24 ÷ 4 = 6.",
+          "From (2, 66), x increases by 3 to reach 5.",
+          "y increases by 6 · 3 = 18, so y = 66 + 18 = 84."
+        ],
+        "answer": "84"
+      },
+      "tips": [
+        "Write ordered pairs as (x, y).",
+        "A good line has points on both sides of it.",
+        "Use the line, not the individual points, to predict."
+      ]
+    },
+    {
+      "skill": "MA.8.DP.2",
+      "title": "Sample Space and Theoretical Probability",
+      "bigIdea": "Probability compares the number of outcomes you want to the number of possible outcomes, when all outcomes are equally likely.",
+      "html": "<p>An <b>experiment</b> is something you do, like rolling a number cube. Each possible result is an <b>outcome</b>. The <b>sample space</b> is the list of <i>all</i> possible outcomes.</p><p>For one roll of a number cube, the sample space is {1, 2, 3, 4, 5, 6}. For one flip of a coin, it is {heads, tails}.</p><p>An <b>event</b> is the outcome (or group of outcomes) you are interested in, like \"rolling an even number.\"</p><div class=\"callout\"><b>Theoretical probability</b> = (number of favorable outcomes) ÷ (total number of outcomes in the sample space), when every outcome is equally likely.</div><p>Probabilities are between 0 and 1. A probability of 0 means the event is impossible, and 1 means it is certain. You can write a probability as a fraction, decimal or percent.</p><p><b>Watch out:</b> the number of <i>types</i> is not always the number of <i>outcomes</i>. If a bag has 3 red and 2 blue marbles, there are 5 marbles that could be drawn, so P(red) = {{3/5}}, not {{1/2}}.</p><p>Also check what the experiment is recording. If you only record \"even\" or \"odd,\" the sample space is {even, odd}, even though there are more numbers.</p>",
+      "example": {
+        "problem": "A bag has 3 red, 2 blue and 5 green marbles. What is P(not green)?",
+        "steps": [
+          "Total marbles: 3 + 2 + 5 = 10.",
+          "Not green means red or blue: 3 + 2 = 5 favorable outcomes.",
+          "P(not green) = {{5/10}} = {{1/2}}."
+        ],
+        "answer": "{{1/2}}"
+      },
+      "tips": [
+        "Count the total outcomes first.",
+        "Simplify the fraction if you can.",
+        "P(not A) = 1 − P(A)."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b04-01",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Hours studied (x)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Quiz score (y)</th><td>60</td><td>70</td><td>75</td><td>85</td></tr></table><p>Maya plots each row of the table as a point. Which ordered pair should she plot for 3 hours of studying?</p>",
+      "choices": [
+        "(3, 75)",
+        "(75, 3)",
+        "(3, 70)",
+        "(4, 75)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The coordinates are swapped. The first number is x (hours) and the second is y (score).",
+        "70 is the score for 2 hours. For 3 hours, the score is 75.",
+        "You mixed two columns. The point for 3 hours is (3, 75)."
+      ],
+      "explain": "Each column of the table gives one ordered pair (x, y). For 3 hours, the score is 75, so the point is (3, 75).",
+      "hint": "Find the column where x = 3."
+    },
+    {
+      "id": "m8-b04-02",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which graph is best for showing whether students who practice more tend to score higher on a test?",
+      "choices": [
+        "A circle graph showing each student's name",
+        "A line plot of only the test scores",
+        "A bar graph of the number of students",
+        "A scatter plot of practice time and score for each student"
+      ],
+      "answer": 3,
+      "why": [
+        "A circle graph shows parts of a whole. It does not show how two numerical variables are related.",
+        "A line plot shows one variable. We need to compare practice time AND score.",
+        "That would only show counts, not the relationship between practice time and score.",
+        null
+      ],
+      "explain": "To see whether two numerical variables are related, plot each student as a point (practice time, score). That is a scatter plot, and its pattern shows whether more practice goes with higher scores.",
+      "hint": "You need to compare two numerical measurements for each student."
+    },
+    {
+      "id": "m8-b04-03",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Hours of sun (x)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Bottles sold (y)</th><td>2</td><td>3</td><td>5</td><td>6</td><td>8</td></tr></table><p>Which scatter plot correctly shows the data in the table?</p>",
+      "choices": [
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Scatter plot with x and y switched'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='36.0' y1='148.0' x2='36.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='148.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='148.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='92.0' y1='148.0' x2='92.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='148.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='148.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='134.0' x2='148.0' y2='134.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='148.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='92.0' x2='148.0' y2='92.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='78.0' x2='148.0' y2='78.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='50.0' x2='148.0' y2='50.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='36.0' x2='148.0' y2='36.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#000' stroke-width='1.6'/><text x='36.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='50.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='64.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='78.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='92.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='106.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='120.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='134.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='148.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='137.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='95.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='81.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='53.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='39.0' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='50.0' cy='134.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='64.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='92.0' cy='106.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='106.0' cy='92.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='134.0' cy='78.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Scatter plot with the last point plotted at (5,6)'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='36.0' y1='148.0' x2='36.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='148.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='148.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='92.0' y1='148.0' x2='92.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='148.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='148.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='134.0' x2='148.0' y2='134.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='148.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='92.0' x2='148.0' y2='92.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='78.0' x2='148.0' y2='78.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='50.0' x2='148.0' y2='50.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='36.0' x2='148.0' y2='36.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#000' stroke-width='1.6'/><text x='36.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='50.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='64.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='78.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='92.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='106.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='120.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='134.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='148.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='137.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='95.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='81.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='53.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='39.0' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='36.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='50.0' cy='106.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='64.0' cy='78.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='64.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='92.0' cy='64.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Scatter plot with points (1,2), (2,3), (3,5), (4,6), (5,8)'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='36.0' y1='148.0' x2='36.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='148.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='148.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='92.0' y1='148.0' x2='92.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='148.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='148.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='134.0' x2='148.0' y2='134.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='148.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='92.0' x2='148.0' y2='92.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='78.0' x2='148.0' y2='78.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='50.0' x2='148.0' y2='50.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='36.0' x2='148.0' y2='36.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#000' stroke-width='1.6'/><text x='36.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='50.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='64.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='78.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='92.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='106.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='120.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='134.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='148.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='137.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='95.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='81.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='53.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='39.0' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='36.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='50.0' cy='106.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='64.0' cy='78.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='64.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='92.0' cy='36.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Scatter plot with every point shifted one unit right'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='36.0' y1='148.0' x2='36.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='148.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='64.0' y1='148.0' x2='64.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='148.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='92.0' y1='148.0' x2='92.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='148.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='148.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='148.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='134.0' x2='148.0' y2='134.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='148.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='106.0' x2='148.0' y2='106.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='92.0' x2='148.0' y2='92.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='78.0' x2='148.0' y2='78.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='64.0' x2='148.0' y2='64.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='50.0' x2='148.0' y2='50.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='36.0' x2='148.0' y2='36.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#000' stroke-width='1.6'/><text x='36.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='50.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='64.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='78.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='92.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='106.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='120.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='134.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='148.0' y='159.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='137.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='109.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='95.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='81.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='67.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='53.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='39.0' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='50.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='64.0' cy='106.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='78.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='92.0' cy='64.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='106.0' cy='36.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>"
+      ],
+      "answer": 2,
+      "why": [
+        "The x and y values are switched. The first point should be 1 across and 2 up, not 2 across and 1 up.",
+        "The last point is plotted at (5, 6), but the data says (5, 8).",
+        null,
+        "Every point is one unit too far right. The first point should be at x = 1, not x = 2."
+      ],
+      "explain": "Plot each ordered pair (x, y): (1, 2), (2, 3), (3, 5), (4, 6), (5, 8). Only one graph has all five points in exactly those places.",
+      "hint": "Check the first point and the last point on each graph."
+    },
+    {
+      "id": "m8-b04-04",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A line graph connects these points in order: (0, 4), (2, 10), (4, 14) and (6, 22). From x = 2 to x = 6, by how much does y increase? Enter your answer as a number.",
+      "answer": "12",
+      "explain": "At x = 2, y = 10. At x = 6, y = 22. The increase is 22 − 10 = 12.",
+      "hint": "Find y at x = 2 and y at x = 6, then subtract."
+    },
+    {
+      "id": "m8-b04-05",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>y</th><td>5</td><td>7</td><td>6</td><td>10</td><td>12</td></tr></table><p>A student made this scatter plot for the data in the table. What error did the student make?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with points (1,5), (2,7), (6,3), (4,10), (5,12)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='218.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='218.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='218.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='218.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='162.0' y1='218.0' x2='162.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='190.0' y1='218.0' x2='190.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='202.9' x2='218.0' y2='202.9' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='187.8' x2='218.0' y2='187.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='172.8' x2='218.0' y2='172.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='157.7' x2='218.0' y2='157.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='142.6' x2='218.0' y2='142.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.5' x2='218.0' y2='127.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='112.5' x2='218.0' y2='112.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.4' x2='218.0' y2='97.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='82.3' x2='218.0' y2='82.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='67.2' x2='218.0' y2='67.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='52.2' x2='218.0' y2='52.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.1' x2='218.0' y2='37.1' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='50.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='78.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='106.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='134.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='162.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='190.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='18.0' y='190.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='160.7' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='130.5' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='100.4' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='70.2' font-size='9' text-anchor='end' fill='#000'>10</text><text x='18.0' y='40.1' font-size='9' text-anchor='end' fill='#000'>12</text><circle cx='50.0' cy='142.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='112.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='190.0' cy='172.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='134.0' cy='67.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='162.0' cy='37.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The data point (3, 6) was plotted at (6, 3) because the x and y values were switched.",
+        "The data point (4, 10) was plotted too high.",
+        "The data point (5, 12) is missing from the graph.",
+        "The data point (2, 7) was plotted at (7, 2)."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "(4, 10) is plotted correctly: 4 across and 10 up.",
+        "(5, 12) is on the graph, at 5 across and 12 up.",
+        "(2, 7) is plotted correctly at 2 across and 7 up."
+      ],
+      "explain": "Check each table pair against the graph. (1, 5), (2, 7), (4, 10) and (5, 12) are all plotted correctly. The graph has a point at (6, 3), but the table has (3, 6), so the student switched x and y for that point.",
+      "hint": "Compare every ordered pair in the table with a point on the graph. Which one has no match?"
+    },
+    {
+      "id": "m8-b04-06",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>Which best describes the association in this scatter plot?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Scatter plot where points rise from lower left to upper right'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='45.2' y1='208.0' x2='45.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='68.5' y1='208.0' x2='68.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='91.8' y1='208.0' x2='91.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='138.2' y1='208.0' x2='138.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='161.5' y1='208.0' x2='161.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='184.8' y1='208.0' x2='184.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='187.3' x2='208.0' y2='187.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.7' x2='208.0' y2='166.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.3' x2='208.0' y2='125.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.7' x2='208.0' y2='104.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.0' x2='208.0' y2='84.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.3' x2='208.0' y2='63.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.7' x2='208.0' y2='42.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#000' stroke-width='1.6'/><text x='45.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='68.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='91.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='115.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='138.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='161.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='184.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='208.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='190.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='169.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='149.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='128.3' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='107.7' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='87.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='66.3' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='45.7' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='45.2' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='68.5' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='91.8' cy='125.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='115.0' cy='104.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='138.2' cy='104.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='161.5' cy='63.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='184.8' cy='42.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "Negative linear association",
+        "No association",
+        "Nonlinear association",
+        "Positive linear association"
+      ],
+      "answer": 3,
+      "why": [
+        "In a negative association, y goes DOWN as x goes up. Here the points rise.",
+        "The points follow a clear upward pattern, so there is an association.",
+        "The points follow a roughly straight line, not a curve.",
+        null
+      ],
+      "explain": "As x increases, y tends to increase, and the points fall close to a straight line. That is a positive linear association.",
+      "hint": "Look at the points from left to right. Do they go up, go down, or have no pattern?"
+    },
+    {
+      "id": "m8-b04-07",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A scientist collects data on the hours of TV students watch each week and their test scores. In general, students who watch more TV have lower scores. Which describes this association?",
+      "choices": [
+        "A positive association",
+        "No association",
+        "A negative association",
+        "A proportional association"
+      ],
+      "answer": 2,
+      "why": [
+        "In a positive association, both variables go up together. Here, more TV goes with LOWER scores.",
+        "There is a pattern: more TV goes with lower scores.",
+        null,
+        "Proportional relationships are linear and pass through the origin. This describes the direction of the pattern: negative."
+      ],
+      "explain": "As the hours of TV (x) increase, the test scores (y) tend to decrease. When one variable goes up as the other goes down, the association is negative.",
+      "hint": "When x goes up, what tends to happen to y?"
+    },
+    {
+      "id": "m8-b04-08",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which best describes the association in this scatter plot?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Scatter plot with points scattered with no pattern'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='45.2' y1='208.0' x2='45.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='68.5' y1='208.0' x2='68.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='91.8' y1='208.0' x2='91.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='138.2' y1='208.0' x2='138.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='161.5' y1='208.0' x2='161.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='184.8' y1='208.0' x2='184.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='187.3' x2='208.0' y2='187.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.7' x2='208.0' y2='166.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.3' x2='208.0' y2='125.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.7' x2='208.0' y2='104.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.0' x2='208.0' y2='84.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.3' x2='208.0' y2='63.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.7' x2='208.0' y2='42.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#000' stroke-width='1.6'/><text x='45.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='68.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='91.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='115.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='138.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='161.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='184.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='208.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='190.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='169.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='149.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='128.3' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='107.7' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='87.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='66.3' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='45.7' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='45.2' cy='104.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='45.2' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='68.5' cy='63.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='91.8' cy='146.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='115.0' cy='84.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='115.0' cy='187.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='138.2' cy='125.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='161.5' cy='63.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='184.8' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='184.8' cy='104.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "Positive linear association",
+        "No association",
+        "Negative linear association",
+        "Nonlinear association"
+      ],
+      "answer": 1,
+      "why": [
+        "The points do not rise from left to right. They are scattered.",
+        null,
+        "The points do not fall from left to right either.",
+        "The points do not follow a curve. They have no pattern at all."
+      ],
+      "explain": "The points are spread out with no overall direction or shape. When there is no pattern between x and y, we say there is no association.",
+      "hint": "Is there any overall direction or curve in the points?"
+    },
+    {
+      "id": "m8-b04-09",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which statement about the point (3, 8) is true?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Scatter plot with a rising pattern and one point far above it at (3, 8)'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='45.2' y1='208.0' x2='45.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='68.5' y1='208.0' x2='68.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='91.8' y1='208.0' x2='91.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='138.2' y1='208.0' x2='138.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='161.5' y1='208.0' x2='161.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='184.8' y1='208.0' x2='184.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='187.3' x2='208.0' y2='187.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='166.7' x2='208.0' y2='166.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.3' x2='208.0' y2='125.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='104.7' x2='208.0' y2='104.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.0' x2='208.0' y2='84.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.3' x2='208.0' y2='63.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.7' x2='208.0' y2='42.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#000' stroke-width='1.6'/><text x='45.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='68.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='91.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='115.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='138.2' y='219.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='161.5' y='219.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='184.8' y='219.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='208.0' y='219.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='190.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='169.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='149.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='128.3' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='107.7' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='87.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='66.3' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='45.7' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><circle cx='45.2' cy='187.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='68.5' cy='166.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='115.0' cy='125.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='138.2' cy='104.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='161.5' cy='84.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='91.8' cy='42.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "It is an outlier because it is far from the pattern of the other points.",
+        "It is an outlier because it has the largest x-value.",
+        "It is not an outlier because it is on the graph.",
+        "It shows that the association is negative."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The largest x-value is 6. An outlier is defined by being far from the pattern, not by being largest.",
+        "Every point is on the graph. An outlier is a point that does not fit the pattern.",
+        "One point does not change the overall pattern. The rest of the points rise, a positive association."
+      ],
+      "explain": "The other five points rise in a nearly straight line. The point (3, 8) is far above that line, so it is an outlier.",
+      "hint": "Which point doesn't follow the pattern of the others?"
+    },
+    {
+      "id": "m8-b04-10",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>The scatter plot shows the height (y) of a skateboarder above the ground at different times (x) while riding down and up a ramp. Which statement is true?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot where points fall and then rise in a U shape'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='218.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='218.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='218.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='218.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='162.0' y1='218.0' x2='162.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='190.0' y1='218.0' x2='190.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.4' x2='218.0' y2='198.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='178.8' x2='218.0' y2='178.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='159.2' x2='218.0' y2='159.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='139.6' x2='218.0' y2='139.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.4' x2='218.0' y2='100.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='80.8' x2='218.0' y2='80.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='61.2' x2='218.0' y2='61.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='41.6' x2='218.0' y2='41.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='50.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='78.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='106.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='134.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='162.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='190.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='18.0' y='201.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='181.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='162.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='142.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='103.4' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='83.8' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='64.2' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='44.6' font-size='9' text-anchor='end' fill='#000'>9</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>10</text><circle cx='22.0' cy='41.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='50.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='178.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='106.0' cy='198.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='134.0' cy='178.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='162.0' cy='120.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='190.0' cy='41.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The association is positive and linear.",
+        "The association is negative and linear.",
+        "There is no association because the points go both up and down.",
+        "The association is nonlinear. y decreases at first and then increases."
+      ],
+      "answer": 3,
+      "why": [
+        "The points do not follow a straight line. They fall and then rise.",
+        "The points start high, drop, and then climb again, so one line will not fit them.",
+        "The points follow a clear U-shaped curve, so there is a nonlinear association.",
+        null
+      ],
+      "explain": "The points fall from (0, 9) to (3, 1) and then rise to (6, 9). The pattern is a curve, not a line, so it is a nonlinear association.",
+      "hint": "Would one straight line fit these points well?"
+    },
+    {
+      "id": "m8-b04-11",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which statement describes a good line of best fit for a scatter plot with a linear pattern?",
+      "choices": [
+        "It must pass through the first and last points.",
+        "It must pass through the origin.",
+        "It follows the pattern and stays close to the points, with about the same number of points above and below it.",
+        "It must pass through as many points as possible, even if all the other points are far on one side."
+      ],
+      "answer": 2,
+      "why": [
+        "A line of best fit follows the overall pattern. It does not have to touch the first or last point.",
+        "Only proportional relationships pass through the origin. A line of best fit can cross the y-axis anywhere.",
+        null,
+        "A good line balances the points on both sides, so the overall distance to the points stays small."
+      ],
+      "explain": "A line of best fit should follow the trend of the data. It stays close to the points and has about the same number of points above it as below it.",
+      "hint": "Think about balance: should the points all be on one side of the line?"
+    },
+    {
+      "id": "m8-b04-12",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "<p>The scatter plot shows a line of best fit. Use the line to predict the value of y when x = 7. Enter your answer as a number.</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with a line through (0, 1) and (7, 8)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='46.5' y1='218.0' x2='46.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='71.0' y1='218.0' x2='71.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='95.5' y1='218.0' x2='95.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='144.5' y1='218.0' x2='144.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='169.0' y1='218.0' x2='169.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='193.5' y1='218.0' x2='193.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='196.2' x2='218.0' y2='196.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='174.4' x2='218.0' y2='174.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='130.9' x2='218.0' y2='130.9' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='109.1' x2='218.0' y2='109.1' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='65.6' x2='218.0' y2='65.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.8' x2='218.0' y2='43.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='46.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='71.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='95.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='120.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='144.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='169.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='193.5' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='199.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='177.4' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='133.9' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='112.1' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='68.6' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='46.8' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><line x1='22.0' y1='196.2' x2='193.5' y2='43.8' stroke='#000' stroke-width='2'/><circle cx='46.5' cy='174.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='71.0' cy='130.9' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='95.5' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='109.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='144.5' cy='109.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='169.0' cy='43.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "answer": "8",
+      "explain": "Find x = 7 on the horizontal axis, go up to the line, and read across: y = 8. (The line is y = x + 1, so y = 7 + 1 = 8.)",
+      "hint": "Use the line, not the points. What is y on the line at x = 7?"
+    },
+    {
+      "id": "m8-b04-13",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which equation best describes the line of best fit shown?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with a line through (0, 1) and (5, 11)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='54.7' y1='218.0' x2='54.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.7' y1='218.0' x2='152.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='185.3' y1='218.0' x2='185.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='201.7' x2='218.0' y2='201.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='185.3' x2='218.0' y2='185.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='136.3' x2='218.0' y2='136.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='103.7' x2='218.0' y2='103.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='54.7' x2='218.0' y2='54.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='38.3' x2='218.0' y2='38.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='54.7' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='87.3' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='120.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='152.7' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='185.3' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='18.0' y='204.7' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='188.3' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='139.3' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='106.7' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>9</text><text x='18.0' y='57.7' font-size='9' text-anchor='end' fill='#000'>10</text><text x='18.0' y='41.3' font-size='9' text-anchor='end' fill='#000'>11</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>12</text><line x1='22.0' y1='201.7' x2='185.3' y2='38.3' stroke='#000' stroke-width='2'/><circle cx='54.7' cy='169.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='87.3' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='120.0' cy='87.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='152.7' cy='71.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='185.3' cy='54.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "y = 2x + 1",
+        "y = x + 2",
+        "y = 2x + 3",
+        "y = x + 1"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The line crosses the y-axis at 1, not 2, and it rises 2 for every 1 to the right.",
+        "The line crosses the y-axis at (0, 1), not (0, 3).",
+        "A slope of 1 would give y = 6 at x = 5. The line reaches y = 11 at x = 5, so the slope is 2."
+      ],
+      "explain": "The line crosses the y-axis at (0, 1), so b = 1. It also passes through (5, 11): the slope is (11 − 1) ÷ (5 − 0) = 2. The equation is y = 2x + 1.",
+      "hint": "Find where the line crosses the y-axis. Then find rise over run between two points on the line."
+    },
+    {
+      "id": "m8-b04-14",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<p>A student drew this line as a line of best fit. Why is it NOT a good line of best fit?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Scatter plot with a very steep line y = 2x above all but one point'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='50.0' y1='218.0' x2='50.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='78.0' y1='218.0' x2='78.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='106.0' y1='218.0' x2='106.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='134.0' y1='218.0' x2='134.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='162.0' y1='218.0' x2='162.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='190.0' y1='218.0' x2='190.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='201.7' x2='218.0' y2='201.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='185.3' x2='218.0' y2='185.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='136.3' x2='218.0' y2='136.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='103.7' x2='218.0' y2='103.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='54.7' x2='218.0' y2='54.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='38.3' x2='218.0' y2='38.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='50.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='78.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='106.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='134.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='162.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='190.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='18.0' y='204.7' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='188.3' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='139.3' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='106.7' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>9</text><text x='18.0' y='57.7' font-size='9' text-anchor='end' fill='#000'>10</text><text x='18.0' y='41.3' font-size='9' text-anchor='end' fill='#000'>11</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>12</text><line x1='22.0' y1='218.0' x2='190.0' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='50.0' cy='185.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='78.0' cy='169.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='106.0' cy='169.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='134.0' cy='152.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='162.0' cy='136.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='190.0' cy='136.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The line does not pass through the first point.",
+        "The line does not start at the origin.",
+        "The line must connect the first and last points.",
+        "The line is too steep. Nearly all of the points are below it instead of balanced above and below."
+      ],
+      "answer": 3,
+      "why": [
+        "It does pass through (1, 2). Passing through one point does not make a line a good fit.",
+        "It does start at the origin, but a line of best fit does not need to. The problem is that it doesn't follow the points.",
+        "A line of best fit does not need to connect the first and last points. It should follow the overall trend of all the points.",
+        null
+      ],
+      "explain": "The points rise slowly, but the line rises very steeply, so all of the points except one fall below it. A good line has points on both sides and stays close to the trend.",
+      "hint": "Count how many points are above the line and how many are below."
+    },
+    {
+      "id": "m8-b04-15",
+      "skill": "MA.8.DP.1",
+      "standard": "MA.8.DP.1.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "The line of best fit for study hours (x) and test score (y) passes through (2, 66) and (6, 90). Use the line to predict the test score for a student who studies 5 hours. Enter your answer as a number.",
+      "answer": "84",
+      "explain": "Slope = (90 − 66) ÷ (6 − 2) = 24 ÷ 4 = 6. Using (2, 66): y = 66 + 6(5 − 2) = 66 + 18 = 84. Or write y = 6x + 54 and substitute x = 5: 6(5) + 54 = 84.",
+      "hint": "Find the slope from the two points, then move from one point to x = 5."
+    },
+    {
+      "id": "m8-b04-16",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A coin is flipped once. What is the sample space?",
+      "choices": [
+        "{heads}",
+        "{heads, tails}",
+        "{1, 2}",
+        "{heads, tails, edge}"
+      ],
+      "answer": 1,
+      "why": [
+        "The sample space must include ALL possible outcomes. Tails is also possible.",
+        null,
+        "The outcomes are heads and tails. Numbers are not the outcomes of a coin flip.",
+        "Landing on the edge is not counted as a possible outcome in this experiment."
+      ],
+      "explain": "A coin can land heads up or tails up. The sample space, the list of all possible outcomes, is {heads, tails}.",
+      "hint": "List every possible way the experiment can turn out."
+    },
+    {
+      "id": "m8-b04-17",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A number cube with faces numbered 1 through 6 is rolled once. Which is the sample space?",
+      "choices": [
+        "{1, 2, 3, 4, 5, 6}",
+        "{1, 2, 3, 4, 5}",
+        "{2, 4, 6}",
+        "{1, 2, 3, 4, 5, 6, 7}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You missed one outcome. The cube also has a 6.",
+        "That is only the even numbers. The sample space has ALL possible outcomes.",
+        "A number cube has no face with a 7."
+      ],
+      "explain": "Each face is a possible outcome, so the sample space is {1, 2, 3, 4, 5, 6}.",
+      "hint": "How many faces does the cube have?"
+    },
+    {
+      "id": "m8-b04-18",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A card is chosen from cards numbered 1 through 10. The experiment is to record whether the number on the card is even or odd. What is the sample space?",
+      "choices": [
+        "{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}",
+        "{2, 4, 6, 8, 10}",
+        "{even}",
+        "{even, odd}"
+      ],
+      "answer": 3,
+      "why": [
+        "Those are the cards, but this experiment records only whether the number is even or odd.",
+        "Those are the even cards. Odd is also a possible result.",
+        "A card could also be odd, so the sample space must include both.",
+        null
+      ],
+      "explain": "The experiment records only \"even\" or \"odd,\" so there are two possible results: {even, odd}.",
+      "hint": "What exactly is being recorded?"
+    },
+    {
+      "id": "m8-b04-19",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A bag holds 4 red, 3 green and 2 yellow marbles. One marble is drawn without looking. If each marble is its own outcome, how many outcomes are in the sample space? Enter your answer as a number.",
+      "answer": "9",
+      "explain": "Each marble is one possible outcome, so count all the marbles: 4 + 3 + 2 = 9.",
+      "hint": "Count the individual marbles, not just the colors."
+    },
+    {
+      "id": "m8-b04-20",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A number cube with faces 1 through 6 is rolled once. The experiment is to record whether the number rolled is prime or not prime. Which is the sample space?",
+      "choices": [
+        "{1, 2, 3, 4, 5, 6}, which has 6 outcomes",
+        "{prime, not prime}, which has 2 outcomes",
+        "{2, 3, 5}, which has 3 outcomes",
+        "{prime, not prime, neither}, which has 3 outcomes"
+      ],
+      "answer": 1,
+      "why": [
+        "Those are the faces of the cube. This experiment only records whether the number is prime or not prime.",
+        null,
+        "Those are the prime numbers. A roll can also be NOT prime.",
+        "Every number is either prime or not prime. There is no \"neither\" outcome."
+      ],
+      "explain": "The result recorded is either \"prime\" or \"not prime.\" Every roll gives exactly one of these, so the sample space is {prime, not prime}.",
+      "hint": "Ask what gets recorded after each roll."
+    },
+    {
+      "id": "m8-b04-21",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A fair number cube with faces 1 through 6 is rolled once. What is the probability of rolling a 4?",
+      "choices": [
+        "{{1/6}}",
+        "{{1/4}}",
+        "{{4/6}}",
+        "{{1/2}}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You used the number 4 as the denominator. The denominator is the number of possible outcomes, 6.",
+        "You put the 4 on top. Only one outcome (rolling a 4) is favorable.",
+        "That would be the probability of an even number or an odd number, not a single number."
+      ],
+      "explain": "There is 1 favorable outcome (rolling a 4) out of 6 equally likely outcomes. P(4) = {{1/6}}.",
+      "hint": "How many faces show a 4? How many faces are there?"
+    },
+    {
+      "id": "m8-b04-22",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A bag has 5 red, 3 blue and 2 green marbles. One marble is drawn at random. What is the probability that it is blue or green?",
+      "choices": [
+        "{{3/10}}",
+        "{{1/5}}",
+        "{{1/3}}",
+        "{{1/2}}"
+      ],
+      "answer": 3,
+      "why": [
+        "That is only the probability of blue. Green counts as a favorable outcome too.",
+        "That is only the probability of green. Blue counts too.",
+        "The colors are not equally likely, so you can't count colors. Count the marbles: 3 + 2 = 5 out of 10.",
+        null
+      ],
+      "explain": "Favorable marbles: 3 blue + 2 green = 5. Total marbles: 5 + 3 + 2 = 10. P(blue or green) = {{5/10}} = {{1/2}}.",
+      "hint": "Add up the marbles that are blue or green, then divide by the total number of marbles."
+    },
+    {
+      "id": "m8-b04-23",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A spinner has 8 equal sections numbered 1 through 8. What is the probability of spinning an even number greater than 4?",
+      "choices": [
+        "{{1/2}}",
+        "{{3/8}}",
+        "{{1/4}}",
+        "{{1/8}}"
+      ],
+      "answer": 2,
+      "why": [
+        "That's the probability of any even number. The number must also be greater than 4.",
+        "The even numbers greater than 4 are 6 and 8, only 2 outcomes.",
+        null,
+        "Both 6 and 8 work, so there are 2 favorable outcomes, not 1."
+      ],
+      "explain": "Even numbers greater than 4: 6 and 8, so 2 favorable outcomes out of 8. P = {{2/8}} = {{1/4}}.",
+      "hint": "List the numbers that are both even and greater than 4."
+    },
+    {
+      "id": "m8-b04-24",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A bag has 6 red marbles and 4 blue marbles. One marble is drawn at random. What is the probability that it is blue? Enter your answer as a fraction or a decimal.",
+      "answer": "2/5",
+      "accept": [
+        "0.4",
+        "4/10"
+      ],
+      "explain": "Favorable: 4 blue marbles. Total: 6 + 4 = 10. P(blue) = {{4/10}} = {{2/5}} (or 0.4).",
+      "hint": "Divide the number of blue marbles by the total number of marbles."
+    },
+    {
+      "id": "m8-b04-25",
+      "skill": "MA.8.DP.2",
+      "standard": "MA.8.DP.2.2",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "The probability of drawing a red marble from a bag is {{3/8}}. The bag contains 24 marbles in all, and every marble is either red or not red. How many marbles are NOT red? Enter your answer as a number.",
+      "answer": "15",
+      "explain": "Red marbles: {{3/8}} of 24 = 9. Marbles that are not red: 24 − 9 = 15. (Or: P(not red) = 1 − {{3/8}} = {{5/8}}, and {{5/8}} of 24 = 15.)",
+      "hint": "First find how many marbles are red."
+    }
+  ]
+}

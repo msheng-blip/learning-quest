@@ -283,8 +283,11 @@ K.engine = (function () {
     return B().benchmarksFor(subject, grade).filter(c => subject === "math" ? K.strandCode(c) === code : (code === "READ" ? /\.R\./.test(c) : /\.V\./.test(c)));
   }
   /* A grade with a benchmark list but no question bank: questions can be written on the fly. */
+  /* Questions can be written on the fly for an area whose grade has benchmarks but little or no stored content
+     (no bank at all, or a partial bank — e.g. Algebra 1 areas a chatbot batch hasn't covered yet). */
   function canGenerate(subject, grade, code) {
-    return K.ai.ready() && !B().has(subject, grade) && B().known(subject, grade) && strandBenchmarks(subject, grade, code).length > 0;
+    return K.ai.ready() && B().known(subject, grade) && strandBenchmarks(subject, grade, code).length > 0
+      && (!B().has(subject, grade) || strandItems(subject, grade, code).length < 4);
   }
   function hasContent(subject, grade, code, kd) {
     return strandItems(subject, grade, code, kd).length > 0 || canGenerate(subject, grade, code);

@@ -1,0 +1,203 @@
+{
+ "subject": "math",
+ "grade": 8,
+ "skills": [],
+ "lessons": [],
+ "passages": [],
+ "items": [
+  {
+   "id": "m8-b10-01",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.6",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "A bacterium has a mass of about 1 × 10<sup>−12</sup> gram. What is the total mass of 1 × 10<sup>6</sup> of these bacteria?",
+   "choices": [
+    "1 × 10<sup>−6</sup> gram",
+    "1 × 10<sup>−18</sup> gram",
+    "1 × 10<sup>6</sup> gram",
+    "1 × 10<sup>−12</sup> gram"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "You multiplied the exponents. When you multiply powers of 10, add the exponents: −12 + 6 = −6.",
+    "You ignored the tiny mass of each bacterium. Add the exponents: −12 + 6.",
+    "That is the mass of ONE bacterium. Multiply by 1 × 10<sup>6</sup> to get the total."
+   ],
+   "explain": "Multiply: (1 × 10<sup>−12</sup>)(1 × 10<sup>6</sup>) = 1 × 10<sup>−12+6</sup> = 1 × 10<sup>−6</sup> gram.",
+   "hint": "Total mass = (number of bacteria) × (mass of one)."
+  },
+  {
+   "id": "m8-b10-02",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.6",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "One stadium holds 8 × 10<sup>4</sup> people and another holds 6 × 10<sup>4</sup> people. How many people can the two stadiums hold altogether? Write your answer in scientific notation.",
+   "choices": [
+    "14 × 10<sup>4</sup> people",
+    "1.4 × 10<sup>4</sup> people",
+    "1.4 × 10<sup>9</sup> people",
+    "1.4 × 10<sup>5</sup> people"
+   ],
+   "answer": 3,
+   "why": [
+    "This equals the right number, but 14 is not between 1 and 10, so it isn't in scientific notation.",
+    "8 + 6 = 14, which must be rewritten: 14 × 10<sup>4</sup> = 1.4 × 10<sup>5</sup>.",
+    "You added the exponents. When adding, the powers of 10 are the same and stay the same.",
+    null
+   ],
+   "explain": "Add the front numbers (the powers of 10 match): 8 + 6 = 14, so the total is 14 × 10<sup>4</sup>. To write it in scientific notation, 14 × 10<sup>4</sup> = 1.4 × 10<sup>1</sup> × 10<sup>4</sup> = 1.4 × 10<sup>5</sup>.",
+   "hint": "Add the front numbers. Then fix the result so the front number is between 1 and 10."
+  },
+  {
+   "id": "m8-b10-03",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.6",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "Sunlight takes about 5 × 10<sup>2</sup> seconds to reach Earth, traveling at about 3 × 10<sup>8</sup> meters per second. The distance is a × 10<sup>n</sup> meters, where 1 ≤ a &lt; 10. What is the value of n? Enter your answer as a number.",
+   "answer": "11",
+   "explain": "Distance = speed × time = (3 × 10<sup>8</sup>)(5 × 10<sup>2</sup>) = 15 × 10<sup>10</sup>. Since 15 = 1.5 × 10<sup>1</sup>, the distance is 1.5 × 10<sup>11</sup> meters. So n = 11.",
+   "hint": "Distance = speed × time. After you multiply, check that the front number is between 1 and 10."
+  },
+  {
+   "id": "m8-b10-04",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.6",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "A human hair is about 8 × 10<sup>−5</sup> meter wide. A red blood cell is about 8 × 10<sup>−6</sup> meter wide. How many times as wide as a red blood cell is a hair?",
+   "choices": [
+    "1 time",
+    "10 times",
+    "100 times",
+    "0.1 times"
+   ],
+   "answer": 1,
+   "why": [
+    "You divided only the front numbers (8 ÷ 8). The powers of 10 are different: 10<sup>−5</sup> ÷ 10<sup>−6</sup> = 10.",
+    null,
+    "The exponents differ by 1, not 2: −5 − (−6) = 1.",
+    "You divided in the wrong order. Divide the larger number (hair) by the smaller (cell)."
+   ],
+   "explain": "Divide: (8 × 10<sup>−5</sup>) ÷ (8 × 10<sup>−6</sup>) = 1 × 10<sup>−5−(−6)</sup> = 1 × 10<sup>1</sup> = 10. The hair is 10 times as wide.",
+   "hint": "To find how many times as wide, divide hair by cell, and subtract the exponents."
+  },
+  {
+   "id": "m8-b10-05",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.6",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "A factory makes 2.5 × 10<sup>4</sup> screws each day. Each screw has a mass of 3 × 10<sup>−3</sup> kilogram. What is the total mass of the screws made in 40 days?",
+   "choices": [
+    "3 × 10<sup>3</sup> kg",
+    "3 × 10<sup>2</sup> kg",
+    "7.5 × 10<sup>1</sup> kg",
+    "3 × 10<sup>6</sup> kg"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "You forgot that 40 days is 4 × 10<sup>1</sup>. Multiply by 40 as well: 75 kg per day × 40 = 3,000 kg.",
+    "That is the mass for ONE day (2.5 × 10<sup>4</sup> × 3 × 10<sup>−3</sup> = 75 kg). Multiply by 40 days.",
+    "You added the wrong exponents. Check: 75 kg per day times 40 days is 3,000 kg."
+   ],
+   "explain": "Mass per day: (2.5 × 10<sup>4</sup>)(3 × 10<sup>−3</sup>) = 7.5 × 10<sup>1</sup> = 75 kg. In 40 days: 75 × 40 = 3,000 kg = 3 × 10<sup>3</sup> kg.",
+   "hint": "Find the mass for one day first. Then multiply by the number of days."
+  },
+  {
+   "id": "m8-b10-06",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.7",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "What is the value of 3 + 2 × 4<sup>2</sup>?",
+   "choices": [
+    "80",
+    "121",
+    "19",
+    "35"
+   ],
+   "answer": 3,
+   "why": [
+    "You added 3 + 2 first. Exponents come first, then multiplication, then addition.",
+    "You added and multiplied before applying the exponent. The exponent only applies to the 4.",
+    "You evaluated 4<sup>2</sup> as 4 × 2 = 8. 4<sup>2</sup> = 4 × 4 = 16.",
+    null
+   ],
+   "explain": "Order of operations: exponent first, 4<sup>2</sup> = 16. Then multiply: 2 × 16 = 32. Then add: 3 + 32 = 35.",
+   "hint": "Exponents, then multiplication, then addition."
+  },
+  {
+   "id": "m8-b10-07",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.7",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "What is the value of {{1/2}} + {{3/4}} × 8 − √36?",
+   "choices": [
+    "{{6 1/2}}",
+    "4",
+    "{{1/2}}",
+    "2"
+   ],
+   "answer": 2,
+   "why": [
+    "You forgot to subtract √36 = 6. The expression ends with − √36.",
+    "You added {{1/2}} + {{3/4}} before multiplying. Multiplication comes before addition.",
+    null,
+    "You subtracted before multiplying. Multiply {{3/4}} × 8 first."
+   ],
+   "explain": "Multiply first: {{3/4}} × 8 = 6. Evaluate the root: √36 = 6. Then go left to right: {{1/2}} + 6 − 6 = {{1/2}}.",
+   "hint": "Handle roots and exponents first, then multiplication, then add and subtract left to right."
+  },
+  {
+   "id": "m8-b10-08",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.7",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "What is the value of 2<sup>3</sup> + √81 ÷ 3 − (−2)<sup>2</sup>? Enter your answer as a number.",
+   "answer": "7",
+   "explain": "2<sup>3</sup> = 8, √81 = 9, and (−2)<sup>2</sup> = 4. Then divide: 9 ÷ 3 = 3. Now 8 + 3 − 4 = 7.",
+   "hint": "Do the powers and roots first. Then divide. Then add and subtract."
+  },
+  {
+   "id": "m8-b10-09",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.7",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "What is the value of (5 − 8)<sup>2</sup> ÷ 3 + 2 · (−1)<sup>3</sup> − √(25 − 9)?",
+   "choices": [
+    "−3",
+    "−9",
+    "5",
+    "1"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "You treated (5 − 8)<sup>2</sup> as −9, but (−3)<sup>2</sup> = +9. A negative number squared is positive.",
+    "You took √25 − 9 instead of √(25 − 9). The subtraction inside the root comes first: √16 = 4.",
+    "(−1)<sup>3</sup> = −1, not +1. An odd power keeps the negative sign."
+   ],
+   "explain": "Parentheses and roots first: (5 − 8)<sup>2</sup> = (−3)<sup>2</sup> = 9; (−1)<sup>3</sup> = −1; √(25 − 9) = √16 = 4. Then 9 ÷ 3 = 3 and 2 · (−1) = −2. Finally 3 + (−2) − 4 = −3.",
+   "hint": "Simplify inside the parentheses and under the root first."
+  },
+  {
+   "id": "m8-b10-10",
+   "skill": "MA.8.NSO.1",
+   "standard": "MA.8.NSO.1.7",
+   "difficulty": 3,
+   "type": "numeric",
+   "stem": "What is the value of 3 · ({{1/2}})<sup>−2</sup> − √49 ÷ 7 + 2<sup>0</sup>? Enter your answer as a number.",
+   "answer": "12",
+   "explain": "({{1/2}})<sup>−2</sup> = 2<sup>2</sup> = 4, so 3 · 4 = 12. √49 ÷ 7 = 7 ÷ 7 = 1. 2<sup>0</sup> = 1. Then 12 − 1 + 1 = 12.",
+   "hint": "A negative exponent flips the fraction. Anything (not zero) to the power 0 is 1."
+  }
+ ]
+}

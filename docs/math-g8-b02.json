@@ -1,0 +1,568 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.AR.3",
+      "strand": "Algebraic Reasoning",
+      "name": "Slope, lines & proportional relations",
+      "desc": "Tell whether a linear relationship is proportional, find slope, write slope-intercept equations, and graph lines."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.AR.3",
+      "title": "Slope, Intercepts and Proportional Relationships",
+      "bigIdea": "A line has a constant rate of change (the slope) and a starting value (the y-intercept). If the line starts at (0, 0), the relationship is also proportional.",
+      "html": "<p>Every straight line tells a story with two numbers: how fast it changes and where it starts.</p><div class=\"callout\"><b>Slope</b> = rise ÷ run = (change in y) ÷ (change in x). The <b>y-intercept</b> is the value of y when x = 0. Together they give the equation <b>y = mx + b</b>, where m is the slope and b is the y-intercept.</div><p><b>Finding slope:</b> pick two points, subtract the y-values, subtract the x-values in the <i>same order</i>, and divide. From a table, make sure you divide the change in y by the change in x. A common mistake is using only the change in y.</p><p><b>Proportional or just linear?</b> A relationship is <b>proportional</b> when y ÷ x is always the same number, so the line passes through (0, 0) and b = 0. A taxi that charges $3 just to start is linear but <i>not</i> proportional, because the line starts at 3, not 0.</p><p><b>Writing the equation:</b> find the slope m, then find b. If the table or graph shows x = 0, b is the y-value there. If not, plug one point into y = mx + b and solve for b.</p><p><b>Graphing y = mx + b:</b> plot the point (0, b) first. Then use the slope as rise over run to find more points, and connect them with a straight line.</p>",
+      "example": {
+        "problem": "A table shows x: 0, 1, 2, 3 and y: 4, 7, 10, 13. Write the equation of the line.",
+        "steps": [
+          "Slope: y goes up by 3 each time x goes up by 1, so m = 3 ÷ 1 = 3.",
+          "The y-intercept is the y-value when x = 0, which is 4.",
+          "Put them together: y = 3x + 4.",
+          "Check with x = 2: 3(2) + 4 = 10. ✓"
+        ],
+        "answer": "y = 3x + 4"
+      },
+      "tips": [
+        "Always subtract the y's and the x's in the same order.",
+        "Proportional means y ÷ x never changes and the line goes through (0, 0).",
+        "If x = 0 is not in the table, plug in a point to find b."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b02-01",
+      "skill": "MA.8.AR.2",
+      "standard": "MA.8.AR.2.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which statement gives ALL of the real solutions of x<sup>2</sup> = 49?",
+      "choices": [
+        "x = 7 and x = −7",
+        "x = 7 only",
+        "x = 24.5",
+        "x = −7 only"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Both 7 and −7 work: (−7)(−7) = 49 too. A positive number has two square roots.",
+        "You divided 49 by 2. Squaring means multiplying a number by itself, so ask: what times itself is 49?",
+        "−7 works, but 7 works too: 7 · 7 = 49."
+      ],
+      "explain": "x<sup>2</sup> = 49 asks which numbers multiplied by themselves give 49. 7 · 7 = 49 and (−7)(−7) = 49, so the solutions are x = 7 and x = −7.",
+      "hint": "Try both a positive and a negative number. What happens when you square a negative number?"
+    },
+    {
+      "id": "m8-b02-02",
+      "skill": "MA.8.AR.2",
+      "standard": "MA.8.AR.2.3",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "What is the real solution of x<sup>3</sup> = 27? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "Cubing means multiplying a number by itself three times. 3 · 3 · 3 = 27, so x = 3. (Unlike squares, a cube equation with a positive number has just one real solution.)",
+      "hint": "What number times itself times itself equals 27?"
+    },
+    {
+      "id": "m8-b02-03",
+      "skill": "MA.8.AR.2",
+      "standard": "MA.8.AR.2.3",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Select TWO answers. Which equations have NO real solution?",
+      "choices": [
+        "x<sup>2</sup> = −9",
+        "x<sup>3</sup> = −8",
+        "x<sup>2</sup> = 0",
+        "x<sup>2</sup> = −1",
+        "x<sup>3</sup> = 64"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": [
+        null,
+        "x = −2 works: (−2)(−2)(−2) = −8. Cubes of negative numbers are negative, so this one has a solution.",
+        "x = 0 works: 0 · 0 = 0.",
+        null,
+        "x = 4 works: 4 · 4 · 4 = 64."
+      ],
+      "explain": "A real number squared is never negative, so x<sup>2</sup> = −9 and x<sup>2</sup> = −1 have no real solutions. A real number cubed CAN be negative, so x<sup>3</sup> = −8 has the solution x = −2.",
+      "hint": "Can a number times itself ever be negative? What about a number times itself times itself?"
+    },
+    {
+      "id": "m8-b02-04",
+      "skill": "MA.8.AR.2",
+      "standard": "MA.8.AR.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which statement gives ALL of the real solutions of x<sup>2</sup> = {{9/25}}?",
+      "choices": [
+        "x = {{3/5}} only",
+        "x = {{3/5}} and x = −{{3/5}}",
+        "x = {{9/50}}",
+        "x = {{81/625}}"
+      ],
+      "answer": 1,
+      "why": [
+        "A positive number has two square roots. −{{3/5}} also works because (−{{3/5}})(−{{3/5}}) = {{9/25}}.",
+        null,
+        "You divided by 2. Take the square root of the top and the bottom instead.",
+        "You squared {{9/25}}. To undo a square, take the square root."
+      ],
+      "explain": "Take the square root of both sides: x = ±√({{9/25}}) = ±{{3/5}}. Check: {{3/5}} · {{3/5}} = {{9/25}}.",
+      "hint": "√9 = 3 and √25 = 5. Don't forget the negative solution."
+    },
+    {
+      "id": "m8-b02-05",
+      "skill": "MA.8.AR.2",
+      "standard": "MA.8.AR.2.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "A square patio has an area of 169 square feet. A cube-shaped storage box has a volume of 125 cubic feet. What is the sum of the patio's side length and the box's edge length, in feet? Enter your answer as a number.",
+      "answer": "18",
+      "explain": "Patio: s<sup>2</sup> = 169, so s = 13 (a length can't be negative). Box: e<sup>3</sup> = 125, so e = 5. The sum is 13 + 5 = 18.",
+      "hint": "Write one equation for the square and one for the cube. Lengths must be positive."
+    },
+    {
+      "id": "m8-b02-06",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which equation represents a proportional relationship?",
+      "choices": [
+        "y = 3x + 2",
+        "y = x + 3",
+        "y = 5 − x",
+        "y = 3x"
+      ],
+      "answer": 3,
+      "why": [
+        "This line starts at 2, not 0, so y ÷ x is not constant. It is linear but not proportional.",
+        "This adds a constant. A proportional equation looks like y = kx, with nothing added or subtracted.",
+        "This line goes down and starts at 5, not at (0, 0). It is not proportional.",
+        null
+      ],
+      "explain": "A proportional relationship has the form y = kx. In y = 3x, y ÷ x is always 3, and the line passes through (0, 0).",
+      "hint": "Does the equation have anything added or subtracted besides the multiplication?"
+    },
+    {
+      "id": "m8-b02-07",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>5</td><td>8</td><td>11</td><td>14</td></tr></table><p>Which statement about the table is true?</p>",
+      "choices": [
+        "The relationship is proportional, because y increases by 3 each time.",
+        "The relationship is proportional, because y gets bigger as x gets bigger.",
+        "The relationship is linear but not proportional, because y ÷ x is not always the same.",
+        "The relationship is not linear, because y ÷ x changes."
+      ],
+      "answer": 2,
+      "why": [
+        "A constant increase makes it linear, but proportional also needs y ÷ x to be constant.",
+        "Many non-proportional relationships increase. Check y ÷ x: 5, 4, {{11/3}}, 3.5.",
+        null,
+        "y goes up by 3 every time x goes up by 1, so it IS linear. It is just not proportional."
+      ],
+      "explain": "y increases by 3 each time x increases by 1, so it is linear (y = 3x + 2). But y ÷ x is 5, 4, {{11/3}}, 3.5, which are not equal, and the line would not pass through (0, 0). So it is not proportional.",
+      "hint": "Divide y by x for each column. Do you get the same number every time?"
+    },
+    {
+      "id": "m8-b02-08",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows a linear relationship. Is it also a proportional relationship?</p><svg viewBox='0 0 210 210' width='210' role='img' aria-label='Line through the points (0, 2), (2, 5) and (4, 8)'><line x1='22.0' y1='188.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='49.7' y1='188.0' x2='49.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='77.3' y1='188.0' x2='77.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='105.0' y1='188.0' x2='105.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.7' y1='188.0' x2='132.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='160.3' y1='188.0' x2='160.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='188.0' y1='188.0' x2='188.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='188.0' x2='188.0' y2='188.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='167.2' x2='188.0' y2='167.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.5' x2='188.0' y2='146.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='125.8' x2='188.0' y2='125.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='105.0' x2='188.0' y2='105.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.2' x2='188.0' y2='84.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='63.5' x2='188.0' y2='63.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='42.8' x2='188.0' y2='42.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='188.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='188.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='188.0' x2='188.0' y2='188.0' stroke='#000' stroke-width='1.6'/><text x='49.7' y='199.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='77.3' y='199.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='105.0' y='199.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.7' y='199.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='160.3' y='199.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='188.0' y='199.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='18.0' y='170.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='149.5' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='128.8' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='108.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='87.2' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='66.5' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='45.8' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='22.0' y1='146.5' x2='132.7' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='22.0' cy='146.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='77.3' cy='84.2' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='132.7' cy='22.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "Yes, because it is a straight line.",
+        "No, because the line does not pass through (0, 0).",
+        "Yes, because y increases as x increases.",
+        "No, because the line is not steep enough."
+      ],
+      "answer": 1,
+      "why": [
+        "Every proportional graph is a straight line, but not every straight line is proportional. It must also pass through (0, 0).",
+        null,
+        "That only tells us the line goes up. A proportional line must start at the origin.",
+        "Steepness does not matter. What matters is whether the line goes through (0, 0)."
+      ],
+      "explain": "A proportional relationship has a graph that is a straight line through the origin. This line crosses the y-axis at 2, not 0, so it is linear but not proportional.",
+      "hint": "Where does the line cross the y-axis?"
+    },
+    {
+      "id": "m8-b02-09",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which situation is a linear relationship that is NOT proportional?",
+      "choices": [
+        "A taxi charges a $3 starting fee plus $2 for each mile. The cost depends on the miles driven.",
+        "Apples cost $2 per pound. The cost depends on the pounds bought.",
+        "A runner moves at 4 miles per hour. The distance depends on the hours.",
+        "A worker earns $15 per hour. The pay depends on the hours worked."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Zero pounds costs $0, and the cost per pound never changes, so this IS proportional.",
+        "At 0 hours the distance is 0, and distance ÷ time is always 4. This is proportional.",
+        "At 0 hours the pay is $0, so the graph goes through (0, 0). This is proportional."
+      ],
+      "explain": "The taxi's cost is C = 2m + 3. It is linear, but a ride of 0 miles still costs $3, so the graph does not start at (0, 0). The other situations all start at 0 and have a constant rate.",
+      "hint": "Which situation has a charge BEFORE any miles are traveled?"
+    },
+    {
+      "id": "m8-b02-10",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.1",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Select TWO answers. Which equations represent proportional relationships?",
+      "choices": [
+        "y = {{3/4}}x",
+        "y = 4x − 4",
+        "5x − y = 0",
+        "y = x<sup>2</sup>",
+        "y + 2 = x"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "why": [
+        null,
+        "Subtracting 4 means the line misses the origin (when x = 0, y = −4). It is not proportional.",
+        null,
+        "This graph is a curve, not a straight line, so it is not even linear.",
+        "Rearranged, y = x − 2. When x = 0, y = −2, so it does not pass through (0, 0)."
+      ],
+      "explain": "A proportional equation can be written y = kx. y = {{3/4}}x already is. 5x − y = 0 rearranges to y = 5x. The others have a constant added or subtracted, or are not linear.",
+      "hint": "Rearrange each equation into y = something. Is there a number added or subtracted?"
+    },
+    {
+      "id": "m8-b02-11",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>4</td><td>7</td><td>10</td><td>13</td></tr></table><p>The table shows a linear relationship. What is the slope?</p>",
+      "choices": [
+        "4",
+        "{{1/3}}",
+        "3",
+        "13"
+      ],
+      "answer": 2,
+      "why": [
+        "4 is the y-intercept (the y-value when x = 0), not the slope.",
+        "You flipped it. Slope is change in y divided by change in x: 3 ÷ 1.",
+        null,
+        "13 is the last y-value. Slope is how much y changes for each 1 step in x."
+      ],
+      "explain": "From x = 0 to x = 1, y goes from 4 to 7, a change of 3. The change in x is 1. Slope = 3 ÷ 1 = 3.",
+      "hint": "How much does y change when x goes up by 1?"
+    },
+    {
+      "id": "m8-b02-12",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>What is the slope of the line shown?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Line through the points (0, 6) and (3, 0)'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='51.3' y1='198.0' x2='51.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='80.7' y1='198.0' x2='80.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.0' y1='198.0' x2='110.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='139.3' y1='198.0' x2='139.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='168.7' y1='198.0' x2='168.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.0' x2='198.0' y2='176.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='154.0' x2='198.0' y2='154.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.0' x2='198.0' y2='132.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.0' x2='198.0' y2='110.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='88.0' x2='198.0' y2='88.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='66.0' x2='198.0' y2='66.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='44.0' x2='198.0' y2='44.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='51.3' y1='198.0' x2='51.3' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='176.0' x2='198.0' y2='176.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='187.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='80.7' y='187.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.0' y='187.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='139.3' y='187.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='168.7' y='187.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='198.0' y='187.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='47.3' y='201.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='47.3' y='157.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='47.3' y='135.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='47.3' y='113.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='47.3' y='91.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='47.3' y='69.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='47.3' y='47.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='47.3' y='25.0' font-size='9' text-anchor='end' fill='#000'>7</text><line x1='36.7' y1='22.0' x2='146.7' y2='187.0' stroke='#000' stroke-width='2'/><circle cx='51.3' cy='44.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='139.3' cy='176.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "2",
+        "−2",
+        "−{{1/2}}",
+        "{{1/2}}"
+      ],
+      "answer": 1,
+      "why": [
+        "The line goes DOWN as you move right, so the slope is negative.",
+        null,
+        "You used run over rise. Slope is rise over run: down 6 and right 3 gives −6 ÷ 3.",
+        "Two mistakes: the slope should be negative (the line falls), and it's rise ÷ run, not run ÷ rise."
+      ],
+      "explain": "Use the points (0, 6) and (3, 0). Rise = 0 − 6 = −6. Run = 3 − 0 = 3. Slope = −6 ÷ 3 = −2.",
+      "hint": "Pick two points where the line crosses grid corners. Does the line rise or fall as you move right?"
+    },
+    {
+      "id": "m8-b02-13",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A candle is 12 inches tall when it is lit. After 3 hours it is 6 inches tall. Assuming it burns at a constant rate, what is the slope of the line that relates height to time, in inches per hour? Enter your answer as a number.",
+      "answer": "-2",
+      "explain": "Slope = (change in height) ÷ (change in time) = (6 − 12) ÷ 3 = −6 ÷ 3 = −2. The slope is negative because the candle gets shorter.",
+      "hint": "The candle gets shorter. Will the slope be positive or negative?"
+    },
+    {
+      "id": "m8-b02-14",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>3</td><td>6</td></tr><tr><th>y</th><td>5</td><td>13</td><td>25</td></tr></table><p>The table shows a linear relationship. What is the slope?</p>",
+      "choices": [
+        "8",
+        "2",
+        "{{1/4}}",
+        "4"
+      ],
+      "answer": 3,
+      "why": [
+        "8 is only the change in y from 5 to 13. You also have to divide by the change in x, which is 2.",
+        "2 is only the change in x from 1 to 3. Slope is change in y ÷ change in x.",
+        "You flipped it. Slope is change in y over change in x: 8 ÷ 2.",
+        null
+      ],
+      "explain": "The x-values do not go up by 1 each time, so compare two rows: from (1, 5) to (3, 13), the change in y is 8 and the change in x is 2. Slope = 8 ÷ 2 = 4. Check with the other rows: (25 − 13) ÷ (6 − 3) = 12 ÷ 3 = 4. ✓",
+      "hint": "Divide the change in y by the change in x between two rows."
+    },
+    {
+      "id": "m8-b02-15",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A line passes through the points (−2, 7) and (4, −5). What is its slope?",
+      "choices": [
+        "2",
+        "6",
+        "−2",
+        "−{{1/2}}"
+      ],
+      "answer": 2,
+      "why": [
+        "The slope is negative because y decreases as x increases.",
+        "You found 4 − 2 for the change in x. It should be 4 − (−2) = 6, and the change in y is −12.",
+        null,
+        "You flipped it. Slope is change in y ÷ change in x = −12 ÷ 6."
+      ],
+      "explain": "Slope = (−5 − 7) ÷ (4 − (−2)) = −12 ÷ 6 = −2.",
+      "hint": "Subtract the coordinates in the same order. Watch the double negative: 4 − (−2)."
+    },
+    {
+      "id": "m8-b02-16",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A gym charges a $20 joining fee plus $10 each month. Which equation gives the total cost y after x months?",
+      "choices": [
+        "y = 20x + 10",
+        "y = 10x + 20",
+        "y = 30x",
+        "y = 10x − 20"
+      ],
+      "answer": 1,
+      "why": [
+        "You swapped the numbers. The $10 is the rate that goes with x, and the $20 is the starting fee.",
+        null,
+        "This adds the numbers and treats them all as a monthly rate. The $20 is only charged once.",
+        "The joining fee is added to the cost, not subtracted."
+      ],
+      "explain": "The monthly charge is the slope (m = 10), and the joining fee is the starting value (b = 20). So y = 10x + 20.",
+      "hint": "Which number changes every month, and which is charged only once?"
+    },
+    {
+      "id": "m8-b02-17",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>5</td><td>7</td><td>9</td><td>11</td></tr></table><p>Which equation matches the table?</p>",
+      "choices": [
+        "y = 2x + 5",
+        "y = 5x + 2",
+        "y = 2x − 5",
+        "y = 7x"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You swapped the slope and y-intercept. y increases by 2 each time, and y = 5 when x = 0.",
+        "When x = 0, y is +5, not −5.",
+        "7 is just one of the y-values. This is not a constant rate of change."
+      ],
+      "explain": "y goes up by 2 each time x goes up by 1, so m = 2. When x = 0, y = 5, so b = 5. The equation is y = 2x + 5.",
+      "hint": "Find the rate of change and the y-value at x = 0."
+    },
+    {
+      "id": "m8-b02-18",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which equation represents the line shown?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Line through the points (0, −3) and (2, 1)'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.0' y1='208.0' x2='53.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='146.0' y1='208.0' x2='146.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='177.0' y1='208.0' x2='177.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='184.8' x2='208.0' y2='184.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='161.5' x2='208.0' y2='161.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='138.2' x2='208.0' y2='138.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='91.8' x2='208.0' y2='91.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='68.5' x2='208.0' y2='68.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='45.2' x2='208.0' y2='45.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='84.0' y1='208.0' x2='84.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='91.8' x2='208.0' y2='91.8' stroke='#000' stroke-width='1.6'/><text x='22.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='115.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='146.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='177.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='208.0' y='102.8' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='80.0' y='211.0' font-size='9' text-anchor='end' fill='#000'>−5</text><text x='80.0' y='187.8' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='80.0' y='164.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='80.0' y='141.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='80.0' y='118.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='80.0' y='71.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='80.0' y='48.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='80.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>3</text><line x1='53.0' y1='208.0' x2='177.0' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='84.0' cy='161.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='146.0' cy='68.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "y = −3x + 2",
+        "y = {{1/2}}x − 3",
+        "y = 2x + 3",
+        "y = 2x − 3"
+      ],
+      "answer": 3,
+      "why": [
+        "You swapped the slope and the y-intercept. The line crosses the y-axis at −3.",
+        "You used run over rise. The line rises 2 for every 1 to the right, so the slope is 2.",
+        "The line crosses the y-axis at −3, not +3.",
+        null
+      ],
+      "explain": "The line crosses the y-axis at (0, −3), so b = −3. From (0, −3) to (2, 1), it goes up 4 and right 2, so m = 4 ÷ 2 = 2. The equation is y = 2x − 3.",
+      "hint": "Find where the line crosses the y-axis, then count rise over run."
+    },
+    {
+      "id": "m8-b02-19",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A line has a slope of 3 and passes through the point (2, 5). When its equation is written as y = mx + b, what is the value of b? Enter your answer as a number.",
+      "answer": "-1",
+      "explain": "Plug in m = 3, x = 2, y = 5: 5 = 3(2) + b, so 5 = 6 + b and b = −1. The equation is y = 3x − 1.",
+      "hint": "Substitute the slope and the point into y = mx + b and solve for b."
+    },
+    {
+      "id": "m8-b02-20",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>y</th><td>7</td><td>13</td><td>19</td><td>25</td></tr></table><p>Which equation matches the table?</p>",
+      "choices": [
+        "y = 3x + 7",
+        "y = 3x + 1",
+        "y = 6x − 5",
+        "y = 3x − 1"
+      ],
+      "answer": 1,
+      "why": [
+        "7 is the y-value when x = 2, not when x = 0. Use a point to solve for b: 7 = 3(2) + b.",
+        null,
+        "6 is the change in y, but x also changes by 2 each time. Slope = 6 ÷ 2 = 3.",
+        "Check with x = 2: 3(2) − 1 = 5, not 7. Solving 7 = 6 + b gives b = +1."
+      ],
+      "explain": "From x = 2 to x = 4, y goes up by 6 while x goes up by 2, so m = 6 ÷ 2 = 3. Plug in (2, 7): 7 = 3(2) + b, so b = 1. The equation is y = 3x + 1. Check with (8, 25): 3(8) + 1 = 25. ✓",
+      "hint": "The table doesn't show x = 0, so find the slope first and then use one point to find b."
+    },
+    {
+      "id": "m8-b02-21",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which point is on the graph of y = 2x + 1?",
+      "choices": [
+        "(3, 7)",
+        "(3, 6)",
+        "(2, 6)",
+        "(1, 4)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Substitute x = 3: y = 2(3) + 1 = 7, not 6. Don't forget to add the 1.",
+        "Substitute x = 2: y = 2(2) + 1 = 5, not 6.",
+        "Substitute x = 1: y = 2(1) + 1 = 3, not 4."
+      ],
+      "explain": "Substitute each x-value. For (3, 7): y = 2(3) + 1 = 7. ✓ That matches.",
+      "hint": "Plug the x-value from each point into the equation."
+    },
+    {
+      "id": "m8-b02-22",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which graph shows y = −x + 3?",
+      "choices": [
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Line through (0, 3) and (2, 5), sloping up'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='37.8' y1='148.0' x2='37.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='100.8' y1='148.0' x2='100.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.2' y1='148.0' x2='132.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.2' x2='148.0' y2='132.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='69.2' x2='148.0' y2='69.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.8' x2='148.0' y2='37.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#000' stroke-width='1.6'/><text x='22.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='37.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='85.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='100.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.2' y='111.8' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='65.2' y='151.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='65.2' y='135.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='65.2' y='119.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='65.2' y='88.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='65.2' y='72.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='65.2' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='65.2' y='40.8' font-size='9' text-anchor='end' fill='#000'>4</text><text x='65.2' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='22.0' y1='100.8' x2='100.8' y2='22.0' stroke='#000' stroke-width='2'/><circle cx='69.2' cy='53.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='100.8' cy='22.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Line through (0, -3) and (3, 0)'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='37.8' y1='148.0' x2='37.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='100.8' y1='148.0' x2='100.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.2' y1='148.0' x2='132.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.2' x2='148.0' y2='132.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='69.2' x2='148.0' y2='69.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.8' x2='148.0' y2='37.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#000' stroke-width='1.6'/><text x='22.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='37.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='85.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='100.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.2' y='111.8' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='65.2' y='151.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='65.2' y='135.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='65.2' y='119.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='65.2' y='88.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='65.2' y='72.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='65.2' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='65.2' y='40.8' font-size='9' text-anchor='end' fill='#000'>4</text><text x='65.2' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='69.2' y1='148.0' x2='148.0' y2='69.2' stroke='#000' stroke-width='2'/><circle cx='69.2' cy='148.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='116.5' cy='100.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Steep line through (0, 3) and (1, 0)'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='37.8' y1='148.0' x2='37.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='100.8' y1='148.0' x2='100.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.2' y1='148.0' x2='132.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.2' x2='148.0' y2='132.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='69.2' x2='148.0' y2='69.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.8' x2='148.0' y2='37.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#000' stroke-width='1.6'/><text x='22.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='37.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='85.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='100.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.2' y='111.8' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='65.2' y='151.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='65.2' y='135.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='65.2' y='119.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='65.2' y='88.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='65.2' y='72.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='65.2' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='65.2' y='40.8' font-size='9' text-anchor='end' fill='#000'>4</text><text x='65.2' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='58.8' y1='22.0' x2='100.8' y2='148.0' stroke='#000' stroke-width='2'/><circle cx='69.2' cy='53.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='85.0' cy='100.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+        "<svg viewBox='0 0 170 170' width='170' role='img' aria-label='Line through (0, 3) and (3, 0), sloping down'><line x1='22.0' y1='148.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='37.8' y1='148.0' x2='37.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='53.5' y1='148.0' x2='53.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='85.0' y1='148.0' x2='85.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='100.8' y1='148.0' x2='100.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='116.5' y1='148.0' x2='116.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.2' y1='148.0' x2='132.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='148.0' y1='148.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='148.0' x2='148.0' y2='148.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.2' x2='148.0' y2='132.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='116.5' x2='148.0' y2='116.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='85.0' x2='148.0' y2='85.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='69.2' x2='148.0' y2='69.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.5' x2='148.0' y2='53.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.8' x2='148.0' y2='37.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='148.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='69.2' y1='148.0' x2='69.2' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='100.8' x2='148.0' y2='100.8' stroke='#000' stroke-width='1.6'/><text x='22.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−3</text><text x='37.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='53.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='85.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='100.8' y='111.8' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='116.5' y='111.8' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.2' y='111.8' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='148.0' y='111.8' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='65.2' y='151.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='65.2' y='135.2' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='65.2' y='119.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='65.2' y='88.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='65.2' y='72.2' font-size='9' text-anchor='end' fill='#000'>2</text><text x='65.2' y='56.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='65.2' y='40.8' font-size='9' text-anchor='end' fill='#000'>4</text><text x='65.2' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><line x1='37.8' y1='22.0' x2='148.0' y2='132.2' stroke='#000' stroke-width='2'/><circle cx='69.2' cy='53.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='116.5' cy='100.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>"
+      ],
+      "answer": 3,
+      "why": [
+        "This line slopes UP (slope +1). The slope of y = −x + 3 is −1, so the line goes down.",
+        "This line crosses the y-axis at −3 and goes up. y = −x + 3 crosses at +3 and goes down.",
+        "This line is too steep. It goes down 3 for each 1 right (slope −3). The slope here should be −1.",
+        null
+      ],
+      "explain": "The y-intercept is 3, so the line crosses the y-axis at (0, 3). The slope is −1, so from (0, 3) go down 1 and right 1 to (1, 2), then (2, 1), then (3, 0).",
+      "hint": "Plot (0, 3) first. Then use the slope −1 as down 1, right 1."
+    },
+    {
+      "id": "m8-b02-23",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The line y = {{2/3}}x − 4 crosses the x-axis at one point. What is the x-coordinate of that point? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "On the x-axis, y = 0. Solve 0 = {{2/3}}x − 4: add 4 to get 4 = {{2/3}}x, then multiply by {{3/2}}: x = 6. The line crosses the x-axis at (6, 0).",
+      "hint": "What is the y-value of every point on the x-axis?"
+    },
+    {
+      "id": "m8-b02-24",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A plant is 3 cm tall and grows 2 cm each week. After 4 weeks it is y cm tall, where y = 2x + 3. Which point is on the graph of this situation?",
+      "choices": [
+        "(4, 8)",
+        "(4, 11)",
+        "(4, 14)",
+        "(4, 9)"
+      ],
+      "answer": 1,
+      "why": [
+        "You forgot the starting height of 3 cm. y = 2(4) + 3 = 11.",
+        null,
+        "You used 3 as the weekly growth and 2 as the starting height. The slope is 2 and the y-intercept is 3.",
+        "Check: 2(4) = 8, and 8 + 3 = 11, not 9."
+      ],
+      "explain": "Substitute x = 4: y = 2(4) + 3 = 8 + 3 = 11. The point (4, 11) is on the graph.",
+      "hint": "Put x = 4 into the equation y = 2x + 3."
+    },
+    {
+      "id": "m8-b02-25",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.4",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Select TWO answers. Which points lie on the graph of 3x − 2y = 12?",
+      "choices": [
+        "(4, 0)",
+        "(6, 3)",
+        "(2, 3)",
+        "(0, 6)",
+        "(3, −2)"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "3(2) − 2(3) = 0, not 12.",
+        "3(0) − 2(6) = −12, not 12. The y-intercept is −6, not 6.",
+        "3(3) − 2(−2) = 9 + 4 = 13, not 12."
+      ],
+      "explain": "Substitute each point into 3x − 2y = 12. (4, 0): 12 − 0 = 12 ✓. (6, 3): 18 − 6 = 12 ✓. The other points do not give 12.",
+      "hint": "Substitute the x and y from each point into the left side. Do you get 12?"
+    }
+  ]
+}

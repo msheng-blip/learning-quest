@@ -1,0 +1,375 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.F.1",
+      "strand": "Algebraic Reasoning",
+      "name": "Functions & linear functions",
+      "desc": "Decide whether a relation is a function, find domain and range, tell if a function is linear, and describe where it increases, decreases or stays constant."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.F.1",
+      "title": "Functions, Linear Functions and How They Behave",
+      "bigIdea": "A function gives exactly one output for every input, and a linear function changes at a constant rate.",
+      "html": "<p>A <b>relation</b> pairs inputs (x) with outputs (y). It is a <b>function</b> if every input has <i>exactly one</i> output.</p><div class=\"callout\"><b>Spotting non-functions:</b> in a list or table, look for an x-value that appears twice with different y-values. On a graph, use the <b>vertical line test</b>: if any vertical line touches the graph more than once, it is not a function.</div><p>The <b>domain</b> is the set of all inputs (x-values). The <b>range</b> is the set of all outputs (y-values). List each value only once.</p><p><b>Is it linear?</b> A function is linear when y changes by the <i>same amount</i> every time x changes by the same amount, so the rate of change is constant. Its graph is a straight line, and its equation can be written y = mx + b. Equations with x<sup>2</sup>, with x in a denominator, or with x in an exponent are not linear.</p><p>In a table, compare (change in y) ÷ (change in x) for each pair of rows. If the x-values skip, you must divide!</p><p><b>Increasing, decreasing, constant:</b> read a graph from left to right. If it goes up, the function is <b>increasing</b>. If it goes down, it is <b>decreasing</b>. If it is flat, it is <b>constant</b>. A function can do all three in different intervals.</p>",
+      "example": {
+        "problem": "Is {(1, 3), (2, 5), (2, 7), (4, 9)} a function?",
+        "steps": [
+          "Look at the x-values: 1, 2, 2, 4.",
+          "The input 2 appears twice with different outputs, 5 and 7.",
+          "Each input must have exactly one output, so this relation is NOT a function."
+        ],
+        "answer": "No"
+      },
+      "tips": [
+        "Repeating an x-value with the same y-value is fine. Different y-values are not.",
+        "Vertical line test: a vertical line can touch a function's graph only once.",
+        "Linear means a constant rate of change and a straight-line graph."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b06-01",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which set of ordered pairs represents a function?",
+      "choices": [
+        "{(1, 2), (2, 4), (3, 6)}",
+        "{(1, 2), (1, 3), (2, 4)}",
+        "{(2, 1), (2, 5), (3, 3)}",
+        "{(4, 1), (4, 2), (4, 3)}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The input 1 has two different outputs, 2 and 3. A function gives exactly one output for each input.",
+        "The input 2 has two different outputs, 1 and 5.",
+        "The input 4 has three different outputs. A function must have exactly one output per input."
+      ],
+      "explain": "Each x-value (1, 2, 3) appears once, so each input has exactly one output. That makes {(1, 2), (2, 4), (3, 6)} a function.",
+      "hint": "Look at the first number in each pair. Does any first number repeat with a different second number?"
+    },
+    {
+      "id": "m8-b06-02",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>2</td><td>3</td><td>3</td></tr><tr><th>y</th><td>4</td><td>5</td><td>6</td><td>7</td></tr></table><p>Does the table represent a function?</p>",
+      "choices": [
+        "Yes, because y-values are all different.",
+        "Yes, because the y-values increase.",
+        "No, because the x-values repeat.",
+        "No, because the input 3 has two different outputs, 6 and 7."
+      ],
+      "answer": 3,
+      "why": [
+        "Different y-values are fine. What matters is that each x has only ONE y.",
+        "A function does not have to increase or decrease. The question is whether each x has exactly one y.",
+        "Repeating x-values is only a problem if they have different y-values. Here x = 3 has outputs 6 and 7, and that is the problem.",
+        null
+      ],
+      "explain": "The input 3 is paired with both 6 and 7. A function can have only one output for each input, so this table is not a function.",
+      "hint": "Does any x-value show up twice with different y-values?"
+    },
+    {
+      "id": "m8-b06-03",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows four points: (2, 3), (2, −1), (4, 1) and (5, 2). Is this relation a function?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Four points: (2, 3), (2, -1), (4, 1), (5, 2)'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='44.0' y1='198.0' x2='44.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='66.0' y1='198.0' x2='66.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='88.0' y1='198.0' x2='88.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.0' y1='198.0' x2='110.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.0' y1='198.0' x2='132.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='154.0' y1='198.0' x2='154.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.0' y1='198.0' x2='176.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.0' x2='198.0' y2='176.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='154.0' x2='198.0' y2='154.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.0' x2='198.0' y2='132.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.0' x2='198.0' y2='110.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='88.0' x2='198.0' y2='88.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='66.0' x2='198.0' y2='66.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='44.0' x2='198.0' y2='44.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='66.0' y1='198.0' x2='66.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='132.0' x2='198.0' y2='132.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='44.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='88.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='132.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='154.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='176.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='198.0' y='143.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='62.0' y='201.0' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='62.0' y='179.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='62.0' y='157.0' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='62.0' y='113.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='62.0' y='91.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='62.0' y='69.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='62.0' y='47.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='62.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>5</text><circle cx='110.0' cy='66.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='110.0' cy='154.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='154.0' cy='110.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='176.0' cy='88.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "Yes, because there are four different points.",
+        "Yes, because all of the y-values are different.",
+        "No, because the input 2 has two outputs, 3 and −1.",
+        "No, because the points do not form a straight line."
+      ],
+      "answer": 2,
+      "why": [
+        "Having different points is not enough. A function needs each x-value to have only one y-value.",
+        "The y-values are 3, −1, 1 and 2, but the rule is about x: each x can have only one y.",
+        null,
+        "A function does not have to be a straight line. This is not a function because two points share the x-value 2."
+      ],
+      "explain": "The points (2, 3) and (2, −1) are on the same vertical line, x = 2. So the input 2 has two outputs, and the relation fails the vertical line test.",
+      "hint": "Can you draw a vertical line that touches two of the points?"
+    },
+    {
+      "id": "m8-b06-04",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The function is {(−3, 2), (−1, 7), (0, 2), (4, 7), (5, −6)}. How many different numbers are in the range of the function? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "The range is the set of outputs (the y-values): 2, 7, 2, 7, −6. List each value once: {−6, 2, 7}. There are 3 different numbers.",
+      "hint": "The range is the y-values. Don't count repeats twice."
+    },
+    {
+      "id": "m8-b06-05",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A function is defined by f(x) = 2x − 1 and has domain {−2, 0, 3, 4}. What is its range?",
+      "choices": [
+        "{−5, −1, 5, 7}",
+        "{−3, 1, 7, 9}",
+        "{−4, 0, 6, 8}",
+        "{−2, 0, 3, 4}"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You added 1 instead of subtracting it. f(−2) = 2(−2) − 1 = −5.",
+        "You forgot to subtract 1 after multiplying by 2.",
+        "These are the inputs (the domain). The range is the set of OUTPUTS."
+      ],
+      "explain": "Substitute each input: f(−2) = −5, f(0) = −1, f(3) = 5, f(4) = 7. The range is {−5, −1, 5, 7}.",
+      "hint": "Put each domain value into 2x − 1."
+    },
+    {
+      "id": "m8-b06-06",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which equation represents a linear function?",
+      "choices": [
+        "y = x<sup>2</sup>",
+        "y = 1 ÷ x",
+        "y = 2<sup>x</sup>",
+        "y = 3x − 2"
+      ],
+      "answer": 3,
+      "why": [
+        "An x<sup>2</sup> makes the graph a curve. A linear equation has x to the first power only.",
+        "x in the denominator makes a curve (not a line).",
+        "x in an exponent makes a curve that grows faster and faster, not a straight line.",
+        null
+      ],
+      "explain": "y = 3x − 2 is in the form y = mx + b with m = 3 and b = −2, so its graph is a straight line.",
+      "hint": "Linear equations can be written as y = mx + b."
+    },
+    {
+      "id": "m8-b06-07",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>2</td><td>5</td><td>10</td><td>17</td></tr></table><p>Is the function shown in the table linear?</p>",
+      "choices": [
+        "Yes, because y always increases.",
+        "Yes, because x increases by 1 each time.",
+        "No, because y increases by 3, then 5, then 7. The rate of change is not constant.",
+        "No, because the table starts at x = 0."
+      ],
+      "answer": 2,
+      "why": [
+        "Many nonlinear functions always increase. A linear function must increase by the same amount each time.",
+        "x increasing by 1 each time is not enough. y must change by the same amount each time too.",
+        null,
+        "Starting at x = 0 has nothing to do with being linear."
+      ],
+      "explain": "From row to row, y changes by 5 − 2 = 3, 10 − 5 = 5, and 17 − 10 = 7. Since x goes up by 1 each time but y does not change by the same amount, the rate of change is not constant, so the function is not linear.",
+      "hint": "Subtract to find how much y changes each time x goes up by 1."
+    },
+    {
+      "id": "m8-b06-08",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>x</th><td>1</td><td>3</td><td>4</td><td>8</td></tr><tr><th>y</th><td>7</td><td>15</td><td>19</td><td>35</td></tr></table><p>Is the function shown in the table linear?</p>",
+      "choices": [
+        "No, because the y-values go up by 8, then 4, then 16, which are different.",
+        "Yes, because the change in y divided by the change in x is 4 every time.",
+        "No, because the x-values do not go up by the same amount.",
+        "Yes, because y is always larger than x."
+      ],
+      "answer": 1,
+      "why": [
+        "The x-values are not evenly spaced, so compare (change in y) ÷ (change in x): 8 ÷ 2, 4 ÷ 1, 16 ÷ 4.",
+        null,
+        "x-values don't need to be evenly spaced. What matters is that the RATE of change is constant.",
+        "That does not make it linear. The rate of change must be constant."
+      ],
+      "explain": "Compute the rate of change between rows: (15 − 7) ÷ (3 − 1) = 4, (19 − 15) ÷ (4 − 3) = 4, (35 − 19) ÷ (8 − 4) = 4. The rate is always 4, so the function is linear (y = 4x + 3).",
+      "hint": "The x-values skip, so divide each change in y by the change in x."
+    },
+    {
+      "id": "m8-b06-09",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows the function y = x<sup>2</sup> for values of x from 0 to 3. Is it a linear function?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Curve through (0, 0), (1, 1), (2, 4) and (3, 9)'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='66.0' y1='198.0' x2='66.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.0' y1='198.0' x2='110.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='154.0' y1='198.0' x2='154.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='180.4' x2='198.0' y2='180.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='162.8' x2='198.0' y2='162.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='145.2' x2='198.0' y2='145.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='127.6' x2='198.0' y2='127.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.0' x2='198.0' y2='110.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='92.4' x2='198.0' y2='92.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='74.8' x2='198.0' y2='74.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='57.2' x2='198.0' y2='57.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='39.6' x2='198.0' y2='39.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#000' stroke-width='1.6'/><text x='66.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='110.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='154.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='198.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='18.0' y='183.4' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='165.8' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='148.2' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='130.6' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='113.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='95.4' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='77.8' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='60.2' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='42.6' font-size='9' text-anchor='end' fill='#000'>9</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>10</text><line x1='22.0' y1='198.0' x2='66.0' y2='180.4' stroke='#000' stroke-width='2'/><line x1='66.0' y1='180.4' x2='110.0' y2='127.6' stroke='#000' stroke-width='2'/><line x1='110.0' y1='127.6' x2='154.0' y2='39.6' stroke='#000' stroke-width='2'/><circle cx='22.0' cy='198.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='66.0' cy='180.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='110.0' cy='127.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='154.0' cy='39.6' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "No, because the graph gets steeper, so the rate of change is not constant.",
+        "Yes, because it passes through the origin.",
+        "Yes, because it is always increasing.",
+        "No, because it is not a function."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Passing through (0, 0) does not make a graph linear. Linear graphs must be straight.",
+        "Many curves are increasing. A linear function increases at a constant rate.",
+        "It IS a function: each x has one y. It is just not a linear function."
+      ],
+      "explain": "The steps go up 1, then 3, then 5 as x increases by 1 each time, so the graph gets steeper. A linear function has a constant rate of change and a straight-line graph.",
+      "hint": "Is the graph a straight line?"
+    },
+    {
+      "id": "m8-b06-10",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which equation represents a linear function?",
+      "choices": [
+        "xy = 12",
+        "y = x<sup>2</sup> − x",
+        "y = 5<sup>x</sup>",
+        "3x + 2y = 12"
+      ],
+      "answer": 3,
+      "why": [
+        "Solve for y: y = 12 ÷ x. Having x in the denominator means the graph is a curve.",
+        "The x<sup>2</sup> term makes this a quadratic function, not a linear one.",
+        "x in the exponent makes this an exponential function, not a linear one.",
+        null
+      ],
+      "explain": "Solve 3x + 2y = 12 for y: 2y = −3x + 12, so y = −{{3/2}}x + 6. That is in the form y = mx + b, so it is linear.",
+      "hint": "Try solving each equation for y. Which one gives y = mx + b?"
+    },
+    {
+      "id": "m8-b06-11",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "A plane's altitude is graphed against time. It climbs for 10 minutes, flies level for 20 minutes, and then descends. What is the altitude function doing during the 20 level minutes?",
+      "choices": [
+        "It is increasing.",
+        "It is decreasing.",
+        "It is constant.",
+        "It is not a function."
+      ],
+      "answer": 2,
+      "why": [
+        "Increasing would mean the altitude is going up. During level flight, it stays the same.",
+        "Decreasing would mean the altitude is going down. During level flight, it stays the same.",
+        null,
+        "Altitude has exactly one value at each time, so it is a function. During level flight, it is constant."
+      ],
+      "explain": "Level flight means the altitude doesn't change, so the function is constant (the graph is flat) during those 20 minutes.",
+      "hint": "If the altitude isn't changing, what does the graph look like?"
+    },
+    {
+      "id": "m8-b06-12",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows Sam's distance from home (in blocks) over time (in minutes). What is happening from 5 minutes to 8 minutes?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Graph rising from (0, 0) to (2, 6), flat to (5, 6), then falling to (8, 0)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.8' y1='218.0' x2='43.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='65.6' y1='218.0' x2='65.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='109.1' y1='218.0' x2='109.1' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='130.9' y1='218.0' x2='130.9' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.7' y1='218.0' x2='152.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='174.4' y1='218.0' x2='174.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='196.2' y1='218.0' x2='196.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='193.5' x2='218.0' y2='193.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='144.5' x2='218.0' y2='144.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='218.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='46.5' x2='218.0' y2='46.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='43.8' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='65.6' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='87.3' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='109.1' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='130.9' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='152.7' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='174.4' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='196.2' y='229.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='196.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='147.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='49.5' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='22.0' y1='218.0' x2='65.6' y2='71.0' stroke='#000' stroke-width='2'/><line x1='65.6' y1='71.0' x2='130.9' y2='71.0' stroke='#000' stroke-width='2'/><line x1='130.9' y1='71.0' x2='196.2' y2='218.0' stroke='#000' stroke-width='2'/><circle cx='22.0' cy='218.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='65.6' cy='71.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='130.9' cy='71.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='196.2' cy='218.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "The function is increasing. Sam is getting closer to home.",
+        "The function is decreasing. Sam is getting closer to home.",
+        "The function is constant. Sam is standing still.",
+        "The function is decreasing. Sam is getting farther from home."
+      ],
+      "answer": 1,
+      "why": [
+        "The graph goes down from 5 to 8, so the function is decreasing. Distance from home is going down.",
+        null,
+        "The graph is flat from 2 to 5. From 5 to 8, it goes down.",
+        "Decreasing distance from home means Sam is getting CLOSER to home."
+      ],
+      "explain": "From 5 to 8 minutes, the graph slopes downward from 6 blocks to 0 blocks. The function is decreasing, which means Sam's distance from home is shrinking, so he is walking toward home.",
+      "hint": "Read the graph left to right. Is the line going up, down or flat between 5 and 8?"
+    },
+    {
+      "id": "m8-b06-13",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>On which interval is the function shown in the graph decreasing?</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Graph rising from (0, 2) to (3, 8), falling to (6, 2), then rising to (9, 6)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='41.6' y1='218.0' x2='41.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='61.2' y1='218.0' x2='61.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='80.8' y1='218.0' x2='80.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='100.4' y1='218.0' x2='100.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='120.0' y1='218.0' x2='120.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='139.6' y1='218.0' x2='139.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='159.2' y1='218.0' x2='159.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='178.8' y1='218.0' x2='178.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.4' y1='218.0' x2='198.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='196.2' x2='218.0' y2='196.2' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='174.4' x2='218.0' y2='174.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='152.7' x2='218.0' y2='152.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='130.9' x2='218.0' y2='130.9' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='109.1' x2='218.0' y2='109.1' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='87.3' x2='218.0' y2='87.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='65.6' x2='218.0' y2='65.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='43.8' x2='218.0' y2='43.8' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='41.6' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='61.2' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='80.8' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='100.4' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='120.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='139.6' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='159.2' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='178.8' y='229.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='198.4' y='229.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>10</text><text x='18.0' y='199.2' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='177.4' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='155.7' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='133.9' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='112.1' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='90.3' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='68.6' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='46.8' font-size='9' text-anchor='end' fill='#000'>8</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>9</text><line x1='22.0' y1='174.4' x2='80.8' y2='43.8' stroke='#000' stroke-width='2'/><line x1='80.8' y1='43.8' x2='139.6' y2='174.4' stroke='#000' stroke-width='2'/><line x1='139.6' y1='174.4' x2='198.4' y2='87.3' stroke='#000' stroke-width='2'/><circle cx='22.0' cy='174.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='80.8' cy='43.8' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='139.6' cy='174.4' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='198.4' cy='87.3' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "From x = 3 to x = 6",
+        "From x = 0 to x = 3",
+        "From x = 6 to x = 9",
+        "From x = 0 to x = 9"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The graph goes up from x = 0 to x = 3, so the function is increasing there.",
+        "The graph goes up from x = 6 to x = 9, so it is increasing there as well.",
+        "The function is not decreasing everywhere. It goes up, down, and up again."
+      ],
+      "explain": "A function is decreasing where the graph goes down as you move to the right. That happens from x = 3 (y = 8) to x = 6 (y = 2).",
+      "hint": "Look for the part of the graph that slants downward."
+    },
+    {
+      "id": "m8-b06-14",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "<p>Select TWO intervals where the function shown in the graph is increasing the entire time.</p><svg viewBox='0 0 240 240' width='240' role='img' aria-label='Graph rising from (0, 1) to (2, 5), flat to (4, 5), falling to (6, 2), rising to (8, 7)'><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='43.8' y1='218.0' x2='43.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='65.6' y1='218.0' x2='65.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='87.3' y1='218.0' x2='87.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='109.1' y1='218.0' x2='109.1' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='130.9' y1='218.0' x2='130.9' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='152.7' y1='218.0' x2='152.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='174.4' y1='218.0' x2='174.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='196.2' y1='218.0' x2='196.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='218.0' y1='218.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='193.5' x2='218.0' y2='193.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='169.0' x2='218.0' y2='169.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='144.5' x2='218.0' y2='144.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='120.0' x2='218.0' y2='120.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='95.5' x2='218.0' y2='95.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='71.0' x2='218.0' y2='71.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='46.5' x2='218.0' y2='46.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='218.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='218.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='218.0' x2='218.0' y2='218.0' stroke='#000' stroke-width='1.6'/><text x='43.8' y='229.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='65.6' y='229.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='87.3' y='229.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='109.1' y='229.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='130.9' y='229.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='152.7' y='229.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='174.4' y='229.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='196.2' y='229.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='218.0' y='229.0' font-size='9' text-anchor='middle' fill='#000'>9</text><text x='18.0' y='196.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='172.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='147.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='123.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='98.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='74.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='49.5' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='22.0' y1='193.5' x2='65.6' y2='95.5' stroke='#000' stroke-width='2'/><line x1='65.6' y1='95.5' x2='109.1' y2='95.5' stroke='#000' stroke-width='2'/><line x1='109.1' y1='95.5' x2='152.7' y2='169.0' stroke='#000' stroke-width='2'/><line x1='152.7' y1='169.0' x2='196.2' y2='46.5' stroke='#000' stroke-width='2'/><circle cx='22.0' cy='193.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='65.6' cy='95.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='109.1' cy='95.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='152.7' cy='169.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='196.2' cy='46.5' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "x = 0 to x = 2",
+        "x = 2 to x = 4",
+        "x = 4 to x = 6",
+        "x = 6 to x = 8",
+        "x = 0 to x = 4"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "why": [
+        null,
+        "The graph is flat from x = 2 to x = 4, so the function is constant there.",
+        "The graph goes down from x = 4 to x = 6, so the function is decreasing there.",
+        null,
+        "The function increases from 0 to 2 but is constant from 2 to 4, so it is not increasing the whole time."
+      ],
+      "explain": "The graph slants upward from x = 0 to x = 2 and again from x = 6 to x = 8. It is constant from 2 to 4 and decreasing from 4 to 6.",
+      "hint": "Check each interval from left to right. The graph has to go up the whole way."
+    },
+    {
+      "id": "m8-b06-15",
+      "skill": "MA.8.F.1",
+      "standard": "MA.8.F.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Time (x)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Height (y)</th><td>5</td><td>9</td><td>12</td><td>12</td><td>8</td><td>3</td></tr></table><p>The table shows the height of a ball. Which statement describes the function?</p>",
+      "choices": [
+        "Increasing from x = 0 to 3, and decreasing from x = 3 to 5",
+        "Increasing from x = 0 to 2, and decreasing from x = 2 to 5",
+        "Increasing from x = 0 to 2, constant from x = 2 to 3, and decreasing from x = 3 to 5",
+        "Decreasing from x = 0 to 2, constant from x = 2 to 3, and increasing from x = 3 to 5"
+      ],
+      "answer": 2,
+      "why": [
+        "From x = 2 to x = 3 the height stays at 12, so the function is constant there, not increasing.",
+        "The height stays at 12 from x = 2 to x = 3. It doesn't start decreasing until after x = 3.",
+        null,
+        "The heights go UP at first (5, 9, 12) and DOWN at the end (12, 8, 3). You have them reversed."
+      ],
+      "explain": "The heights are 5, 9, 12 (rising), then 12, 12 (flat), then 8, 3 (falling). So the function is increasing from 0 to 2, constant from 2 to 3, and decreasing from 3 to 5.",
+      "hint": "Compare each y-value with the one before it: bigger, same or smaller?"
+    }
+  ]
+}

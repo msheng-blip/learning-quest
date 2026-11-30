@@ -1,0 +1,456 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.AR.4",
+      "strand": "Algebraic Reasoning",
+      "name": "Systems of linear equations",
+      "desc": "Check ordered pairs in a system, decide if a system has one, none or infinitely many solutions, and solve by graphing."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.AR.4",
+      "title": "Systems of Linear Equations",
+      "bigIdea": "A solution of a system is an ordered pair that makes BOTH equations true, and on a graph it is the point where the lines meet.",
+      "html": "<p>A <b>system of equations</b> is two (or more) equations that share the same variables. A <b>solution</b> is an ordered pair (x, y) that makes <i>every</i> equation true at the same time.</p><div class=\"callout\"><b>Check a solution:</b> substitute x and y into <i>both</i> equations. If even one fails, it is not a solution. Remember that an ordered pair is written (x, y), so the order matters!</div><p><b>Solving by graphing:</b> graph each line (start at the y-intercept, then use the slope). The point where the lines cross is the solution. Always check it in both equations, because graphs can be misread by a little.</p><p><b>How many solutions?</b></p><ul><li><b>One solution:</b> the lines cross once (different slopes).</li><li><b>No solution:</b> the lines are parallel (same slope, different y-intercepts), so they never meet.</li><li><b>Infinitely many solutions:</b> the two equations describe the exact same line.</li></ul><p>Tip: rewrite both equations as y = mx + b. Different m means one solution. Same m but different b means none. Same m and same b means infinitely many.</p><p>In word problems, the solution tells you when two situations match, such as the number of weeks when two savings plans have the same amount.</p>",
+      "example": {
+        "problem": "Solve the system by graphing: y = x + 1 and y = −x + 5",
+        "steps": [
+          "Graph y = x + 1: start at (0, 1), then go up 1 and right 1 each time.",
+          "Graph y = −x + 5: start at (0, 5), then go down 1 and right 1 each time.",
+          "The lines cross at the point (2, 3).",
+          "Check: 3 = 2 + 1 ✓ and 3 = −2 + 5 ✓."
+        ],
+        "answer": "(2, 3)"
+      },
+      "tips": [
+        "Substitute into BOTH equations to check a solution.",
+        "Parallel lines have the same slope and never meet: no solution.",
+        "Write the ordered pair as (x, y), not (y, x)."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b03-01",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The equation y = 4x + 15 gives the total cost y (in dollars) of renting a bike for x hours. What does the 4 represent?",
+      "choices": [
+        "The cost for each hour of the rental",
+        "The flat fee charged before any hours",
+        "The total number of hours rented",
+        "The total cost for 15 hours"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The flat fee is the number that is added, 15. The 4 is multiplied by the number of hours.",
+        "The number of hours is x, the variable.",
+        "15 is not the number of hours. It is the starting amount. The 4 is the cost per hour."
+      ],
+      "explain": "In y = mx + b, the slope m is the rate of change. Here m = 4, so the cost goes up $4 for every extra hour.",
+      "hint": "Which number is multiplied by x? That number is the rate of change."
+    },
+    {
+      "id": "m8-b03-02",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Water is filling a tub. The equation y = 5x + 20 gives the gallons y in the tub after x minutes. What does the 20 tell you?",
+      "choices": [
+        "The tub fills at 20 gallons per minute.",
+        "The tub is full after 20 minutes.",
+        "The tub can hold 20 gallons in total.",
+        "The tub already had 20 gallons in it at the start."
+      ],
+      "answer": 3,
+      "why": [
+        "The rate is the number multiplied by x, which is 5 gallons per minute.",
+        "The equation does not say when the tub is full. The 20 is the value when x = 0.",
+        "20 is the starting amount, not the capacity. The amount keeps growing past 20.",
+        null
+      ],
+      "explain": "The y-intercept b is the value of y when x = 0. When x = 0, y = 20, so there were 20 gallons in the tub before any time had passed.",
+      "hint": "What is y when x = 0 minutes?"
+    },
+    {
+      "id": "m8-b03-03",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A hiker's elevation y (in feet) after x hours is y = −300x + 5400. Which statement is true?",
+      "choices": [
+        "The hiker starts at 300 feet and goes up 5400 feet each hour.",
+        "The hiker starts at 5400 feet and goes up 300 feet each hour.",
+        "The hiker starts at 5400 feet and goes down 300 feet each hour.",
+        "The hiker starts at 0 feet and goes down 300 feet each hour."
+      ],
+      "answer": 2,
+      "why": [
+        "You swapped the slope and the y-intercept. 5400 is the starting elevation and −300 is the rate.",
+        "The slope is −300, which is negative, so the elevation goes DOWN.",
+        null,
+        "The y-intercept is 5400, so the hiker does not start at 0 feet."
+      ],
+      "explain": "The y-intercept is 5400, the starting elevation. The slope is −300, so elevation decreases by 300 feet every hour.",
+      "hint": "Is the slope positive or negative? What is y when x = 0?"
+    },
+    {
+      "id": "m8-b03-04",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.5",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A line models a savings account. After 2 weeks the account has $50, and after 6 weeks it has $130. How many dollars are saved per week? That is the slope of the line. Enter your answer as a number.",
+      "answer": "20",
+      "explain": "Slope = (130 − 50) ÷ (6 − 2) = 80 ÷ 4 = 20. The account grows by $20 each week.",
+      "hint": "Divide the change in dollars by the change in weeks."
+    },
+    {
+      "id": "m8-b03-05",
+      "skill": "MA.8.AR.3",
+      "standard": "MA.8.AR.3.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "<table class=\"data\"><tr><th>Time (min)</th><td>2</td><td>5</td><td>8</td></tr><tr><th>Water in tank (gal)</th><td>70</td><td>55</td><td>40</td></tr></table><p>The table shows a linear relationship. Which statement describes the slope and y-intercept in this context?</p>",
+      "choices": [
+        "The tank started with 80 gallons and loses 5 gallons per minute.",
+        "The tank started with 70 gallons and loses 5 gallons per minute.",
+        "The tank started with 80 gallons and gains 5 gallons per minute.",
+        "The tank started with 70 gallons and loses 15 gallons per minute."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "70 gallons is the amount at 2 minutes, not at the start (0 minutes). Work backward to x = 0.",
+        "The amount of water is going down, so the slope is negative: it loses water.",
+        "15 is the change over 3 minutes. Divide by 3 to get the rate per minute, and 70 is not the starting amount."
+      ],
+      "explain": "Slope = (55 − 70) ÷ (5 − 2) = −15 ÷ 3 = −5, so the tank loses 5 gallons per minute. Find b: 70 = −5(2) + b, so b = 80. The tank started with 80 gallons.",
+      "hint": "Find the rate per minute first. Then work out what the amount was at time 0."
+    },
+    {
+      "id": "m8-b03-06",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which ordered pair is a solution of the system y = x + 2 and y = 2x − 1?",
+      "choices": [
+        "(2, 4)",
+        "(1, 1)",
+        "(5, 3)",
+        "(3, 5)"
+      ],
+      "answer": 3,
+      "why": [
+        "(2, 4) works in y = x + 2 (4 = 2 + 2) but not in y = 2x − 1 (2(2) − 1 = 3). A solution must work in both.",
+        "(1, 1) works in y = 2x − 1 (1 = 2 − 1) but not in y = x + 2 (1 + 2 = 3).",
+        "The coordinates are in the wrong order. Ordered pairs are written (x, y).",
+        null
+      ],
+      "explain": "Substitute (3, 5) into both equations. 5 = 3 + 2 ✓ and 5 = 2(3) − 1 ✓. It works in both, so it is the solution.",
+      "hint": "Test each pair in BOTH equations."
+    },
+    {
+      "id": "m8-b03-07",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which ordered pair is a solution of the system x + y = 7 and x − y = 1?",
+      "choices": [
+        "(3, 4)",
+        "(5, 2)",
+        "(4, 3)",
+        "(2, 5)"
+      ],
+      "answer": 2,
+      "why": [
+        "3 + 4 = 7 works, but 3 − 4 = −1, not 1. The coordinates are swapped.",
+        "5 + 2 = 7 works, but 5 − 2 = 3, not 1.",
+        null,
+        "2 + 5 = 7 works, but 2 − 5 = −3, not 1."
+      ],
+      "explain": "Check (4, 3): 4 + 3 = 7 ✓ and 4 − 3 = 1 ✓. The other pairs all add to 7 but fail the second equation.",
+      "hint": "All of the choices add to 7. Check the second equation."
+    },
+    {
+      "id": "m8-b03-08",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "At a school play, adult tickets cost $8 and student tickets cost $5. A total of 10 tickets were sold for $65. If a is the number of adult tickets and s is the number of student tickets, then a + s = 10 and 8a + 5s = 65. Which ordered pair (a, s) is the solution?",
+      "choices": [
+        "(6, 4)",
+        "(5, 5)",
+        "(4, 6)",
+        "(3, 7)"
+      ],
+      "answer": 1,
+      "why": [
+        "6 + 4 = 10 works, but 8(6) + 5(4) = 48 + 20 = 68, not 65.",
+        null,
+        "4 + 6 = 10 works, but 8(4) + 5(6) = 32 + 30 = 62, not 65.",
+        "3 + 7 = 10 works, but 8(3) + 5(7) = 24 + 35 = 59, not 65."
+      ],
+      "explain": "Check (5, 5): 5 + 5 = 10 ✓ and 8(5) + 5(5) = 40 + 25 = 65 ✓. Every choice adds to 10, but only (5, 5) gives a total of $65.",
+      "hint": "Every choice has 10 tickets. Which one gives $65?"
+    },
+    {
+      "id": "m8-b03-09",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The ordered pair (4, k) is a solution to the system y = 3x − 5 and y = −x + 11. What is the value of k? Enter your answer as a number.",
+      "answer": "7",
+      "explain": "Substitute x = 4 into the first equation: y = 3(4) − 5 = 7. Check the second: y = −4 + 11 = 7. ✓ So k = 7.",
+      "hint": "Put x = 4 into either equation, then check the other."
+    },
+    {
+      "id": "m8-b03-10",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.1",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "The system 2x + 3y = 12 and y = −{{2/3}}x + 4 has more than one solution. Select ALL ordered pairs that satisfy the system.",
+      "choices": [
+        "(0, 4)",
+        "(6, 0)",
+        "(3, 2)",
+        "(2, 3)",
+        "(4, 1)"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "why": [
+        null,
+        null,
+        null,
+        "2(2) + 3(3) = 13, not 12, so (2, 3) is not on the line.",
+        "2(4) + 3(1) = 11, not 12, so (4, 1) is not on the line."
+      ],
+      "explain": "Rewrite 2x + 3y = 12 as 3y = −2x + 12, so y = −{{2/3}}x + 4. Both equations are the same line, so every point on it is a solution. (0, 4), (6, 0) and (3, 2) all satisfy 2x + 3y = 12. (2, 3) and (4, 1) do not.",
+      "hint": "Try rewriting the first equation in y = mx + b form. What do you notice?"
+    },
+    {
+      "id": "m8-b03-11",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>How many solutions does the system of equations shown in the graph have?</p><svg viewBox='0 0 210 210' width='210' role='img' aria-label='Two lines that cross at one point, (2, 3)'><line x1='22.0' y1='188.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='49.7' y1='188.0' x2='49.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='77.3' y1='188.0' x2='77.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='105.0' y1='188.0' x2='105.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.7' y1='188.0' x2='132.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='160.3' y1='188.0' x2='160.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='188.0' y1='188.0' x2='188.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='188.0' x2='188.0' y2='188.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='160.3' x2='188.0' y2='160.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.7' x2='188.0' y2='132.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='105.0' x2='188.0' y2='105.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='77.3' x2='188.0' y2='77.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='49.7' x2='188.0' y2='49.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='188.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='188.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='188.0' x2='188.0' y2='188.0' stroke='#000' stroke-width='1.6'/><text x='49.7' y='199.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='77.3' y='199.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='105.0' y='199.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='132.7' y='199.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='160.3' y='199.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='188.0' y='199.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='18.0' y='163.3' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='135.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='108.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='80.3' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='52.7' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>6</text><line x1='22.0' y1='160.3' x2='160.3' y2='22.0' stroke='#000' stroke-width='2'/><line x1='22.0' y1='49.7' x2='160.3' y2='188.0' stroke='#000' stroke-width='2'/><circle cx='77.3' cy='105.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "None",
+        "Infinitely many",
+        "Exactly one",
+        "Exactly two"
+      ],
+      "answer": 2,
+      "why": [
+        "A system has no solution only when the lines never touch (parallel lines). These lines cross.",
+        "That would happen if the two lines were exactly the same line. These are different lines.",
+        null,
+        "Two different straight lines can cross at most one time."
+      ],
+      "explain": "The two lines cross at exactly one point, (2, 3). That point is the only ordered pair on both lines, so the system has exactly one solution.",
+      "hint": "How many points do the two lines share?"
+    },
+    {
+      "id": "m8-b03-12",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>The graph shows the system y = 2x + 1 and y = 2x − 3. How many solutions does it have?</p><svg viewBox='0 0 230 230' width='230' role='img' aria-label='Two parallel lines that never cross'><line x1='22.0' y1='208.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='45.2' y1='208.0' x2='45.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='68.5' y1='208.0' x2='68.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='91.8' y1='208.0' x2='91.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='115.0' y1='208.0' x2='115.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='138.2' y1='208.0' x2='138.2' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='161.5' y1='208.0' x2='161.5' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='184.8' y1='208.0' x2='184.8' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='208.0' y1='208.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='208.0' x2='208.0' y2='208.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='192.5' x2='208.0' y2='192.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='177.0' x2='208.0' y2='177.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='161.5' x2='208.0' y2='161.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='130.5' x2='208.0' y2='130.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='115.0' x2='208.0' y2='115.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='99.5' x2='208.0' y2='99.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='84.0' x2='208.0' y2='84.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='68.5' x2='208.0' y2='68.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='53.0' x2='208.0' y2='53.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='37.5' x2='208.0' y2='37.5' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='208.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='68.5' y1='208.0' x2='68.5' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='146.0' x2='208.0' y2='146.0' stroke='#000' stroke-width='1.6'/><text x='22.0' y='157.0' font-size='9' text-anchor='middle' fill='#000'>−2</text><text x='45.2' y='157.0' font-size='9' text-anchor='middle' fill='#000'>−1</text><text x='91.8' y='157.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='115.0' y='157.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='138.2' y='157.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='161.5' y='157.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='184.8' y='157.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='208.0' y='157.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='64.5' y='211.0' font-size='9' text-anchor='end' fill='#000'>−4</text><text x='64.5' y='195.5' font-size='9' text-anchor='end' fill='#000'>−3</text><text x='64.5' y='180.0' font-size='9' text-anchor='end' fill='#000'>−2</text><text x='64.5' y='164.5' font-size='9' text-anchor='end' fill='#000'>−1</text><text x='64.5' y='133.5' font-size='9' text-anchor='end' fill='#000'>1</text><text x='64.5' y='118.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='64.5' y='102.5' font-size='9' text-anchor='end' fill='#000'>3</text><text x='64.5' y='87.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='64.5' y='71.5' font-size='9' text-anchor='end' fill='#000'>5</text><text x='64.5' y='56.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='64.5' y='40.5' font-size='9' text-anchor='end' fill='#000'>7</text><text x='64.5' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='45.2' y1='161.5' x2='138.2' y2='37.5' stroke='#000' stroke-width='2'/><line x1='56.9' y1='208.0' x2='161.5' y2='68.5' stroke='#000' stroke-width='2'/></svg>",
+      "choices": [
+        "Exactly one",
+        "None",
+        "Infinitely many",
+        "Exactly two"
+      ],
+      "answer": 1,
+      "why": [
+        "One solution means the lines cross once. These lines never touch.",
+        null,
+        "That would need the two lines to be the same line. These lines are separate.",
+        "Two straight lines cannot cross twice. These are parallel, so they never cross."
+      ],
+      "explain": "Both lines have slope 2, but they have different y-intercepts (1 and −3). Lines with the same slope never meet, so there is no solution.",
+      "hint": "Compare the slopes. Do the lines ever meet?"
+    },
+    {
+      "id": "m8-b03-13",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The graphs of two linear equations have the same slope and the same y-intercept. How many solutions does the system have?",
+      "choices": [
+        "Infinitely many",
+        "Exactly one",
+        "None",
+        "Exactly two"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "One solution happens when the lines have different slopes and cross once.",
+        "No solution happens when the lines are parallel with different y-intercepts. Here the lines are identical.",
+        "Straight lines cannot have exactly two common points. They share one, none, or all."
+      ],
+      "explain": "Two lines with the same slope AND the same y-intercept are the same line. Every point on that line is on both graphs, so there are infinitely many solutions.",
+      "hint": "If the lines are exactly the same, how many points do they share?"
+    },
+    {
+      "id": "m8-b03-14",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "How many solutions does the system y = 2x − 3 and 6x − 3y = 9 have?",
+      "choices": [
+        "Exactly one",
+        "None",
+        "Exactly two",
+        "Infinitely many"
+      ],
+      "answer": 3,
+      "why": [
+        "Rewrite the second equation to compare: it has the same slope as the first, so the lines do not cross just once.",
+        "The lines are parallel only if the y-intercepts differ. Rewrite the second equation and compare the y-intercepts.",
+        "Two lines cannot cross exactly twice.",
+        null
+      ],
+      "explain": "Solve the second equation for y: −3y = −6x + 9, so y = 2x − 3. That is exactly the first equation. The two equations describe the same line, so there are infinitely many solutions.",
+      "hint": "Rewrite 6x − 3y = 9 in the form y = mx + b and compare it to the first equation."
+    },
+    {
+      "id": "m8-b03-15",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.2",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "For what value of k does the system y = 3x + 2 and y = kx − 5 have NO solution? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "A system has no solution when the lines are parallel but not the same: the slopes are equal and the y-intercepts are different. The first slope is 3, so k = 3. The y-intercepts are 2 and −5, which are different. ✓",
+      "hint": "What must be true about the slopes of two lines that never meet?"
+    },
+    {
+      "id": "m8-b03-16",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>The graph shows the system y = x + 2 and y = −2x + 8. What is the solution?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Lines y = x + 2 and y = −2x + 8 crossing at (2, 4)'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='44.0' y1='198.0' x2='44.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='66.0' y1='198.0' x2='66.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='88.0' y1='198.0' x2='88.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.0' y1='198.0' x2='110.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.0' y1='198.0' x2='132.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='154.0' y1='198.0' x2='154.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.0' y1='198.0' x2='176.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.0' x2='198.0' y2='176.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='154.0' x2='198.0' y2='154.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.0' x2='198.0' y2='132.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.0' x2='198.0' y2='110.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='88.0' x2='198.0' y2='88.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='66.0' x2='198.0' y2='66.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='44.0' x2='198.0' y2='44.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#000' stroke-width='1.6'/><text x='44.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='66.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='88.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='110.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='132.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='154.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='176.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='198.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='179.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='157.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='135.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='113.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='91.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='69.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='47.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='22.0' y1='154.0' x2='154.0' y2='22.0' stroke='#000' stroke-width='2'/><line x1='22.0' y1='22.0' x2='110.0' y2='198.0' stroke='#000' stroke-width='2'/><circle cx='66.0' cy='110.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "(4, 2)",
+        "(2, 4)",
+        "(0, 2)",
+        "(0, 8)"
+      ],
+      "answer": 1,
+      "why": [
+        "The coordinates are reversed. The lines cross where x = 2 and y = 4.",
+        null,
+        "(0, 2) is where one line crosses the y-axis. The solution is where the two lines cross each other.",
+        "(0, 8) is where one line crosses the y-axis, not where the two lines meet."
+      ],
+      "explain": "The solution is the point where the lines cross. Reading the graph, that is (2, 4). Check: 4 = 2 + 2 ✓ and 4 = −2(2) + 8 ✓.",
+      "hint": "Find the point where the two lines cross, then read x first, then y."
+    },
+    {
+      "id": "m8-b03-17",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Gym A charges a $10 joining fee plus $5 per visit: y = 5x + 10. Gym B charges a $30 joining fee plus $3 per visit: y = 3x + 30. If you graph both equations, what does the point where the lines cross mean?",
+      "choices": [
+        "After 10 visits, both gyms cost the same amount, $60.",
+        "After 10 visits, Gym A costs $60 and Gym B costs $30.",
+        "After 60 visits, both gyms cost $10.",
+        "Gym A is always cheaper."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "At the crossing point both costs are equal. Gym B would be $3(10) + 30 = $60 too.",
+        "The coordinates are reversed. x is the number of visits and y is the cost.",
+        "At first Gym A is cheaper, but Gym A grows faster. After 10 visits it becomes more expensive."
+      ],
+      "explain": "Set the costs equal: 5x + 10 = 3x + 30, so 2x = 20 and x = 10. Then y = 5(10) + 10 = 60. At the crossing point (10, 60), both gyms cost $60 after 10 visits.",
+      "hint": "The crossing point is where the two costs are equal. What are x and y there?"
+    },
+    {
+      "id": "m8-b03-18",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which ordered pair is the solution to y = 2x and y = −x + 6, as shown in the graph?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Lines y = 2x and y = −x + 6 crossing at (2, 4)'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='44.0' y1='198.0' x2='44.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='66.0' y1='198.0' x2='66.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='88.0' y1='198.0' x2='88.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='110.0' y1='198.0' x2='110.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='132.0' y1='198.0' x2='132.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='154.0' y1='198.0' x2='154.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='176.0' y1='198.0' x2='176.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='176.0' x2='198.0' y2='176.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='154.0' x2='198.0' y2='154.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='132.0' x2='198.0' y2='132.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='110.0' x2='198.0' y2='110.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='88.0' x2='198.0' y2='88.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='66.0' x2='198.0' y2='66.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='44.0' x2='198.0' y2='44.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#000' stroke-width='1.6'/><text x='44.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='66.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='88.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='110.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='132.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='154.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='176.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='198.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>8</text><text x='18.0' y='179.0' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='157.0' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='135.0' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='113.0' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='91.0' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='69.0' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='47.0' font-size='9' text-anchor='end' fill='#000'>7</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>8</text><line x1='22.0' y1='198.0' x2='110.0' y2='22.0' stroke='#000' stroke-width='2'/><line x1='22.0' y1='66.0' x2='154.0' y2='198.0' stroke='#000' stroke-width='2'/><circle cx='66.0' cy='110.0' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "(4, 2)",
+        "(0, 0)",
+        "(3, 3)",
+        "(2, 4)"
+      ],
+      "answer": 3,
+      "why": [
+        "The coordinates are reversed. Check: 2(4) = 8, not 2.",
+        "(0, 0) is on y = 2x, but it is not on y = −x + 6 (that would need y = 6).",
+        "(3, 3) is on y = −x + 6, but it is not on y = 2x (2(3) = 6, not 3).",
+        null
+      ],
+      "explain": "The lines cross at (2, 4). Check: 2(2) = 4 ✓ and −2 + 6 = 4 ✓.",
+      "hint": "Find where the two lines cross, then check the point in both equations."
+    },
+    {
+      "id": "m8-b03-19",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "Graph the lines y = 2x + 1 and y = −x + 7. They cross at one point. What is the x-coordinate of that point? Enter your answer as a number.",
+      "answer": "2",
+      "explain": "The lines cross where the y-values are equal: 2x + 1 = −x + 7, so 3x = 6 and x = 2. Then y = 2(2) + 1 = 5. The lines cross at (2, 5).",
+      "hint": "Make a table of values for each line, or set the two expressions for y equal."
+    },
+    {
+      "id": "m8-b03-20",
+      "skill": "MA.8.AR.4",
+      "standard": "MA.8.AR.4.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Maya has $30 and saves $10 each week: y = 10x + 30. Jon has $90 and spends $5 each week: y = −5x + 90. Where x is the number of weeks and y is the dollars, which statement is true?",
+      "choices": [
+        "After 4 weeks, both have $90.",
+        "After 4 weeks, both have $70.",
+        "After 70 weeks, both have $4.",
+        "After 3 weeks, both have $75."
+      ],
+      "answer": 1,
+      "why": [
+        "Jon starts with $90, but he spends money each week. At 4 weeks, Jon has 90 − 20 = $70.",
+        null,
+        "You reversed the coordinates. The point is (4, 70): x = 4 weeks, y = $70.",
+        "At 3 weeks, Jon has 90 − 15 = $75, but Maya has 30 + 30 = $60. They are not equal yet."
+      ],
+      "explain": "Set the amounts equal: 10x + 30 = −5x + 90, so 15x = 60 and x = 4. Then y = 10(4) + 30 = 70. Jon's: −5(4) + 90 = 70 ✓. After 4 weeks, they both have $70.",
+      "hint": "Where do the two lines meet? Set the two expressions equal."
+    }
+  ]
+}

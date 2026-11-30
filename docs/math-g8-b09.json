@@ -1,0 +1,557 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.NSO.1",
+      "strand": "Number Sense & Operations",
+      "name": "Irrationals, exponents & sci. notation",
+      "desc": "Work with irrational numbers, laws of exponents with integer exponents, and scientific notation."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.NSO.1",
+      "title": "Irrational Numbers, Exponents and Scientific Notation",
+      "bigIdea": "Irrational numbers never end or repeat, exponent laws let you simplify powers, and scientific notation tames very big and very small numbers.",
+      "html": "<p><b>Rational numbers</b> can be written as a fraction of two integers (like {{3/4}}, 0.5 or −7). Their decimals end or repeat. <b>Irrational numbers</b> cannot, so their decimals go on forever with no pattern, like √2 and π. The square root of a number that is NOT a perfect square is irrational. The square root of a perfect square (like √49 = 7) is rational.</p><p>To place √n on a number line, find the two perfect squares around n. √45 is between √36 = 6 and √49 = 7, so it is about 6.7. To compare numbers, change them all to decimals.</p><div class=\"callout\"><b>Exponent laws:</b> a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup>; a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>; a<sup>0</sup> = 1; a<sup>−n</sup> = 1 ÷ a<sup>n</sup>.</div><p><b>Scientific notation</b> writes a number as a × 10<sup>n</sup>, with 1 ≤ a &lt; 10. Big numbers have positive n, and tiny numbers have negative n. To compare how many times larger one is, divide.</p><p><b>Operations:</b> to multiply, multiply the a's and add the exponents. To divide, divide the a's and subtract the exponents. To add or subtract, first make the powers of 10 match. Then fix the result so that a is between 1 and 10 again.</p>",
+      "example": {
+        "problem": "Find (3 × 10<sup>5</sup>)(4 × 10<sup>−2</sup>). Write the answer in scientific notation.",
+        "steps": [
+          "Multiply the front numbers: 3 · 4 = 12.",
+          "Add the exponents: 5 + (−2) = 3, giving 12 × 10<sup>3</sup>.",
+          "12 is not between 1 and 10, so rewrite 12 = 1.2 × 10<sup>1</sup>.",
+          "Combine: 1.2 × 10<sup>1</sup> × 10<sup>3</sup> = 1.2 × 10<sup>4</sup>."
+        ],
+        "answer": "1.2 × 10<sup>4</sup>"
+      },
+      "tips": [
+        "Irrational: decimal never ends or repeats.",
+        "Same base: add exponents to multiply, subtract to divide.",
+        "Scientific notation needs 1 ≤ a &lt; 10."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b09-01",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which of these numbers is irrational?",
+      "choices": [
+        "√2",
+        "0.25",
+        "{{1/3}}",
+        "√49"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "0.25 is a terminating decimal. It can be written as {{1/4}}, so it is rational.",
+        "{{1/3}} is a fraction of two integers, so it is rational. Its decimal 0.333… repeats.",
+        "√49 = 7, which is a whole number. The square root of a perfect square is rational."
+      ],
+      "explain": "√2 ≈ 1.41421356… never ends and never repeats, and 2 is not a perfect square. So √2 is irrational. The other numbers can all be written as fractions.",
+      "hint": "Can the number be written as a fraction of two integers?"
+    },
+    {
+      "id": "m8-b09-02",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which statement correctly describes an irrational number?",
+      "choices": [
+        "It is a decimal that goes on forever.",
+        "It is any number that is not a whole number.",
+        "It is any negative number.",
+        "It cannot be written as a fraction of two integers, and its decimal never ends or repeats."
+      ],
+      "answer": 3,
+      "why": [
+        "Repeating decimals like 0.333… go on forever, but they are rational. An irrational decimal goes on forever with NO repeating pattern.",
+        "Fractions like {{1/2}} aren't whole numbers either, but they are rational. Irrational numbers can't be written as a fraction.",
+        "Negative numbers can be rational (like −3) or irrational (like −√5). Being negative has nothing to do with it.",
+        null
+      ],
+      "explain": "An irrational number can't be written as a ratio of two integers. Its decimal expansion never ends and never repeats, as with √2 or π.",
+      "hint": "Think about what makes a number rational, and then say the opposite."
+    },
+    {
+      "id": "m8-b09-03",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Between which two consecutive integers is √45?",
+      "choices": [
+        "5 and 6",
+        "7 and 8",
+        "6 and 7",
+        "22 and 23"
+      ],
+      "answer": 2,
+      "why": [
+        "5<sup>2</sup> = 25 and 6<sup>2</sup> = 36. √45 is bigger than √36 = 6.",
+        "7<sup>2</sup> = 49 is already greater than 45. So √45 is less than 7.",
+        null,
+        "You divided by 2. A square root asks which number multiplied by itself equals 45."
+      ],
+      "explain": "36 &lt; 45 &lt; 49, so √36 &lt; √45 &lt; √49, which means 6 &lt; √45 &lt; 7.",
+      "hint": "Which two perfect squares is 45 between?"
+    },
+    {
+      "id": "m8-b09-04",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>Which point on the number line best represents √50?</p><svg viewBox='0 0 300 70' width='300' role='img' aria-label='Number line from 4 to 10 with points A, B, C and D'><line x1='8' y1='40' x2='292' y2='40' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='35' x2='20.0' y2='45' stroke='#000' stroke-width='1.5'/><text x='20.0' y='60' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='63.3' y1='35' x2='63.3' y2='45' stroke='#000' stroke-width='1.5'/><text x='63.3' y='60' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='106.7' y1='35' x2='106.7' y2='45' stroke='#000' stroke-width='1.5'/><text x='106.7' y='60' font-size='11' text-anchor='middle' fill='#000'>6</text><line x1='150.0' y1='35' x2='150.0' y2='45' stroke='#000' stroke-width='1.5'/><text x='150.0' y='60' font-size='11' text-anchor='middle' fill='#000'>7</text><line x1='193.3' y1='35' x2='193.3' y2='45' stroke='#000' stroke-width='1.5'/><text x='193.3' y='60' font-size='11' text-anchor='middle' fill='#000'>8</text><line x1='236.7' y1='35' x2='236.7' y2='45' stroke='#000' stroke-width='1.5'/><text x='236.7' y='60' font-size='11' text-anchor='middle' fill='#000'>9</text><line x1='280.0' y1='35' x2='280.0' y2='45' stroke='#000' stroke-width='1.5'/><text x='280.0' y='60' font-size='11' text-anchor='middle' fill='#000'>10</text><circle cx='72.0' cy='40' r='4' fill='#000'/><text x='72.0' y='26' font-size='13' font-weight='bold' text-anchor='middle' fill='#000'>A</text><circle cx='154.3' cy='40' r='4' fill='#000'/><text x='154.3' y='26' font-size='13' font-weight='bold' text-anchor='middle' fill='#000'>B</text><circle cx='215.0' cy='40' r='4' fill='#000'/><text x='215.0' y='26' font-size='13' font-weight='bold' text-anchor='middle' fill='#000'>C</text><circle cx='106.7' cy='40' r='4' fill='#000'/><text x='106.7' y='26' font-size='13' font-weight='bold' text-anchor='middle' fill='#000'>D</text></svg>",
+      "choices": [
+        "Point A",
+        "Point B",
+        "Point C",
+        "Point D"
+      ],
+      "answer": 1,
+      "why": [
+        "Point A is near 5.2, which is about √27. √50 is greater than √49 = 7.",
+        null,
+        "Point C is near 8.5, which is about √72. √50 is only a little more than 7.",
+        "Point D is at 6, which is √36. √50 is greater than 7."
+      ],
+      "explain": "7<sup>2</sup> = 49, so √50 is just a little more than 7 (about 7.07). Point B, at about 7.1, is the best match.",
+      "hint": "Find the perfect square closest to 50."
+    },
+    {
+      "id": "m8-b09-05",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which expression is an irrational number?",
+      "choices": [
+        "2 + √7",
+        "3 + √16",
+        "√9 · √4",
+        "√2 · √8"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "√16 = 4, so 3 + √16 = 7. That is rational.",
+        "√9 · √4 = 3 · 2 = 6. That is rational.",
+        "√2 · √8 = √16 = 4. Two irrational numbers multiplied can give a rational number."
+      ],
+      "explain": "√7 is irrational (7 isn't a perfect square), and adding 2 to an irrational number gives an irrational number. Each other expression simplifies to a whole number: 7, 6 and 4.",
+      "hint": "Simplify each expression first. Which one is not a whole number?"
+    },
+    {
+      "id": "m8-b09-06",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which list shows the numbers in order from least to greatest?",
+      "choices": [
+        "{{3/4}}, 0.7, 0.8",
+        "0.8, {{3/4}}, 0.7",
+        "0.7, 0.8, {{3/4}}",
+        "0.7, {{3/4}}, 0.8"
+      ],
+      "answer": 3,
+      "why": [
+        "Change {{3/4}} to a decimal: 0.75. That is greater than 0.7.",
+        "This list is in order from greatest to least.",
+        "{{3/4}} = 0.75, which is less than 0.8.",
+        null
+      ],
+      "explain": "Convert to decimals: 0.7, {{3/4}} = 0.75, and 0.8. From least to greatest: 0.7, 0.75, 0.8.",
+      "hint": "Write every number as a decimal."
+    },
+    {
+      "id": "m8-b09-07",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which comparison is true?",
+      "choices": [
+        "√20 &gt; 4.5",
+        "√20 = 4.5",
+        "√20 &lt; 4.5",
+        "They cannot be compared because √20 is irrational."
+      ],
+      "answer": 2,
+      "why": [
+        "4.5<sup>2</sup> = 20.25, which is greater than 20, so √20 is less than 4.5.",
+        "4.5<sup>2</sup> = 20.25, not 20. They are close but not equal.",
+        null,
+        "Irrational numbers can be compared. √20 ≈ 4.47, which is less than 4.5."
+      ],
+      "explain": "√20 is between 4 and 5. Compare squares: 4.5<sup>2</sup> = 20.25, which is a bit more than 20, so √20 is a bit less than 4.5. (√20 ≈ 4.47.)",
+      "hint": "Square 4.5 and compare it with 20."
+    },
+    {
+      "id": "m8-b09-08",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which list shows √5, 2.3 and {{9/4}} in order from least to greatest?",
+      "choices": [
+        "{{9/4}}, √5, 2.3",
+        "√5, {{9/4}}, 2.3",
+        "2.3, {{9/4}}, √5",
+        "√5, 2.3, {{9/4}}"
+      ],
+      "answer": 1,
+      "why": [
+        "√5 ≈ 2.236 and {{9/4}} = 2.25. √5 is a bit smaller than {{9/4}}.",
+        null,
+        "This list is in order from greatest to least.",
+        "{{9/4}} = 2.25, which is less than 2.3."
+      ],
+      "explain": "Convert to decimals: √5 ≈ 2.236, {{9/4}} = 2.25, and 2.3. From least to greatest: √5, {{9/4}}, 2.3.",
+      "hint": "Estimate √5 as a decimal: 2<sup>2</sup> = 4 and 3<sup>2</sup> = 9, so √5 is a bit more than 2."
+    },
+    {
+      "id": "m8-b09-09",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "How many of these numbers are irrational: √16, √20, 0.5, π, {{22/7}}? Enter your answer as a number.",
+      "answer": "2",
+      "explain": "√16 = 4 (rational). √20 is irrational because 20 isn't a perfect square. 0.5 = {{1/2}} (rational). π is irrational. {{22/7}} is a fraction (rational). So only √20 and π are irrational: 2 numbers.",
+      "hint": "Check each number: can it be written as a fraction of two integers?"
+    },
+    {
+      "id": "m8-b09-10",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which list shows the numbers in order from GREATEST to LEAST?",
+      "choices": [
+        "−2.3, −{{9/4}}, −√5, −2.2",
+        "−√5, −2.2, −{{9/4}}, −2.3",
+        "−2.2, −{{9/4}}, −√5, −2.3",
+        "−2.2, −√5, −{{9/4}}, −2.3"
+      ],
+      "answer": 3,
+      "why": [
+        "This list is in order from least to greatest.",
+        "−√5 ≈ −2.236, which is less than −2.2. The number closest to zero is the greatest.",
+        "−√5 ≈ −2.236 is greater than −{{9/4}} = −2.25.",
+        null
+      ],
+      "explain": "Decimals: −2.2, −√5 ≈ −2.236, −{{9/4}} = −2.25, and −2.3. For negative numbers, the one closest to zero is the greatest. Greatest to least: −2.2, −2.236, −2.25, −2.3.",
+      "hint": "Convert to decimals. Which negative number is closest to zero?"
+    },
+    {
+      "id": "m8-b09-11",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which expression is equivalent to 2<sup>3</sup> · 2<sup>4</sup>?",
+      "choices": [
+        "2<sup>12</sup>",
+        "4<sup>7</sup>",
+        "2<sup>7</sup>",
+        "2<sup>1</sup>"
+      ],
+      "answer": 2,
+      "why": [
+        "You multiplied the exponents. When multiplying powers with the same base, ADD the exponents.",
+        "Don't multiply the bases. The base stays 2 and you add the exponents.",
+        null,
+        "You subtracted the exponents. Subtracting is for division."
+      ],
+      "explain": "Same base, multiply: add the exponents. 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup>.",
+      "hint": "Same base, multiplying: what do you do to the exponents?"
+    },
+    {
+      "id": "m8-b09-12",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which expression is equivalent to (5<sup>2</sup>)<sup>−3</sup>?",
+      "choices": [
+        "5<sup>−5</sup>",
+        "5<sup>−6</sup>",
+        "5<sup>6</sup>",
+        "5<sup>−1</sup>"
+      ],
+      "answer": 1,
+      "why": [
+        "You added the exponents 2 + (−3). For a power raised to a power, MULTIPLY: 2 · (−3) = −6.",
+        null,
+        "Watch the sign. 2 · (−3) = −6, not +6.",
+        "You subtracted. For a power of a power, multiply the exponents."
+      ],
+      "explain": "For a power of a power, multiply the exponents: (5<sup>2</sup>)<sup>−3</sup> = 5<sup>2·(−3)</sup> = 5<sup>−6</sup>.",
+      "hint": "Power of a power: multiply the exponents."
+    },
+    {
+      "id": "m8-b09-13",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.3",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the value of ({{2/3}})<sup>−2</sup>? Enter your answer as a fraction or a decimal.",
+      "answer": "9/4",
+      "accept": [
+        "2.25",
+        "2 1/4"
+      ],
+      "explain": "A negative exponent means to flip the base: ({{2/3}})<sup>−2</sup> = ({{3/2}})<sup>2</sup> = {{9/4}}.",
+      "hint": "A negative exponent means \"take the reciprocal.\""
+    },
+    {
+      "id": "m8-b09-14",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Which expression is equivalent to (2<sup>5</sup> · 2<sup>−2</sup>) ÷ 2<sup>−4</sup>?",
+      "choices": [
+        "2<sup>−1</sup>",
+        "2<sup>11</sup>",
+        "2<sup>−11</sup>",
+        "2<sup>7</sup>"
+      ],
+      "answer": 3,
+      "why": [
+        "You subtracted 4 instead of subtracting −4. Subtracting a negative exponent means adding: 3 − (−4) = 7.",
+        "You added 2 as well: 5 + 2 + 4. The exponent −2 should be ADDED to 5, which gives 3.",
+        "Watch the signs. The numerator simplifies to 2<sup>3</sup>, and 3 − (−4) = 7.",
+        null
+      ],
+      "explain": "Numerator: 2<sup>5</sup> · 2<sup>−2</sup> = 2<sup>5+(−2)</sup> = 2<sup>3</sup>. Divide: 2<sup>3</sup> ÷ 2<sup>−4</sup> = 2<sup>3−(−4)</sup> = 2<sup>7</sup>.",
+      "hint": "Simplify the top first. Then subtract the exponent in the denominator."
+    },
+    {
+      "id": "m8-b09-15",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "(3<sup>−2</sup>)<sup>2</sup> · 3<sup>7</sup> ÷ 3<sup>−1</sup> = 3<sup>k</sup>. What is the value of k? Enter your answer as a number.",
+      "answer": "4",
+      "explain": "(3<sup>−2</sup>)<sup>2</sup> = 3<sup>−4</sup>. Then 3<sup>−4</sup> · 3<sup>7</sup> = 3<sup>3</sup>. Finally, 3<sup>3</sup> ÷ 3<sup>−1</sup> = 3<sup>3−(−1)</sup> = 3<sup>4</sup>. So k = 4.",
+      "hint": "Do the power of a power first. Then multiply, then divide."
+    },
+    {
+      "id": "m8-b09-16",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which is 45,000,000 written in scientific notation?",
+      "choices": [
+        "45 × 10<sup>6</sup>",
+        "4.5 × 10<sup>7</sup>",
+        "4.5 × 10<sup>8</sup>",
+        "4.5 × 10<sup>6</sup>"
+      ],
+      "answer": 1,
+      "why": [
+        "In scientific notation the first number must be between 1 and 10. 45 is too big.",
+        null,
+        "Count the places the decimal point moves: from 45,000,000 to 4.5 is 7 places, not 8.",
+        "The decimal point moves 7 places, not 6."
+      ],
+      "explain": "Move the decimal point to get a number between 1 and 10: 4.5. It moved 7 places to the left, so the exponent is 7: 4.5 × 10<sup>7</sup>.",
+      "hint": "Move the decimal point until the number is between 1 and 10. Count the moves."
+    },
+    {
+      "id": "m8-b09-17",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which is 0.00032 written in scientific notation?",
+      "choices": [
+        "3.2 × 10<sup>−4</sup>",
+        "3.2 × 10<sup>4</sup>",
+        "3.2 × 10<sup>−3</sup>",
+        "32 × 10<sup>−5</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "This is a large number. A small number like 0.00032 needs a negative exponent.",
+        "The decimal point moves 4 places to the right, not 3.",
+        "This equals 0.00032, but 32 is not between 1 and 10, so it isn't scientific notation."
+      ],
+      "explain": "Move the decimal point 4 places to the right to get 3.2. Moving right means a negative exponent: 3.2 × 10<sup>−4</sup>.",
+      "hint": "Small numbers get a negative exponent."
+    },
+    {
+      "id": "m8-b09-18",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Earth's mass is about 6 × 10<sup>24</sup> kg. The Moon's mass is about 7 × 10<sup>22</sup> kg. About how many times as massive as the Moon is Earth?",
+      "choices": [
+        "About 8.6 times",
+        "About 860 times",
+        "About 2 times",
+        "About 86 times"
+      ],
+      "answer": 3,
+      "why": [
+        "(6 ÷ 7) × 10<sup>2</sup> ≈ 0.86 × 100 = 86. The exponent difference of 2 means ×100.",
+        "(6 ÷ 7) is about 0.86, and 10<sup>2</sup> = 100, so 0.86 × 100 = 86, not 860.",
+        "You subtracted the exponents but forgot that 10<sup>2</sup> means 100, not 2.",
+        null
+      ],
+      "explain": "Divide: (6 × 10<sup>24</sup>) ÷ (7 × 10<sup>22</sup>) = (6 ÷ 7) × 10<sup>2</sup> ≈ 0.857 × 100 ≈ 86. Earth is about 86 times as massive as the Moon.",
+      "hint": "To find \"how many times as large,\" divide."
+    },
+    {
+      "id": "m8-b09-19",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.4",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A virus is about 1 × 10<sup>−7</sup> meter across. A hydrogen atom is about 1 × 10<sup>−10</sup> meter across. How many times as wide as the atom is the virus? Enter your answer as a number.",
+      "answer": "1000",
+      "explain": "Divide: (1 × 10<sup>−7</sup>) ÷ (1 × 10<sup>−10</sup>) = 10<sup>−7−(−10)</sup> = 10<sup>3</sup> = 1,000.",
+      "hint": "Divide the larger number by the smaller number. Subtract the exponents."
+    },
+    {
+      "id": "m8-b09-20",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "About how many times as large as 3 × 10<sup>−5</sup> is 9 × 10<sup>−2</sup>?",
+      "choices": [
+        "300 times",
+        "3,000 times",
+        "30,000 times",
+        "3 times"
+      ],
+      "answer": 1,
+      "why": [
+        "(9 ÷ 3) × 10<sup>−2−(−5)</sup> = 3 × 10<sup>3</sup>. The exponent difference is 3, not 2.",
+        null,
+        "The exponent difference is −2 − (−5) = 3, giving 3 × 10<sup>3</sup>, not 10<sup>4</sup>.",
+        "You divided only the front numbers (9 ÷ 3). Don't forget the powers of 10."
+      ],
+      "explain": "Divide: (9 × 10<sup>−2</sup>) ÷ (3 × 10<sup>−5</sup>) = 3 × 10<sup>−2−(−5)</sup> = 3 × 10<sup>3</sup> = 3,000.",
+      "hint": "Divide the front numbers, and subtract the exponents (be careful with the negatives)."
+    },
+    {
+      "id": "m8-b09-21",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is (2 × 10<sup>3</sup>)(3 × 10<sup>4</sup>) in scientific notation?",
+      "choices": [
+        "6 × 10<sup>7</sup>",
+        "6 × 10<sup>12</sup>",
+        "5 × 10<sup>7</sup>",
+        "6 × 10<sup>1</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You multiplied the exponents. When multiplying powers of 10, ADD the exponents: 3 + 4 = 7.",
+        "You added the front numbers. Multiply them: 2 · 3 = 6.",
+        "You subtracted the exponents. For multiplication, add them."
+      ],
+      "explain": "Multiply the front numbers: 2 · 3 = 6. Add the exponents: 3 + 4 = 7. The product is 6 × 10<sup>7</sup>.",
+      "hint": "Multiply the front numbers, and add the exponents."
+    },
+    {
+      "id": "m8-b09-22",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (6 × 10<sup>8</sup>) ÷ (2 × 10<sup>3</sup>) in scientific notation?",
+      "choices": [
+        "3 × 10<sup>11</sup>",
+        "4 × 10<sup>5</sup>",
+        "3 × 10<sup>8</sup>",
+        "3 × 10<sup>5</sup>"
+      ],
+      "answer": 3,
+      "why": [
+        "You added the exponents. When dividing, SUBTRACT: 8 − 3 = 5.",
+        "You subtracted the front numbers. Divide them: 6 ÷ 2 = 3.",
+        "You forgot to change the exponent. Subtract the exponents: 8 − 3 = 5.",
+        null
+      ],
+      "explain": "Divide the front numbers: 6 ÷ 2 = 3. Subtract the exponents: 8 − 3 = 5. The quotient is 3 × 10<sup>5</sup>.",
+      "hint": "Divide the front numbers, and subtract the exponents."
+    },
+    {
+      "id": "m8-b09-23",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (3 × 10<sup>5</sup>) + (4 × 10<sup>4</sup>) in scientific notation?",
+      "choices": [
+        "7 × 10<sup>5</sup>",
+        "7 × 10<sup>9</sup>",
+        "3.4 × 10<sup>5</sup>",
+        "3.4 × 10<sup>4</sup>"
+      ],
+      "answer": 2,
+      "why": [
+        "You added the front numbers, but the powers of 10 are different. Write 4 × 10<sup>4</sup> as 0.4 × 10<sup>5</sup> first.",
+        "You added both parts. To add numbers in scientific notation, the powers of 10 must match, and the exponent doesn't get added.",
+        null,
+        "300,000 + 40,000 = 340,000 = 3.4 × 10<sup>5</sup>, not 10<sup>4</sup>."
+      ],
+      "explain": "Write both with the same power: 4 × 10<sup>4</sup> = 0.4 × 10<sup>5</sup>. Then 3 × 10<sup>5</sup> + 0.4 × 10<sup>5</sup> = 3.4 × 10<sup>5</sup>. (Check: 300,000 + 40,000 = 340,000.)",
+      "hint": "Make the powers of 10 match before you add."
+    },
+    {
+      "id": "m8-b09-24",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.5",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "(5 × 10<sup>6</sup>)(4 × 10<sup>−2</sup>) = a × 10<sup>b</sup>, where 1 ≤ a &lt; 10. What is the value of b? Enter your answer as a number.",
+      "answer": "5",
+      "explain": "Multiply: 5 · 4 = 20 and 10<sup>6</sup> · 10<sup>−2</sup> = 10<sup>4</sup>, so the product is 20 × 10<sup>4</sup>. But 20 is not between 1 and 10: 20 = 2 × 10<sup>1</sup>, so the product is 2 × 10<sup>5</sup>. So b = 5.",
+      "hint": "After multiplying, check that the front number is between 1 and 10."
+    },
+    {
+      "id": "m8-b09-25",
+      "skill": "MA.8.NSO.1",
+      "standard": "MA.8.NSO.1.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What is (8.2 × 10<sup>4</sup>) − (6 × 10<sup>3</sup>) in scientific notation?",
+      "choices": [
+        "7.6 × 10<sup>4</sup>",
+        "2.2 × 10<sup>4</sup>",
+        "7.6 × 10<sup>3</sup>",
+        "2.2 × 10<sup>1</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You subtracted the front numbers (8.2 − 6), but the powers of 10 are different. Make them match first.",
+        "The first number, 82,000, is about 10<sup>4</sup>, so the answer is about 10<sup>4</sup>. 82,000 − 6,000 = 76,000.",
+        "You subtracted both parts. When subtracting, make the powers of 10 match, then subtract just the front numbers."
+      ],
+      "explain": "Change 6 × 10<sup>3</sup> to 0.6 × 10<sup>4</sup>. Then 8.2 × 10<sup>4</sup> − 0.6 × 10<sup>4</sup> = 7.6 × 10<sup>4</sup>. (Check: 82,000 − 6,000 = 76,000.)",
+      "hint": "Write both numbers with the same power of 10, then subtract."
+    }
+  ]
+}

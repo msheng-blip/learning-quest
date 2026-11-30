@@ -1,0 +1,545 @@
+{
+  "subject": "math",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "MA.8.GR.1",
+      "strand": "Geometric Reasoning",
+      "name": "Right triangles & angle relationships",
+      "desc": "Use the Pythagorean Theorem, the Triangle Inequality, and angle relationships in lines and triangles."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.8.GR.1",
+      "title": "Pythagorean Theorem and Angle Relationships",
+      "bigIdea": "In a right triangle a² + b² = c², and angle facts (straight line = 180°, triangle = 180°) let you find missing angles.",
+      "html": "<p>The <b>Pythagorean Theorem</b> says that in a right triangle with legs a and b and hypotenuse c, <b>a² + b² = c²</b>. The hypotenuse is always the longest side, opposite the right angle.</p><p>To find the hypotenuse, add the squares of the legs and take the square root. To find a missing leg, <i>subtract</i>: a² = c² − b². The distance between two points on a coordinate plane works the same way: the horizontal and vertical differences are the legs.</p><div class=\"callout\"><b>Triangle Inequality:</b> three lengths make a triangle only if the two shorter sides add up to MORE than the longest side. <b>Converse of the Theorem:</b> if a² + b² = c², the triangle is right. If a² + b² &gt; c² it is acute, and if a² + b² &lt; c² it is obtuse.</div><p><b>Angle facts:</b> <b>Complementary</b> angles add to 90°. <b>Supplementary</b> angles add to 180° (for example, two angles that make a straight line). <b>Vertical angles</b> (opposite each other where two lines cross) are equal.</p><p>The three interior angles of a triangle add to 180°. An <b>exterior angle</b> equals the sum of the two remote (far) interior angles.</p><p>Common mistakes: forgetting the square root, adding when you should subtract to find a leg, and mixing up the hypotenuse with a leg.</p>",
+      "example": {
+        "problem": "A right triangle has legs 9 and 12. Find the hypotenuse.",
+        "steps": [
+          "Write the theorem: 9² + 12² = c².",
+          "81 + 144 = 225, so c² = 225.",
+          "Take the square root: c = 15."
+        ],
+        "answer": "15"
+      },
+      "tips": [
+        "The hypotenuse is the longest side and sits across from the right angle.",
+        "Subtract to find a leg; add to find the hypotenuse.",
+        "Always take the square root at the end."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m8-b07-01",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>The legs of a right triangle are 6 and 8. What is the length of the hypotenuse? (The figure is not drawn to scale.)</p><svg viewBox='0 0 240 150' width='240' role='img' aria-label='Right triangle with legs 6 and 8 and hypotenuse c'><polygon points='30,120 180,120 30,15' fill='none' stroke='#000' stroke-width='2'/><polyline points='30,108 42,108 42,120' fill='none' stroke='#000' stroke-width='1.5'/><text x='105.0' y='136' font-size='13' text-anchor='middle' fill='#000'>6</text><text x='22' y='67.5' font-size='13' text-anchor='end' fill='#000'>8</text><text x='113.0' y='61.5' font-size='13' fill='#000'>c</text></svg>",
+      "choices": [
+        "10",
+        "14",
+        "100",
+        "2"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You added the two legs. Use a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>, then take the square root.",
+        "You found c<sup>2</sup> (36 + 64 = 100) but forgot the last step: take the square root.",
+        "You subtracted the legs. To find the hypotenuse, add the SQUARES of the legs."
+      ],
+      "explain": "6<sup>2</sup> + 8<sup>2</sup> = c<sup>2</sup>, so 36 + 64 = 100 = c<sup>2</sup>. Then c = √100 = 10.",
+      "hint": "Square each leg, add, and then take the square root."
+    },
+    {
+      "id": "m8-b07-02",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.1",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "A right triangle has legs of length 5 and 12. What is the length of the hypotenuse? Enter your answer as a number.",
+      "answer": "13",
+      "explain": "5<sup>2</sup> + 12<sup>2</sup> = 25 + 144 = 169, and √169 = 13.",
+      "hint": "a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>."
+    },
+    {
+      "id": "m8-b07-03",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "<p>A right triangle has a hypotenuse of 15 and one leg of 9. What is the length of the other leg?</p>",
+      "choices": [
+        "6",
+        "√306",
+        "12",
+        "24"
+      ],
+      "answer": 2,
+      "why": [
+        "You subtracted the side lengths (15 − 9). You need to subtract the SQUARES: 225 − 81 = 144.",
+        "You added the squares. The hypotenuse is the longest side, so to find a missing leg, subtract: 15<sup>2</sup> − 9<sup>2</sup>.",
+        null,
+        "You added 15 + 9. A leg must be shorter than the hypotenuse."
+      ],
+      "explain": "Let the missing leg be b. 9<sup>2</sup> + b<sup>2</sup> = 15<sup>2</sup>, so 81 + b<sup>2</sup> = 225 and b<sup>2</sup> = 144. Then b = 12.",
+      "hint": "The hypotenuse is 15. Subtract the square of the known leg from 15<sup>2</sup>."
+    },
+    {
+      "id": "m8-b07-04",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.1",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "A 20-foot ladder leans against a vertical wall. The bottom of the ladder is 12 feet from the wall. How many feet up the wall does the ladder reach? Enter your answer as a number.",
+      "answer": "16",
+      "explain": "The ladder is the hypotenuse (20 ft) and the distance from the wall is one leg (12 ft). 12<sup>2</sup> + h<sup>2</sup> = 20<sup>2</sup>, so 144 + h<sup>2</sup> = 400, h<sup>2</sup> = 256 and h = 16.",
+      "hint": "Draw the triangle. Which side is the ladder: a leg or the hypotenuse?"
+    },
+    {
+      "id": "m8-b07-05",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A rectangular TV screen is 32 inches wide and has a diagonal of 40 inches. How tall is the screen?",
+      "choices": [
+        "24 inches",
+        "8 inches",
+        "51.2 inches",
+        "36 inches"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You subtracted the lengths (40 − 32). The sides of a right triangle follow a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>, not a + b = c.",
+        "You added the squares. The diagonal is the hypotenuse (the longest side), so subtract: 40<sup>2</sup> − 32<sup>2</sup>.",
+        "Check: 32<sup>2</sup> + 36<sup>2</sup> = 1024 + 1296 = 2320, which is not 40<sup>2</sup> = 1600."
+      ],
+      "explain": "The width and height are the legs, and the diagonal is the hypotenuse. 32<sup>2</sup> + h<sup>2</sup> = 40<sup>2</sup>, so 1024 + h<sup>2</sup> = 1600 and h<sup>2</sup> = 576. Then h = 24 inches.",
+      "hint": "A rectangle's diagonal makes a right triangle with the width and the height."
+    },
+    {
+      "id": "m8-b07-06",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "<p>What is the distance between the points (1, 2) and (4, 6)?</p><svg viewBox='0 0 220 220' width='220' role='img' aria-label='Points (1, 2) and (4, 6) with a dashed segment between them'><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='47.1' y1='198.0' x2='47.1' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='72.3' y1='198.0' x2='72.3' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='97.4' y1='198.0' x2='97.4' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='122.6' y1='198.0' x2='122.6' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='147.7' y1='198.0' x2='147.7' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='172.9' y1='198.0' x2='172.9' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='198.0' y1='198.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='172.9' x2='198.0' y2='172.9' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='147.7' x2='198.0' y2='147.7' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='122.6' x2='198.0' y2='122.6' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='97.4' x2='198.0' y2='97.4' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='72.3' x2='198.0' y2='72.3' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='47.1' x2='198.0' y2='47.1' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='22.0' x2='198.0' y2='22.0' stroke='#bbb' stroke-width='0.7'/><line x1='22.0' y1='198.0' x2='22.0' y2='22.0' stroke='#000' stroke-width='1.6'/><line x1='22.0' y1='198.0' x2='198.0' y2='198.0' stroke='#000' stroke-width='1.6'/><text x='47.1' y='209.0' font-size='9' text-anchor='middle' fill='#000'>1</text><text x='72.3' y='209.0' font-size='9' text-anchor='middle' fill='#000'>2</text><text x='97.4' y='209.0' font-size='9' text-anchor='middle' fill='#000'>3</text><text x='122.6' y='209.0' font-size='9' text-anchor='middle' fill='#000'>4</text><text x='147.7' y='209.0' font-size='9' text-anchor='middle' fill='#000'>5</text><text x='172.9' y='209.0' font-size='9' text-anchor='middle' fill='#000'>6</text><text x='198.0' y='209.0' font-size='9' text-anchor='middle' fill='#000'>7</text><text x='18.0' y='175.9' font-size='9' text-anchor='end' fill='#000'>1</text><text x='18.0' y='150.7' font-size='9' text-anchor='end' fill='#000'>2</text><text x='18.0' y='125.6' font-size='9' text-anchor='end' fill='#000'>3</text><text x='18.0' y='100.4' font-size='9' text-anchor='end' fill='#000'>4</text><text x='18.0' y='75.3' font-size='9' text-anchor='end' fill='#000'>5</text><text x='18.0' y='50.1' font-size='9' text-anchor='end' fill='#000'>6</text><text x='18.0' y='25.0' font-size='9' text-anchor='end' fill='#000'>7</text><line x1='47.1' y1='147.7' x2='122.6' y2='47.1' stroke='#000' stroke-width='2' stroke-dasharray='5,4'/><circle cx='47.1' cy='147.7' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/><circle cx='122.6' cy='47.1' r='3.6' fill='#000' stroke='#000' stroke-width='1.5'/></svg>",
+      "choices": [
+        "7",
+        "25",
+        "1",
+        "5"
+      ],
+      "answer": 3,
+      "why": [
+        "You added the horizontal and vertical distances (3 + 4). The distance is the hypotenuse of the triangle: √(3<sup>2</sup> + 4<sup>2</sup>).",
+        "You found 3<sup>2</sup> + 4<sup>2</sup> = 25 but forgot the square root.",
+        "You subtracted the two distances. Use the Pythagorean Theorem with legs 3 and 4.",
+        null
+      ],
+      "explain": "The horizontal distance is 4 − 1 = 3 and the vertical distance is 6 − 2 = 4. These are the legs of a right triangle. d = √(3<sup>2</sup> + 4<sup>2</sup>) = √25 = 5.",
+      "hint": "Make a right triangle: find the horizontal and vertical distances between the points."
+    },
+    {
+      "id": "m8-b07-07",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "What is the distance between the points (−2, 1) and (4, 9)? Enter your answer as a number.",
+      "answer": "10",
+      "explain": "Horizontal distance: 4 − (−2) = 6. Vertical distance: 9 − 1 = 8. d = √(6<sup>2</sup> + 8<sup>2</sup>) = √100 = 10.",
+      "hint": "Watch the negative: 4 − (−2) = 6."
+    },
+    {
+      "id": "m8-b07-08",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the distance between the points (−1, 3) and (4, −9)?",
+      "choices": [
+        "17",
+        "13",
+        "√119",
+        "7"
+      ],
+      "answer": 1,
+      "why": [
+        "You added the horizontal and vertical distances (5 + 12). Use √(5<sup>2</sup> + 12<sup>2</sup>).",
+        null,
+        "You subtracted the squares. For distance, ADD the squares of the legs: 25 + 144 = 169.",
+        "You subtracted the legs (12 − 5). The distance is √(5<sup>2</sup> + 12<sup>2</sup>)."
+      ],
+      "explain": "Horizontal change: 4 − (−1) = 5. Vertical change: 3 − (−9) = 12. d = √(5<sup>2</sup> + 12<sup>2</sup>) = √169 = 13.",
+      "hint": "Find the horizontal and vertical changes, then use the Pythagorean Theorem."
+    },
+    {
+      "id": "m8-b07-09",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is the distance between (0, 0) and (3, 5), to the nearest tenth?",
+      "choices": [
+        "5.8",
+        "8.0",
+        "34",
+        "4.0"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You added 3 + 5. The distance is the hypotenuse: √(3<sup>2</sup> + 5<sup>2</sup>).",
+        "You found 3<sup>2</sup> + 5<sup>2</sup> = 34 but forgot to take the square root.",
+        "You subtracted. Use √(9 + 25)."
+      ],
+      "explain": "d = √(3<sup>2</sup> + 5<sup>2</sup>) = √(9 + 25) = √34 ≈ 5.8, since 5.8<sup>2</sup> = 33.64 and 5.9<sup>2</sup> = 34.81.",
+      "hint": "√34 is between 5 and 6. Which tenth is closest?"
+    },
+    {
+      "id": "m8-b07-10",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "On a map grid, the school is at (2, 3) and the park is at (8, 11). Each grid unit is 0.1 mile. About how far is it from the school to the park in a straight line?",
+      "choices": [
+        "10 miles",
+        "1.4 miles",
+        "0.6 miles",
+        "1.0 mile"
+      ],
+      "answer": 3,
+      "why": [
+        "You forgot that each unit is 0.1 mile. The distance is 10 UNITS, which is 1.0 mile.",
+        "You added the horizontal and vertical distances (6 + 8 = 14 units). The straight-line distance is √(6<sup>2</sup> + 8<sup>2</sup>) = 10 units.",
+        "You used only the horizontal distance. You also need the vertical distance and the Pythagorean Theorem.",
+        null
+      ],
+      "explain": "Horizontal change: 8 − 2 = 6 units. Vertical change: 11 − 3 = 8 units. Distance = √(6<sup>2</sup> + 8<sup>2</sup>) = √100 = 10 units. At 0.1 mile per unit, that is 1.0 mile.",
+      "hint": "Find the distance in grid units first. Then convert units to miles."
+    },
+    {
+      "id": "m8-b07-11",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Can a triangle have side lengths 3, 4 and 8?",
+      "choices": [
+        "Yes, because any three numbers can be side lengths.",
+        "Yes, because 8 is greater than 4.",
+        "No, because 3 + 4 is not greater than 8.",
+        "No, because 3<sup>2</sup> + 4<sup>2</sup> is not 8<sup>2</sup>."
+      ],
+      "answer": 2,
+      "why": [
+        "The Triangle Inequality says the two shorter sides must add to MORE than the longest side.",
+        "That isn't the test. Add the two shorter sides: 3 + 4 = 7, and 7 is not greater than 8.",
+        null,
+        "That test is only for right triangles. The Triangle Inequality (3 + 4 &gt; 8?) shows that no triangle can be made."
+      ],
+      "explain": "The two shorter sides, 3 and 4, add up to 7, which is less than 8. The two short sides could never reach each other, so no triangle exists.",
+      "hint": "Add the two shorter sides. Is the sum greater than the longest side?"
+    },
+    {
+      "id": "m8-b07-12",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Which set of side lengths forms a right triangle?",
+      "choices": [
+        "5, 7, 9",
+        "6, 8, 10",
+        "4, 5, 6",
+        "7, 8, 9"
+      ],
+      "answer": 1,
+      "why": [
+        "5<sup>2</sup> + 7<sup>2</sup> = 74, but 9<sup>2</sup> = 81. They are not equal.",
+        null,
+        "4<sup>2</sup> + 5<sup>2</sup> = 41, but 6<sup>2</sup> = 36. They are not equal.",
+        "7<sup>2</sup> + 8<sup>2</sup> = 113, but 9<sup>2</sup> = 81. They are not equal."
+      ],
+      "explain": "A right triangle's sides must satisfy a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>, with c the longest side. 6<sup>2</sup> + 8<sup>2</sup> = 36 + 64 = 100 = 10<sup>2</sup>. ✓",
+      "hint": "Test each set with a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>, using the longest side as c."
+    },
+    {
+      "id": "m8-b07-13",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A triangle has side lengths 5, 6 and 9. How can the triangle be classified?",
+      "choices": [
+        "Obtuse, because 5<sup>2</sup> + 6<sup>2</sup> is less than 9<sup>2</sup>",
+        "Right, because 5 + 6 &gt; 9",
+        "Acute, because all the sides are different",
+        "Right, because 5<sup>2</sup> + 6<sup>2</sup> = 9<sup>2</sup>"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "5 + 6 &gt; 9 only tells us that a triangle exists. To test for a right angle, compare 5<sup>2</sup> + 6<sup>2</sup> with 9<sup>2</sup>.",
+        "Having different side lengths does not make a triangle acute. Compare 5<sup>2</sup> + 6<sup>2</sup> with 9<sup>2</sup>.",
+        "5<sup>2</sup> + 6<sup>2</sup> = 61, but 9<sup>2</sup> = 81. They are not equal."
+      ],
+      "explain": "First, 5 + 6 = 11 &gt; 9, so a triangle exists. Then compare squares: 5<sup>2</sup> + 6<sup>2</sup> = 61 and 9<sup>2</sup> = 81. Since 61 &lt; 81, the longest side is too long for a right triangle. The angle across from it is greater than 90°, so the triangle is obtuse.",
+      "hint": "Compare the sum of the squares of the two shorter sides with the square of the longest side."
+    },
+    {
+      "id": "m8-b07-14",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.3",
+      "difficulty": 3,
+      "type": "multi",
+      "stem": "Select TWO sets of lengths that can be the side lengths of a triangle.",
+      "choices": [
+        "5, 5, 10",
+        "6, 7, 12",
+        "2, 3, 6",
+        "9, 10, 15",
+        "4, 4, 9"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "why": [
+        "5 + 5 = 10, which is not greater than 10. These lengths make a flat line, not a triangle.",
+        null,
+        "2 + 3 = 5, which is less than 6.",
+        null,
+        "4 + 4 = 8, which is less than 9."
+      ],
+      "explain": "For each set, the two shorter sides must add to more than the longest side. 6 + 7 = 13 &gt; 12 ✓ and 9 + 10 = 19 &gt; 15 ✓. The other sets fail.",
+      "hint": "Add the two shorter sides in each set. Is the sum bigger than the longest side?"
+    },
+    {
+      "id": "m8-b07-15",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "Two sides of a triangle measure 7 and 12. What is the smallest whole-number length the third side could be? Enter your answer as a number.",
+      "answer": "6",
+      "explain": "The third side x must satisfy 7 + x &gt; 12 and x &lt; 7 + 12 = 19. From 7 + x &gt; 12, x &gt; 5. The smallest whole number greater than 5 is 6. (Check: 7 + 6 = 13 &gt; 12 ✓.)",
+      "hint": "The two shorter sides must add to more than the longest side. What is the third side's minimum?"
+    },
+    {
+      "id": "m8-b07-16",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Two angles are supplementary. One angle measures 65°. What is the measure of the other angle?",
+      "choices": [
+        "25°",
+        "115°",
+        "65°",
+        "295°"
+      ],
+      "answer": 1,
+      "why": [
+        "You used 90° (complementary). Supplementary angles add up to 180°.",
+        null,
+        "Equal angles only happen when the angles are vertical. Here the two angles add up to 180°.",
+        "You subtracted from 360°. Supplementary angles add to 180°."
+      ],
+      "explain": "Supplementary angles add to 180°. 180° − 65° = 115°.",
+      "hint": "How many degrees do supplementary angles add up to?"
+    },
+    {
+      "id": "m8-b07-17",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.4",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "Two angles are complementary. One angle measures 38°. What is the measure of the other angle in degrees? Enter your answer as a number.",
+      "answer": "52",
+      "explain": "Complementary angles add up to 90°. 90 − 38 = 52.",
+      "hint": "Complementary angles make a right angle."
+    },
+    {
+      "id": "m8-b07-18",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Two lines intersect. One angle measures (3x + 10)°. The angle vertical to it measures 70°. What is the value of x?",
+      "choices": [
+        "60",
+        "{{70/3}}",
+        "80",
+        "20"
+      ],
+      "answer": 3,
+      "why": [
+        "You subtracted 10 but did not divide by 3. 3x = 60, so x = 20.",
+        "You divided 70 by 3 but did not subtract the 10 first. 3x + 10 = 70 means 3x = 60.",
+        "You added 10 to 70. Subtract 10 from both sides to undo +10.",
+        null
+      ],
+      "explain": "Vertical angles are equal, so 3x + 10 = 70. Subtract 10: 3x = 60. Divide by 3: x = 20.",
+      "hint": "Vertical angles are equal. Set the two expressions equal."
+    },
+    {
+      "id": "m8-b07-19",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Two adjacent angles form a straight line. Their measures are (2x + 5)° and (x + 25)°. What is the measure of the larger angle?",
+      "choices": [
+        "75°",
+        "50°",
+        "105°",
+        "130°"
+      ],
+      "answer": 2,
+      "why": [
+        "That is the smaller angle, x + 25 = 75. The larger angle is 2x + 5.",
+        "50 is the value of x, not an angle measure. Substitute it back in.",
+        null,
+        "You added both angles' extra numbers (2(50) + 5 + 25). Each angle uses only its own expression: 2x + 5 = 105."
+      ],
+      "explain": "Angles on a straight line are supplementary: (2x + 5) + (x + 25) = 180, so 3x + 30 = 180 and x = 50. The angles are 2(50) + 5 = 105° and 50 + 25 = 75°. The larger angle is 105°.",
+      "hint": "Angles that form a straight line add up to 180°."
+    },
+    {
+      "id": "m8-b07-20",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Two lines intersect. Angle 1 measures (4x − 6)° and the adjacent angle 2 (they share a side and form a straight line) measures (2x + 18)°. What is the measure of the angle that is vertical to angle 1?",
+      "choices": [
+        "74°",
+        "106°",
+        "28°",
+        "112°"
+      ],
+      "answer": 1,
+      "why": [
+        "That is the measure of angle 2 (2(28) + 18 = 74). The vertical angle matches angle 1, not angle 2.",
+        null,
+        "28 is the value of x. Substitute it back into 4x − 6 to find the angle.",
+        "4(28) = 112, but you must still subtract 6: 112 − 6 = 106."
+      ],
+      "explain": "Adjacent angles on a straight line are supplementary: (4x − 6) + (2x + 18) = 180, so 6x + 12 = 180 and x = 28. Angle 1 = 4(28) − 6 = 106°. Vertical angles are equal, so the angle vertical to angle 1 is 106°.",
+      "hint": "First use the straight line to find x. Then remember that vertical angles are equal."
+    },
+    {
+      "id": "m8-b07-21",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.5",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Two interior angles of a triangle measure 50° and 60°. What is the measure of the third interior angle?",
+      "choices": [
+        "70°",
+        "110°",
+        "130°",
+        "90°"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You added 50 + 60 and stopped. The three angles must add to 180°, so subtract that from 180.",
+        "You subtracted from 180 twice. The third angle is 180° − (50° + 60°).",
+        "Not every triangle has a right angle. Subtract the two known angles from 180°."
+      ],
+      "explain": "The interior angles of a triangle add up to 180°. 50° + 60° = 110°, and 180° − 110° = 70°.",
+      "hint": "The three angles of a triangle add to 180°."
+    },
+    {
+      "id": "m8-b07-22",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.5",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The interior angles of a triangle measure x°, 2x° and 3x°. What is the value of x? Enter your answer as a number.",
+      "answer": "30",
+      "explain": "The angles add to 180: x + 2x + 3x = 6x = 180, so x = 30. (The angles are 30°, 60° and 90°.)",
+      "hint": "Add the three expressions and set them equal to 180."
+    },
+    {
+      "id": "m8-b07-23",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A triangle has interior angles of 45° and 65° at two of its vertices. What is the measure of the exterior angle at the third vertex?",
+      "choices": [
+        "70°",
+        "135°",
+        "110°",
+        "20°"
+      ],
+      "answer": 2,
+      "why": [
+        "70° is the third INTERIOR angle (180 − 45 − 65). The exterior angle is the one outside the triangle, which is 180° − 70°.",
+        "You subtracted only one of the angles (180 − 45). Use 45° + 65°, the two remote interior angles.",
+        null,
+        "You subtracted the angles (65 − 45). An exterior angle equals the SUM of the two remote interior angles."
+      ],
+      "explain": "An exterior angle equals the sum of the two remote interior angles: 45° + 65° = 110°. (Check: the third interior angle is 70°, and 70° + 110° = 180°.)",
+      "hint": "Which two interior angles are not touching the exterior angle?"
+    },
+    {
+      "id": "m8-b07-24",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.5",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "An exterior angle of a triangle measures 130°. One of the remote interior angles measures 50°. What is the other remote interior angle?",
+      "choices": [
+        "50°",
+        "80°",
+        "130°",
+        "40°"
+      ],
+      "answer": 1,
+      "why": [
+        "That is the remote angle you were given. The other one is 130° − 50°.",
+        null,
+        "That is the exterior angle itself. The remote angles add up to 130°.",
+        "You used 90° − 50°. The triangle isn't necessarily a right triangle. The two remote angles add to the exterior angle: 130°."
+      ],
+      "explain": "The two remote interior angles add up to the exterior angle: 50° + a = 130°, so a = 80°.",
+      "hint": "The remote interior angles add up to the exterior angle."
+    },
+    {
+      "id": "m8-b07-25",
+      "skill": "MA.8.GR.1",
+      "standard": "MA.8.GR.1.5",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A triangle has interior angles of (2x + 20)° and (x + 30)°. The exterior angle at the third vertex measures (5x − 10)°. What is the value of x?",
+      "choices": [
+        "30",
+        "20",
+        "{{130/3}}",
+        "140"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You made a sign slip when solving 5x − 10 = 3x + 50. Add 10 to both sides: 5x = 3x + 60.",
+        "You set the sum of the two interior angles equal to 180. The exterior angle equals their sum, so (2x + 20) + (x + 30) = 5x − 10.",
+        "140° is the measure of the exterior angle. The question asks for x."
+      ],
+      "explain": "The exterior angle equals the sum of the remote interior angles: 5x − 10 = (2x + 20) + (x + 30) = 3x + 50. Subtract 3x: 2x − 10 = 50. Add 10: 2x = 60, so x = 30. (Check: exterior = 140°, interior = 80° + 60°.)",
+      "hint": "Set the exterior angle equal to the sum of the other two angles, then solve."
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "subject": "ela",
+  "grade": 8,
+  "skills": [
+    {
+      "id": "ELA.8.R.2.1",
+      "strand": "Informational Text",
+      "name": "Text structures & features",
+      "desc": "Analyze how text structures and features convey purpose in informational texts."
+    },
+    {
+      "id": "ELA.8.R.2.2",
+      "strand": "Informational Text",
+      "name": "Central ideas & development",
+      "desc": "Analyze two or more central ideas and their development throughout an informational text."
+    },
+    {
+      "id": "ELA.8.R.2.3",
+      "strand": "Informational Text",
+      "name": "Author's purpose & perspective",
+      "desc": "Analyze how an author establishes purpose and perspective in a text."
+    },
+    {
+      "id": "ELA.8.R.2.4",
+      "strand": "Informational Text",
+      "name": "Evaluating arguments",
+      "desc": "Track the development of an argument and evaluate its claims, reasoning and evidence."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "ELA.8.R.2.1",
+      "title": "Text Structures and Features",
+      "bigIdea": "Authors choose how to organize a text and which features to add, and those choices help carry out the author's purpose.",
+      "html": "<p>Informational texts are built with <b>text structures</b> (the way ideas are organized) and <b>text features</b> (tools like headings, tables and captions).</p><div class=\"callout\"><b>Common structures:</b> chronological (time order), cause and effect, problem and solution, compare and contrast, and description.<br><b>Common features:</b> headings and subheadings, bold terms, tables, graphs, captions, sidebars and diagrams.</div><p>To analyze them, ask <b>why the author chose it</b>. A heading tells you what a section is about. A table lets you compare facts side by side. A cause-and-effect structure helps explain <i>why</i> something happened. Chronological order shows how events unfolded.</p><p>A strong answer names the structure or feature, <i>and</i> explains how it helps the author's purpose: \"The table lets readers compare the two methods quickly, which supports the author's goal of informing them.\"</p><p>Avoid saying only that a feature \"makes it easier to read.\" Tell exactly what it does for this text.</p>",
+      "example": {
+        "problem": "Under the heading \"Why Coral Bleaches,\" an article explains: \"When the water gets too warm, coral pushes out the algae living in its tissue. Without the algae, the coral turns white and loses its main food source.\" How does the heading and structure help the author?",
+        "steps": [
+          "The heading tells the reader the section will answer a question: why bleaching happens.",
+          "The paragraph explains a cause (warm water) and then its effects (coral pushes out algae, turns white, loses food).",
+          "So the author uses a cause-and-effect structure.",
+          "Effect: the heading prepares the reader, and the structure shows how one event leads to the next."
+        ],
+        "answer": "The heading previews the topic, and the cause-and-effect structure explains how warm water leads to bleaching."
+      },
+      "tips": [
+        "Name the structure or feature, then explain what it does.",
+        "Ask what the author wants the reader to understand.",
+        "Link the choice to the author's purpose."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.2.2",
+      "title": "Central Ideas and How They Develop",
+      "bigIdea": "A text can have two or more central ideas, and the author builds each one with details, examples and explanations.",
+      "html": "<p>A <b>central idea</b> is a main point the author wants you to understand. It is bigger than a single detail, and different from the <b>topic</b>, which is just the subject. Many texts have <b>two or more central ideas</b>.</p><p>Authors <b>develop</b> a central idea in several ways: with facts, examples, quotations, reasons, comparisons and explanations. To trace development, follow the idea paragraph by paragraph.</p><div class=\"callout\">Try this: <b>1)</b> Make a one-sentence summary of each paragraph. <b>2)</b> Group paragraphs that support the same big point. <b>3)</b> Write each central idea as a full sentence.</div><p>Be careful! A central idea is not the same as an interesting detail, and it is not your opinion. It must be supported by what the text says. If a detail appears only once, it is probably not a central idea.</p><p>When asked how an idea is <i>developed</i>, describe what the author adds at each step, such as an example in one paragraph and a result in the next.</p>",
+      "example": {
+        "problem": "Paragraph 1 says dogs help people by guiding the blind. Paragraph 2 says dogs also help hospital patients feel calm. Paragraph 3 says training these dogs takes two years and is expensive. What are two central ideas?",
+        "steps": [
+          "Paragraph 1 and 2 give examples of how dogs help people in different jobs.",
+          "Paragraph 3 explains the cost and effort needed to train them.",
+          "Central idea 1: Service dogs help people in many different ways.",
+          "Central idea 2: Training these dogs takes a lot of time and money."
+        ],
+        "answer": "Service dogs help people in many ways, but training them takes a lot of time and money."
+      },
+      "tips": [
+        "Summarize each paragraph first.",
+        "Write central ideas as full sentences, not single words.",
+        "Check that each idea is supported in more than one place."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.2.3",
+      "title": "Author's Purpose and Perspective",
+      "bigIdea": "An author's word choices and details reveal why the author is writing and how the author feels about the subject.",
+      "html": "<p>An author's <b>purpose</b> is the reason for writing: to <b>inform</b>, <b>explain</b>, <b>persuade</b> or <b>entertain</b>. An author's <b>perspective</b> is the viewpoint or attitude the author takes toward the topic, such as admiring, doubtful, or balanced.</p><div class=\"callout\">Clues to perspective: <b>word choice</b> (connotation), <b>details included or left out</b>, <b>tone</b>, <b>examples chosen</b>, and whether the author shows <b>more than one side</b>.</div><p>Compare \"The machine <i>crammed</i> information into our lives\" with \"The machine <i>delivered</i> information to our lives.\" The facts are similar, but the first sounds negative, and the second sounds neutral or positive.</p><p>Authors establish their purpose early, and then use details to support it. To analyze, name the purpose or perspective <i>and</i> point to evidence: a word, phrase or detail that shows it.</p><p>Do not confuse the author's perspective with your own opinion. Base your answer on how the text is written.</p>",
+      "example": {
+        "problem": "\"Despite its tiny size, the shabby little shop became the heart of the neighborhood. Residents flocked there not for its prices, but for the warmth of its owner.\" What perspective does the author show toward the shop?",
+        "steps": [
+          "Word choice: \"tiny,\" \"shabby,\" \"little\" but also \"heart\" and \"warmth.\"",
+          "The author admits the shop is small and shabby but stresses its importance.",
+          "The word \"despite\" shows the author is contrasting weaknesses with strengths.",
+          "Perspective: admiring and appreciative."
+        ],
+        "answer": "The author admires the shop, valuing its warmth over its appearance."
+      },
+      "tips": [
+        "Look for loaded or emotional words.",
+        "Ask what details the author chose to include.",
+        "Support your answer with a word or phrase from the text."
+      ]
+    },
+    {
+      "skill": "ELA.8.R.2.4",
+      "title": "Tracking and Evaluating an Argument",
+      "bigIdea": "A strong argument has a clear claim, sound reasoning and evidence that is relevant, sufficient and reliable.",
+      "html": "<p>An <b>argument</b> in a text has a <b>claim</b> (what the author wants you to believe), <b>reasons</b> that support it, and <b>evidence</b> (facts, statistics, examples and expert opinions). It may also include a <b>counterclaim</b>, which is an opposing view.</p><div class=\"callout\">To <b>evaluate</b> an argument, ask:<br>• Is the evidence <b>relevant</b> to the claim?<br>• Is there <b>enough</b> evidence (sufficient)?<br>• Is the source <b>reliable</b> and free of bias?<br>• Does the reasoning make sense, or does it leap to a conclusion?</div><p>Watch for weak reasoning: <b>overgeneralizing</b> (\"always,\" \"everyone\"), <b>relying on one example</b>, <b>ignoring the other side</b>, or <b>claims with no support</b>. Notice when a source has a reason to be biased, such as a company praising its own product.</p><p>To <b>track</b> how an argument develops, follow it from the claim in the introduction, through each reason and piece of evidence, to the conclusion. Does the conclusion match the evidence given?</p>",
+      "example": {
+        "problem": "\"Every student should have a pet. After all, Ms. Ruiz's class got a hamster, and the students were happier.\" Evaluate the evidence.",
+        "steps": [
+          "Claim: every student should have a pet.",
+          "Evidence: one class with one hamster, and a claim that students were happier.",
+          "Problem: one example is not enough to prove something about every student. \"Happier\" is also not measured.",
+          "Evaluation: the evidence is not sufficient, so the claim is overgeneralized."
+        ],
+        "answer": "The evidence is weak: one classroom is not enough to support a claim about every student."
+      },
+      "tips": [
+        "Ask whether the evidence is relevant, sufficient and reliable.",
+        "Watch for words like \"all,\" \"always\" and \"clearly.\"",
+        "Check that the conclusion matches the evidence."
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "e8-b02-p1",
+      "title": "Farming Up: The Case for Vertical Farms",
+      "genre": "informational",
+      "author": "Original",
+      "html": "<h4>A Garden in a Warehouse</h4><p><b>1</b> Walk into a certain warehouse outside Newark, New Jersey, and you might think you have stepped onto a spaceship. Rows of leafy green plants, stacked ten shelves high, glow under pink-purple lights. There is no soil and no sun. Instead, roots dangle in trays of water enriched with nutrients, and sensors track every drop. This is a vertical farm, and a growing number of people believe it is the future of food.</p><h4>How It Works</h4><p><b>2</b> A vertical farm grows crops indoors in stacked layers. Instead of spreading out across fields, the plants grow up. The farm controls light, temperature and moisture, so the plants are never at the mercy of a drought, a frost or a hailstorm. Light comes from LED lamps tuned to the colors that plants use best. Most vertical farms use hydroponics, a method that grows plants in nutrient-rich water instead of soil, or aeroponics, which mists the roots.</p><p><b>3</b> Because everything is controlled, growers can harvest leafy greens like lettuce and kale in as little as a few weeks, and they can do it every month of the year.</p><h4>The Case for Going Vertical</h4><p><b>4</b> Supporters make three main arguments. First, vertical farms save water. Hydroponic systems recycle the water that plants do not use, and industry reports estimate that some vertical farms use up to 90 percent less water than traditional fields. In a world where droughts are becoming more common, that matters.</p><p><b>5</b> Second, vertical farms can be built where people live. A warehouse in the middle of a city can supply nearby grocery stores, so greens may travel a few miles instead of a thousand. Shorter trips mean fresher food and fewer trucks on the road. Local growing could also keep money in the community and create new jobs.</p><p><b>6</b> Third, vertical farms grow food all year. A winter storm cannot ruin a crop that never sees the weather.</p><p><b>7</b> It is no wonder that investors have poured billions of dollars into the idea. Vertical farms, their supporters say, will soon feed the world's growing cities and end the problem of hunger.</p><h4>The Catch</h4><p><b>8</b> Of course, no technology is perfect. The biggest challenge is energy. Plants in a warehouse have no sunlight, so they depend on thousands of electric lights, and those lights use a great deal of power. Some vertical farms have struggled to make a profit, and a few have closed. Critics point out that a field of lettuce gets its energy from the sun for free.</p><p><b>9</b> But this problem is only temporary. As solar power gets cheaper, the electricity bill will shrink, and soon vertical farms will cost no more to run than a field.</p><h4>How They Compare</h4><p><b>10</b> The table below compares the two ways of farming.</p><table class=\"data\"><tr><th>Feature</th><th>Traditional field</th><th>Vertical farm</th></tr><tr><td>Land</td><td>Large outdoor fields</td><td>Stacked indoor layers</td></tr><tr><td>Water</td><td>Baseline use</td><td>Up to 90% less (industry estimate)</td></tr><tr><td>Energy</td><td>Free sunlight</td><td>Large amounts of electricity for lights</td></tr><tr><td>Growing season</td><td>Limited by weather</td><td>Year-round</td></tr><tr><td>Main crops</td><td>Grains, fruits, vegetables and more</td><td>Mostly leafy greens and herbs</td></tr></table><p><b>11</b> Looking at the table, it is clear that vertical farms are the better way to grow food. They use less land and less water, they work in every season, and they put farms right next to the people who eat the food.</p><p><b>12</b> Cities that wait to build vertical farms will be left behind. The future of farming is not out in the country. It is up.</p>"
+    },
+    {
+      "id": "e8-b02-p2",
+      "title": "The Wire That Shrank a Continent",
+      "genre": "informational",
+      "author": "Original",
+      "html": "<p><b>1</b> On May 24, 1844, Samuel Morse sat in the old Supreme Court chamber of the United States Capitol and tapped a message on a small brass key. About forty miles away in Baltimore, a machine clicked in answer, and an assistant copied down the words: \"What hath God wrought.\" The message crossed the distance in moments. Until then, news could move no faster than a horse, a train or a ship.</p><p><b>2</b> The idea behind the telegraph was simple. An electric current flows through a long wire, and a person at one end opens and closes the circuit with a key. Each tap makes a click at the other end. Morse and his partner, Alfred Vail, developed a code of short and long signals, dots and dashes, for each letter of the alphabet. A trained operator could send dozens of words a minute.</p><p><b>3</b> The telegraph spread with astonishing speed. Within a decade, wires ran between most major cities in the eastern United States. Railroads strung lines along their tracks to keep trains from colliding. Merchants learned the price of cotton or wheat in distant cities within the hour, and newspapers began to print news from far away on the very day it happened. In 1861, a line joined the East and West coasts, and within days the Pony Express, which had carried mail on horseback for just eighteen months, closed down.</p><p><b>4</b> The effects were enormous. Before the telegraph, a farmer in Iowa and a banker in New York lived in different worlds of information. Now they could react to the same events almost together. A single wire could unite a country that had once felt as large and distant as several nations. During the Civil War, President Abraham Lincoln spent hours in the War Department's telegraph office, reading reports from the front and sending orders to his generals.</p><p><b>5</b> News itself began to change. Because telegraph messages were charged by the word, writers learned to cut out everything unnecessary, and short, direct sentences replaced long, flowery ones. Newspapers that shared the cost of telegraph reports formed a cooperative, the Associated Press, in 1846, so that stories could be sent to many papers at once.</p><p><b>6</b> Not everyone was cheering. Some people feared that fast communication would make people careless. The writer Henry David Thoreau joked that Maine and Texas might not have anything important to say to each other. His point was that being connected does not guarantee that people are sharing something worthwhile. Others worried that a flood of instant reports would leave people with little time to think about what the news meant.</p><p><b>7</b> Still, the telegraph's supporters could point to real benefits. Storm warnings could be sent ahead of dangerous weather. Families could be told of a birth or a death within hours, and a business could manage offices in many cities at once. A message that once took weeks might now take minutes.</p><p><b>8</b> In 1866, after several failed attempts, a cable laid across the bottom of the Atlantic Ocean finally linked America to Europe. News that had taken ten days to cross by steamship now arrived in minutes.</p><p><b>9</b> The telegraph was the first of a long line of inventions, from the telephone to the internet, that shrank distances and sped up life. Each one has brought the same mixed reaction: wonder at what it makes possible, and worry about what it may take away. The people of the 1840s had these arguments first, and many of their questions sound surprisingly familiar today.</p>"
+    }
+  ],
+  "items": [
+    {
+      "id": "e8-b02-01",
+      "skill": "ELA.8.R.2.1",
+      "standard": "ELA.8.R.2.1",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "Why does the author organize the passage with headings such as \"How It Works\" and \"The Catch\"?",
+      "choices": [
+        "They divide the passage into sections so readers can see where the author explains the process, gives supporting arguments, and discusses drawbacks.",
+        "They show that each section was written by a different author.",
+        "They prove that the author's claims are true.",
+        "They tell the reader the order in which events happened in history."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Headings organize ideas. They do not tell us anything about who wrote each section.",
+        "Headings label sections. They do not provide proof. Evidence has to come from the text itself.",
+        "The passage is not a history. The headings name topics like how vertical farms work and what their challenges are."
+      ],
+      "explain": "The headings preview what each section does: \"How It Works\" explains the process, \"The Case for Going Vertical\" gives the arguments, and \"The Catch\" covers the drawbacks. This helps readers follow the author's argument.",
+      "hint": "Look at what happens in the section under each heading."
+    },
+    {
+      "id": "e8-b02-02",
+      "skill": "ELA.8.R.2.1",
+      "standard": "ELA.8.R.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "What is the main purpose of the table under the heading \"How They Compare\"?",
+      "choices": [
+        "To prove that vertical farms are always cheaper to run than fields.",
+        "To list every crop that can be grown in a vertical farm.",
+        "To explain step by step how a vertical farm is built.",
+        "To let readers see how traditional fields and vertical farms differ on the same features, side by side."
+      ],
+      "answer": 3,
+      "why": [
+        "The table shows that vertical farms need large amounts of electricity. It does not say they are always cheaper.",
+        "The table has only one row about crops, and it says \"mostly leafy greens and herbs.\" It is not a complete list.",
+        "The table compares features. The steps of how vertical farms work are explained in the section \"How It Works.\"",
+        null
+      ],
+      "explain": "A table organizes facts in rows and columns. Here it compares land, water, energy, growing season and main crops for fields and vertical farms, which lets readers see similarities and differences quickly.",
+      "hint": "What do the columns and rows show?"
+    },
+    {
+      "id": "e8-b02-03",
+      "skill": "ELA.8.R.2.2",
+      "standard": "ELA.8.R.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "Which pair of central ideas is developed in the passage?",
+      "choices": [
+        "Farmers are losing money to cities, so cities should ban traditional fields.",
+        "Vertical farms are unsafe, while traditional farms are always efficient.",
+        "Vertical farms offer real advantages for growing food in cities, but they also face challenges such as high energy use.",
+        "Plants cannot grow without sunlight, so warehouses will never be able to grow crops."
+      ],
+      "answer": 2,
+      "why": [
+        "The passage never suggests banning fields or that farmers are losing money to cities.",
+        "The passage does not say vertical farms are unsafe, and it does not say traditional farms are always efficient.",
+        null,
+        "The passage describes plants growing without sunlight in vertical farms. The challenge is the energy needed for lights."
+      ],
+      "explain": "Paragraphs 4–6 develop the advantages (less water, local growing, year-round harvests). Paragraph 8 and the table develop the challenges (energy use, limited crops, closed farms).",
+      "hint": "What benefits does the author describe, and what problems does the author admit?"
+    },
+    {
+      "id": "e8-b02-04",
+      "skill": "ELA.8.R.2.3",
+      "standard": "ELA.8.R.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "Which phrase in paragraph 1 best helps establish the author's excited, admiring perspective on vertical farms?",
+      "choices": [
+        "\"stacked ten shelves high\"",
+        "\"you might think you have stepped onto a spaceship\"",
+        "\"roots dangle in trays of water\"",
+        "\"sensors track every drop\""
+      ],
+      "answer": 1,
+      "why": [
+        "This is a factual description. It doesn't show how the author feels.",
+        null,
+        "This is a neutral description of how the plants grow.",
+        "This is a factual detail about the technology. It doesn't express admiration."
+      ],
+      "explain": "Comparing a warehouse to a spaceship suggests wonder and excitement. It frames vertical farming as something futuristic and impressive, which sets up the author's positive view.",
+      "hint": "Which phrase includes a comparison that shows wonder?"
+    },
+    {
+      "id": "e8-b02-05",
+      "skill": "ELA.8.R.2.4",
+      "standard": "ELA.8.R.2.4",
+      "difficulty": 1,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "Which statement best expresses the author's main claim?",
+      "choices": [
+        "Vertical farms are the better way to grow food, and cities should build them.",
+        "Vertical farms are too expensive to be useful.",
+        "Traditional farms will disappear within a few years.",
+        "Hydroponics is the only way to grow lettuce."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The author admits that energy costs are a challenge but argues that vertical farms are the future.",
+        "The author does not say traditional farms will disappear. The claim is about the future of farming.",
+        "The passage describes hydroponics as one method vertical farms use. It is not the main claim."
+      ],
+      "explain": "Paragraph 11 says vertical farms are \"the better way to grow food,\" and paragraph 12 says that cities that wait \"will be left behind.\" Together they state the author's main claim.",
+      "hint": "Look at the last two paragraphs, where the author states a conclusion."
+    },
+    {
+      "id": "e8-b02-06",
+      "skill": "ELA.8.R.2.4",
+      "standard": "ELA.8.R.2.4",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b02-p1",
+      "stem": "In paragraph 4, the author supports the claim that vertical farms save water by citing industry reports that some farms use \"up to 90 percent less water.\" Which statement best evaluates this evidence?",
+      "choices": [
+        "It is strong because any statistic that includes a percentage is reliable.",
+        "It is irrelevant because the claim is about energy, not water.",
+        "It is weak because it does not give a number.",
+        "It is relevant to the claim, but it is less reliable because industry reports may favor vertical farming and \"up to\" describes the best case, not a typical farm."
+      ],
+      "answer": 3,
+      "why": [
+        "A percentage is not proof. Evaluators must check the source and what the number actually measures.",
+        "Paragraph 4 is about water, and the evidence directly concerns water use. It is relevant.",
+        "The evidence does give a number: 90 percent. The problem is the source and the words \"up to.\"",
+        null
+      ],
+      "explain": "The 90 percent estimate is relevant because it is about water. But it comes from \"industry reports,\" which may be written by people who benefit from vertical farming. \"Up to\" means some farms, at best, so it doesn't prove all or even most farms save that much.",
+      "hint": "Who might benefit from the claim? What does \"up to\" mean?"
+    },
+    {
+      "id": "e8-b02-07",
+      "skill": "ELA.8.R.2.4",
+      "standard": "ELA.8.R.2.4",
+      "difficulty": 3,
+      "type": "multi",
+      "passage": "e8-b02-p1",
+      "stem": "Select TWO flaws in the author's reasoning.",
+      "choices": [
+        "In paragraphs 11–12, the author calls vertical farms \"clearly\" better, but the table shows they use far more energy and grow far fewer kinds of crops.",
+        "In paragraph 9, the author says the energy problem is \"only temporary\" without giving evidence that solar power will become cheap enough.",
+        "The author relies mostly on a personal story instead of facts and estimates.",
+        "The author never mentions that vertical farms have any drawbacks.",
+        "The author uses evidence only from scientists who are not connected to the industry."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "The passage opens with a description, but the arguments in paragraphs 4–6 use facts and estimates, not a personal story.",
+        "Paragraph 8 and the table both discuss drawbacks, including energy use and closed farms.",
+        "The water estimate comes from \"industry reports,\" so the evidence is connected to the industry."
+      ],
+      "explain": "The author's conclusion (\"clearly the better way\") ignores trade-offs shown in the author's own table. The author also dismisses the energy problem as temporary with no evidence. Both are weaknesses in the reasoning.",
+      "hint": "Which claims go further than the evidence the author actually provides?"
+    },
+    {
+      "id": "e8-b02-08",
+      "skill": "ELA.8.R.2.1",
+      "standard": "ELA.8.R.2.1",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "Which text structure does the author mainly use to organize paragraphs 1–5?",
+      "choices": [
+        "Compare and contrast, showing how the telegraph was similar to and different from the telephone.",
+        "Chronological order combined with cause and effect, showing developments over time and how the invention led to changes.",
+        "Problem and solution, showing how slow mail was solved by a single machine.",
+        "Description, listing the parts of the telegraph machine."
+      ],
+      "answer": 1,
+      "why": [
+        "The telephone is mentioned only in the last paragraph. Paragraphs 1–5 describe events in sequence and their effects.",
+        null,
+        "The passage does not focus on a problem and solution. It tells about the invention, its spread and its effects.",
+        "Paragraph 2 briefly explains how the telegraph works, but most paragraphs describe events and their effects over time."
+      ],
+      "explain": "Paragraphs 1–3 tell what happened over time (1844, within a decade, 1861), and paragraphs 3–5 explain the effects (railroads, newspapers, the Pony Express closing, shorter sentences). The structure lets readers see how one development led to the next.",
+      "hint": "Look for dates and for words like \"effects\" and \"because.\""
+    },
+    {
+      "id": "e8-b02-09",
+      "skill": "ELA.8.R.2.2",
+      "standard": "ELA.8.R.2.2",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "Which pair of central ideas is developed in the passage?",
+      "choices": [
+        "The telegraph made communication much faster and changed how the nation worked, and it also raised worries about fast communication.",
+        "The telegraph was invented by Samuel Morse, and it was difficult to use.",
+        "The telegraph replaced all other forms of communication, and everyone welcomed it.",
+        "The Pony Express was a failure, and the telegraph was a success."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The passage does not focus on difficulty of use. It says a trained operator could send dozens of words a minute.",
+        "The passage says the telegraph did not replace everything, and it mentions that \"not everyone was cheering.\"",
+        "The Pony Express closing is a detail used to show the telegraph's effect. It isn't a central idea."
+      ],
+      "explain": "The first central idea (speed and change) is developed in paragraphs 1–5 and 7–8. The second (worries) is developed in paragraph 6 and connected to later technologies in paragraph 9.",
+      "hint": "What are the big points of the passage: what the telegraph changed, and how people reacted?"
+    },
+    {
+      "id": "e8-b02-10",
+      "skill": "ELA.8.R.2.2",
+      "standard": "ELA.8.R.2.2",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "How does the author develop the idea that the telegraph raised concerns, in paragraphs 6–9?",
+      "choices": [
+        "Paragraph 6 introduces worries, and paragraph 7 proves they were all wrong.",
+        "Paragraph 6 introduces worries, and paragraph 9 says people stopped worrying.",
+        "Paragraph 6 introduces worries, and paragraph 8 describes the Atlantic cable's failure.",
+        "Paragraph 6 introduces worries such as Thoreau's joke, paragraph 7 balances them with benefits, and paragraph 9 shows that similar worries came with later inventions."
+      ],
+      "answer": 3,
+      "why": [
+        "Paragraph 7 gives benefits, but it does not say the worries were wrong. The author keeps both views in mind.",
+        "Paragraph 9 says each new invention brings the same \"mixed reaction,\" including worry.",
+        "Paragraph 8 describes the cable as finally succeeding, and it is not about worries.",
+        null
+      ],
+      "explain": "The idea is developed step by step: concerns are stated (paragraph 6), then balanced by benefits (paragraph 7), then connected to later technologies like the telephone and the internet (paragraph 9), so we see that concern is part of a long pattern.",
+      "hint": "What does each of paragraphs 6, 7 and 9 add to the idea of concerns?"
+    },
+    {
+      "id": "e8-b02-11",
+      "skill": "ELA.8.R.2.3",
+      "standard": "ELA.8.R.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "What is the author's main purpose in the passage?",
+      "choices": [
+        "To persuade readers that the telegraph was the most important invention in history.",
+        "To entertain readers with a story about Samuel Morse's childhood.",
+        "To explain how the telegraph changed communication and society, and to show that reactions to new technology tend to repeat.",
+        "To argue that people should stop using new technology."
+      ],
+      "answer": 2,
+      "why": [
+        "The author does not say it was the most important. The author explains its effects and compares reactions.",
+        "Morse's childhood is not mentioned. The passage explains the invention and its effects.",
+        null,
+        "The author presents both worries and benefits, and does not argue against technology."
+      ],
+      "explain": "The passage explains what the telegraph is, how it spread, and what it changed. Paragraph 9 ties the telegraph to later inventions and to similar reactions, showing a broader purpose.",
+      "hint": "Is the author mostly informing, persuading or entertaining? What is the final paragraph about?"
+    },
+    {
+      "id": "e8-b02-12",
+      "skill": "ELA.8.R.2.3",
+      "standard": "ELA.8.R.2.3",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "Which sentence best shows that the author sees new technology as having both benefits and drawbacks?",
+      "choices": [
+        "\"The telegraph was the first of a long line of inventions, from the telephone to the internet, that shrank distances and sped up life.\"",
+        "\"Each one has brought the same mixed reaction: wonder at what it makes possible, and worry about what it may take away.\"",
+        "\"A trained operator could send dozens of words a minute.\"",
+        "\"In 1866, after several failed attempts, a cable laid across the bottom of the Atlantic Ocean finally linked America to Europe.\""
+      ],
+      "answer": 1,
+      "why": [
+        "This is a statement of fact about inventions. It doesn't show both benefits and drawbacks.",
+        null,
+        "This is a fact about speed. It doesn't show drawbacks.",
+        "This is a factual statement. It does not express benefits and drawbacks together."
+      ],
+      "explain": "The sentence names two opposite reactions, \"wonder\" and \"worry,\" which shows the author's balanced perspective.",
+      "hint": "Look for a sentence that names both a positive and a negative reaction."
+    },
+    {
+      "id": "e8-b02-13",
+      "skill": "ELA.8.R.2.3",
+      "standard": "ELA.8.R.2.3",
+      "difficulty": 3,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "In paragraph 6, the author begins with \"Not everyone was cheering.\" What does this sentence reveal about the author's approach?",
+      "choices": [
+        "The author deliberately presents an opposing view, which suggests a balanced perspective rather than only praise.",
+        "The author disagrees with the telegraph and wants it to be banned.",
+        "The author wants to persuade readers that technology is dangerous.",
+        "The author is uninterested in whether the telegraph was successful."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The author goes on to list benefits in paragraph 7, so the author is not against the telegraph.",
+        "The author gives both worries and benefits and does not take a firm side against technology.",
+        "The passage describes in detail how successful and widely used the telegraph was."
+      ],
+      "explain": "Up to paragraph 5 the passage describes mostly positive effects. Beginning paragraph 6 with \"Not everyone was cheering\" signals a turn to the other side. Then paragraph 7 gives benefits again, which shows the author wants to show both views.",
+      "hint": "What comes just before paragraph 6, and what comes just after it?"
+    },
+    {
+      "id": "e8-b02-14",
+      "skill": "ELA.8.R.2.4",
+      "standard": "ELA.8.R.2.4",
+      "difficulty": 2,
+      "type": "mc",
+      "passage": "e8-b02-p2",
+      "stem": "In paragraph 4, the author claims that \"a single wire could unite a country.\" Which detail elsewhere in the passage best supports this claim?",
+      "choices": [
+        "Morse and Vail developed a code of dots and dashes (paragraph 2).",
+        "Writers learned to cut out unnecessary words (paragraph 5).",
+        "Some people feared fast communication would make people careless (paragraph 6).",
+        "In 1861, a telegraph line joined the East and West coasts (paragraph 3)."
+      ],
+      "answer": 3,
+      "why": [
+        "The code explains how the telegraph works, but it doesn't show the country being united.",
+        "This shows a change in writing style, not the country being connected.",
+        "This is a worry about the telegraph. It doesn't support the claim that the telegraph united the country.",
+        null
+      ],
+      "explain": "A line joining the East and West coasts is direct evidence that one telegraph system connected the whole country. The other details are about the code, writing style, or concerns.",
+      "hint": "Which detail shows distant parts of the country becoming connected?"
+    }
+  ]
+}

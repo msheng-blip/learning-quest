@@ -1,0 +1,582 @@
+{
+  "subject": "math",
+  "grade": 9,
+  "skills": [
+    {
+      "id": "MA.912.AR.1",
+      "strand": "Algebraic Reasoning",
+      "name": "Polynomials, formulas & factoring",
+      "desc": "Interpret expressions, rearrange formulas, operate on polynomials, divide by monomials, and factor."
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "MA.912.AR.1",
+      "title": "Expressions, Formulas, Polynomials and Factoring",
+      "bigIdea": "An algebraic expression tells a story, and you can rearrange it, combine it, and factor it without changing its value.",
+      "html": "<p>Every part of an expression has a meaning in context. In 15 + 4h, the 4 is a <b>rate</b> (per hour) and the 15 is a <b>starting amount</b>. A <b>coefficient</b> multiplies a variable, a <b>constant</b> stands alone, and a <b>factor</b> is something multiplied.</p><p><b>Rearranging a formula</b> uses the same steps as solving an equation: undo operations in reverse order. To solve P = 2l + 2w for w, subtract 2l and then divide <i>everything</i> by 2.</p><div class=\"callout\"><b>Polynomials:</b> add or subtract by combining <i>like terms</i>. When subtracting, distribute the negative sign to EVERY term. To multiply, multiply every term by every term (distribute), then combine like terms.</div><p><b>Dividing by a monomial:</b> divide each term separately. Divide the coefficients and subtract the exponents of matching variables.</p><p><b>Factoring:</b> (1) Pull out the greatest common factor first. (2) For x² + bx + c, find two numbers that multiply to c and add to b. (3) For a difference of squares, a² − b² = (a − b)(a + b). Always check by multiplying back.</p><p>Common mistakes: forgetting to distribute a negative, dividing only one term, and stopping before the expression is completely factored.</p>",
+      "example": {
+        "problem": "Factor x² + 7x + 12.",
+        "steps": [
+          "There is no common factor, so look for two numbers that multiply to 12 and add to 7.",
+          "Pairs that multiply to 12: 1 and 12, 2 and 6, 3 and 4. Only 3 + 4 = 7.",
+          "So x² + 7x + 12 = (x + 3)(x + 4).",
+          "Check: x · x + 4x + 3x + 12 = x² + 7x + 12. ✓"
+        ],
+        "answer": "(x + 3)(x + 4)"
+      },
+      "tips": [
+        "Distribute a subtracted polynomial to every term.",
+        "Always factor out the GCF first.",
+        "Check factoring by multiplying back."
+      ]
+    }
+  ],
+  "passages": [],
+  "items": [
+    {
+      "id": "m9-b01-01",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The expression 15 + 4h gives the cost, in dollars, of renting a scooter for h hours. What does the 4 represent?",
+      "choices": [
+        "The cost for each hour of the rental",
+        "The flat fee for renting the scooter",
+        "The total number of hours rented",
+        "The total cost of the rental"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "The flat fee is the number that does not depend on h, which is 15.",
+        "The number of hours is h, the variable.",
+        "The total cost is the whole expression 15 + 4h, not just the 4."
+      ],
+      "explain": "The 4 is multiplied by h, so it is the cost per hour. The 15 is added once, so it is the flat fee.",
+      "hint": "Which number is multiplied by the number of hours?"
+    },
+    {
+      "id": "m9-b01-02",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.1",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "The equation C = 2.5n + 40 gives the total cost C, in dollars, of n tickets at an amusement park that charges a one-time parking fee. What does 40 represent?",
+      "choices": [
+        "The price of each ticket",
+        "The number of tickets bought",
+        "The total cost of all of the tickets",
+        "The one-time parking fee"
+      ],
+      "answer": 3,
+      "why": [
+        "The price of each ticket is the number multiplied by n, which is 2.5.",
+        "The number of tickets is n.",
+        "The total is C. The 40 is just one part of the cost.",
+        null
+      ],
+      "explain": "The 40 is added no matter how many tickets are bought, so it is the one-time parking fee. Each ticket costs $2.50.",
+      "hint": "Which number does not depend on n?"
+    },
+    {
+      "id": "m9-b01-03",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "The population of a town after t years is modeled by P = 1200(1.03)<sup>t</sup>. What does the 1.03 represent?",
+      "choices": [
+        "The population grows by 1.03 people each year.",
+        "The population grows by 103% each year.",
+        "The population is multiplied by 1.03 each year, which is a 3% increase.",
+        "The starting population of the town."
+      ],
+      "answer": 2,
+      "why": [
+        "The population is multiplied by 1.03. It does not add 1.03 people.",
+        "1.03 means 100% + 3% of the population: a 3% growth, not 103%.",
+        null,
+        "The starting population is 1200 (the value when t = 0)."
+      ],
+      "explain": "In an exponential model P = a · b<sup>t</sup>, b is the growth factor. 1.03 = 1 + 0.03, so each year the population is 103% of the year before, an increase of 3%.",
+      "hint": "1.03 = 1 + 0.03. What does the 0.03 mean as a percent?"
+    },
+    {
+      "id": "m9-b01-04",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.1",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "A school orders 5 boxes. Each box has x markers and 3 erasers. In the expression 5(x + 3), which part represents the number of items in ONE box?",
+      "choices": [
+        "5",
+        "(x + 3)",
+        "5x",
+        "x"
+      ],
+      "answer": 1,
+      "why": [
+        "5 is the number of boxes.",
+        null,
+        "5x is the total number of markers in all 5 boxes.",
+        "x is only the number of markers in one box. It does not include the erasers."
+      ],
+      "explain": "Each box holds x markers plus 3 erasers, so (x + 3) represents one box. Multiplying by 5 gives the total for 5 boxes.",
+      "hint": "What is multiplied by 5? That is the contents of one box."
+    },
+    {
+      "id": "m9-b01-05",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.1",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "A business makes a profit of P dollars from selling n shirts, where P = 12n − 300. Which statement is true?",
+      "choices": [
+        "The business loses $300 before selling any shirts, and earns $12 on each shirt sold.",
+        "The business earns $300 before selling any shirts, and loses $12 on each shirt sold.",
+        "The business breaks even after selling 12 shirts.",
+        "The business earns $12 total from all of the shirts sold."
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "Switch these around. P = −300 when n = 0 (a loss), and each shirt adds $12.",
+        "Break even when P = 0: 12n = 300, so n = 25 shirts. After 12 shirts, P = 12(12) − 300 = −156.",
+        "The 12 is the profit per shirt. For n shirts, the earnings are 12n."
+      ],
+      "explain": "When n = 0, P = −300, so the business starts $300 in the red. Each shirt adds $12 to the profit. The business breaks even when 12n = 300, so n = 25.",
+      "hint": "Find P when n = 0. Then see what happens to P for each shirt."
+    },
+    {
+      "id": "m9-b01-06",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.2",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Solve the formula A = lw for w.",
+      "choices": [
+        "w = A − l",
+        "w = A · l",
+        "w = l ÷ A",
+        "w = A ÷ l"
+      ],
+      "answer": 3,
+      "why": [
+        "A = lw means l is multiplied by w. To undo multiplication, divide.",
+        "To undo multiplying by l, divide by l. Multiplying again gives the wrong result.",
+        "You divided in the wrong order. Divide A by l.",
+        null
+      ],
+      "explain": "A = lw. Divide both sides by l: A ÷ l = w, so w = A ÷ l.",
+      "hint": "w is multiplied by l. How do you undo multiplication?"
+    },
+    {
+      "id": "m9-b01-07",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Solve the formula d = rt for t.",
+      "choices": [
+        "t = d − r",
+        "t = r ÷ d",
+        "t = d ÷ r",
+        "t = dr"
+      ],
+      "answer": 2,
+      "why": [
+        "d = rt uses multiplication. To undo it, divide, not subtract.",
+        "You flipped it. Divide d by r.",
+        null,
+        "You multiplied. To get t alone, divide both sides by r."
+      ],
+      "explain": "d = rt. Divide both sides by r: d ÷ r = t.",
+      "hint": "Divide both sides by the number multiplied by t."
+    },
+    {
+      "id": "m9-b01-08",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.2",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Solve the formula P = 2l + 2w for w.",
+      "choices": [
+        "w = P − 2l",
+        "w = (P − 2l) ÷ 2",
+        "w = P − l",
+        "w = (P + 2l) ÷ 2"
+      ],
+      "answer": 1,
+      "why": [
+        "After subtracting 2l, you must also divide both sides by 2.",
+        null,
+        "You divided only the 2l by 2. Both sides must be divided by 2: (P − 2l) ÷ 2.",
+        "To undo +2l, SUBTRACT 2l from both sides."
+      ],
+      "explain": "P = 2l + 2w. Subtract 2l from both sides: P − 2l = 2w. Divide both sides by 2: w = (P − 2l) ÷ 2.",
+      "hint": "First undo the addition. Then undo the multiplication."
+    },
+    {
+      "id": "m9-b01-09",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.2",
+      "difficulty": 2,
+      "type": "numeric",
+      "stem": "The formula F = {{9/5}}C + 32 converts Celsius to Fahrenheit. When it is solved for C, the result is C = {{5/9}}(F − 32). Use this to find the Celsius temperature when F = 77. Enter your answer as a number.",
+      "answer": "25",
+      "explain": "C = {{5/9}}(77 − 32) = {{5/9}}(45) = 25. So 77°F is 25°C.",
+      "hint": "Subtract 32 first, then multiply by {{5/9}}."
+    },
+    {
+      "id": "m9-b01-10",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.2",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Solve 3x − 2y = 12 for y.",
+      "choices": [
+        "y = {{3/2}}x + 6",
+        "y = 3x − 6",
+        "y = 6 − {{3/2}}x",
+        "y = {{3/2}}x − 6"
+      ],
+      "answer": 3,
+      "why": [
+        "Check the sign. Subtract 3x: −2y = −3x + 12. Then divide each term by −2: y = {{3/2}}x − 6.",
+        "You divided only one term by −2. Every term must be divided: −3x ÷ (−2) = {{3/2}}x.",
+        "Watch the signs: dividing −3x by −2 gives positive {{3/2}}x, and 12 ÷ (−2) = −6.",
+        null
+      ],
+      "explain": "3x − 2y = 12. Subtract 3x: −2y = 12 − 3x. Divide every term by −2: y = −6 + {{3/2}}x, which is y = {{3/2}}x − 6.",
+      "hint": "Get the y term alone, and then divide EVERY term by its coefficient (careful with negatives)."
+    },
+    {
+      "id": "m9-b01-11",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.3",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is (3x<sup>2</sup> + 2x) + (x<sup>2</sup> − 5x)?",
+      "choices": [
+        "4x<sup>2</sup> + 7x",
+        "3x<sup>2</sup> − 3x",
+        "4x<sup>2</sup> − 3x",
+        "4x<sup>4</sup> − 3x"
+      ],
+      "answer": 2,
+      "why": [
+        "2x + (−5x) = −3x, not +7x.",
+        "You didn't combine the x<sup>2</sup> terms. 3x<sup>2</sup> + x<sup>2</sup> = 4x<sup>2</sup>.",
+        null,
+        "When you add like terms, you add the coefficients and keep the exponent the same."
+      ],
+      "explain": "Combine like terms: 3x<sup>2</sup> + x<sup>2</sup> = 4x<sup>2</sup> and 2x + (−5x) = −3x. The sum is 4x<sup>2</sup> − 3x.",
+      "hint": "Add the x<sup>2</sup> terms together and the x terms together."
+    },
+    {
+      "id": "m9-b01-12",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (5x<sup>2</sup> − 3x + 4) − (2x<sup>2</sup> − 7x + 1)?",
+      "choices": [
+        "3x<sup>2</sup> − 10x + 3",
+        "3x<sup>2</sup> + 4x + 3",
+        "3x<sup>2</sup> + 4x + 5",
+        "7x<sup>2</sup> − 10x + 5"
+      ],
+      "answer": 1,
+      "why": [
+        "You didn't distribute the negative to the −7x. Subtracting −7x is the same as adding 7x.",
+        null,
+        "4 − 1 = 3, not 5. Check the last terms.",
+        "You added the polynomials. Subtract the second polynomial from the first."
+      ],
+      "explain": "Distribute the negative: 5x<sup>2</sup> − 3x + 4 − 2x<sup>2</sup> + 7x − 1. Combine like terms: (5 − 2)x<sup>2</sup> + (−3 + 7)x + (4 − 1) = 3x<sup>2</sup> + 4x + 3.",
+      "hint": "Change the sign of every term in the second polynomial first."
+    },
+    {
+      "id": "m9-b01-13",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.3",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (2x − 3)(x + 5)?",
+      "choices": [
+        "2x<sup>2</sup> + 7x − 15",
+        "2x<sup>2</sup> − 15",
+        "2x<sup>2</sup> + 13x − 15",
+        "2x<sup>2</sup> + 7x + 15"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "You multiplied only the first and last terms. Multiply every term by every term.",
+        "Combine the middle terms carefully: 10x + (−3x) = 7x, not 13x.",
+        "The last term is (−3)(5) = −15."
+      ],
+      "explain": "Multiply every term: 2x · x = 2x<sup>2</sup>, 2x · 5 = 10x, −3 · x = −3x, −3 · 5 = −15. Combine 10x − 3x = 7x. The product is 2x<sup>2</sup> + 7x − 15.",
+      "hint": "Make four products, then combine the like terms."
+    },
+    {
+      "id": "m9-b01-14",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.3",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What is (x + 2)(x<sup>2</sup> − 3x + 1)?",
+      "choices": [
+        "x<sup>3</sup> − 3x<sup>2</sup> + 2",
+        "x<sup>3</sup> − x<sup>2</sup> − 6x + 2",
+        "x<sup>3</sup> − 5x<sup>2</sup> − 5x + 2",
+        "x<sup>3</sup> − x<sup>2</sup> − 5x + 2"
+      ],
+      "answer": 3,
+      "why": [
+        "You missed some products. Multiply each of the three terms by both x and 2.",
+        "Check the x terms: x · 1 = x and 2 · (−3x) = −6x give −5x.",
+        "Combine the x<sup>2</sup> terms: −3x<sup>2</sup> + 2x<sup>2</sup> = −x<sup>2</sup>.",
+        null
+      ],
+      "explain": "Distribute x: x<sup>3</sup> − 3x<sup>2</sup> + x. Distribute 2: 2x<sup>2</sup> − 6x + 2. Add: x<sup>3</sup> + (−3 + 2)x<sup>2</sup> + (1 − 6)x + 2 = x<sup>3</sup> − x<sup>2</sup> − 5x + 2.",
+      "hint": "Multiply each term of the trinomial by x, then by 2, and add like terms."
+    },
+    {
+      "id": "m9-b01-15",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.3",
+      "difficulty": 3,
+      "type": "numeric",
+      "stem": "When (3x − 2)<sup>2</sup> is written as ax<sup>2</sup> + bx + c, what is the value of b? Enter your answer as a number.",
+      "answer": "-12",
+      "explain": "(3x − 2)<sup>2</sup> = (3x − 2)(3x − 2) = 9x<sup>2</sup> − 6x − 6x + 4 = 9x<sup>2</sup> − 12x + 4. So b = −12.",
+      "hint": "Write the square as two factors and multiply. Don't forget that there are two middle terms."
+    },
+    {
+      "id": "m9-b01-16",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.4",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "What is (6x<sup>2</sup> + 9x) ÷ 3x?",
+      "choices": [
+        "2x<sup>2</sup> + 3x",
+        "2x + 3",
+        "6x<sup>2</sup> + 3",
+        "2x + 9x"
+      ],
+      "answer": 1,
+      "why": [
+        "You divided the coefficients but did not subtract the exponents. 6x<sup>2</sup> ÷ 3x = 2x.",
+        null,
+        "You divided only the second term. Divide each term by 3x.",
+        "You divided only the first term. Divide the second term, 9x, by 3x as well."
+      ],
+      "explain": "Divide each term by 3x: 6x<sup>2</sup> ÷ 3x = 2x and 9x ÷ 3x = 3. The quotient is 2x + 3.",
+      "hint": "Divide each term separately."
+    },
+    {
+      "id": "m9-b01-17",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.4",
+      "difficulty": 1,
+      "type": "numeric",
+      "stem": "(14x<sup>2</sup> + 7x) ÷ 7x = ax + b. What is the value of a + b? Enter your answer as a number.",
+      "answer": "3",
+      "explain": "14x<sup>2</sup> ÷ 7x = 2x and 7x ÷ 7x = 1. The quotient is 2x + 1, so a = 2, b = 1, and a + b = 3.",
+      "hint": "Divide each term by 7x."
+    },
+    {
+      "id": "m9-b01-18",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (15x<sup>3</sup> − 20x<sup>2</sup> + 5x) ÷ 5x?",
+      "choices": [
+        "3x<sup>2</sup> − 4x",
+        "3x<sup>3</sup> − 4x<sup>2</sup> + 1",
+        "3x<sup>2</sup> − 4x + 5",
+        "3x<sup>2</sup> − 4x + 1"
+      ],
+      "answer": 3,
+      "why": [
+        "5x ÷ 5x = 1, not 0. The last term becomes +1.",
+        "When you divide by x, subtract 1 from each exponent.",
+        "5x ÷ 5x = 1, not 5.",
+        null
+      ],
+      "explain": "Divide each term by 5x: 15x<sup>3</sup> ÷ 5x = 3x<sup>2</sup>, −20x<sup>2</sup> ÷ 5x = −4x, and 5x ÷ 5x = 1. The quotient is 3x<sup>2</sup> − 4x + 1.",
+      "hint": "Divide coefficients and subtract exponents for each term."
+    },
+    {
+      "id": "m9-b01-19",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.4",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "What is (18a<sup>4</sup>b<sup>2</sup> − 12a<sup>2</sup>b) ÷ 6a<sup>2</sup>b?",
+      "choices": [
+        "3a<sup>2</sup>b − 2a<sup>2</sup>b",
+        "3a<sup>6</sup>b<sup>3</sup> − 2",
+        "3a<sup>2</sup>b − 2",
+        "3a<sup>2</sup>b + 2"
+      ],
+      "answer": 2,
+      "why": [
+        "12a<sup>2</sup>b ÷ 6a<sup>2</sup>b = 2, because the variables cancel.",
+        "When dividing powers, SUBTRACT the exponents: a<sup>4</sup> ÷ a<sup>2</sup> = a<sup>2</sup>.",
+        null,
+        "Check the sign: −12 ÷ 6 = −2."
+      ],
+      "explain": "18a<sup>4</sup>b<sup>2</sup> ÷ 6a<sup>2</sup>b = 3a<sup>2</sup>b (divide 18 by 6, subtract exponents). −12a<sup>2</sup>b ÷ 6a<sup>2</sup>b = −2. The quotient is 3a<sup>2</sup>b − 2.",
+      "hint": "Treat each variable separately: divide coefficients, subtract exponents."
+    },
+    {
+      "id": "m9-b01-20",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.4",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "What is (24x<sup>4</sup>y<sup>3</sup> − 36x<sup>2</sup>y<sup>5</sup>) ÷ (−6x<sup>2</sup>y<sup>3</sup>)?",
+      "choices": [
+        "4x<sup>2</sup> − 6y<sup>2</sup>",
+        "−4x<sup>2</sup> + 6y<sup>2</sup>",
+        "−4x<sup>2</sup> − 6y<sup>2</sup>",
+        "−4x<sup>2</sup>y<sup>3</sup> + 6y<sup>2</sup>"
+      ],
+      "answer": 1,
+      "why": [
+        "Dividing by a NEGATIVE changes the signs: 24 ÷ (−6) = −4, and −36 ÷ (−6) = +6.",
+        null,
+        "−36 ÷ (−6) = +6. A negative divided by a negative is positive.",
+        "24x<sup>4</sup>y<sup>3</sup> ÷ (−6x<sup>2</sup>y<sup>3</sup>) = −4x<sup>2</sup>, because y<sup>3</sup> ÷ y<sup>3</sup> = 1."
+      ],
+      "explain": "First term: 24 ÷ (−6) = −4, x<sup>4</sup> ÷ x<sup>2</sup> = x<sup>2</sup>, y<sup>3</sup> ÷ y<sup>3</sup> = 1, giving −4x<sup>2</sup>. Second term: −36 ÷ (−6) = 6, x<sup>2</sup> ÷ x<sup>2</sup> = 1, y<sup>5</sup> ÷ y<sup>3</sup> = y<sup>2</sup>, giving +6y<sup>2</sup>.",
+      "hint": "Divide each term by −6x<sup>2</sup>y<sup>3</sup>. Watch the signs and cancel variables."
+    },
+    {
+      "id": "m9-b01-21",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.7",
+      "difficulty": 1,
+      "type": "mc",
+      "stem": "Which expression is the factored form of x<sup>2</sup> + 5x + 6?",
+      "choices": [
+        "(x + 2)(x + 3)",
+        "(x + 1)(x + 6)",
+        "(x + 5)(x + 6)",
+        "(x − 2)(x − 3)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "(x + 1)(x + 6) = x<sup>2</sup> + 7x + 6. The middle term should be 5x.",
+        "That multiplies to x<sup>2</sup> + 11x + 30. You need numbers that multiply to 6 and add to 5.",
+        "That multiplies to x<sup>2</sup> − 5x + 6. The middle term should be +5x."
+      ],
+      "explain": "Find two numbers that multiply to 6 and add to 5: 2 and 3. So x<sup>2</sup> + 5x + 6 = (x + 2)(x + 3).",
+      "hint": "Which two numbers multiply to 6 and add to 5?"
+    },
+    {
+      "id": "m9-b01-22",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.7",
+      "difficulty": 2,
+      "type": "multi",
+      "stem": "Select TWO factors of x<sup>2</sup> − 5x − 14.",
+      "choices": [
+        "(x − 7)",
+        "(x + 2)",
+        "(x + 7)",
+        "(x − 2)",
+        "(x − 14)"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "why": [
+        null,
+        null,
+        "(x + 7)(x − 2) = x<sup>2</sup> + 5x − 14. The sign of the middle term is wrong.",
+        "(x − 2)(x + 7) = x<sup>2</sup> + 5x − 14. The signs are swapped.",
+        "(x − 14)(x + 1) = x<sup>2</sup> − 13x − 14. The pair must add to −5."
+      ],
+      "explain": "Find two numbers that multiply to −14 and add to −5: −7 and 2. So x<sup>2</sup> − 5x − 14 = (x − 7)(x + 2). Check: x<sup>2</sup> + 2x − 7x − 14 = x<sup>2</sup> − 5x − 14. ✓",
+      "hint": "Find two numbers with a product of −14 and a sum of −5."
+    },
+    {
+      "id": "m9-b01-23",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Factor: 2x<sup>2</sup> + 7x + 3",
+      "choices": [
+        "(2x + 3)(x + 1)",
+        "(2x + 1)(x + 1)",
+        "(2x + 1)(x + 3)",
+        "(x + 7)(x + 3)"
+      ],
+      "answer": 2,
+      "why": [
+        "Multiply to check: (2x + 3)(x + 1) = 2x<sup>2</sup> + 5x + 3. The middle term should be 7x.",
+        "That gives 2x<sup>2</sup> + 3x + 1. The last term should be 3.",
+        null,
+        "That gives x<sup>2</sup> + 10x + 21. The leading coefficient must be 2."
+      ],
+      "explain": "Look for factors of 2x<sup>2</sup> and of 3 that give a middle term of 7x. (2x + 1)(x + 3) = 2x<sup>2</sup> + 6x + x + 3 = 2x<sup>2</sup> + 7x + 3. ✓",
+      "hint": "Try each combination and check the middle term by multiplying."
+    },
+    {
+      "id": "m9-b01-24",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.7",
+      "difficulty": 2,
+      "type": "mc",
+      "stem": "Factor: 9x<sup>2</sup> − 16",
+      "choices": [
+        "(3x − 4)<sup>2</sup>",
+        "(3x − 4)(3x + 4)",
+        "(9x − 16)(x + 1)",
+        "(3x + 4)<sup>2</sup>"
+      ],
+      "answer": 1,
+      "why": [
+        "(3x − 4)<sup>2</sup> = 9x<sup>2</sup> − 24x + 16. A difference of squares has no middle term.",
+        null,
+        "That does not multiply to 9x<sup>2</sup> − 16.",
+        "(3x + 4)<sup>2</sup> = 9x<sup>2</sup> + 24x + 16. A difference of squares uses one + and one −."
+      ],
+      "explain": "9x<sup>2</sup> = (3x)<sup>2</sup> and 16 = 4<sup>2</sup>, so it is a difference of squares: a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b). So 9x<sup>2</sup> − 16 = (3x − 4)(3x + 4).",
+      "hint": "Is each term a perfect square? What pattern does that suggest?"
+    },
+    {
+      "id": "m9-b01-25",
+      "skill": "MA.912.AR.1",
+      "standard": "MA.912.AR.1.7",
+      "difficulty": 3,
+      "type": "mc",
+      "stem": "Factor completely: 3x<sup>2</sup> − 12x − 15",
+      "choices": [
+        "3(x − 5)(x + 1)",
+        "(3x − 15)(x + 1)",
+        "3(x + 5)(x − 1)",
+        "(x − 5)(3x + 3)"
+      ],
+      "answer": 0,
+      "why": [
+        null,
+        "This is equal to the original, but it is not completely factored. 3x − 15 still has a common factor of 3.",
+        "That multiplies to 3x<sup>2</sup> + 12x − 15. The signs are swapped.",
+        "This is equal to the original, but 3x + 3 still has a common factor of 3."
+      ],
+      "explain": "Factor out the GCF first: 3(x<sup>2</sup> − 4x − 5). Then find two numbers that multiply to −5 and add to −4: −5 and 1. So 3x<sup>2</sup> − 12x − 15 = 3(x − 5)(x + 1).",
+      "hint": "Look for a common factor first. Then factor what is left."
+    }
+  ]
+}
