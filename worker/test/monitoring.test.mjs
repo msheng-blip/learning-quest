@@ -43,6 +43,11 @@ test("question catalog: save AI questions once, fetch unseen ones", async () => 
   assert.ok(!ids.includes(id + "dup"), "duplicate content stored once");
   const ex = await call(`questions?subject=math&skill=MA.8.AR.1&source=ai&exclude=${id}`, { token });
   assert.ok(!ex.j.questions.some(q => q.id === id), "exclude list respected");
+  // a long seen-list (D1 allows only 100 bound variables per query)
+  const many = Array.from({ length: 300 }, (_, i) => "seen-" + i).concat(id).join(",");
+  const big = await call(`questions?subject=math&skill=MA.8.AR.1&source=ai&exclude=${many}`, { token });
+  assert.equal(big.status, 200, "300 excluded ids work");
+  assert.ok(!big.j.questions.some(q => q.id === id), "long exclude list respected");
 });
 
 test("answers: one row each, re-sends ignored, stats", async () => {

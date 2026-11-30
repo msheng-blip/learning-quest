@@ -262,7 +262,8 @@ async function route(req, env, url) {
     if (q.get("grade")) { where.push("grade = ?"); args.push(+q.get("grade")); }
     if (q.get("exclude")) {                       // ids the kid has already seen
       const ex = q.get("exclude").split(",").filter(x => /^[\w.-]{1,80}$/.test(x)).slice(0, 400);
-      if (ex.length) { where.push(`id NOT IN (${ex.map(() => "?").join(",")})`); args.push(...ex); }
+      // one JSON parameter: D1 allows only 100 bound variables per query
+      if (ex.length) { where.push("id NOT IN (SELECT value FROM json_each(?))"); args.push(JSON.stringify(ex)); }
     }
     const limit = Math.min(+q.get("limit") || 20, 100);
     if (q.get("passageSet")) {               // reading: one passage the kid hasn't used, with all its questions
