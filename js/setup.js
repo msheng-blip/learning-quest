@@ -168,12 +168,12 @@ K.setup = (function () {
 
     function buildUI() {
       let toks = [];
-      const tileLabel = t => t.k === "n" ? K.fmt(/\//.test(t.s) ? `{{${t.s}}}` : K.esc(t.s)) : t.k === "op" ? OPS[t.v] : t.k;
+      const tileLabel = t => t.k === "n" ? K.fmt(/\//.test(t.s) ? `{{${t.s}}}` : K.esc(t.s)) : t.k === "op" ? OPS[t.v] : t.k;   // "=", "?", "(", ")" show as themselves
       const nums = K.shuffle(st.numbers);
       card.innerHTML = `${head}<p>Build the number sentence that solves the problem — no calculating yet! Some problems also need a fact you know (like 16 ounces in a pound or 60 minutes in an hour).</p>
         <div class="build-expr" aria-live="polite"></div>
         <div class="tiles">${nums.map(n => `<button class="tile num" data-n="${K.esc(n)}">${tileLabel({ k: "n", s: n })}</button>`).join("")}<button class="tile ctl" data-c="type" title="Type another number">✏️ Number</button></div>
-        <div class="tiles">${["+", "-", "*", "/"].map(o => `<button class="tile op" data-o="${o}">${OPS[o]}</button>`).join("")}<button class="tile op" data-p="(">(</button><button class="tile op" data-p=")">)</button><button class="tile ctl" data-c="back">⌫</button><button class="tile ctl" data-c="clear">Clear</button></div>
+        <div class="tiles">${["+", "-", "*", "/"].map(o => `<button class="tile op" data-o="${o}">${OPS[o]}</button>`).join("")}<button class="tile op" data-p="(">(</button><button class="tile op" data-p=")">)</button><button class="tile op" data-p="=">=</button><button class="tile op var" data-p="x" title="the unknown number (the answer)">x</button><button class="tile op var" data-p="?" title="the answer we're looking for">?</button><button class="tile ctl" data-c="back">⌫</button><button class="tile ctl" data-c="clear">Clear</button></div>
         <div class="row" style="justify-content:flex-start"><button class="btn small primary" id="buildCheck" disabled>Check my setup ✓</button><button class="btn small ghost" id="setupStuck">😕 I'm stuck — show me</button></div>
         <div class="setup-msg small"></div>`;
       const show = () => {
@@ -202,7 +202,29 @@ K.setup = (function () {
       });
       card.querySelector("#buildCheck").addEventListener("click", () => {
         const msg = card.querySelector(".setup-msg");
-        const v = evalTokens(toks);
+        // An expression, or an equation with an unknown (x or ?) anywhere: "? = 6 × 16 − 12 × 5", "3x + 5 = 20".
+        // An equation is right when it is true with the answer in place of the unknown, and false for other numbers.
+        const isVar = t => t.k === "x" || t.k === "?";
+        const implicit = list => list.reduce((out, t) => {           // 3x -> 3 × x, 2(4) -> 2 × (4)
+          const prev = out[out.length - 1];
+          if (prev && (prev.k === "n" || prev.k === ")" || isVar(prev)) && (isVar(t) || t.k === "(" || (t.k === "n" && isVar(prev)))) out.push({ k: "op", v: "*" });
+          out.push(t); return out;
+        }, []);
+        const at = (side, val) => evalTokens(implicit(side.map(t => isVar(t) ? { k: "n", v: val } : t)));
+        const eqs = toks.filter(t => t.k === "=").length, hasVar = toks.some(isVar);
+        let v = null;
+        if (eqs > 1) { msg.innerHTML = "Use only one <b>=</b> sign."; return; }
+        if (eqs === 1) {
+          if (!hasVar) { msg.innerHTML = "Put <b>x</b> (or <b>?</b>) where the unknown number goes, like <b>3 × x + 5 = 20</b>."; return; }
+          const i = toks.findIndex(t => t.k === "="), L = toks.slice(0, i), R = toks.slice(i + 1), tv = target(item);
+          if (!L.length || !R.length) { msg.innerHTML = "Put something on both sides of the <b>=</b>."; return; }
+          const l1 = at(L, tv), r1 = at(R, tv);
+          if (l1 == null || r1 == null) { msg.innerHTML = "That isn't a complete number sentence yet — check your operations and parentheses."; return; }
+          v = same(l1, r1) && !same(at(L, tv + 7), at(R, tv + 7)) ? tv : NaN;
+        } else {
+          if (hasVar) { msg.innerHTML = "Use <b>=</b> with the unknown, like <b>x = 6 × 2</b> — or leave it out."; return; }
+          v = evalTokens(implicit(toks));
+        }
         if (v == null) { msg.innerHTML = "That isn't a complete number sentence yet — check your operations and parentheses."; return; }
         const usedAll = st.uses.every(u => toks.some(t => t.k === "n" && t.s === u));
         if (same(v, target(item)) && usedAll) { card.querySelector(".build-expr").classList.add("right"); return finish(tries ? "retry" : "first"); }

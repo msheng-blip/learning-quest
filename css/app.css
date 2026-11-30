@@ -418,3 +418,4 @@ input.fillin { font: inherit; font-size: 1.05rem; padding: 8px 10px; border-radi
 .attn { z-index: 65; background: rgba(20, 16, 50, .6); }
 .attn-code { font-size: 2.6rem; font-weight: 900; letter-spacing: 10px; margin: 6px 0 10px; color: var(--brand); user-select: none; }
 .attn-in { font: inherit; font-size: 1.8rem; width: 6ch; text-align: center; letter-spacing: 6px; padding: 8px; border-radius: 12px; border: 3px solid var(--brand); background: var(--card); color: var(--ink); }
+.tile.var { font-style: italic; font-weight: 800; color: var(--brand); border-color: var(--brand); }
