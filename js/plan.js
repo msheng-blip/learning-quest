@@ -248,7 +248,7 @@ K.plan = (function () {
   }
 
   /* ---------------- the learning cycle ---------------- */
-  const isTest = s => !s.training && !s.writing && !s.cs && s.module !== "fix";
+  const isTest = s => !s.training && !s.writing && !s.cs && s.module !== "fix" && s.module !== "cover";
   function lastTest(kd, subject) {
     return kd.sessions.filter(s => s.subject === subject && isTest(s) && s.status === "done").sort((a, b) => a.startedAt - b.startedAt).pop() || null;
   }
@@ -276,6 +276,10 @@ K.plan = (function () {
     if (!E().fixedToday(kd, subject) && E().mistakeQueue(kd, subject).open.length)
       return { kind: "fix", subject, open: E().mistakeQueue(kd, subject).open.length };
     if (due.length) return { kind: "review", skills: due.slice(0, 4) };
+    if ((subject === "math" || subject === "ela") && !E().coveredToday(kd, subject)) {
+      const g = E().coverage(kd, kidId, subject).find(x => x.untested.length);
+      if (g) return { kind: "cover", subject, grade: g.grade, left: g.untested.length, total: g.total };
+    }
     const t = lastTest(kd, subject);
     if (!t || (Date.now() - (t.finishedAt || t.startedAt)) / 864e5 >= (S().retestDays || 14)) return { kind: "test", subject };
     const q = trainQueue(kd, subject);
@@ -294,6 +298,7 @@ K.plan = (function () {
       if (s.cs === "robot") return { icon: "🤖", label: "Robot puzzles", desc: "Keep guiding the robot." };
       if (s.cs === "python") return { icon: "🐍", label: "Python coding", desc: "Keep coding." };
       if (s.module === "fix" || s.module === "review") return { icon: "🔁", label: "Review", desc: "Finish your review." };
+      if (s.module === "cover") return { icon: "🗺️", label: "Benchmark check", desc: "Finish your benchmark check." };
       if (s.training) return s.module === "review" ? { icon: "🔁", label: "Review", desc: "Quick checks so skills stick." } : { icon: "🎯", label: "Training", desc: "Practice the skills the test found." };
       if (r.kind === "explore" && r.phase === "quiz") return { icon: "🧭", label: `Explorer test · Part ${(r.ex && r.ex.part) || 1}`, desc: `Up to ${S().partMinutes || 40} minutes per part.` };
       if (r.phase === "results" || r.phase === "review") return { icon: "🔍", label: "Test results", desc: "See what the test found." };
@@ -305,6 +310,7 @@ K.plan = (function () {
       fix: mod.subject === "write"
         ? { icon: "🔁", label: "Review", desc: "Rewrite one of your answers from this month using the feedback — make it even better!" }
         : { icon: "🔁", label: "Review", desc: `${mod.open} skill${mod.open === 1 ? "" : "s"} you missed in the last month. A few quick questions — let's make them stick!` },
+      cover: { icon: "🗺️", label: "Benchmark check", desc: `Grade ${mod.grade}: ${mod.left} of ${mod.total} benchmarks you haven't been tested on yet. A few quick questions to fill in your map!` },
       review: { icon: "🔁", label: "Review", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} due for a quick check so they stick.` },
       train: { icon: "🎯", label: "Training", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} the test found.` },
       write: { icon: "✍️", label: "Writing", desc: "Read a short article and write 4–6 sentence answers." },

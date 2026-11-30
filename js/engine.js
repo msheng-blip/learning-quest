@@ -97,8 +97,72 @@ K.engine = (function () {
       } else if (b.lastMiss) b.rightAfter++;
     }
     const all = Object.values(by).filter(b => b.lastMiss);
-    return { open: all.filter(b => b.rightAfter < 2).sort((a, b) => b.misses - a.misses || b.lastMiss - a.lastMiss), fixed: all.filter(b => b.rightAfter >= 2) };
+    // foundations first: lower-grade gaps (e.g. Grade 4 geometry) before higher-grade misses; then most-missed, most recent
+    return { open: all.filter(b => b.rightAfter < 2).sort((a, b) => (a.grade || 0) - (b.grade || 0) || b.misses - a.misses || b.lastMiss - a.lastMiss), fixed: all.filter(b => b.rightAfter >= 2) };
   }
+  /* ---------- 🗺️ Benchmark check: every benchmark gets tested ----------
+     The explorer finds the level quickly and samples only a few benchmarks per grade. This covers the rest:
+     the school grade first (FAST report focus benchmarks at the front), then the kid's level and one above. */
+  function coverageGrades(kd, kidId, subject) {
+    const k = kidCfg(kidId), school = Math.max(3, Math.min(9, +k.grade || 3));
+    const lvl = kidLevel(kd, kidId, subject);
+    const out = [];
+    for (let g = school; g <= Math.max(school, lvl + 1); g++) if (B().has(subject, g)) out.push(g);   // every grade from school grade to one above level
+    return out;
+  }
+  function testedStandards(kd, subject) {
+    const set = new Set();
+    kd.sessions.filter(s => s.subject === subject).forEach(s => s.rounds.forEach(r => (r.responses || []).forEach(x => { if (x.standard) set.add(x.standard); })));
+    return set;
+  }
+  function coverage(kd, kidId, subject) {
+    const tested = testedStandards(kd, subject);
+    const focus = (kidCfg(kidId).focus || {})[subject] || [];
+    return coverageGrades(kd, kidId, subject).map(g => {
+      const all = B().benchmarksFor(subject, g).filter(c => B().itemsForGrade(subject, g).some(i => i.standard === c));
+      const untested = all.filter(c => !tested.has(c)).sort((a, b) => (focus.includes(b) ? 1 : 0) - (focus.includes(a) ? 1 : 0));
+      return { grade: g, total: all.length, tested: all.length - untested.length, untested };
+    });
+  }
+  function coveredToday(kd, subject) {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+    return kd.sessions.some(s => s.subject === subject && s.module === "cover" && s.startedAt >= d0.getTime());
+  }
+  function newCoverSession(kd, kidId, subject, max = 10) {
+    const g = coverage(kd, kidId, subject).find(x => x.untested.length);
+    if (!g) return null;
+    const used = new Set(), plan = [];
+    const items = B().itemsForGrade(subject, g.grade);
+    if (subject === "ela") {
+      // reading: whole passages, choosing the ones that cover the most untested benchmarks; then vocabulary items
+      const want = new Set(g.untested);
+      const passages = B().passagesFor(subject, g.grade).map(p => ({ p, its: items.filter(i => i.passage === p.id) }))
+        .map(x => Object.assign(x, { hits: new Set(x.its.map(i => i.standard).filter(c => want.has(c))).size })).filter(x => x.hits).sort((a, b) => b.hits - a.hits);
+      for (const x of passages.slice(0, 2)) { x.its.slice(0, 6).forEach(i => { plan.push(i.id); used.add(i.id); want.delete(i.standard); }); }
+      for (const c of [...want]) {
+        if (plan.length >= max + 2) break;
+        const it = pickFrom(items.filter(i => i.standard === c && !i.passage), 2, kd, used);
+        if (it) { plan.push(it.id); used.add(it.id); }
+      }
+    } else {
+      for (const c of g.untested) {
+        if (plan.length >= max) break;
+        const it = pickFrom(items.filter(i => i.standard === c), 2, kd, used);
+        if (it) { plan.push(it.id); used.add(it.id); }
+      }
+    }
+    if (!plan.length) return null;
+    const r = newRound(g.grade, "check");
+    r.plan = plan; r.length = plan.length; r.fix = true; r.cover = true;
+    const sess = {
+      id: K.uid(), subject, startedAt: Date.now(), updatedAt: Date.now(), finishedAt: null, status: "active", module: "cover",
+      baseGrade: g.grade, maxGrade: g.grade, roundIdx: 0, usedItems: [], rounds: [r], kidId, focus: ((kidCfg(kidId).focus || {})[subject] || []).slice(),
+    };
+    kd.sessions.push(sess);
+    K.save();
+    return sess;
+  }
+
   function fixedToday(kd, subject) {
     const d0 = new Date(); d0.setHours(0, 0, 0, 0);
     return kd.sessions.some(s => s.subject === subject && s.module === "fix" && s.startedAt >= d0.getTime());
@@ -803,7 +867,7 @@ K.engine = (function () {
   }
 
   return {
-    partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession,
+    partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession, coverage, coveredToday, newCoverSession,
     getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
     upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,

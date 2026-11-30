@@ -287,6 +287,7 @@
       K.save();
     }
     else if (mod.kind === "fix") { sess = E.newFixSession(d, UI.kidId, subject); if (!sess) return moduleIntro(subject); }
+    else if (mod.kind === "cover") { sess = E.newCoverSession(d, UI.kidId, subject); if (!sess) return moduleIntro(subject); }
     else { sess = E.newTrainSession(d, UI.kidId, subject, mod.skills); sess.module = mod.kind; }
     sess.starsStart = d.stars;
     K.save();
@@ -302,7 +303,7 @@
     const ds = K.plan.describe(mod);
     const t = K.plan.today(k, d, subject);
     const stages = subject === "cs" ? [["test", "🧠 Check-up"], ["teach", "📖 Learn"], ["train", "🎯 Train"], ["robot", "🤖 Robots"], ["python", "🐍 Python"]]
-      : subject === "write" ? [] : [["fix", "🔁 Review"], ["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"]];
+      : subject === "write" ? [] : [["fix", "🔁 Review"], ["cover", "🗺️ Check"], ["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"]];
     const here = mod.kind === "review" ? "fix" : mod.kind;
     render(`<div class="page narrow"><div class="card mission">
       <div class="big-emoji">${ds.icon}</div>
@@ -1383,7 +1384,7 @@
       <div class="card"><h3>🎯 Focus list — needs improvement</h3>${focus.length ? `<ul class="focus">${focus.map(s => `<li><b>${K.esc(skillName(subject, s.skill))}</b> <span class="muted">${gradeName(s.grade)} · ${s.skill} · ${s.c}/${s.n} correct</span></li>`).join("")}</ul>` : `<p class="muted">Nothing flagged yet.</p>`}</div>
       <div class="card"><h3>Skills</h3>
         <div class="subj-toggle noprint"><button class="tab ${UI.parentView !== "bench" ? "on" : ""}" data-view="topic">By topic</button><button class="tab ${UI.parentView === "bench" ? "on" : ""}" data-view="bench">By FAST benchmark</button></div>
-        ${UI.parentView === "bench" ? benchmarkTable(subject, sessions) : `<div class="legend">${Object.entries(K.STATUS).map(([key, v]) => `<button class="badge ${v.cls} ${filt === key ? "sel" : ""}" data-filter="${key}">${v.icon} ${v.label}: ${counts[key]}</button>`).join("")}<button class="badge ${filt === "all" ? "sel" : ""}" data-filter="all">All: ${stats.length}</button></div>
+        ${UI.parentView === "bench" ? coverageNote(d, kidId, subject) + benchmarkTable(subject, sessions) : `<div class="legend">${Object.entries(K.STATUS).map(([key, v]) => `<button class="badge ${v.cls} ${filt === key ? "sel" : ""}" data-filter="${key}">${v.icon} ${v.label}: ${counts[key]}</button>`).join("")}<button class="badge ${filt === "all" ? "sel" : ""}" data-filter="all">All: ${stats.length}</button></div>
         ${rows.length ? `<table class="data wide"><thead><tr><th>Grade</th><th>Skill</th><th>Tried</th><th>Right</th><th>Status</th><th>Last</th></tr></thead><tbody>
         ${rows.map(s => { const st = K.STATUS[s.status]; const sk = KIDS_BANK.skill(subject, s.skill); return `<tr><td>${s.grade}</td><td><b>${K.esc(sk ? sk.name : s.skill)}</b><br><span class="muted small">${s.skill}${sk ? " · " + K.esc(sk.strand) : ""}</span></td><td>${s.n}</td><td>${Math.round(s.acc * 100)}%</td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td class="small">${fmtDate(s.last)}</td></tr>`; }).join("")}
         </tbody></table>` : `<p class="muted">No skills yet.</p>`}`}</div>
@@ -1569,6 +1570,13 @@
   }
 
   /* Every benchmark of each grade the kid has been tested on, including ones not tried yet. */
+  function coverageNote(d, kidId, subject) {
+    if (subject !== "math" && subject !== "ela") return "";
+    const cov = E.coverage(d, kidId, subject);
+    if (!cov.length) return "";
+    return `<p class="small">🗺️ <b>Benchmark coverage:</b> ${cov.map(c => `${gradeName(c.grade)} ${c.tested}/${c.total}`).join(" · ")}. The explorer test only samples a few benchmarks per grade to find the level; a daily <b>Benchmark check</b> (about 10 questions) tests the rest — school grade first, FAST focus benchmarks at the front.</p>`;
+  }
+
   function benchmarkTable(subject, sessions) {
     const resp = sessions.flatMap(s => s.rounds.flatMap(r => r.responses));
     const grades = [...new Set(resp.map(r => r.grade))].sort((a, b) => a - b);

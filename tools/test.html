@@ -353,6 +353,7 @@
     const fx = E.newFixSession(kdT, "tester", "math");
     ok(fx && fx.rounds[0].plan.length >= 1 && fx.module === "fix", "review session built from missed benchmarks");
     fx.status = "done";
+    ["math", "ela"].forEach(sj => kdT.sessions.push({ id: "cov-" + sj, subject: sj, module: "cover", status: "done", startedAt: Date.now(), updatedAt: Date.now(), rounds: [{ kind: "check", responses: [] }] }));   // today's benchmark check done
     const nm = K.plan.nextModule(kdT, "tester", "math");
     ok(nm.kind === "train" && nm.skills.includes("MA.5.NSO.1"), "cycle: after Review, train what the test found (" + nm.kind + ")");
     r0.teachResults = { "MA.5.NSO.1": "passed" };
@@ -427,6 +428,21 @@
       ok(K.cs.robotLevel(kdC) === 3, "robot progress from session logs");
       sc.status = "done";
       ok(["robot", "python", "test", "fix"].includes(K.plan.nextModule(kdC, "tester", "cs").kind), "cs cycle gives a module");
+    }
+    // 🗺️ benchmark check: untested benchmarks of the school grade, one question each
+    {
+      const kdV = K.kidData(K.state, "tester"); const saved = kdV.sessions; kdV.sessions = [];
+      const cov = E.coverage(kdV, "tester", "math");
+      ok(cov.length && cov[0].grade === 5 && cov[0].untested.length === cov[0].total, "coverage starts at the school grade, nothing tested");
+      ok(K.plan.nextModule(kdV, "tester", "math").kind === "cover" || K.plan.nextModule(kdV, "tester", "math").kind === "fix", "cycle offers a benchmark check");
+      const cs = E.newCoverSession(kdV, "tester", "math");
+      const stds = cs.rounds[0].plan.map(id => E.getItem(kdV, id).standard);
+      ok(stds.length === 10 && new Set(stds).size === 10, "10 questions, 10 different untested benchmarks");
+      cs.status = "done";
+      ok(!K.plan.nextModule(kdV, "tester", "math").kind.match(/^cover$/), "only one benchmark check per day");
+      const ce = E.newCoverSession(kdV, "tester", "ela");
+      ok(ce && ce.rounds[0].plan.some(id => E.getItem(kdV, id).passage), "reading check uses whole passages");
+      kdV.sessions = saved;
     }
     // an old writing task filed under "ela" never hijacks the Reading box
     {
