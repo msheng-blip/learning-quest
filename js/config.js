@@ -53,3 +53,22 @@ K.SUBJECTS = {
 K.BANK_SUBJECTS = ["math", "ela", "cs"];
 
 K.AVATARS = ["🦊", "🚀", "🦄", "🐉", "🐼", "🦁", "🐬", "🦖", "🌟", "⚡", "🐙", "🦉"];
+
+/* 📏 Conversion facts shown on math questions that mention units (like the FAST reference sheet).
+   Only the groups whose words appear in the question are shown. */
+K.CONVERSIONS = [
+  { name: "Weight", re: /\b(pounds?|lbs?|ounces?|oz|tons?)\b/i, rows: ["1 pound (lb) = 16 ounces (oz)", "1 ton = 2,000 pounds"] },
+  { name: "Length", re: /\b(inch(es)?|in\.|f(oo|ee)t|ft|yards?|yd|miles?|mi)\b/i, rows: ["1 foot (ft) = 12 inches (in)", "1 yard (yd) = 3 feet = 36 inches", "1 mile (mi) = 5,280 feet = 1,760 yards"] },
+  { name: "Liquid volume", re: /\b(cups?|pints?|pt|quarts?|qt|gallons?|gal|fluid ounces?|fl\.? ?oz)\b/i, rows: ["1 cup (c) = 8 fluid ounces (fl oz)", "1 pint (pt) = 2 cups", "1 quart (qt) = 2 pints = 4 cups", "1 gallon (gal) = 4 quarts = 8 pints = 16 cups"] },
+  { name: "Time", re: /\b(seconds?|minutes?|min|hours?|hr|days?|weeks?|months?|years?)\b/i, rows: ["1 minute = 60 seconds", "1 hour = 60 minutes", "1 day = 24 hours", "1 week = 7 days", "1 year = 12 months = 52 weeks = 365 days"] },
+  { name: "Metric length", re: /\b(millimet(er|re)s?|mm|centimet(er|re)s?|cm|met(er|re)s?|kilomet(er|re)s?|km)\b/i, rows: ["1 centimeter (cm) = 10 millimeters (mm)", "1 meter (m) = 100 centimeters = 1,000 millimeters", "1 kilometer (km) = 1,000 meters"] },
+  { name: "Metric mass", re: /\b(grams?|g|kilograms?|kg|milligrams?|mg)\b/i, rows: ["1 kilogram (kg) = 1,000 grams (g)", "1 gram = 1,000 milligrams (mg)"] },
+  { name: "Metric volume", re: /\b(lit(er|re)s?|L|millilit(er|re)s?|mL)\b/, rows: ["1 liter (L) = 1,000 milliliters (mL)"] },
+  { name: "Money", re: /\b(cents?|dimes?|nickels?|quarters?|pennies|penny)\b/i, rows: ["1 dollar = 100 cents", "1 quarter = 25¢ · 1 dime = 10¢ · 1 nickel = 5¢ · 1 penny = 1¢"] },
+];
+K.conversionsFor = function (item) {
+  if (!item || !/^MA\./.test(item.skill || item.standard || "")) return [];
+  const txt = [item.stem].concat(item.choices || []).join(" ").replace(/<[^>]+>/g, " ");
+  // "quarter" in a fraction question isn't money; "min" inside words is handled by \b
+  return K.CONVERSIONS.filter(c => c.re.test(txt) && !(c.name === "Money" && !/\$|cents?|¢|coins?|dollars?/i.test(txt)));
+};

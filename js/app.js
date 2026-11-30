@@ -388,7 +388,10 @@
         ${review ? "" : `<div class="keypad">${["7", "8", "9", "/", "4", "5", "6", ".", "1", "2", "3", "−", "0", "space", "⌫"].map(k => `<button class="nkey ${k === "space" ? "wide" : ""}" data-k="${k}">${k === "space" ? "space (mixed #)" : k}</button>`).join("")}</div>`}
         <p class="muted small">Fractions like 3/4, mixed numbers like 2 1/2, or decimals.</p></div>`;
     }
-    const q = `<div class="question"><div class="stem">${K.html(item.stem, untrusted)}</div>${answer}</div>`;
+    const conv = K.conversionsFor(item);
+    const chart = conv.length && !review ? `<details class="refsheet"><summary>📏 Conversion chart</summary>
+      <div class="ref-groups">${conv.map(c => `<div><b>${K.esc(c.name)}</b><ul>${c.rows.map(r => `<li>${K.esc(r)}</li>`).join("")}</ul></div>`).join("")}</div></details>` : "";
+    const q = `<div class="question"><div class="stem">${K.html(item.stem, untrusted)}</div>${chart}${answer}</div>`;
     if (!p) return `<div class="qwrap">${q}</div>`;
     const p2 = item.passage2 ? E.getPassage(d, item.passage2) : null;
     const one = x => `<h3>${K.esc(x.title)}</h3>${x.author && x.author !== "Original" ? `<p class="muted small">${K.esc(x.author)}</p>` : ""}<div class="ptext ${x.genre}">${K.html(x.html, !!x.ai)}</div>`;
@@ -1010,6 +1013,7 @@
     ss.speak(u);
   }
   app.addEventListener("click", e => { if (e.target.closest && e.target.closest("#speak")) speakPage(); });
+  app.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("refsheet") && e.target.open) logEv("conversion-chart", { s: UI.sessNow && UI.sessNow.subject }); }, true);
 
   /* ================= Climb / finish ================= */
   function nextLevel(sess) {

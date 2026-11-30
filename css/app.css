@@ -419,3 +419,9 @@ input.fillin { font: inherit; font-size: 1.05rem; padding: 8px 10px; border-radi
 .attn-code { font-size: 2.6rem; font-weight: 900; letter-spacing: 10px; margin: 6px 0 10px; color: var(--brand); user-select: none; }
 .attn-in { font: inherit; font-size: 1.8rem; width: 6ch; text-align: center; letter-spacing: 6px; padding: 8px; border-radius: 12px; border: 3px solid var(--brand); background: var(--card); color: var(--ink); }
 .tile.var { font-style: italic; font-weight: 800; color: var(--brand); border-color: var(--brand); }
+
+/* ---------- 📏 conversion chart ---------- */
+.refsheet { margin: 8px 0 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); }
+.refsheet summary { cursor: pointer; padding: 8px 12px; font-weight: 700; color: var(--brand); }
+.ref-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 16px; padding: 0 14px 10px; }
+.ref-groups ul { margin: 4px 0; padding-left: 18px; }

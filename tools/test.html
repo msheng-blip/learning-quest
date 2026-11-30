@@ -201,6 +201,15 @@
   ok(SU.evalExpr("48 − 6 × 2") === 36, "eval unicode ops");
   ok(SU.evalExpr("(4+") === null, "eval incomplete");
   {
+    // 📏 conversion chart: only the relevant groups
+    const it1 = { skill: "MA.5.M.1", stem: "A baker has 6 pounds of flour. Each loaf uses 12 ounces." };
+    const g1 = K.conversionsFor(it1).map(c => c.name);
+    ok(g1.length === 1 && g1[0] === "Weight", "weight question shows only the weight chart (" + g1 + ")");
+    ok(K.conversionsFor({ skill: "MA.4.M.1", stem: "The movie is 2 hours 15 minutes long. How many minutes?" }).map(c => c.name).join() === "Time", "time chart");
+    ok(!K.conversionsFor({ skill: "MA.4.FR.1", stem: "What is one quarter of 12?" }).length, "fractions with 'quarter' don't show money");
+    ok(!K.conversionsFor({ skill: "ELA.5.R.1.1", stem: "It weighed 3 pounds." }).length, "reading questions don't get the chart");
+  }
+  {
     // a setup that needs a known fact (16 oz in a pound) that isn't written in the problem
     const bake = { id: "t-bake", type: "numeric", answer: "36", stem: "A baker has 6 pounds of flour. Each loaf uses 12 ounces. After 5 loaves, how many ounces are left?" };
     const raw = { applicable: true, prompt: "Which setup?", choices: ["6 × 16 − 12 × 5", "6 − 12 × 5", "6 × 12 − 5", "(6 + 12) × 5"], answer: 0, why: ["", "a", "b", "c"], expr: "6*16-12*5", uses: ["6", "12", "5"], numbers: ["12", "6", "5"] };
