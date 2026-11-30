@@ -266,7 +266,7 @@ K.plan = (function () {
   function wroteToday(kd) { return kd.sessions.some(s => s.writing && dayKey(s.startedAt) === dayKey()); }
 
   function nextModule(kd, kidId, subject) {
-    const act = E().activeSession(kd, subject) || (subject === "write" ? kd.sessions.find(s => s.writing && s.status === "active") : null);
+    const act = E().activeSession(kd, subject);
     if (act) return { kind: "continue", sess: act };
     if (subject === "write") {
       if (K.writing && !K.writing.reviewedToday(kd) && K.writing.reviewCandidate(kd)) return { kind: "fix", subject };

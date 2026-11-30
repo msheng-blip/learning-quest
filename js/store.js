@@ -39,6 +39,7 @@ K.loadState = function () {
     if (!k.focus) k.focus = def && def.focus ? JSON.parse(JSON.stringify(def.focus)) : { math: [], ela: [] };
     const kd = K.kidData(st, k.id);
     K.migrateStars(kd);
+    K.migrateWriting(kd);
   });
   return st;
 };
@@ -60,6 +61,12 @@ K.migrateStars = function (kd) {
 
 /* One-time upgrade of older settings (v2: longer challenge rounds + auto-level).
    Never touches updatedAt, so an upgraded-but-stale device can't overwrite newer cloud settings. */
+/* Writing tasks started before Writing had its own box were filed under "ela" — move them to "write"
+   (updatedAt bumps so the change syncs to every device). */
+K.migrateWriting = function (kd) {
+  for (const s of kd.sessions || []) if (s.writing && s.subject !== "write") { s.subject = "write"; s.updatedAt = Date.now(); }
+};
+
 K.migrateSettings = function (set) {
   if (!set.v5) {
     set.v5 = true;

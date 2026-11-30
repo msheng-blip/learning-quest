@@ -157,6 +157,7 @@ K.sync = (function () {
   }
   function recomputeStars(kd) {
     K.migrateStars(kd);
+    if (K.migrateWriting) K.migrateWriting(kd);
     kd.stars = kd.sessions.reduce((a, s) => a + (s.stars || 0), 0);
   }
   const kidFile = id => `progress-${id}.json`;

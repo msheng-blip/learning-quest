@@ -425,6 +425,17 @@
       sc.status = "done";
       ok(["robot", "python", "test", "fix"].includes(K.plan.nextModule(kdC, "tester", "cs").kind), "cs cycle gives a module");
     }
+    // an old writing task filed under "ela" never hijacks the Reading box
+    {
+      const kdW = K.kidData(K.state, "tester");
+      const old = { id: "oldw", subject: "ela", writing: true, status: "active", startedAt: Date.now(), updatedAt: 1, rounds: [{ kind: "write", w: { textId: "w-g5-1", step: "answer", idx: 0, answers: [] }, responses: [] }] };
+      kdW.sessions.push(old);
+      ok(!E.activeSession(kdW, "ela"), "Reading box ignores a paused writing task");
+      ok(E.activeSession(kdW, "write") === old, "Writing box resumes it");
+      K.migrateWriting(kdW);
+      ok(old.subject === "write" && old.updatedAt > 1, "old writing task relabeled and synced");
+      kdW.sessions = kdW.sessions.filter(s => s.id !== "oldw");
+    }
     // writing coach: drills from an answer, checks, diff
     {
       const t = KIDS_WRITING.find(x => x.grade === 5), pr = t.prompts[0];

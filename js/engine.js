@@ -166,8 +166,10 @@ K.engine = (function () {
     return [...new Set(pick)].filter(id => B().lesson(subject, id) || K.ai.ready()).slice(0, max);
   }
 
+  /* The unfinished session for a box. Writing tasks belong only to the Writing box (older ones were filed under "ela"). */
   function activeSession(kd, subject) {
-    return kd.sessions.find(s => s.subject === subject && s.status === "active") || null;
+    if (subject === "write") return kd.sessions.find(s => s.writing && s.status === "active") || null;
+    return kd.sessions.find(s => s.subject === subject && !s.writing && s.status === "active") || null;
   }
 
   /* ---------- focus (benchmarks missed on the real FAST report) ---------- */

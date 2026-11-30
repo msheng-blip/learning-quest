@@ -1067,7 +1067,7 @@
   /* ================= ✍️ Writing ================= */
   async function startWriting() {
     const d = kd();
-    const act = E.activeSession(d, "write") || d.sessions.find(s => s.writing && s.status === "active");
+    const act = E.activeSession(d, "write");
     if (act) return run(act);
     loading("Finding something good to read…");
     const grade = K.writing.level(d, kid());
