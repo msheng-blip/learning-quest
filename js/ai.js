@@ -385,7 +385,7 @@ Rules:
 - why: one short kid-friendly sentence per choice explaining what is wrong with it ("" for the correct one).
 - expr: if the final answer equals one arithmetic expression built only from the problem's numbers, write it in plain ASCII (digits, decimals, + - * / and parentheses; write a fraction like (3/4)). Otherwise "".
 - uses: the numbers (as written in "numbers") that the correct setup needs.
-- numbers: every number given in the problem, as plain ASCII ("48", "2.5", "3/4"), including any extra numbers that are not needed.
+- numbers: every number given in the problem, as plain ASCII ("48", "2.5", "3/4"), including any extra numbers that are not needed, PLUS any known fact the setup needs that isn't written in the problem (e.g. "16" ounces in a pound, "12" inches in a foot, "60" minutes in an hour, "100" centimeters in a meter). Every number in expr must appear in numbers.
 
 ${list}
 

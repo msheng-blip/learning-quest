@@ -200,6 +200,15 @@
   ok(Math.abs(SU.evalExpr("(3/4)*12") - 9) < 1e-9, "eval fraction");
   ok(SU.evalExpr("48 − 6 × 2") === 36, "eval unicode ops");
   ok(SU.evalExpr("(4+") === null, "eval incomplete");
+  {
+    // a setup that needs a known fact (16 oz in a pound) that isn't written in the problem
+    const bake = { id: "t-bake", type: "numeric", answer: "36", stem: "A baker has 6 pounds of flour. Each loaf uses 12 ounces. After 5 loaves, how many ounces are left?" };
+    const raw = { applicable: true, prompt: "Which setup?", choices: ["6 × 16 − 12 × 5", "6 − 12 × 5", "6 × 12 − 5", "(6 + 12) × 5"], answer: 0, why: ["", "a", "b", "c"], expr: "6*16-12*5", uses: ["6", "12", "5"], numbers: ["12", "6", "5"] };
+    const st = SU.clean(bake, raw);
+    ok(st.build && st.numbers.includes("16"), "setup tiles include facts the setup needs (" + st.numbers.join(",") + ")");
+    const cached = SU.withAllTiles(Object.assign({}, raw, { applicable: true, build: true, numbers: ["12", "6", "5"] }));
+    ok(cached.numbers.includes("16"), "setups already saved on a device get the missing tile too");
+  }
   const suItem = { id: "t-su1", type: "numeric", answer: "14", stem: "48 stickers, gave away 6, shared the rest among 3 friends. How many each?", explain: "(48-6)/3 = 14", skill: "MA.4.NSO.2", standard: "MA.4.NSO.2.4", grade: 4, difficulty: 2 };
   const raw = { applicable: true, prompt: "Which number sentence matches?", choices: ["48 − 6 ÷ 3", "(48 − 6) ÷ 3", "48 ÷ 3 − 6", "(48 + 6) ÷ 3"], answer: 1, why: ["Divides first", "", "Wrong order", "Adds instead"], expr: "(48 - 6) / 3", uses: ["48", "6", "3"], numbers: ["48", "6", "3", "5"] };
   const cl = SU.clean(suItem, raw);

@@ -59,12 +59,24 @@ K.setup = (function () {
     return null;
   }
 
+  /* Numbers the correct expression uses — they must all be tiles, or the setup can't be built. */
+  function exprNumbers(expr) {
+    const t = tokenize(expr || "");
+    return t ? t.filter(x => x.k === "n").map(x => String(x.v)) : [];
+  }
+  function withAllTiles(st) {
+    if (!st || !st.applicable || !st.expr) return st;
+    const have = new Set((st.numbers || []).map(x => String(K.parseNum(x))));
+    const missing = exprNumbers(st.expr).filter(n => !have.has(String(K.parseNum(n))));
+    return missing.length ? Object.assign({}, st, { numbers: [...new Set((st.numbers || []).concat(missing))] }) : st;
+  }
+
   /* Validate what the AI wrote; decide whether tile-building is safe for this item. */
   function clean(item, st) {
     if (!st || !st.applicable) return { applicable: false };
     const a = st.answer | 0;
     if (!Array.isArray(st.choices) || st.choices.length !== 4 || a < 0 || a > 3) return { applicable: false };
-    const numbers = [...new Set((st.numbers || []).map(x => String(x).trim()).filter(x => K.parseNum(x) != null))].slice(0, 8);
+    const numbers = [...new Set((st.numbers || []).map(x => String(x).trim()).filter(x => K.parseNum(x) != null).concat(exprNumbers(st.expr)))].slice(0, 10);
     const uses = (st.uses || []).map(x => String(x).trim()).filter(x => numbers.includes(x));
     const v = st.expr ? evalExpr(st.expr) : null;
     const build = !!(numbers.length >= 2 && uses.length >= 2 && same(v, target(item)));
@@ -91,7 +103,7 @@ K.setup = (function () {
   /* Insert the setup step into the rendered question. Calls onLock(true/false) and onDone(status). */
   async function attach({ kd, item, subject, mode, root, onLock, onDone }) {
     if (!enabledFor(subject, mode) || !item || (item.type !== "mc" && item.type !== "numeric" && item.type !== "multi")) return;
-    let st = (kd.aiSetups || {})[item.id];
+    let st = withAllTiles((kd.aiSetups || {})[item.id]);
     if (st && !st.applicable) return;
     if (!st && !K.ai.ready()) return;
     const q = root.querySelector(".question");
@@ -108,7 +120,7 @@ K.setup = (function () {
       const timeout = new Promise(r => setTimeout(r, mode === "test" ? 9000 : 20000));
       try { await Promise.race([K.ai.generateSetups(kd, [item]), timeout]); } catch (e) { console.warn(e); }
       if (!card.isConnected) return;
-      st = (kd.aiSetups || {})[item.id];
+      st = withAllTiles((kd.aiSetups || {})[item.id]);
       if (!st || !st.applicable) { card.remove(); unlock(); return; }
     }
     let tries = 0;
@@ -128,7 +140,13 @@ K.setup = (function () {
     function pickUI() {
       card.innerHTML = `${head}<p>${K.html(st.prompt, true)}</p>
         <div class="setup-choices">${st.choices.map((c, i) => `<button class="setup-choice" data-si="${i}">${K.html(c, true)}</button>`).join("")}</div>
+        <div class="row" style="justify-content:flex-start"><button class="btn small ghost" id="setupStuck">😕 I'm stuck — show me</button></div>
         <div class="setup-msg small"></div>`;
+      card.querySelector("#setupStuck").addEventListener("click", () => {
+        if (card.classList.contains("done")) return;
+        card.querySelector(`[data-si="${st.answer}"]`).classList.add("right");
+        lockChoices(); finish("shown");
+      });
       card.querySelectorAll(".setup-choice").forEach(b => b.addEventListener("click", () => {
         if (card.classList.contains("done")) return;
         const i = +b.dataset.si;
@@ -152,11 +170,11 @@ K.setup = (function () {
       let toks = [];
       const tileLabel = t => t.k === "n" ? K.fmt(/\//.test(t.s) ? `{{${t.s}}}` : K.esc(t.s)) : t.k === "op" ? OPS[t.v] : t.k;
       const nums = K.shuffle(st.numbers);
-      card.innerHTML = `${head}<p>Build the number sentence that solves the problem. Use the numbers from the problem — no calculating yet!</p>
+      card.innerHTML = `${head}<p>Build the number sentence that solves the problem — no calculating yet! Some problems also need a fact you know (like 16 ounces in a pound or 60 minutes in an hour).</p>
         <div class="build-expr" aria-live="polite"></div>
-        <div class="tiles">${nums.map(n => `<button class="tile num" data-n="${K.esc(n)}">${tileLabel({ k: "n", s: n })}</button>`).join("")}</div>
+        <div class="tiles">${nums.map(n => `<button class="tile num" data-n="${K.esc(n)}">${tileLabel({ k: "n", s: n })}</button>`).join("")}<button class="tile ctl" data-c="type" title="Type another number">✏️ Number</button></div>
         <div class="tiles">${["+", "-", "*", "/"].map(o => `<button class="tile op" data-o="${o}">${OPS[o]}</button>`).join("")}<button class="tile op" data-p="(">(</button><button class="tile op" data-p=")">)</button><button class="tile ctl" data-c="back">⌫</button><button class="tile ctl" data-c="clear">Clear</button></div>
-        <div class="row" style="justify-content:flex-start"><button class="btn small primary" id="buildCheck" disabled>Check my setup ✓</button></div>
+        <div class="row" style="justify-content:flex-start"><button class="btn small primary" id="buildCheck" disabled>Check my setup ✓</button><button class="btn small ghost" id="setupStuck">😕 I'm stuck — show me</button></div>
         <div class="setup-msg small"></div>`;
       const show = () => {
         card.querySelector(".build-expr").innerHTML = toks.length ? toks.map(t => `<span>${tileLabel(t)}</span>`).join(" ") : `<span class="muted">tap the tiles…</span>`;
@@ -171,7 +189,16 @@ K.setup = (function () {
         else if (b.dataset.p) toks.push({ k: b.dataset.p });
         else if (b.dataset.c === "back") toks.pop();
         else if (b.dataset.c === "clear") toks = [];
+        else if (b.dataset.c === "type") {
+          const v = (window.prompt ? window.prompt("Type a number (like 16):") : "") || "";
+          if (K.parseNum(v.trim()) != null) toks.push({ k: "n", v: K.parseNum(v.trim()), s: v.trim() });
+        }
         show();
+      });
+      card.querySelector("#setupStuck").addEventListener("click", () => {
+        if (card.classList.contains("done")) return;
+        card.querySelector(".build-expr").insertAdjacentHTML("afterend", `<div class="build-expr right">${K.html(st.choices[st.answer], true)}</div>`);
+        finish("shown");
       });
       card.querySelector("#buildCheck").addEventListener("click", () => {
         const msg = card.querySelector(".setup-msg");
@@ -192,5 +219,5 @@ K.setup = (function () {
     }
   }
 
-  return { clean, attach, prefetch, enabledFor, evalExpr, evalTokens, tokenize };
+  return { withAllTiles, clean, attach, prefetch, enabledFor, evalExpr, evalTokens, tokenize };
 })();

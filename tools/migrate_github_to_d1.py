@@ -54,6 +54,65 @@ def q(s):
     return "'" + s.replace("'", "''") + "'"
 
 
+
+
+def merge_kid(local, remote):
+    """Same rules as the app's sync (js/sync.js mergeKid): sessions by id (newest updatedAt wins),
+    seen = latest, reviews = newest, active minutes = max per device, activity log = union, AI content = union."""
+    by = {s["id"]: s for s in local.get("sessions", [])}
+    for rs in remote.get("sessions", []):
+        ls = by.get(rs["id"])
+        if not ls or (rs.get("updatedAt") or 0) > (ls.get("updatedAt") or 0):
+            by[rs["id"]] = rs
+    local["sessions"] = sorted(by.values(), key=lambda s: s.get("startedAt") or 0)
+    seen = local.setdefault("seen", {})
+    for k, v in (remote.get("seen") or {}).items():
+        if (seen.get(k) or 0) < v: seen[k] = v
+    rev = local.setdefault("reviews", {})
+    for k, v in (remote.get("reviews") or {}).items():
+        if k not in rev or (rev[k].get("at") or 0) < (v.get("at") or 0): rev[k] = v
+    days = local.setdefault("days", {})
+    for day, subs in (remote.get("days") or {}).items():
+        for sub, devs in (subs or {}).items():
+            d = days.setdefault(day, {}).setdefault(sub, {})
+            for dev, sec in (devs or {}).items():
+                if not (d.get(dev, -1) >= sec): d[dev] = sec
+    have = {(e.get("t"), e.get("ev"), e.get("dev") or "") for e in local.get("log", [])}
+    local["log"] = sorted(local.get("log", []) + [e for e in remote.get("log", []) if (e.get("t"), e.get("ev"), e.get("dev") or "") not in have], key=lambda e: e.get("t") or 0)[-6000:]
+    for k in ("aiItems", "aiPassages", "aiLessons", "aiWriting", "aiSetups", "chats"):
+        merged = dict(remote.get(k) or {}); merged.update(local.get(k) or {}); local[k] = merged
+    local["stars"] = sum(s.get("stars") or 0 for s in local["sessions"])
+    return local
+
+
+def merge_into_d1(keys):
+    """--merge: combine the GitHub copy into what's already in D1 (for docs the new app has already changed)."""
+    sql = []
+    for key in keys:
+        if key == "settings": continue                         # the new site's settings are the ones in use
+        gh = json.loads(gh_raw(key + ".json"))
+        lit = "char(" + ",".join(str(ord(c)) for c in key) + ")"      # no quotes: this goes on the command line
+        rows = d1_rows(f"SELECT idx, data FROM doc_chunks WHERE key = {lit} ORDER BY idx")
+        meta = d1_rows(f"SELECT version FROM docs WHERE key = {lit}")
+        if not rows or not meta: print(f"skip {key}: not in D1 yet (run without --merge first)"); continue
+        cur = json.loads("".join(r["data"] for r in rows))
+        before = {s["id"]: s.get("updatedAt") for s in cur.get("sessions", [])}
+        merged = merge_kid(cur, gh)
+        changed = [s["id"] for s in merged["sessions"] if before.get(s["id"]) != s.get("updatedAt")]
+        if not changed: print(f"{key}: already up to date"); continue
+        text = json.dumps(merged, separators=(",", ":"), ensure_ascii=False)
+        parts = [text[i:i + CHUNK] for i in range(0, len(text), CHUNK)]
+        v = meta[0]["version"] + 1
+        sql.append(f"DELETE FROM doc_chunks WHERE family_id='default' AND key={q(key)};")
+        sql.append(f"UPDATE docs SET version={v}, chunks={len(parts)}, bytes={len(text)}, updated_at={int(time.time()*1000)}, updated_by='github-merge' WHERE family_id='default' AND key={q(key)};")
+        for i, p in enumerate(parts):
+            sql.append(f"INSERT INTO doc_chunks (family_id,key,idx,data) VALUES ('default',{q(key)},{i},{q(p)});")
+        print(f"merge {key}: {len(changed)} session(s) newer from the old site -> version {v}")
+    if sql:
+        d1("\n".join(sql))
+        print("done")
+
+
 def main(apply):
     names = [f["name"] for f in json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/contents"], capture_output=True, check=True).stdout)]
     keys = [n[:-5] for n in names if n.endswith(".json") and (n == "settings.json" or n.startswith("progress-"))]
@@ -88,4 +147,8 @@ def main(apply):
 
 
 if __name__ == "__main__":
-    main("--apply" in sys.argv)
+    if "--merge" in sys.argv:
+        names = [f["name"] for f in json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/contents"], capture_output=True, check=True).stdout)]
+        merge_into_d1([n[:-5] for n in names if n.startswith("progress-")])
+    else:
+        main("--apply" in sys.argv)
