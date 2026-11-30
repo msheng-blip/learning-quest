@@ -45,6 +45,18 @@ KIDS_BANK.register({
  },
  "skills": [
   {
+   "id": "MA.8.AR.1",
+   "strand": "Algebraic Reasoning",
+   "name": "Exponent laws, multiplying & factoring",
+   "desc": "Use the Laws of Exponents with monomials, multiply two linear expressions, and factor out a common monomial factor."
+  },
+  {
+   "id": "MA.8.AR.2",
+   "strand": "Algebraic Reasoning",
+   "name": "Linear equations & inequalities",
+   "desc": "Solve multi-step linear equations with variables on both sides and two-step linear inequalities, algebraically and on a number line."
+  },
+  {
    "id": "MA.8.AR.3",
    "strand": "Algebraic Reasoning",
    "name": "Slope, lines & proportional relations",
@@ -91,15 +103,53 @@ KIDS_BANK.register({
    "strand": "Number Sense & Operations",
    "name": "Irrationals, exponents & sci. notation",
    "desc": "Work with irrational numbers, laws of exponents with integer exponents, and scientific notation."
-  },
-  {
-   "id": "MA.8.AR.2",
-   "strand": "Algebraic Reasoning",
-   "name": "Solve equations, inequalities, x² = p",
-   "desc": "Solve multi-step linear equations (variables on both sides), two-step inequalities, and equations of the form x² = p and x³ = q."
   }
  ],
  "lessons": [
+  {
+   "skill": "MA.8.AR.1",
+   "title": "Exponents, Multiplying Expressions & Factoring",
+   "bigIdea": "Algebra has a few reliable \"move rules\": add exponents when you multiply, multiply every term by every term, and pull out what the terms share.",
+   "html": "<p>Algebra has a few \"move rules\" that always work. Let's meet three of them.</p><div class=\"callout\"><b>Exponent laws:</b> Same base, multiply → <b>add</b> the exponents. Same base, divide → <b>subtract</b> the exponents. A power of a power → <b>multiply</b> the exponents. A negative exponent just means \"flip to the other side of the fraction bar.\"</div><p>Careful: when you raise a product to a power, <i>everything</i> inside gets the power, including the number in front. (2x<sup>3</sup>)<sup>2</sup> = 4x<sup>6</sup>, not 2x<sup>6</sup>.</p><p><b>Multiplying two linear expressions:</b> every term in the first set of parentheses multiplies every term in the second. For (x + 3)(x + 4) that is four products: x·x, x·4, 3·x and 3·4. Then combine the like terms in the middle.</p><p><b>Factoring out a common monomial:</b> this is multiplying run backward. Find the <i>greatest</i> number that divides every term and the smallest power of each variable they share. Pull that out front and write what is left inside the parentheses. Check by distributing. You should get the original back!</p><p>Watch out for these common mistakes: adding exponents when you should multiply them, losing a negative sign when you combine like terms, and stopping before you have pulled out the whole common factor.</p>",
+   "example": {
+    "problem": "Factor out the greatest common monomial factor: 8x<sup>2</sup> + 20x",
+    "steps": [
+     "The greatest number that divides both 8 and 20 is 4.",
+     "Both terms have x, and the smallest power is x<sup>1</sup>, so the common factor is 4x.",
+     "Divide each term by 4x: 8x<sup>2</sup> ÷ 4x = 2x and 20x ÷ 4x = 5.",
+     "Write 4x(2x + 5). Check: 4x · 2x = 8x<sup>2</sup> and 4x · 5 = 20x. ✓"
+    ],
+    "answer": "4x(2x + 5)"
+   },
+   "tips": [
+    "Multiplying the same base? Add the exponents. A power of a power? Multiply them.",
+    "Multiply every term by every term, then combine like terms.",
+    "After factoring, distribute to check that you get the original expression back."
+   ]
+  },
+  {
+   "skill": "MA.8.AR.2",
+   "title": "Solving Equations and Inequalities",
+   "bigIdea": "To solve, undo operations in reverse order while keeping both sides balanced, and flip an inequality sign only when you multiply or divide by a negative number.",
+   "html": "<p>Solving is like unwrapping a gift: you undo the last thing that was done first. Here is a plan that works every time:</p><ol><li><b>Distribute</b> and <b>combine like terms</b> on each side.</li><li>Get all the variable terms on <b>one side</b> by adding or subtracting the same term on both sides.</li><li>Undo <b>adding or subtracting</b> numbers.</li><li>Undo <b>multiplying or dividing</b> by the coefficient.</li></ol><p>Whatever you do to one side, do to the other. That keeps the equation balanced.</p><div class=\"callout\"><b>Inequality rule:</b> Solve it just like an equation, but if you multiply or divide both sides by a <b>negative</b> number, <b>flip</b> the inequality sign.</div><p><b>Graphing:</b> use an <b>open circle</b> for &lt; and &gt; (the endpoint is not a solution) and a <b>closed circle</b> for ≤ and ≥ (the endpoint is a solution). Shade toward the numbers that make the inequality true. Pick a test number from the shaded part to be sure.</p><p>Common mistakes: forgetting to distribute to <i>every</i> term, moving a term without changing its sign, and flipping the inequality sign when you do not need to (or forgetting to flip it when you do).</p>",
+   "example": {
+    "problem": "Solve for x: 3(x − 1) = x + 9",
+    "steps": [
+     "Distribute the 3: 3x − 3 = x + 9.",
+     "Subtract x from both sides: 2x − 3 = 9.",
+     "Add 3 to both sides: 2x = 12.",
+     "Divide both sides by 2: x = 6.",
+     "Check: 3(6 − 1) = 15 and 6 + 9 = 15. ✓"
+    ],
+    "answer": "x = 6"
+   },
+   "tips": [
+    "Do the same thing to both sides, every time.",
+    "Check your answer by substituting it back into the original equation.",
+    "Flip an inequality sign only when you multiply or divide by a negative number.",
+    "Test a number from your shaded region to make sure it works."
+   ]
+  },
   {
    "skill": "MA.8.AR.3",
    "title": "Slope, Intercepts and Proportional Relationships",
@@ -262,32 +312,548 @@ KIDS_BANK.register({
     "Same base: add exponents to multiply, subtract to divide.",
     "Scientific notation needs 1 ≤ a &lt; 10."
    ]
-  },
-  {
-   "skill": "MA.8.AR.2",
-   "title": "Undo It: Solving Equations (and x² = p)",
-   "bigIdea": "To solve an equation, undo what was done to x — in reverse order — and do the same thing to both sides so they stay balanced.",
-   "html": "<p>An equation is a balance. Whatever you do to one side, you must do to the other side.</p><ol><li><b>Clean up each side:</b> use the distributive property and combine like terms.</li><li><b>Get the x's on one side:</b> add or subtract an x-term from both sides.</li><li><b>Undo + and − next,</b> then <b>undo × and ÷</b>.</li><li><b>Check:</b> put your answer back into the original equation.</li></ol><div class=\"callout\"><b>Inequalities</b> work the same way — except when you <b>multiply or divide by a negative number, flip the inequality sign</b>.</div><p><b>Squares and cubes.</b> To undo a square, take the square root — and remember there are <b>two</b> answers: if x² = 49, then x = 7 or x = −7. To undo a cube, take the cube root — there is only <b>one</b> real answer: if x³ = −8, then x = −2. If p isn't a perfect square, leave the answer as a root, like x = ±√20.</p><p><b>Common mistakes:</b> forgetting the negative answer for x², forgetting to flip the sign when dividing by a negative, and only distributing to the first term inside parentheses.</p>",
-   "example": {
-    "problem": "Solve 3(x − 4) = x + 6.",
-    "steps": [
-     "Distribute: 3x − 12 = x + 6.",
-     "Subtract x from both sides: 2x − 12 = 6.",
-     "Add 12 to both sides: 2x = 18.",
-     "Divide both sides by 2: x = 9.",
-     "Check: 3(9 − 4) = 15 and 9 + 6 = 15 ✓"
-    ],
-    "answer": "x = 9"
-   },
-   "tips": [
-    "Write each step under the last one so you can find mistakes.",
-    "x² = p has two answers (±); x³ = q has one.",
-    "Dividing or multiplying an inequality by a negative? Flip the sign!"
-   ]
   }
  ],
  "passages": [],
  "items": [
+  {
+   "id": "m8-b01-01",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which expression is equivalent to x<sup>5</sup> · x<sup>3</sup>?",
+   "choices": [
+    "x<sup>8</sup>",
+    "x<sup>15</sup>",
+    "x<sup>2</sup>",
+    "2x<sup>8</sup>"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "You multiplied the exponents. When you multiply powers with the same base, you ADD the exponents.",
+    "You subtracted the exponents. Subtracting is for division, not multiplication.",
+    "There is no 2 in front. You are multiplying powers of x, not adding two x-terms."
+   ],
+   "explain": "When you multiply powers with the same base, add the exponents: x<sup>5</sup> · x<sup>3</sup> = x<sup>5+3</sup> = x<sup>8</sup>. Think of it as five x's times three more x's, which makes eight x's in all.",
+   "hint": "Write x<sup>5</sup> as x·x·x·x·x and x<sup>3</sup> as x·x·x. How many x's are being multiplied together?"
+  },
+  {
+   "id": "m8-b01-02",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (3x<sup>2</sup>)<sup>3</sup>?",
+   "choices": [
+    "9x<sup>6</sup>",
+    "27x<sup>5</sup>",
+    "27x<sup>6</sup>",
+    "3x<sup>6</sup>"
+   ],
+   "answer": 2,
+   "why": [
+    "You multiplied 3 · 3 instead of cubing the 3. 3<sup>3</sup> = 3 · 3 · 3 = 27.",
+    "You added the exponents 2 + 3. For a power of a power, you MULTIPLY: 2 · 3 = 6.",
+    null,
+    "The exponent 3 applies to everything inside the parentheses, including the 3 in front. 3<sup>3</sup> = 27."
+   ],
+   "explain": "Raise every factor to the 3rd power. 3<sup>3</sup> = 27, and (x<sup>2</sup>)<sup>3</sup> = x<sup>2·3</sup> = x<sup>6</sup>. So (3x<sup>2</sup>)<sup>3</sup> = 27x<sup>6</sup>.",
+   "hint": "The outer exponent applies to the 3 AND to the x<sup>2</sup>. Handle each one separately."
+  },
+  {
+   "id": "m8-b01-03",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.1",
+   "difficulty": 2,
+   "type": "multi",
+   "stem": "Select TWO answers. Which expressions are equivalent to x<sup>−3</sup> · x<sup>7</sup>?",
+   "choices": [
+    "x<sup>4</sup>",
+    "x<sup>−21</sup>",
+    "x<sup>10</sup>",
+    "(x<sup>2</sup>)<sup>2</sup>",
+    "x<sup>−4</sup>"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "why": [
+    null,
+    "You multiplied −3 · 7. When you multiply powers with the same base, ADD the exponents: −3 + 7 = 4.",
+    "You subtracted: 7 − (−3) = 10. For multiplication, add the exponents: −3 + 7 = 4.",
+    null,
+    "Check the sign: −3 + 7 = +4, not −4."
+   ],
+   "explain": "Add the exponents: −3 + 7 = 4, so x<sup>−3</sup> · x<sup>7</sup> = x<sup>4</sup>. Also, (x<sup>2</sup>)<sup>2</sup> = x<sup>2·2</sup> = x<sup>4</sup> because you multiply exponents for a power of a power.",
+   "hint": "First simplify x<sup>−3</sup> · x<sup>7</sup>. Then check which choices simplify to the same thing."
+  },
+  {
+   "id": "m8-b01-04",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.1",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (2x<sup>−3</sup>y<sup>2</sup>)<sup>2</sup> · x<sup>5</sup>y ?",
+   "choices": [
+    "2x<sup>−1</sup>y<sup>5</sup>",
+    "4x<sup>−1</sup>y<sup>5</sup>",
+    "4x<sup>4</sup>y<sup>5</sup>",
+    "4x<sup>−1</sup>y<sup>4</sup>"
+   ],
+   "answer": 1,
+   "why": [
+    "You squared the x and y parts but not the 2. Everything inside the parentheses gets squared, so 2<sup>2</sup> = 4.",
+    null,
+    "When you square x<sup>−3</sup>, multiply the exponents: −3 · 2 = −6. (Adding −3 + 2 gives the wrong answer.)",
+    "The y in x<sup>5</sup>y has an exponent of 1, so y<sup>4</sup> · y<sup>1</sup> = y<sup>5</sup>."
+   ],
+   "explain": "Work in two stages. First square every factor in (2x<sup>−3</sup>y<sup>2</sup>)<sup>2</sup>: 2<sup>2</sup> = 4, (x<sup>−3</sup>)<sup>2</sup> = x<sup>−6</sup>, and (y<sup>2</sup>)<sup>2</sup> = y<sup>4</sup>. Now multiply by x<sup>5</sup>y and add the exponents of matching bases: x<sup>−6+5</sup> = x<sup>−1</sup> and y<sup>4+1</sup> = y<sup>5</sup>. The result is 4x<sup>−1</sup>y<sup>5</sup>.",
+   "hint": "Deal with the parentheses first. Then combine the x's and the y's separately."
+  },
+  {
+   "id": "m8-b01-05",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.1",
+   "difficulty": 3,
+   "type": "numeric",
+   "stem": "x<sup>a</sup> · (x<sup>3</sup>)<sup>−2</sup> = x<sup>5</sup>. What is the value of a? Enter your answer as a number.",
+   "answer": "11",
+   "explain": "First, (x<sup>3</sup>)<sup>−2</sup> = x<sup>3·(−2)</sup> = x<sup>−6</sup>. Then x<sup>a</sup> · x<sup>−6</sup> = x<sup>a−6</sup>. Set a − 6 = 5, so a = 11.",
+   "hint": "Simplify (x<sup>3</sup>)<sup>−2</sup> first, then add exponents and set them equal to 5."
+  },
+  {
+   "id": "m8-b01-06",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (x + 3)(x + 4)?",
+   "choices": [
+    "x<sup>2</sup> + 12",
+    "x<sup>2</sup> + 7x + 12",
+    "x<sup>2</sup> + 12x + 7",
+    "2x + 7"
+   ],
+   "answer": 1,
+   "why": [
+    "You multiplied only the first terms and the last terms. Every term in the first set of parentheses must multiply every term in the second set. That gives 4 products.",
+    null,
+    "The middle term is the SUM of the inner products (4x + 3x = 7x), and the last term is the PRODUCT 3 · 4 = 12. Those got swapped.",
+    "This adds the terms instead of multiplying them. (x + 3)(x + 4) means multiply the two expressions."
+   ],
+   "explain": "Multiply every term by every term: x·x = x<sup>2</sup>, x·4 = 4x, 3·x = 3x, 3·4 = 12. Combine the like terms 4x + 3x = 7x. The result is x<sup>2</sup> + 7x + 12.",
+   "hint": "Make four products: first·first, first·last, last·first, last·last. Then combine the like terms."
+  },
+  {
+   "id": "m8-b01-07",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (x − 5)(x + 2)?",
+   "choices": [
+    "x<sup>2</sup> − 3x − 10",
+    "x<sup>2</sup> + 3x − 10",
+    "x<sup>2</sup> − 7x − 10",
+    "x<sup>2</sup> − 10"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Combine +2x and −5x carefully: 2 − 5 = −3, so the middle term is −3x, not +3x.",
+    "You added 5 and 2. The inner terms are −5x and +2x, which combine to −3x.",
+    "The two middle terms (2x and −5x) do not cancel. They combine to −3x."
+   ],
+   "explain": "The four products are x·x = x<sup>2</sup>, x·2 = 2x, −5·x = −5x, and −5·2 = −10. Combine 2x − 5x = −3x. The result is x<sup>2</sup> − 3x − 10.",
+   "hint": "Keep the negative sign with the 5: the product −5·x is −5x."
+  },
+  {
+   "id": "m8-b01-08",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to (2x + 1)(3x − 4)?",
+   "choices": [
+    "6x<sup>2</sup> − 11x − 4",
+    "5x<sup>2</sup> − 5x − 4",
+    "6x<sup>2</sup> − 5x − 4",
+    "6x<sup>2</sup> + 5x − 4"
+   ],
+   "answer": 2,
+   "why": [
+    "You treated +3x like −3x. The middle terms are −8x and +3x, which combine to −5x.",
+    "You added the coefficients (2 + 3). To multiply 2x · 3x, multiply the coefficients: 2 · 3 = 6.",
+    null,
+    "Combine −8x and +3x: −8 + 3 = −5, not +5."
+   ],
+   "explain": "Multiply: 2x · 3x = 6x<sup>2</sup>, 2x · (−4) = −8x, 1 · 3x = 3x, 1 · (−4) = −4. Combine the like terms: −8x + 3x = −5x. The result is 6x<sup>2</sup> − 5x − 4.",
+   "hint": "List all four products with their signs, then combine the two x terms."
+  },
+  {
+   "id": "m8-b01-09",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which expression is equivalent to ({{1/2}}x + 4)(x − 6)?",
+   "choices": [
+    "{{1/2}}x<sup>2</sup> + 7x − 24",
+    "{{1/2}}x<sup>2</sup> + x − 24",
+    "x<sup>2</sup> + x − 24",
+    "{{1/2}}x<sup>2</sup> − x − 24"
+   ],
+   "answer": 1,
+   "why": [
+    "You added 3x and 4x. The product ({{1/2}}x)(−6) is −3x, and 4·x is +4x. These have opposite signs.",
+    null,
+    "({{1/2}}x)(x) = {{1/2}}x<sup>2</sup>, so the x<sup>2</sup> term keeps its coefficient of {{1/2}}.",
+    "Check the signs: −3x + 4x = +x, not −x."
+   ],
+   "explain": "Multiply every pair: ({{1/2}}x)(x) = {{1/2}}x<sup>2</sup>; ({{1/2}}x)(−6) = −3x; (4)(x) = 4x; (4)(−6) = −24. Combine −3x + 4x = x. The result is {{1/2}}x<sup>2</sup> + x − 24.",
+   "hint": "{{1/2}} of 6 is 3. Remember the −6 is negative."
+  },
+  {
+   "id": "m8-b01-10",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.2",
+   "difficulty": 3,
+   "type": "numeric",
+   "stem": "When ({{1/2}}x − 3)(4x + 2) is written in the form ax<sup>2</sup> + bx + c, what is the value of b? Enter your answer as a number.",
+   "answer": "-11",
+   "explain": "Multiply every pair: ({{1/2}}x)(4x) = 2x<sup>2</sup>; ({{1/2}}x)(2) = x; (−3)(4x) = −12x; (−3)(2) = −6. The x terms are x and −12x, which combine to −11x. So b = −11.",
+   "hint": "b is the coefficient of the x term. Find both products that make an x, then combine them."
+  },
+  {
+   "id": "m8-b01-11",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.3",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Which expression is equivalent to 6x + 9?",
+   "choices": [
+    "3(2x + 9)",
+    "6(x + 3)",
+    "3(x + 3)",
+    "3(2x + 3)"
+   ],
+   "answer": 3,
+   "why": [
+    "You factored 3 out of 6x but forgot to divide the 9 by 3 too.",
+    "6 does not divide evenly into 9. Distribute to check: 6 · 3 = 18, not 9.",
+    "3(x + 3) = 3x + 9, which does not match 6x + 9. 6x ÷ 3 = 2x.",
+    null
+   ],
+   "explain": "The greatest number that divides both 6 and 9 is 3. Divide each term by 3: 6x ÷ 3 = 2x and 9 ÷ 3 = 3. So 6x + 9 = 3(2x + 3). Check: 3 · 2x = 6x and 3 · 3 = 9. ✓",
+   "hint": "What is the biggest number that goes into both 6 and 9 evenly?"
+  },
+  {
+   "id": "m8-b01-12",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Factor out the greatest common monomial factor: 12x<sup>2</sup> + 18x",
+   "choices": [
+    "6(2x<sup>2</sup> + 3x)",
+    "6x(2x + 3)",
+    "6x(2x + 18)",
+    "6x(2 + 3)"
+   ],
+   "answer": 1,
+   "why": [
+    "6 is common to both terms, but so is x. The GREATEST common factor is 6x.",
+    null,
+    "12x<sup>2</sup> ÷ 6x = 2x is right, but 18x ÷ 6x = 3, not 18.",
+    "Distribute to check: 6x · 2 + 6x · 3 = 12x + 18x. The x<sup>2</sup> is missing. 12x<sup>2</sup> ÷ 6x = 2x."
+   ],
+   "explain": "The greatest common factor of 12 and 18 is 6. Both terms share x (the smaller power is x<sup>1</sup>). So the common monomial factor is 6x. Divide: 12x<sup>2</sup> ÷ 6x = 2x and 18x ÷ 6x = 3. The answer is 6x(2x + 3).",
+   "hint": "Find the GCF of the numbers, then the lowest power of x that both terms have."
+  },
+  {
+   "id": "m8-b01-13",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.3",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Factor out the greatest common monomial factor: 15a<sup>3</sup>b − 20a<sup>2</sup>b<sup>2</sup>",
+   "choices": [
+    "5a<sup>2</sup>b(3a − 4b)",
+    "5ab(3a<sup>2</sup> − 4ab)",
+    "5a<sup>2</sup>b(3a<sup>2</sup> − 4b<sup>2</sup>)",
+    "5a<sup>3</sup>b<sup>2</sup>(3 − 4)"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "This is equal to the original, but it is not fully factored. a and b still divide out of both terms in the parentheses. Pull out the greatest factor, 5a<sup>2</sup>b.",
+    "Divide by subtracting exponents: 15a<sup>3</sup>b ÷ 5a<sup>2</sup>b = 3a, not 3a<sup>2</sup>.",
+    "A common factor can only use the SMALLER power of each variable: a<sup>2</sup> and b, not a<sup>3</sup> and b<sup>2</sup>."
+   ],
+   "explain": "The GCF of 15 and 20 is 5. The smaller power of a is a<sup>2</sup>, and the smaller power of b is b<sup>1</sup>. The common factor is 5a<sup>2</sup>b. Divide: 15a<sup>3</sup>b ÷ 5a<sup>2</sup>b = 3a and 20a<sup>2</sup>b<sup>2</sup> ÷ 5a<sup>2</sup>b = 4b. So the answer is 5a<sup>2</sup>b(3a − 4b).",
+   "hint": "Find the GCF of 15 and 20, then the smallest power of a and of b in both terms."
+  },
+  {
+   "id": "m8-b01-14",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.3",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "24x<sup>3</sup> + 36x<sup>2</sup> can be written as kx<sup>2</sup>(2x + 3), where k is a number. What is the value of k? Enter your answer as a number.",
+   "answer": "12",
+   "explain": "The greatest common factor of 24 and 36 is 12, and the smaller power of x is x<sup>2</sup>. So the common factor is 12x<sup>2</sup>. Check: 12x<sup>2</sup> · 2x = 24x<sup>3</sup> and 12x<sup>2</sup> · 3 = 36x<sup>2</sup>. ✓ So k = 12.",
+   "hint": "Find the greatest number that divides both 24 and 36."
+  },
+  {
+   "id": "m8-b01-15",
+   "skill": "MA.8.AR.1",
+   "standard": "MA.8.AR.1.3",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "Maya wrote 14x<sup>2</sup> + 21x = 7(2x<sup>2</sup> + 3x). Jin wrote 14x<sup>2</sup> + 21x = 7x(2x + 3). Both equations are true. Which statement explains the difference?",
+   "choices": [
+    "Maya factored out the greatest common monomial factor, and Jin made an error.",
+    "Jin factored out the greatest common monomial factor. Maya left a common factor of x inside the parentheses.",
+    "Neither expression equals 14x<sup>2</sup> + 21x.",
+    "Both factored out the greatest common monomial factor because both are equal to the original."
+   ],
+   "answer": 1,
+   "why": [
+    "Both terms have 7, but they also both have x, so 7 is not the greatest common factor.",
+    null,
+    "Distribute to check: 7(2x<sup>2</sup> + 3x) = 14x<sup>2</sup> + 21x and 7x(2x + 3) = 14x<sup>2</sup> + 21x. Both are equal.",
+    "Equal expressions are not always fully factored. Maya's parentheses still have a common factor of x."
+   ],
+   "explain": "Both answers equal the original expression, but only Jin pulled out the GREATEST common monomial factor, 7x. In Maya's answer, 2x<sup>2</sup> and 3x both still have a factor of x, so she stopped one step early.",
+   "hint": "Look inside Maya's parentheses. Do 2x<sup>2</sup> and 3x share a factor?"
+  },
+  {
+   "id": "m8-b01-16",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.1",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Solve for x: 3x + 5 = 2x + 9",
+   "choices": [
+    "14",
+    "−4",
+    "4",
+    "2"
+   ],
+   "answer": 2,
+   "why": [
+    "You added 5 to 9. To undo +5, SUBTRACT 5 from both sides: x = 9 − 5.",
+    "You subtracted in the wrong order. After 3x − 2x = x, you get x = 9 − 5 = 4, not 5 − 9.",
+    null,
+    "After subtracting 2x you have x + 5 = 9. Subtract 5 from both sides to get x = 4."
+   ],
+   "explain": "Subtract 2x from both sides: x + 5 = 9. Subtract 5 from both sides: x = 4. Check: 3(4) + 5 = 17 and 2(4) + 9 = 17. ✓",
+   "hint": "Get the x terms on one side first. Which variable term can you subtract from both sides?"
+  },
+  {
+   "id": "m8-b01-17",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.1",
+   "difficulty": 2,
+   "type": "numeric",
+   "stem": "Solve for x: 5(x − 2) = 3x + 8. Enter your answer as a number.",
+   "answer": "9",
+   "explain": "Distribute: 5x − 10 = 3x + 8. Subtract 3x from both sides: 2x − 10 = 8. Add 10 to both sides: 2x = 18. Divide by 2: x = 9. Check: 5(9 − 2) = 35 and 3(9) + 8 = 35. ✓",
+   "hint": "Start by distributing the 5 to both terms inside the parentheses."
+  },
+  {
+   "id": "m8-b01-18",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Solve for x: 4x − 7 = 6x + 5",
+   "choices": [
+    "x = −6",
+    "x = 6",
+    "x = 1",
+    "x = {{6/5}}"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "Check the sign. Subtracting 6x from both sides gives −2x = 12, so x = 12 ÷ (−2) = −6.",
+    "You computed 5 − 7 on one side. Adding 7 to both sides gives 5 + 7 = 12.",
+    "You added 4x and 6x. To gather the x terms, SUBTRACT 6x from both sides: 4x − 6x = −2x."
+   ],
+   "explain": "Subtract 6x from both sides: −2x − 7 = 5. Add 7 to both sides: −2x = 12. Divide by −2: x = −6. Check: 4(−6) − 7 = −31 and 6(−6) + 5 = −31. ✓",
+   "hint": "Subtract 6x from both sides first, then deal with the −7."
+  },
+  {
+   "id": "m8-b01-19",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.1",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Aiden has $24 in his savings jar and adds $6 each week. Bella has $60 and adds $2 each week. After how many weeks will they have the same amount of money?",
+   "choices": [
+    "4.5 weeks",
+    "36 weeks",
+    "4 weeks",
+    "9 weeks"
+   ],
+   "answer": 3,
+   "why": [
+    "You added the weekly amounts (6w + 2w). To find when they are equal, you subtract 2w from both sides.",
+    "36 is the difference in their starting money. Since 4w = 36, you still need to divide by 4.",
+    "4 is the difference in weekly savings (6 − 2). The equation is 4w = 36, so w = 9.",
+    null
+   ],
+   "explain": "Let w be the number of weeks. Set the amounts equal: 24 + 6w = 60 + 2w. Subtract 2w: 24 + 4w = 60. Subtract 24: 4w = 36. Divide by 4: w = 9. Check: 24 + 6(9) = 78 and 60 + 2(9) = 78. ✓",
+   "hint": "Write an expression for each person's money after w weeks, then set them equal."
+  },
+  {
+   "id": "m8-b01-20",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.1",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "Solve for x: {{1/2}}(6x − 4) + 3 = 2(x + 5) − 3x",
+   "choices": [
+    "x = {{11/4}}",
+    "x = {{9/4}}",
+    "x = −{{9/2}}",
+    "x = {{9/2}}"
+   ],
+   "answer": 1,
+   "why": [
+    "You forgot to multiply the −4 by {{1/2}}. {{1/2}} · (−4) = −2, so the left side is 3x + 1.",
+    null,
+    "Watch the signs on the right side: 2x + 10 − 3x = −x + 10, not 5x + 10.",
+    "You subtracted x instead of adding it. From 3x + 1 = −x + 10, ADD x to both sides to get 4x + 1 = 10."
+   ],
+   "explain": "Distribute on both sides: {{1/2}}(6x − 4) = 3x − 2, so the left side is 3x − 2 + 3 = 3x + 1. The right side is 2x + 10 − 3x = −x + 10. Now 3x + 1 = −x + 10. Add x: 4x + 1 = 10. Subtract 1: 4x = 9. Divide by 4: x = {{9/4}}. Check: both sides equal 7.75. ✓",
+   "hint": "Simplify each side completely (distribute, then combine like terms) before moving variables."
+  },
+  {
+   "id": "m8-b01-21",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "Solve the inequality: 2x + 3 &gt; 11",
+   "choices": [
+    "x &lt; 4",
+    "x &gt; 7",
+    "x &gt; 4",
+    "x &gt; 8"
+   ],
+   "answer": 2,
+   "why": [
+    "You only flip the inequality sign when you multiply or divide by a NEGATIVE number. Here you divide by 2.",
+    "You added 3 to 11 instead of subtracting it. Undo +3 by subtracting 3 from both sides.",
+    null,
+    "You subtracted 3 correctly (2x &gt; 8) but forgot to divide both sides by 2."
+   ],
+   "explain": "Subtract 3 from both sides: 2x &gt; 8. Divide both sides by 2: x &gt; 4. We divided by a positive number, so the inequality sign stays the same. Check: x = 5 gives 2(5) + 3 = 13, which is greater than 11. ✓",
+   "hint": "Solve it like an equation first. Undo the +3, then undo the ×2."
+  },
+  {
+   "id": "m8-b01-22",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.2",
+   "difficulty": 1,
+   "type": "mc",
+   "stem": "<p>Which inequality does this graph show?</p><svg viewBox='0 0 300 56' width='300' role='img' aria-label='Number line with a closed circle at negative 2 and shading to the right'><line x1='8' y1='26' x2='292' y2='26' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='21' x2='20.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='20.0' y='48' font-size='11' text-anchor='middle' fill='#000'>−5</text><line x1='46.0' y1='21' x2='46.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='46.0' y='48' font-size='11' text-anchor='middle' fill='#000'>−4</text><line x1='72.0' y1='21' x2='72.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='72.0' y='48' font-size='11' text-anchor='middle' fill='#000'>−3</text><line x1='98.0' y1='21' x2='98.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='98.0' y='48' font-size='11' text-anchor='middle' fill='#000'>−2</text><line x1='124.0' y1='21' x2='124.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='124.0' y='48' font-size='11' text-anchor='middle' fill='#000'>−1</text><line x1='150.0' y1='21' x2='150.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='150.0' y='48' font-size='11' text-anchor='middle' fill='#000'>0</text><line x1='176.0' y1='21' x2='176.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='176.0' y='48' font-size='11' text-anchor='middle' fill='#000'>1</text><line x1='202.0' y1='21' x2='202.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='202.0' y='48' font-size='11' text-anchor='middle' fill='#000'>2</text><line x1='228.0' y1='21' x2='228.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='228.0' y='48' font-size='11' text-anchor='middle' fill='#000'>3</text><line x1='254.0' y1='21' x2='254.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='254.0' y='48' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='280.0' y1='21' x2='280.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='280.0' y='48' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='98.0' y1='26' x2='286' y2='26' stroke='#000' stroke-width='4'/><polygon points='296,26 286,20 286,32' fill='#000'/><circle cx='98.0' cy='26' r='5' fill='#000' stroke='#000' stroke-width='2'/></svg>",
+   "choices": [
+    "x ≥ −2",
+    "x &gt; −2",
+    "x ≤ −2",
+    "x ≥ 2"
+   ],
+   "answer": 0,
+   "why": [
+    null,
+    "A closed circle means −2 IS included, so the symbol needs the \"or equal to\" line: ≥.",
+    "The shading goes to the right, toward bigger numbers, so this is \"greater than,\" not \"less than.\"",
+    "Read the number line carefully. The circle is at −2 (left of zero), not 2."
+   ],
+   "explain": "The closed circle at −2 means −2 is a solution, so we use ≥ or ≤. The shading goes right, toward larger numbers, so the graph shows x ≥ −2.",
+   "hint": "Closed or open circle? Which direction is the shading?"
+  },
+  {
+   "id": "m8-b01-23",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.2",
+   "difficulty": 2,
+   "type": "mc",
+   "stem": "Which graph shows the solution to 4x − 5 &lt; 7?",
+   "choices": [
+    "<svg viewBox='0 0 220 56' width='220' role='img' aria-label='Closed circle at 3, shaded to the left'><line x1='8' y1='26' x2='212' y2='26' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='21' x2='20.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='20.0' y='48' font-size='11' text-anchor='middle' fill='#000'>0</text><line x1='50.0' y1='21' x2='50.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='50.0' y='48' font-size='11' text-anchor='middle' fill='#000'>1</text><line x1='80.0' y1='21' x2='80.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='80.0' y='48' font-size='11' text-anchor='middle' fill='#000'>2</text><line x1='110.0' y1='21' x2='110.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='110.0' y='48' font-size='11' text-anchor='middle' fill='#000'>3</text><line x1='140.0' y1='21' x2='140.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='140.0' y='48' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='170.0' y1='21' x2='170.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='170.0' y='48' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='200.0' y1='21' x2='200.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='200.0' y='48' font-size='11' text-anchor='middle' fill='#000'>6</text><line x1='110.0' y1='26' x2='14' y2='26' stroke='#000' stroke-width='4'/><polygon points='4,26 14,20 14,32' fill='#000'/><circle cx='110.0' cy='26' r='5' fill='#000' stroke='#000' stroke-width='2'/></svg>",
+    "<svg viewBox='0 0 220 56' width='220' role='img' aria-label='Open circle at 3, shaded to the left'><line x1='8' y1='26' x2='212' y2='26' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='21' x2='20.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='20.0' y='48' font-size='11' text-anchor='middle' fill='#000'>0</text><line x1='50.0' y1='21' x2='50.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='50.0' y='48' font-size='11' text-anchor='middle' fill='#000'>1</text><line x1='80.0' y1='21' x2='80.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='80.0' y='48' font-size='11' text-anchor='middle' fill='#000'>2</text><line x1='110.0' y1='21' x2='110.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='110.0' y='48' font-size='11' text-anchor='middle' fill='#000'>3</text><line x1='140.0' y1='21' x2='140.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='140.0' y='48' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='170.0' y1='21' x2='170.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='170.0' y='48' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='200.0' y1='21' x2='200.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='200.0' y='48' font-size='11' text-anchor='middle' fill='#000'>6</text><line x1='110.0' y1='26' x2='14' y2='26' stroke='#000' stroke-width='4'/><polygon points='4,26 14,20 14,32' fill='#000'/><circle cx='110.0' cy='26' r='5' fill='#fff' stroke='#000' stroke-width='2'/></svg>",
+    "<svg viewBox='0 0 220 56' width='220' role='img' aria-label='Open circle at 3, shaded to the right'><line x1='8' y1='26' x2='212' y2='26' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='21' x2='20.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='20.0' y='48' font-size='11' text-anchor='middle' fill='#000'>0</text><line x1='50.0' y1='21' x2='50.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='50.0' y='48' font-size='11' text-anchor='middle' fill='#000'>1</text><line x1='80.0' y1='21' x2='80.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='80.0' y='48' font-size='11' text-anchor='middle' fill='#000'>2</text><line x1='110.0' y1='21' x2='110.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='110.0' y='48' font-size='11' text-anchor='middle' fill='#000'>3</text><line x1='140.0' y1='21' x2='140.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='140.0' y='48' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='170.0' y1='21' x2='170.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='170.0' y='48' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='200.0' y1='21' x2='200.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='200.0' y='48' font-size='11' text-anchor='middle' fill='#000'>6</text><line x1='110.0' y1='26' x2='206' y2='26' stroke='#000' stroke-width='4'/><polygon points='216,26 206,20 206,32' fill='#000'/><circle cx='110.0' cy='26' r='5' fill='#fff' stroke='#000' stroke-width='2'/></svg>",
+    "<svg viewBox='0 0 220 56' width='220' role='img' aria-label='Closed circle at 3, shaded to the right'><line x1='8' y1='26' x2='212' y2='26' stroke='#000' stroke-width='1.5'/><line x1='20.0' y1='21' x2='20.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='20.0' y='48' font-size='11' text-anchor='middle' fill='#000'>0</text><line x1='50.0' y1='21' x2='50.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='50.0' y='48' font-size='11' text-anchor='middle' fill='#000'>1</text><line x1='80.0' y1='21' x2='80.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='80.0' y='48' font-size='11' text-anchor='middle' fill='#000'>2</text><line x1='110.0' y1='21' x2='110.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='110.0' y='48' font-size='11' text-anchor='middle' fill='#000'>3</text><line x1='140.0' y1='21' x2='140.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='140.0' y='48' font-size='11' text-anchor='middle' fill='#000'>4</text><line x1='170.0' y1='21' x2='170.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='170.0' y='48' font-size='11' text-anchor='middle' fill='#000'>5</text><line x1='200.0' y1='21' x2='200.0' y2='31' stroke='#000' stroke-width='1.5'/><text x='200.0' y='48' font-size='11' text-anchor='middle' fill='#000'>6</text><line x1='110.0' y1='26' x2='206' y2='26' stroke='#000' stroke-width='4'/><polygon points='216,26 206,20 206,32' fill='#000'/><circle cx='110.0' cy='26' r='5' fill='#000' stroke='#000' stroke-width='2'/></svg>"
+   ],
+   "answer": 1,
+   "why": [
+    "The symbol is &lt;, not ≤, so 3 itself is NOT a solution. Use an open circle.",
+    null,
+    "Test a number: x = 5 gives 4(5) − 5 = 15, which is NOT less than 7. The shading should go left.",
+    "Two problems: the circle should be open (3 is not included), and the shading should go left."
+   ],
+   "explain": "Add 5 to both sides: 4x &lt; 12. Divide both sides by 4: x &lt; 3. Because the symbol is &lt; (not ≤), 3 is not included, so use an open circle. The solutions are numbers less than 3, so shade to the left.",
+   "hint": "Solve for x first. Then decide open or closed, and which way to shade."
+  },
+  {
+   "id": "m8-b01-24",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.2",
+   "difficulty": 2,
+   "type": "multi",
+   "stem": "Select ALL values of x that make 3x + 4 &lt; 25 true.",
+   "choices": [
+    "x = 6",
+    "x = 7",
+    "x = 0",
+    "x = 8",
+    "x = −2"
+   ],
+   "answer": [
+    0,
+    2,
+    4
+   ],
+   "why": [
+    null,
+    "3(7) + 4 = 25, and 25 is not less than 25. The inequality is strict, so 7 is not a solution.",
+    null,
+    "3(8) + 4 = 28, which is greater than 25, so 8 is not a solution.",
+    null
+   ],
+   "explain": "Solve: 3x + 4 &lt; 25, so 3x &lt; 21 and x &lt; 7. Any number less than 7 works: 6, 0 and −2. The number 7 itself does not work because the inequality is strict, and 8 is too big.",
+   "hint": "Solve the inequality first, or substitute each value to test it."
+  },
+  {
+   "id": "m8-b01-25",
+   "skill": "MA.8.AR.2",
+   "standard": "MA.8.AR.2.2",
+   "difficulty": 3,
+   "type": "mc",
+   "stem": "Tia solved −4x + 3 &lt; 19 like this:<br>Step 1: −4x &lt; 16<br>Step 2: x &lt; −4<br>What mistake did Tia make?",
+   "choices": [
+    "She added 3 to 19 instead of subtracting it in Step 1.",
+    "She should have divided by 4 instead of −4.",
+    "She made no mistake.",
+    "She did not reverse the inequality symbol when she divided both sides by −4."
+   ],
+   "answer": 3,
+   "why": [
+    "Step 1 is correct. Subtracting 3 from both sides gives −4x &lt; 16.",
+    "The coefficient of x is −4, so dividing by −4 is right. But dividing by a negative flips the symbol.",
+    "Test x = 0. In the original, −4(0) + 3 = 3, which is less than 19, so 0 is a solution. But 0 &lt; −4 is false, so her answer cannot be right.",
+    null
+   ],
+   "explain": "Step 1 is correct: −4x &lt; 16. In Step 2 she divides both sides by −4, a NEGATIVE number, so the inequality must flip: x &gt; −4. Check: x = 0 works in the original (3 &lt; 19) and fits x &gt; −4.",
+   "hint": "What special rule applies when you divide both sides of an inequality by a negative number?"
+  },
   {
    "id": "m8-b02-01",
    "skill": "MA.8.AR.2",
