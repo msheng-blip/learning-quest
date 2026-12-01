@@ -919,11 +919,16 @@
       const r = round.responses.find(x => x.skill === skill && !x.correct);
       const item = E.getItem(d, r.itemId);
       const p = item.passage ? E.getPassage(d, item.passage) : null;
+      const out = $("#ai-out");
       try {
         const txt = await K.ai.explainAgain(item, r.given, p && p.html);
-        $("#ai-out").innerHTML = `<div class="callout ai">🤖 ${K.html(txt, true)}</div>`;
+        if (!out.isConnected) return;          // kid moved on while the AI was thinking
+        out.innerHTML = `<div class="callout ai">🤖 ${K.html(txt, true)}</div>`;
         btn.remove();
-      } catch (err) { $("#ai-out").innerHTML = `<p class="muted">${K.esc(err.message)}</p>`; btn.disabled = false; btn.textContent = "🤖 Try again"; }
+      } catch (err) {
+        if (!out.isConnected) return;
+        out.innerHTML = `<p class="muted">${K.esc(err.message)}</p>`; btn.disabled = false; btn.textContent = "🤖 Try again";
+      }
     });
     on("#go", "click", () => { round.teachStep = "examples"; round.exIdx = 0; K.save(); examplesStep(sess); });
   }
@@ -1495,7 +1500,7 @@
     const modeName = { test: "during a test", before: "while solving", after: "after answering", lesson: "during a lesson" };
     return `<div class="card"><h3>💬 Tutor conversations</h3><p class="small muted">${cs.length} conversation${cs.length > 1 ? "s" : ""}. Read what ${K.esc(k.name)} asked and how the tutor answered.</p>
       ${cs.slice(0, 25).map(c => `<details class="session"><summary><b>${fmtDate(c.at)}</b> · ${K.esc(c.skill ? skillName(subject, c.skill) : "")} · ${modeName[c.mode] || ""} · ${c.msgs.filter(m => m.r === "k").length} message${c.msgs.filter(m => m.r === "k").length > 1 ? "s" : ""}</summary>
-        <div class="tlist static">${c.msgs.map(m => m.r === "k" ? `<div class="tmsg kid">${K.esc(m.t)}</div>` : `<div class="tmsg tutor">${K.html(m.t, true)}</div>`).join("")}</div></details>`).join("")}</div>`;
+        <div class="tlist static">${c.msgs.map(m => m.r === "k" ? `<div class="tmsg kid">${K.esc(m.t)}</div>` : `<div class="tmsg bot">${K.html(m.t, true)}</div>`).join("")}</div></details>`).join("")}</div>`;
   }
 
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : fmtDate(t); };
@@ -1870,9 +1875,10 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
     });
     on("#cloudsave", "click", async () => {
       K.sync.setCfg({ repo: $("#cloudrepo").value.trim(), token: $("#cloudtoken").value.trim() });
-      $("#cloudres").textContent = "⏳ Syncing…";
+      const res = $("#cloudres");
+      res.textContent = "⏳ Syncing…";
       const changed = await K.sync.now();
-      $("#cloudres").innerHTML = cloudStatusText();
+      if (res.isConnected) res.innerHTML = cloudStatusText();
       if (changed) toast("Pulled progress from the cloud.");
       if (K.sync.status.state === "ok") setTimeout(parent, 800);
     });

@@ -33,13 +33,13 @@ K.tutor = (function () {
 
   function msgHTML(m, i) {
     if (m.r === "k") return `<div class="tmsg kid">${K.esc(m.t)}</div>`;
-    return `<div class="tmsg tutor">${K.html(String(m.t).replace(/\n/g, "<br>"), true)}${"speechSynthesis" in window ? ` <button class="tsay" data-say="${i}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
+    return `<div class="tmsg bot">${K.html(String(m.t).replace(/\n/g, "<br>"), true)}${"speechSynthesis" in window ? ` <button class="tsay" data-say="${i}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
   }
   function draw() {
     if (!panel) return;
     const list = panel.querySelector(".tlist");
     const all = [{ r: "t", t: ctxNow.opener, local: true }].concat(convo.msgs);
-    list.innerHTML = all.map((m, i) => msgHTML(m, i)).join("") + (busy ? `<div class="tmsg tutor typing"><span></span><span></span><span></span></div>` : "");
+    list.innerHTML = all.map((m, i) => msgHTML(m, i)).join("") + (busy ? `<div class="tmsg bot typing"><span></span><span></span><span></span></div>` : "");
     list.scrollTop = list.scrollHeight;
     panel.querySelector(".tchips").innerHTML = convo.msgs.length > 2 ? "" : (ctxNow.chips || []).map(c => `<button class="tchip">${K.esc(c)}</button>`).join("");
     panel.querySelector("#tsend").disabled = busy;
