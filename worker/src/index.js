@@ -242,7 +242,19 @@ async function route(req, env, url, ctx) {
   if (p.startsWith("/api/v1/auto/")) {
     const key = req.headers.get("x-automation-key") || "";
     if (!env.AUTOMATION_KEY_HASH || !sameText(await sha256(key), env.AUTOMATION_KEY_HASH)) return err(401, "Bad automation key.");
-    return automation(req, env, url, p, m);
+    const res = await automation(req, env, url, p, m);
+    // every upload the server turns down is logged, so the 6-hour doctor sees it
+    if (m === "POST" && res.ok && /^\/api\/v1\/auto\/(questions|lessons|writing|python|csa)$/.test(p)) {
+      try {
+        const j = await res.clone().json();
+        if (j.rejected && j.rejected.length) await saveErrors(env, [{ source: "routine", kind: "content", message: `Routine upload to ${p.split("/").pop()}: ${j.rejected.length} rejected`,
+          detail: { rejected: j.rejected.slice(0, 20), saved: j.saved } }]);
+      } catch (e) {}
+    }
+    if (!res.ok && p.startsWith("/api/v1/auto/")) {
+      try { await saveErrors(env, [{ source: "routine", kind: "routine", message: `Routine call ${m} ${p} failed: HTTP ${res.status}`, detail: { body: (await res.clone().text()).slice(0, 500) } }]); } catch (e) {}
+    }
+    return res;
   }
 
   /* ---- everything below needs an approved device ---- */
@@ -484,6 +496,71 @@ async function automation(req, env, url, p, m) {
 
   /* What to write tonight: per kid + subject, the unseen questions at their level and one grade up vs. the 2-hour target,
      plus the benchmarks they missed recently. */
+  /* ---- routine runs: check in at the start, report at the end (a run that never reports shows up as crashed) ---- */
+  if (p === "/api/v1/auto/run" && m === "POST") {
+    const b = await body(req);
+    const kind = ["nightly", "doctor"].includes(b.kind) ? b.kind : "nightly";
+    if (b.phase === "start") {
+      const id = crypto.randomUUID();
+      await env.DB.prepare("INSERT INTO routine_runs (id, family_id, kind, started_at, status) VALUES (?, ?, ?, ?, 'running')").bind(id, FAMILY, kind, Date.now()).run();
+      return json({ ok: true, id });
+    }
+    const status = ["ok", "partial", "failed"].includes(b.status) ? b.status : "ok";
+    const report = b.report && typeof b.report === "object" ? b.report : {};
+    await env.DB.prepare("UPDATE routine_runs SET ended_at = ?, status = ?, report = ? WHERE id = ? AND family_id = ?")
+      .bind(Date.now(), status, JSON.stringify(report).slice(0, 20000), String(b.id || ""), FAMILY).run();
+    if (status !== "ok") await saveErrors(env, [{ source: "routine", kind: "routine", message: `The ${kind} routine finished as "${status}": ${String(report.summary || "").slice(0, 300)}`, detail: { failures: report.failures || null } }]);
+    // the doctor emails the parent only when something was fixed, rerun, or needs a person
+    if (kind === "doctor" && report.email && env.RESEND_API_KEY && env.NOTIFY_EMAIL) {
+      const r = await fetch("https://api.resend.com/emails", {
+        method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+        body: JSON.stringify({ from: "Learning Quest <onboarding@resend.dev>", to: [env.NOTIFY_EMAIL], subject: String(report.subject || "Learning Quest: check-up report").slice(0, 120), text: String(report.email).slice(0, 12000) }),
+      });
+      if (!r.ok) await saveErrors(env, [{ source: "job", kind: "email", message: "Doctor report email failed: HTTP " + r.status }]);
+    }
+    return json({ ok: true });
+  }
+
+  /* ---- what the 6-hour doctor reviews: open problems (with samples), recent routine runs, and alerts ---- */
+  if (p === "/api/v1/auto/problems" && m === "GET") {
+    const groups = (await env.DB.prepare(`SELECT fingerprint, kind, source, MAX(message) AS message, GROUP_CONCAT(DISTINCT kid_id) AS kids, GROUP_CONCAT(DISTINCT app_ver) AS vers,
+        GROUP_CONCAT(DISTINCT screen) AS screens, COUNT(*) AS n, MIN(at) AS first, MAX(at) AS last FROM errors WHERE family_id = ? AND handled_at IS NULL GROUP BY fingerprint ORDER BY last DESC LIMIT 40`).bind(FAMILY).all()).results;
+    for (const g of groups) {
+      g.samples = (await env.DB.prepare("SELECT message, detail, screen, app_ver, kid_id, at FROM errors WHERE family_id = ? AND fingerprint = ? AND handled_at IS NULL ORDER BY at DESC LIMIT 3").bind(FAMILY, g.fingerprint).all()).results
+        .map(r => Object.assign(r, { detail: (() => { try { const d = JSON.parse(r.detail || "{}"); delete d.ip; return d; } catch (e) { return r.detail; } })() }));
+    }
+    const runs = (await env.DB.prepare("SELECT id, kind, started_at, ended_at, status, report FROM routine_runs WHERE family_id = ? AND started_at > ? ORDER BY started_at DESC LIMIT 12")
+      .bind(FAMILY, Date.now() - 4 * 864e5).all()).results.map(r => Object.assign(r, { report: r.report ? JSON.parse(r.report) : null }));
+    const resolved = (await env.DB.prepare(`SELECT fingerprint, MAX(message) AS message, MAX(resolution) AS resolution, MAX(handled_at) AS at FROM errors WHERE family_id = ? AND handled_at > ? AND resolution IS NOT NULL GROUP BY fingerprint ORDER BY at DESC LIMIT 30`)
+      .bind(FAMILY, Date.now() - 7 * 864e5).all()).results;
+    const lastNightly = runs.find(r => r.kind === "nightly");
+    const alerts = [];
+    if (!lastNightly || Date.now() - lastNightly.started_at > 26 * 3600e3) alerts.push("No nightly routine run in the last 26 hours.");
+    else if (lastNightly.status === "running" && Date.now() - lastNightly.started_at > 4 * 3600e3) alerts.push("The last nightly run never reported back (crashed or timed out).");
+    else if (lastNightly.status !== "ok" && lastNightly.status !== "running") alerts.push(`The last nightly run finished as "${lastNightly.status}".`);
+    return json({ now: Date.now(), open: groups, runs, recentlyResolved: resolved, alerts });
+  }
+
+  /* ---- mark problem groups handled, with what was done ---- */
+  if (p === "/api/v1/auto/resolve" && m === "POST") {
+    const b = await body(req), stmts = [];
+    for (const it of (Array.isArray(b.items) ? b.items : []).slice(0, 60)) {
+      if (!it || !/^[0-9a-f]{16}$/.test(it.fingerprint || "")) continue;
+      stmts.push(env.DB.prepare("UPDATE errors SET handled_at = ?, resolution = ? WHERE family_id = ? AND fingerprint = ? AND handled_at IS NULL")
+        .bind(Date.now(), String(it.resolution || "reviewed").slice(0, 300), FAMILY, it.fingerprint));
+    }
+    if (stmts.length) await env.DB.batch(stmts);
+    return json({ ok: true, resolved: stmts.length });
+  }
+
+  /* ---- retire (or restore) a catalog question, e.g. one a kid flagged as wrong that the doctor confirmed ---- */
+  if (p === "/api/v1/auto/question-status" && m === "POST") {
+    const b = await body(req);
+    if (!["retired", "active"].includes(b.status) || !b.id) return err(400, "needs id and status retired|active");
+    const r = await env.DB.prepare("UPDATE questions SET status = ?, updated_at = ? WHERE id = ? AND (family_id IS NULL OR family_id = ?)").bind(b.status, Date.now(), String(b.id), FAMILY).run();
+    return json({ ok: true, changed: r.meta.changes });
+  }
+
   if (p === "/api/v1/auto/inventory" && m === "GET") {
     const out = [];
     const poolGrades = { math: new Set(), ela: new Set() };
@@ -520,6 +597,16 @@ async function automation(req, env, url, p, m) {
       rows.forEach(r => { const b = by[r.standard] = by[r.standard] || [0, 0, 0]; const d = Math.min(3, Math.max(1, +r.difficulty || 2)); b[d - 1] += r.n; });
       pools.push({ subject, grade: g, perLevelTarget: 8, byStandard: by });
     }
+    /* tonight's concrete work list: every benchmark × level under 8 questions, lowest grade first, advanced first,
+       emptiest first. (Benchmarks with no questions at all aren't in the catalog: the routine adds them from the bank.) */
+    const LV = ["basic", "intermediate", "advanced"];
+    const workList = [];
+    for (const pl of pools) for (const [std, c] of Object.entries(pl.byStandard)) for (const L of [3, 2, 1]) {
+      const need = 8 - c[L - 1];
+      if (need > 0) workList.push({ subject: pl.subject, grade: pl.grade, standard: std, level: L, levelName: LV[L - 1], have: c[L - 1], need });
+    }
+    workList.sort((a, b) => a.grade - b.grade || b.level - a.level || b.need - a.need || (a.subject === "math" ? -1 : 1));
+    const workTotal = workList.reduce((a, w) => a + w.need, 0);
     const recent = (await env.DB.prepare("SELECT body FROM questions WHERE source = 'ai' AND family_id = ? ORDER BY created_at DESC LIMIT 60").bind(FAMILY).all()).results
       .map(r => { const b = JSON.parse(r.body); return `${b.subject} g${b.grade} ${b.standard}: ${String(b.stem).replace(/<[^>]+>/g, " ").slice(0, 100)}`; });
     // writing + python per kid (what they've used/solved), and the catalog lessons that already exist
@@ -541,7 +628,7 @@ async function automation(req, env, url, p, m) {
     }
     const lessons = (await env.DB.prepare("SELECT subject, skill FROM lessons WHERE family_id = ?").bind(FAMILY).all()).results;
     const csa = (await env.DB.prepare("SELECT id, kind FROM csa_content WHERE family_id = ?").bind(FAMILY).all()).results;
-    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent, pools,
+    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent, pools, workList: workList.slice(0, 400), workTotal,
       csaCatalog: { lessons: csa.filter(r => r.kind === "lesson").map(r => r.id), projects: csa.filter(r => r.kind === "project").map(r => r.id) } });
   }
 
@@ -759,8 +846,21 @@ async function checkup(env) {
     if (ai.n >= 5 && ai.ok / ai.n < 0.7) await saveErrors(env, [{ source: "job", kind: "ai", message: `AI calls failing: ${ai.n - ai.ok} of ${ai.n} failed since the last check-up` }]);
     notes.push(`AI calls ${ai.n} (${ai.n - (ai.ok || 0)} failed)`);
 
-    // new problems -> digest
-    const open = (await env.DB.prepare(`SELECT fingerprint, kind, source, MAX(message) AS message, MAX(detail) AS detail, MAX(screen) AS screen, GROUP_CONCAT(DISTINCT kid_id) AS kids, COUNT(*) AS n, MAX(at) AS last
+    // routine runs that never reported back (crashed / timed out) and a missing nightly run become problems too
+    const stuck = (await env.DB.prepare("SELECT id, kind, started_at FROM routine_runs WHERE family_id = ? AND status = 'running' AND started_at < ?").bind(FAMILY, started - 4 * 3600e3).all()).results;
+    for (const r of stuck) {
+      await env.DB.prepare("UPDATE routine_runs SET status = 'failed', ended_at = ? WHERE id = ?").bind(started, r.id).run();
+      await saveErrors(env, [{ source: "routine", kind: "routine", message: `The ${r.kind} routine started ${new Date(r.started_at).toUTCString()} never reported back (crashed or timed out)` }]);
+    }
+    const lastNightly = await env.DB.prepare("SELECT MAX(started_at) AS t FROM routine_runs WHERE family_id = ? AND kind = 'nightly'").bind(FAMILY).first();
+    const everReported = await env.DB.prepare("SELECT COUNT(*) AS n FROM routine_runs WHERE family_id = ?").bind(FAMILY).first();
+    if (everReported.n && (!lastNightly.t || started - lastNightly.t > 26 * 3600e3))
+      await saveErrors(env, [{ source: "routine", kind: "routine", message: "No nightly content routine has run in the last 26 hours" }]);
+
+    // new problems -> digest, but only as a fallback: the 6-hour Claude Code doctor reviews, fixes and reports them
+    const doctor = await env.DB.prepare("SELECT MAX(ended_at) AS t FROM routine_runs WHERE family_id = ? AND kind = 'doctor' AND status != 'running'").bind(FAMILY).first();
+    const doctorActive = doctor.t && started - doctor.t < 8 * 3600e3;
+    const open = doctorActive ? [] : (await env.DB.prepare(`SELECT fingerprint, kind, source, MAX(message) AS message, MAX(detail) AS detail, MAX(screen) AS screen, GROUP_CONCAT(DISTINCT kid_id) AS kids, COUNT(*) AS n, MAX(at) AS last
         FROM errors WHERE family_id = ? AND handled_at IS NULL GROUP BY fingerprint ORDER BY n DESC LIMIT 25`).bind(FAMILY).all()).results;
     if (open.length) {
       const triage = "";   // no AI here: the server never spends on its own (the daily Claude Code routine explains problems)
@@ -773,9 +873,9 @@ async function checkup(env) {
         });
         notes.push(r.ok ? "digest emailed" : "digest email failed " + r.status);
       }
-      await env.DB.prepare("UPDATE errors SET handled_at = ? WHERE family_id = ? AND handled_at IS NULL").bind(Date.now(), FAMILY).run();
+      await env.DB.prepare("UPDATE errors SET handled_at = ?, resolution = 'emailed by the check-up (doctor not running)' WHERE family_id = ? AND handled_at IS NULL").bind(Date.now(), FAMILY).run();
       notes.push(`${open.length} problem groups reported`);
-    } else notes.push("no new problems");
+    } else notes.push(doctorActive ? "problems left for the doctor routine" : "no new problems");
     await env.DB.prepare("UPDATE job_runs SET ended_at = ?, ok = 1, summary = ? WHERE id = ?").bind(Date.now(), notes.join(" · "), runId).run();
   } catch (e) {
     await env.DB.prepare("UPDATE job_runs SET ended_at = ?, ok = 0, summary = ? WHERE id = ?").bind(Date.now(), "failed: " + e.message, runId).run();

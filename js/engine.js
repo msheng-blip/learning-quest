@@ -18,6 +18,8 @@ K.engine = (function () {
   const S = () => K.state.settings;
 
   /* Stars are tracked per session too, so progress from two computers can be merged. */
+  /* The kid is waiting while AI writes content the nightly routine should have had ready: log it for the doctor. */
+  function liveContent(sess, what) { if (K.report) K.report("content", `Had to write ${what} live while the kid waited (ready content ran out)`, { subject: sess.subject }); }
   function addStars(sess, kd, n) { if (!n) return; kd.stars += n; sess.stars = (sess.stars || 0) + n; }
 
   function kidCfg(kidId) { return S().kids.find(k => k.id === kidId); }
@@ -497,6 +499,7 @@ K.engine = (function () {
       const gk = st.grade + "|" + st.code;
       if (canGenerate(sess.subject, st.grade, st.code) && (ex.gen[gk] || 0) < 3) {
         ex.gen[gk] = (ex.gen[gk] || 0) + 1;
+        liveContent(sess, `${sess.subject} grade ${st.grade} ${st.code} test questions`);
         try { await K.ai.generateStrand(kd, sess.subject, st.grade, st.code, st.code === "READ" ? 6 : 4); continue; }
         catch (e) { console.warn("AI generation failed", e); K.lastAiError = e.message; }
       }
@@ -618,6 +621,7 @@ K.engine = (function () {
       if (!round.aiPlan && !K.ai.ready()) { round.length = round.responses.length; return null; }
       if (!round.aiPlan) {
         const n = round.length;
+        liveContent(sess, `${sess.subject} grade ${round.grade} test round`);
         const made = await K.ai.generateRound(kd, sess.subject, round.grade, n);
         round.aiPlan = made;
         round.length = Math.min(round.length, made.length);
@@ -820,6 +824,7 @@ K.engine = (function () {
     // pass 2: AI for the remainder
     if (picked.length < want && K.ai.ready()) {
       try {
+        liveContent(sess, `${sess.subject} practice for ${skill}`);
         const ids = await K.ai.generatePractice(kd, sess.subject, round.grade, skill, want - picked.length, missedHere.map(r => getItem(kd, r.itemId)));
         ids.forEach(id => { picked.push(id); used.add(id); });
       } catch (e) { console.warn("AI practice failed", e); K.lastAiError = e.message; }

@@ -28,6 +28,8 @@ test("upload: valid questions saved, broken ones rejected with reasons", async (
 test("inventory: per kid + subject, with target and deficit", async () => {
   const r = await auto("inventory");
   assert.equal(r.status, 200);
+  assert.ok(Array.isArray(r.j.workList) && typeof r.j.workTotal === "number", "inventory has the leveled work list");
+  for (let i = 1; i < r.j.workList.length; i++) assert.ok(r.j.workList[i - 1].grade <= r.j.workList[i].grade, "work list is lowest grade first");
   assert.ok(Array.isArray(r.j.kids));
   for (const k of r.j.kids) { assert.ok(k.target > 0); assert.ok(k.deficit >= 0); assert.ok(Array.isArray(k.grades)); }
 });
@@ -60,4 +62,26 @@ test("content: lessons, writing tasks and Python challenges round-trip to device
   assert.ok((await get("python")).challenges.some(c => c.id === ch.id));
   const inv = await auto("inventory");
   assert.ok(inv.j.kidsExtra && inv.j.kids.some(k => k.subject === "cs"), "inventory covers CS + writing + python");
+});
+
+test("doctor loop: runs check in/out, rejects are logged, problems feed, resolve, retire", async () => {
+  const start = await auto("run", { method: "POST", body: { kind: "nightly", phase: "start" } });
+  assert.equal(start.status, 200); assert.ok(start.j.id);
+  // a rejected upload is logged as a routine problem
+  await auto("questions", { method: "POST", body: { questions: [{ id: "rt-bad-" + Date.now(), subject: "math", grade: 5, type: "mc", stem: "x", choices: ["1"], answer: 7, explain: "e" }] } });
+  const end = await auto("run", { method: "POST", body: { kind: "nightly", phase: "end", id: start.j.id, status: "partial", report: { summary: "test run", failures: ["reading g5 pool"] } } });
+  assert.equal(end.status, 200);
+  const pr = await auto("problems");
+  assert.equal(pr.status, 200);
+  assert.ok(pr.j.runs.some(r => r.id === start.j.id && r.status === "partial" && r.report.summary === "test run"), "run recorded with its report");
+  const rej = pr.j.open.find(g => /rejected/.test(g.message) && g.source === "routine");
+  const part = pr.j.open.find(g => /finished as "partial"/.test(g.message));
+  assert.ok(rej && rej.samples[0].detail.rejected, "rejected upload logged with reasons");
+  assert.ok(part, "partial run logged as a problem");
+  const res = await auto("resolve", { method: "POST", body: { items: [{ fingerprint: rej.fingerprint, resolution: "noise: test" }, { fingerprint: part.fingerprint, resolution: "reran content" }] } });
+  assert.equal(res.j.resolved, 2);
+  const pr2 = await auto("problems");
+  assert.ok(!pr2.j.open.some(g => g.fingerprint === rej.fingerprint), "resolved group no longer open");
+  assert.ok(pr2.j.recentlyResolved.some(g => g.resolution === "noise: test"), "resolution kept for the doctor's memory");
+  assert.equal((await auto("question-status", { method: "POST", body: { id: "nope", status: "deleted" } })).status, 400);
 });

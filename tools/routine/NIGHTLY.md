@@ -8,7 +8,27 @@ You do not modify the repo; everything you produce goes to the server API. Work 
 **Goal: every kid always has at least 2 hours of unseen, ready-to-use progression in every box** — Math, Reading,
 Writing and Computer Science — including the teaching (lessons), not just questions. Then write today's insights.
 
-Order: Job 1 → Job 2. Finish with a short report (what you added per box, anything rejected or failed).
+Order: check in → Job 1 → Job 2 → report. Finish with a short report (what you added per box, anything rejected or failed).
+
+## Required work every run (don't stop early)
+A full run takes **1–3 hours**. Before Job 2 you must have uploaded, unless the list runs out first:
+1. **At least 200 leveled Math/Reading questions from `inventory.workList`**, in its order (lowest grade first, advanced
+   level first). `workTotal` is everything still missing; each item says `subject`, `grade`, `standard`, `level`, `need`.
+   Work in batches of about 30–40: write → solve each independently → `check_questions.mjs` → upload → next batch.
+   `deficit: 0` for a kid does **not** mean there's nothing to do. The leveled pools are the main job.
+2. **6 CS Academy lessons** (Job 1e) plus up to 2 project ideas, if any syllabus lessons are still unwritten.
+3. Then the smaller boxes (CS quiz, Math Competitions, writing, Python) where `deficit > 0`.
+If a batch fails a checker, fix it and continue; don't drop the rest of the run. Report honestly in the end report how
+much of each quota you finished and why if not.
+
+## Check in first, report last (so a crashed run is noticed)
+- **First thing:** `curl -s -X POST -H "x-automation-key: $KEY" -H "content-type: application/json" -d '{"kind":"nightly","phase":"start"}' "$BASE/api/v1/auto/run"`
+  → keep the returned `id`.
+- **Last thing (always, even after failures):** POST `{"kind":"nightly","phase":"end","id":"<id>","status":"ok|partial|failed",
+  "report":{"summary":"<2-3 sentences>","added":{"<kid>/<subject>/g<grade>":<n>,"csa":<n>,…},"rejected":<n>,"failures":["<what failed and why>"]}}`
+  to the same URL. `partial` = some boxes couldn't be filled; `failed` = Job 1 or Job 2 didn't complete.
+- Every rejected upload and every failed call is logged by the server automatically; the 6-hour doctor routine
+  (`tools/routine/DOCTOR.md`) reviews them, fixes what it can and re-runs content when needed.
 
 ## Job 1 — Top up every box to ≥ 2 hours
 
