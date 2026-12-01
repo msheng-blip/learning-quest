@@ -478,20 +478,24 @@ const MIN_PER_Q = { math: 1, ela: 1.5, cs: 1, comp: 4 };   // contest problems t
 const TARGET = { math: 120, ela: 80, cs: 60, writeTexts: 6, pyChallenges: 6 };
 async function automation(req, env, url, p, m) {
   const settings = (await readDoc(env, "settings").catch(() => null) || {}).data || {};
-  const kids = (settings.kids || []).filter(k => k.id !== "tester");
+  const kids = (settings.kids || []).filter(k => k.id !== "tester");      // insights and emails: real kids only
+  const contentKids = (settings.kids || []).slice().sort((a, b) => (a.id === "tester") - (b.id === "tester"));   // content: July too, last
   const targetMin = +((settings.content || {}).targetMinutes) || 120;
 
   /* What to write tonight: per kid + subject, the unseen questions at their level and one grade up vs. the 2-hour target,
      plus the benchmarks they missed recently. */
   if (p === "/api/v1/auto/inventory" && m === "GET") {
     const out = [];
-    for (const k of kids) for (const subject of ["math", "ela", "cs", "comp"]) {
+    const poolGrades = { math: new Set(), ela: new Set() };
+    for (const k of contentKids) for (const subject of ["math", "ela", "cs", "comp"]) {
       const start = ((k.subjects || {})[subject] || {}).start || k.grade || 5;
       const byGrade = (await env.DB.prepare(`SELECT grade, COUNT(*) AS n, SUM(correct) AS c FROM answers WHERE family_id = ? AND kid_id = ? AND subject = ? AND phase = 'test' AND at > ? GROUP BY grade`)
         .bind(FAMILY, k.id, subject, Date.now() - 60 * 864e5).all()).results;
       let level = start;
       byGrade.forEach(g => { if (g.n >= 6 && g.c / g.n >= 0.7) level = Math.max(level, g.grade); });
       const grades = (subject === "cs" ? [level, level + 2] : [level, level + 1]).filter(g => g <= (subject === "comp" ? 7 : 9));
+      // leveled pools: mastery work starts at the enrolled grade and moves up from there
+      if (poolGrades[subject]) for (let g = Math.max(3, start); g <= Math.min(9, Math.max(start + 1, level)); g++) poolGrades[subject].add(g);
       const target = Math.ceil((subject === "cs" ? targetMin / 2 : targetMin) / MIN_PER_Q[subject]);
       let unseen = 0;
       const perGrade = [];
@@ -505,7 +509,16 @@ async function automation(req, env, url, p, m) {
       }
       const missed = (await env.DB.prepare(`SELECT standard, grade, COUNT(*) AS misses FROM answers WHERE family_id = ? AND kid_id = ? AND subject = ? AND correct = 0 AND at > ?
           GROUP BY standard, grade ORDER BY misses DESC LIMIT 12`).bind(FAMILY, k.id, subject, Date.now() - 14 * 864e5).all()).results;
-      out.push({ kidId: k.id, name: k.name, subject, level, grades: perGrade, unseen, target, deficit: Math.max(0, target - unseen), recentlyMissed: missed });
+      out.push({ kidId: k.id, name: k.name, test: k.id === "tester", subject, level, enrolled: start, grades: perGrade, unseen, target, deficit: Math.max(0, target - unseen), recentlyMissed: missed });
+    }
+    /* per benchmark, how many questions exist at each level (difficulty 1 basic / 2 intermediate / 3 advanced); target 8 each */
+    const pools = [];
+    for (const subject of ["math", "ela"]) for (const g of [...poolGrades[subject]].sort((a, b) => a - b)) {
+      const rows = (await env.DB.prepare(`SELECT standard, difficulty, COUNT(*) AS n FROM questions WHERE subject = ? AND grade = ? AND status = 'active' AND (family_id IS NULL OR family_id = ?) GROUP BY standard, difficulty`)
+        .bind(subject, g, FAMILY).all()).results;
+      const by = {};
+      rows.forEach(r => { const b = by[r.standard] = by[r.standard] || [0, 0, 0]; const d = Math.min(3, Math.max(1, +r.difficulty || 2)); b[d - 1] += r.n; });
+      pools.push({ subject, grade: g, perLevelTarget: 8, byStandard: by });
     }
     const recent = (await env.DB.prepare("SELECT body FROM questions WHERE source = 'ai' AND family_id = ? ORDER BY created_at DESC LIMIT 60").bind(FAMILY).all()).results
       .map(r => { const b = JSON.parse(r.body); return `${b.subject} g${b.grade} ${b.standard}: ${String(b.stem).replace(/<[^>]+>/g, " ").slice(0, 100)}`; });
@@ -513,7 +526,7 @@ async function automation(req, env, url, p, m) {
     const extra = [];
     const textRows = (await env.DB.prepare("SELECT id, grade FROM writing_texts WHERE family_id = ?").bind(FAMILY).all()).results;
     const pyRows = (await env.DB.prepare("SELECT id, level FROM py_challenges WHERE family_id = ?").bind(FAMILY).all()).results;
-    for (const k of kids) {
+    for (const k of contentKids) {
       const prog = ((await readDoc(env, "progress-" + k.id).catch(() => null)) || {}).data || {};
       const sess = prog.sessions || [];
       const usedTexts = [...new Set(sess.filter(s => s.writing).map(s => s.rounds[0].w.textId))];
@@ -528,7 +541,7 @@ async function automation(req, env, url, p, m) {
     }
     const lessons = (await env.DB.prepare("SELECT subject, skill FROM lessons WHERE family_id = ?").bind(FAMILY).all()).results;
     const csa = (await env.DB.prepare("SELECT id, kind FROM csa_content WHERE family_id = ?").bind(FAMILY).all()).results;
-    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent,
+    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent, pools,
       csaCatalog: { lessons: csa.filter(r => r.kind === "lesson").map(r => r.id), projects: csa.filter(r => r.kind === "project").map(r => r.id) } });
   }
 

@@ -125,7 +125,8 @@ K.robot = (function () {
     // par: the fewest blocks we know work
     const turnBlock = ref.find(b => b.op === "left" || b.op === "right");
     const condRef = cond && turnBlock ? [{ op: "until", body: [{ op: "ifwall", then: [{ op: turnBlock.op }], else: [{ op: "fwd" }] }] }] : null;
-    const best = condRef && run(world, condRef).ok ? condRef : compress(ref);
+    // only count tricks the kid has blocks for (Turns levels have no repeat block, so "forward x3" is 3 blocks there)
+    const best = condRef && run(world, condRef).ok ? condRef : tier.blocks.includes("repeat") ? compress(ref) : ref;
     world.par = count(best); world.solution = best;
     world.maxBlocks = ["Loops", "Loop patterns", "Nested loops", "Conditionals"].includes(tier.name) ? world.par + 2 : null;
     world.blocks = tier.blocks; world.tier = tier.name; world.teach = tier.teach;

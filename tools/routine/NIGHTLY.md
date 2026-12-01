@@ -28,16 +28,26 @@ node -e "global.window=global;global.K={};require('./js/bank.js');require('./dat
 `KIDS_BANK.benchmarksFor(subject, grade)`, `KIDS_BANK.benchmark(subject, code)` (description), `KIDS_BANK.lesson(subject, skill)`
 (built-in lesson or undefined), `KIDS_WRITING` (built-in writing tasks), `KIDS_PY` (built-in Python challenges).
 
-**Nightly caps** (the next nights continue if more is needed): 120 questions, 15 lessons, 4 writing tasks, 6 Python challenges,
-4 CS Academy lessons + 2 project ideas (Job 1e).
+**Nightly caps** (the next nights continue if more is needed): 300 questions (most of them leveled Math/Reading pools), 15 lessons, 4 writing tasks, 6 Python challenges,
+6 CS Academy lessons + 2 project ideas (Job 1e).
 
 **Never let any box run dry, for any kid (July/`tester` included).** When a kid runs out of ready questions the app writes
 them live with AI while the kid waits, which takes many seconds per question. Ready content is what keeps the app fast.
 Priorities inside each cap: the box with the biggest deficit first; within it, `recentlyMissed` benchmarks first.
 
 ### 1a. Questions (Math, Reading, CS quiz)
-For each kid × subject with `deficit > 0`, write questions at the grades in `grades[]`, preferring benchmarks that are
-recently missed, then benchmarks with 0 or few unseen questions (compare `KIDS_BANK.benchmarksFor` with `unseenByStandard`).
+**Math and Reading first: leveled pools per benchmark.** The app teaches benchmark by benchmark: a 5–10 question pre-test
+across three levels, then lessons, practice and reviews at 1, 3, 7, 21 and 60 days. That needs about **8 questions per level
+per benchmark** (`difficulty` 1 basic / 2 intermediate / 3 advanced — definitions in `data/SCHEMA.md`, "Levels").
+`inventory.pools[]` gives, per subject × grade, `byStandard: { "<benchmark>": [basic, intermediate, advanced] }`
+(benchmarks with no questions at all are missing from it — compare with `KIDS_BANK.benchmarksFor(subject, grade)`).
+Fill the biggest gaps first, **lowest grade first** (that's where each kid's mastery work happens), advanced level
+before the others when it is the emptiest. Advanced items must be genuinely richer (multi-step, edge cases, error
+analysis, estimation, working backwards, real situations) — not just bigger numbers.
+Kids marked `test: true` (July, the parent's test profile) come last, but do top them up too.
+
+Then CS quiz and Math Competitions: for each kid × subject with `deficit > 0`, write questions at the grades in `grades[]`,
+preferring benchmarks that are recently missed, then benchmarks with 0 or few unseen questions (`unseenByStandard`).
 - Batches of ≤ 40 as `{ "questions": [...], "passages": [...] }` following **`data/SCHEMA.md` exactly**, plus `"subject"` and
   `"grade"` on every question. Look at real items first (`data/math-g7.js`, `data/ela-g7.js`, `data/cs-g5.js`).
 - Ids `rt-YYYYMMDD-NNN`, passages `rt-YYYYMMDD-pN` (today's date, Eastern).
@@ -87,10 +97,15 @@ lessons. Lessons with `steps` are built in; lessons without steps are the syllab
 a few each night, so the course fills in ahead of the kids. `inventory.csaCatalog.lessons` lists what is already written;
 `kidsExtra[].csa` shows each kid's `grade`, `done` and `open` lesson ids and their projects (`tpl` = template id).
 
-**What to write next (max 4 lessons a night):**
+**What to write next (max 6 lessons a night):**
 1. Lessons an open project `needs` (see the project templates in `data/csa.js` and in the catalog) that aren't written yet.
 2. Then the next unwritten lessons after each kid's furthest `done` lesson in 🐍 Code Path, going unit by unit (u1 → u9).
-3. Then alternate 🧩 Puzzle Lab and 🔢 Under the Hood, in syllabus order.
+3. Then rotate 🧩 Puzzle Lab, 🔢 Under the Hood, 🏆 Contest Prep and 🧠 AI Lab, in syllabus order.
+   - Contest Prep: Bebras-style sets are 5–6 `mcq` puzzles (timed feel, mixed topics); ACSL lessons teach the topic then
+     drill it like the real short-answer contest; Contest Coder lessons are Python (`read`, `trace`, `write` with hidden-style
+     tests that include edge cases). Evie (grade 5) is the main audience.
+   - AI Lab: `read` + `mcq`/`quiz` steps; "find the planted bug" uses `fix` steps with AI-written-looking code. Kid-safe,
+     practical, honest about what AI gets wrong.
 When every syllabus lesson exists, extend the course: new lessons with a new id (`py-5-5`, `uh-3-3`, …) and `"unit": "<unit id>"`
 to add to an existing unit, deepening toward the contest goals in `docs/comp-brief.md` (Bebras-style puzzles, ACSL Elementary
 topics: binary/hex, Boolean logic, graphs, prefix/postfix; later USACO-Bronze-style Python problems).

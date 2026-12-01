@@ -39,6 +39,7 @@ K.engine = (function () {
     let level = cfg.start;
     const sessions = kd.sessions.filter(s => s.subject === subject && !s.training).sort((a, b) => a.startedAt - b.startedAt);
     for (const s of sessions) for (const r of s.rounds) {
+      if (r.kind === "mastery") continue;                 // daily mastery work doesn't move the reach level
       if (r.kind === "explore") {
         if (r.phase === "quiz" || !r.ex) continue;
         const tops = r.ex.strands.filter(st => st.passed.length).map(st => Math.max(...st.passed)).sort((a, b) => a - b);
@@ -232,6 +233,21 @@ K.engine = (function () {
     };
     kd.sessions.push(sess);
     K.save();
+    return sess;
+  }
+
+  /* 🌱 Today's mastery session: due reviews, benchmarks in progress, up to 3 new ones (pre-tests), a little mixed review. */
+  function newMasterySession(kd, kidId, subject) {
+    const m = K.mastery.newRound(kd, kidId, subject);
+    if (!m) return null;
+    const r = newRound(m.grade, "mastery");
+    r.m = m; r.length = m.tasks.length * 3; r.id = K.uid();
+    const sess = {
+      id: K.uid(), subject, startedAt: Date.now(), updatedAt: Date.now(), finishedAt: null, status: "active", module: "mastery",
+      baseGrade: m.grade, maxGrade: m.grade, roundIdx: 0, usedItems: [], rounds: [r], kidId,
+      focus: ((kidCfg(kidId).focus || {})[subject] || []).slice(),
+    };
+    kd.sessions.push(sess);
     return sess;
   }
 
@@ -586,6 +602,12 @@ K.engine = (function () {
       round.current = id; sess.usedItems.push(id); sess.updatedAt = Date.now(); K.save();
       return id;
     }
+    if (round.kind === "mastery") {
+      id = K.mastery.next(sess, round, kd, pickFrom);
+      if (!id) { finishQuiz(sess, kd); K.save(); return null; }
+      round.current = id; sess.usedItems.push(id); sess.updatedAt = Date.now(); K.save();
+      return id;
+    }
     if (round.responses.length >= round.length) return null;
     if (round.plan) {
       id = round.plan.find(i => !sess.usedItems.includes(i)) || null;
@@ -636,8 +658,10 @@ K.engine = (function () {
     const round = sess.rounds[sess.roundIdx];
     const item = getItem(kd, round.current);
     const resp = record(sess, kd, item, given, "test", meta);
+    if (round.kind === "mastery") K.mastery.tag(round, resp);
     round.responses.push(resp);
     round.current = null;
+    if (round.kind === "mastery") { K.mastery.answered(sess, round, kd, resp); K.save(); return resp; }
     if (round.kind === "explore") { answerExplore(sess, round, resp); round.length = round.responses.length; K.save(); return resp; }
     // adapt difficulty
     if (sess.subject === "math") {
@@ -659,7 +683,7 @@ K.engine = (function () {
     round.phase = "results";
     const missed = [];
     round.responses.forEach(r => { if (!r.correct && !missed.includes(r.skill)) missed.push(r.skill); });
-    round.missedSkills = round.kind === "explore" ? exploreTeachList(round) : missed;
+    round.missedSkills = round.kind === "explore" ? exploreTeachList(round) : round.kind === "mastery" ? round.m.teach.slice(0, 3) : missed;
     if (round.kind === "explore") {
       round.length = round.responses.length;
       round.ex.strands.forEach(st => { if (!st.done) st.unfinished = true; });
@@ -879,7 +903,7 @@ K.engine = (function () {
   /* ---------- climbing ---------- */
   function nextGradeOffer(sess) {
     const round = sess.rounds[sess.roundIdx];
-    if (round.kind === "train" || round.kind === "explore" || round.fix) return null;
+    if (round.kind === "train" || round.kind === "explore" || round.kind === "mastery" || round.fix) return null;
     let g = round.grade + 1;
     while (sess.subject === "cs" && g <= sess.maxGrade && !gradeAvailable("cs", g)) g++;   // CS banks are in bands (3, 5, 7)
     if (g > sess.maxGrade) return null;
@@ -906,7 +930,7 @@ K.engine = (function () {
 
   return {
     partOver, partInfo, startNextPart, mistakeQueue, fixedToday, newFixSession, coverage, coveredToday, newCoverSession, newMockSession, mockScore,
-    getItem, getPassage, newSession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
+    getItem, getPassage, newSession, newMasterySession, kidLevel, strandLevels, STRAND_NAMES, dueReviews,
     upcomingItems, startFoundation, answerStep, finishFoundation, teachPack, relearn, practiceStreak, masteryTarget, isReview, lowerSkillOf, newTrainSession, trainingSkills, isFocusSkill, isFocusStd, activeSession, nextQuestion, answerQuiz, score,
     startPractice, answerPractice, finishPractice, nextSkill, nextGradeOffer, climb, finish, gradeAvailable,
   };

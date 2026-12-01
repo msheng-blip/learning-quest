@@ -81,7 +81,7 @@ python tools/validate_bank.py data/math-g5.js
   "id": "m5-031",                 // unique across ALL files: m<grade>-NNN / e<grade>-NNN
   "skill": "MA.5.FR.2",           // must match a skill id in this file
   "standard": "MA.5.FR.2.1",      // most specific B.E.S.T. benchmark
-  "difficulty": 2,                // 1 = easier, 2 = typical on-grade, 3 = hardest on-grade
+  "difficulty": 2,                // level: 1 = basic, 2 = intermediate, 3 = advanced (see "Levels" below)
   "type": "mc",                   // "mc" | "multi" | "numeric"
   "passage": "e5-p1",             // ELA passage-based items only; omit otherwise
   "passage2": "e5-p2",            // optional: paired-text items (R.3.3) – both passages are shown side by side
@@ -108,9 +108,18 @@ Rules:
   for figures/graphs/number lines (keep it small, viewBox-based, black strokes, labeled) – only when needed.
 - Every item must have exactly one defensible correct answer. Double-check all arithmetic.
 - Vary contexts (sports, animals, space, cooking, Florida places, games). Use diverse names.
-- Distribute difficulty roughly 30% / 45% / 25% (1 / 2 / 3) **within each skill**.
-- FAST style: clear, standards-aligned, on-grade; difficulty 3 = the hardest items a strong student sees on
-  FAST for that grade (multi-step, reasoning, error analysis), NOT contest math.
+- **Levels** (`difficulty`). Every benchmark needs all three, about 8 of each (pre-test, practice and spaced review
+  draw from these pools, so a kid never sees the same question twice in a month):
+  - **1 · Basic** — the core procedure or idea with clean, friendly numbers / a short text where the answer is stated.
+  - **2 · Intermediate** — typical on-grade numbers and FAST-style items; one-step word problems; for reading, inference
+    and best-evidence items on a grade-level passage, multiple-meaning words, roots.
+  - **3 · Advanced** — what makes the skill *useful*, still on-grade (not contest math): harder numbers (mixed numbers,
+    decimals, larger values), 2–3 steps, edge cases (zero, one, equal values, remainders, "no solution"), interesting
+    real situations, **error analysis** ("Sam says … find his mistake"), estimation / reasonableness ("more or less than 1?
+    don't compute exactly"), working backwards (answer given, find the missing part), choosing or comparing methods,
+    connecting to other ideas (e.g. a triangle's exterior angle = the two far interior angles, because both make 180°).
+    Reading: paired or longer texts, close distractors, multi-select, author's purpose/craft, connotation and nuance,
+    applying a root to an unseen word.
 
 ## Minimums per file
 

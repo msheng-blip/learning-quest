@@ -248,7 +248,7 @@ K.plan = (function () {
   }
 
   /* ---------------- the learning cycle ---------------- */
-  const isTest = s => !s.training && !s.writing && !s.cs && s.module !== "fix" && s.module !== "cover";
+  const isTest = s => !s.training && !s.writing && !s.cs && s.module !== "fix" && s.module !== "cover" && s.module !== "mastery";
   function lastTest(kd, subject) {
     return kd.sessions.filter(s => s.subject === subject && isTest(s) && s.status === "done").sort((a, b) => a.startedAt - b.startedAt).pop() || null;
   }
@@ -271,6 +271,16 @@ K.plan = (function () {
     if (subject === "write") {
       if (K.writing && !K.writing.reviewedToday(kd) && K.writing.reviewCandidate(kd)) return { kind: "fix", subject };
       return { kind: "write" };
+    }
+    if ((subject === "math" || subject === "ela") && K.mastery && K.mastery.on()) {
+      // mastery mode: a placement check about once a month (it measures reach), otherwise today's mastery work
+      const t = lastTest(kd, subject);
+      if (!t || (Date.now() - (t.finishedAt || t.startedAt)) / 864e5 >= (S().reachDays || 30)) return { kind: "test", subject };
+      const p = K.mastery.plan(kd, kidId, subject);
+      if (!p.empty) return { kind: "mastery", subject, plan: p };
+      const q = trainQueue(kd, subject);
+      if (q.length) return { kind: "train", skills: q.slice(0, 4) };
+      return { kind: "done", subject };
     }
     const due = E().dueReviews(kd, subject);
     if (!E().fixedToday(kd, subject) && E().mistakeQueue(kd, subject).open.length)
@@ -298,6 +308,7 @@ K.plan = (function () {
       if (s.cs === "robot") return { icon: "🤖", label: "Robot puzzles", desc: "Keep guiding the robot." };
       if (s.cs === "python") return { icon: "🐍", label: "Python coding", desc: "Keep coding." };
       if (s.module === "fix" || s.module === "review") return { icon: "🔁", label: "Review", desc: "Finish your review." };
+      if (s.module === "mastery") return { icon: "🌱", label: "Today's skills", desc: "Pick up where you left off." };
       if (s.module === "cover") return { icon: "🗺️", label: "Benchmark check", desc: "Finish your benchmark check." };
       if (s.module === "mock") { const M = K.MOCKS[(r.mock || {}).kind] || {}; return { icon: M.icon || "📝", label: M.name || "Mock contest", desc: "The contest clock is still running!" }; }
       if (s.training) return s.module === "review" ? { icon: "🔁", label: "Review", desc: "Quick checks so skills stick." } : { icon: "🎯", label: "Training", desc: "Practice the skills the test found." };
@@ -312,6 +323,9 @@ K.plan = (function () {
       fix: mod.subject === "write"
         ? { icon: "🔁", label: "Review", desc: "Rewrite one of your answers from this month using the feedback — make it even better!" }
         : { icon: "🔁", label: "Review", desc: `${mod.open} skill${mod.open === 1 ? "" : "s"} you missed in the last month. A few quick questions — let's make them stick!` },
+      mastery: (() => { const p = mod.plan || { reviews: [], cont: [], fresh: [] }; const bits = [p.reviews.length && `${p.reviews.length} review${p.reviews.length > 1 ? "s" : ""}`, p.cont.length && `${p.cont.length} to level up`, p.fresh.length && `${p.fresh.length} new skill${p.fresh.length > 1 ? "s" : ""}`].filter(Boolean);
+        return { icon: "🌱", label: "Today's skills", desc: `Grade ${p.grade}: ${bits.join(" · ") || "practice"}. Short checks at three levels, then lessons where needed.` }; })(),
+      done: { icon: "✅", label: "All caught up", desc: "Today's new skills and reviews are done. Come back tomorrow, or try the Explorer test for fun." },
       cover: { icon: "🗺️", label: "Benchmark check", desc: `Grade ${mod.grade}: ${mod.left} of ${mod.total} benchmarks you haven't been tested on yet. A few quick questions to fill in your map!` },
       review: { icon: "🔁", label: "Review", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} due for a quick check so they stick.` },
       train: { icon: "🎯", label: "Training", desc: `${mod.skills ? mod.skills.length : ""} skill${mod.skills && mod.skills.length === 1 ? "" : "s"} the test found.` },

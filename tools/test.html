@@ -40,6 +40,7 @@
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
 <script src="../js/voice.js"></script>
+<script src="../js/mastery.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/ai.js"></script>
 <script src="../js/plan.js"></script>
@@ -354,7 +355,8 @@
     const r0 = sx.rounds[0]; delete r0.ex.part; delete r0.ex.partSec;
     const t0 = Date.now() - 3 * 3600e3; r0.responses = Array.from({ length: 40 }, (_, i) => Object.assign({}, last, { at: t0 + i * 180e3 }));
     ok(E.partOver(sx), "old long round -> part break right away");
-    // cycle
+    // cycle (the classic cycle; mastery mode has its own test in tools/mastery_test.html)
+    K.state.settings.masteryMode = false;
     sx.status = "active";
     ok(K.plan.nextModule(kdT, "tester", "math").kind === "continue", "cycle: continue active");
     sx.status = "done"; sx.finishedAt = Date.now();

@@ -236,7 +236,8 @@
         ${t.goal ? `<span class="goalbar" title="Today's goal"><span style="width:${Math.round(t.pct * 100)}%"></span></span>` : ""}
         <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `As time permits${t.min ? ` · ${t.min} min today` : ""}`}</span>
         <span class="meta">${cyc ? `<b class="pill">${act ? "▶ " : ""}${ds.icon} ${act ? "Continue" : "Next"}: ${K.esc(ds.label)}</b>` : act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
-        ${s.levels ? `<span class="meta small">Level: ${K.levelName(sid, K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
+        ${s.levels && (sid === "math" || sid === "ela") && K.mastery.on() ? masteryBar(d, sid, true) : ""}
+        ${s.levels && !((sid === "math" || sid === "ela") && K.mastery.on()) ? `<span class="meta small">Level: ${K.levelName(sid, K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
         ${sid === "cs" && K.csa.enabledFor(k) ? `<span class="meta"><b class="pill">🏫 Open the CS Academy</b></span>` : ""}
         ${sid === "cs" ? `<span class="meta small">🤖 Robot level ${K.cs.robotLevel(d)} · 🐍 ${K.cs.pySolved(d).size} challenges solved</span>` : ""}
         ${sid === "write" ? `<span class="meta small">${K.writing.history(d).length} answers written</span>` : ""}</button>
@@ -324,7 +325,9 @@
     let sess;
     if (mod.kind === "write") return startWriting();
     if (mod.kind === "robot" || mod.kind === "python") { const s = K.cs.newSession(d, UI.kidId, mod.kind); s.starsStart = d.stars; logEv("start", { s: "cs", kind: mod.kind, sess: s.id }); return run(s); }
-    if (mod.kind === "test") sess = E.newSession(d, UI.kidId, subject);
+    if (mod.kind === "done") return home();
+    if (mod.kind === "mastery") { sess = E.newMasterySession(d, UI.kidId, subject); if (!sess) return moduleIntro(subject); }
+    else if (mod.kind === "test") sess = E.newSession(d, UI.kidId, subject);
     else if (mod.kind === "fix" && subject === "write") {
       const h = K.writing.reviewCandidate(d);
       if (!h) return startWriting();
@@ -348,20 +351,30 @@
     if (mod.kind === "continue") return run(mod.sess);
     const ds = K.plan.describe(mod);
     const t = K.plan.today(k, d, subject);
+    const mm = (subject === "math" || subject === "ela") && K.mastery.on();
     const stages = subject === "cs" ? [["test", "🧠 Check-up"], ["teach", "📖 Learn"], ["train", "🎯 Train"], ["robot", "🤖 Robots"], ["python", "🐍 Python"]]
-      : subject === "write" ? [] : [["fix", "🔁 Review"], ["cover", "🗺️ Check"], ["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"]];
+      : subject === "write" ? [] : mm ? [["test", "🧭 Placement (monthly)"], ["mastery", "🌱 Today's skills"], ["teach", "📖 Learn"], ["train", "🎯 Extra practice"]]
+      : [["fix", "🔁 Review"], ["cover", "🗺️ Check"], ["test", "🧭 Test"], ["analysis", "🔍 Analysis"], ["teach", "📖 Learn"], ["train", "🎯 Train"]];
     const here = mod.kind === "review" ? "fix" : mod.kind;
     render(`<div class="page narrow"><div class="card mission">
       <div class="big-emoji">${ds.icon}</div>
       <h2>Next: ${K.esc(ds.label)}</h2>
       <p>${K.esc(ds.desc)}</p>
       ${mod.skills ? `<ul class="skill-list">${mod.skills.map(s2 => `<li>${K.esc(skillName(subject, s2))}</li>`).join("")}</ul>` : ""}
+      ${mm ? masteryBar(d, subject) : ""}
       <div class="cycle ${stages.length ? "" : "hidden"}">${stages.map(([key, label]) => `<span class="${key === here ? "now" : ""}">${label}</span>`).join("<i>→</i>")}</div>
       <p class="muted small">Today: ${t.min} of ${t.goal} min${t.met ? " — goal done! 🎉" : ""}. You can press Pause any time — your progress is saved.</p>
-      <div class="row"><button class="btn ghost" id="back">← Back</button><button class="btn primary big" id="go">Start! 🚀</button></div>
+      <div class="row"><button class="btn ghost" id="back">← Back</button>${mod.kind === "done" ? "" : `<button class="btn primary big" id="go">Start! 🚀</button>`}</div>
     </div></div>`);
     on("#back", "click", home);
     on("#go", "click", () => startModule(subject, mod));
+  }
+  /* 🌱 "Grade 5 math: 12 of 36 skills learned" bar */
+  function masteryBar(d, subject, small) {
+    const g = K.mastery.workingGrade(d, UI.kidId, subject), gp = K.mastery.gradeProgress(d, UI.kidId, subject, g);
+    const pct = Math.round(gp.pct * 100), mpct = gp.total ? Math.round(gp.mastered / gp.total * 100) : 0;
+    return `<div class="mbar ${small ? "small" : ""}"><span>${gradeName(g)} ${K.esc(K.SUBJECTS[subject].name)}: <b>${gp.mastered + gp.learned} of ${gp.total}</b> skills learned${gp.mastered ? ` · ${gp.mastered} mastered 🏆` : ""}</span>
+      <span class="goalbar"><span style="width:${pct}%"></span><i style="width:${mpct}%"></i></span></div>`;
   }
 
   function openSubject(subject) {
@@ -415,6 +428,7 @@
 
   function roundTitle(round) {
     if (round.kind === "train") return "Training 🎯";
+    if (round.kind === "mastery") return "Today's skills 🌱";
     if (round.kind === "explore") return "Explorer test 🧭";
     return round.kind === "check" ? `${gradeName(round.grade)} Check-up` : `${gradeName(round.grade)} Challenge ⬆️`;
   }
@@ -695,13 +709,14 @@
     const msg = pct >= 0.9 ? "Amazing work! 🎉" : pct >= 0.7 ? "Great job! 💪" : pct >= 0.5 ? "Nice effort! Let's make it even better." : round.kind === "climb" ? "That was tough stuff — above your grade! Let's learn it." : "Good try! Let's learn from these together.";
     const missed = round.missedSkills;
     if (round.kind === "explore") return exploreResults(sess, round, n, c);
+    const mLines = round.kind === "mastery" ? `<ul class="mout">${K.mastery.outcomes(kd(), sess.subject, round).map(o => `<li><span>${o.icon}</span><span><b>${K.esc(o.name)}</b><br><span class="small muted">${o.ok}/${o.n} right · ${K.esc(o.msg)}</span></span></li>`).join("")}</ul>${masteryBar(kd(), sess.subject)}` : "";
     const mockLine = round.mock ? (() => { const ms = E.mockScore(round), M = K.MOCKS[round.mock.kind]; return `<p><b>${K.esc(M.name)}:</b> ${ms.right} of ${ms.n} correct${ms.points != null ? ` · <b>${ms.points}</b> of ${ms.max} points` : ""}</p>`; })() : "";
     render(`<div class="page narrow"><div class="card results">
       <p class="muted">${roundTitle(round)} complete</p>
       <div class="score">${c} <span>/ ${n}</span></div>
       <div class="bigstars">${"⭐".repeat(starsN)}${"☆".repeat(3 - starsN)}</div>
       ${mockLine}
-      <h2>${msg}</h2>
+      <h2>${msg}</h2>${mLines}
       ${missed.length ? `<p>Let's dig into the ${round.responses.filter(r => r.phase === "test" && !r.correct).length} question(s) you missed, covering:</p>
         <ul class="skill-list">${missed.map(s => `<li>${K.esc(skillName(sess.subject, s))}</li>`).join("")}</ul>` : `<p>You didn't miss a single one! 🏆</p>`}
       <div class="row"><button class="btn primary big" id="go">${missed.length ? "Review my mistakes →" : "Keep going →"}</button></div>
@@ -1429,6 +1444,7 @@
         <div class="stat"><b>${reached ? gradeName(reached) : "—"}</b><span>highest grade ≥70%</span></div>
         <div class="stat"><b>⭐ ${d.stars}</b><span>stars</span></div>
       </div>
+      ${(subject === "math" || subject === "ela") && K.mastery.on() ? masteryCard(k, d, subject) : ""}
       ${liveCard(k, d)}
       <div class="card"><h3>📅 Practice calendar</h3>${K.plan.calendarHTML(k, d, UI.pCalOff || 0)}</div>
       ${aiCard(k, d)}
@@ -1569,6 +1585,34 @@
       <div class="row" style="justify-content:flex-start">${K.ai.ready() ? `<button class="btn small primary" id="aianalyze">${a ? "🔄 Run a new analysis" : "🤖 Analyze with AI"}</button>` : `<span class="small">Turn on AI in ⚙️ Settings to use this.</span>`}
         <button class="btn small" id="dldata">⬇ Download full record (JSON)</button></div>
       ${a ? `<p class="small muted">Analysis from ${fmtDate(a.at)}</p><div class="ai-report">${K.html(a.html, true)}</div>` : ""}</div>`;
+  }
+
+  /* 🌱 Mastery: reach vs. mastered, per-grade progress, reviews and pace */
+  function masteryCard(k, d, subject) {
+    const sts = K.mastery.states(d, subject), now = Date.now();
+    const start = K.mastery.enrolled(k.id, subject), work = K.mastery.workingGrade(d, k.id, subject, sts), reach = E.kidLevel(d, k.id, subject);
+    const pc = K.mastery.pace(d, k.id, subject);
+    const due = Object.values(sts).filter(x => x.status === "learned" && x.due != null && x.due <= now).length;
+    const inLadder = Object.values(sts).filter(x => x.status === "learned").length;
+    const rows = [];
+    for (let g = start; g <= Math.min(9, Math.max(work + 1, reach)); g++) {
+      const gp = K.mastery.gradeProgress(d, k.id, subject, g, sts);
+      if (!gp.total) continue;
+      const w = n => Math.round(n / gp.total * 100);
+      rows.push(`<tr class="${g === work ? "now" : ""}"><td><b>${gradeName(g)}</b>${g === work ? " ← working" : ""}</td><td>${gp.total}</td><td>${gp.mastered}</td><td>${gp.learned}</td><td>${gp.started}</td><td>${gp.fresh}</td>
+        <td style="min-width:120px"><span class="stack"><span class="m" style="width:${w(gp.mastered)}%"></span><span class="l" style="width:${w(gp.learned)}%"></span><span class="s" style="width:${w(gp.started)}%"></span></span></td></tr>`);
+    }
+    return `<div class="card"><h3>🌱 Mastery</h3>
+      <div class="stat-grid">
+        <div class="stat"><b>${gradeName(work)}</b><span>working on (mastery)</span></div>
+        <div class="stat"><b>${gradeName(reach)}</b><span>reach (placement test)</span></div>
+        <div class="stat"><b>${inLadder}</b><span>skills in review</span></div>
+        <div class="stat"><b>${due}</b><span>reviews due now</span></div>
+        <div class="stat"><b>${pc.perWeek ? pc.perWeek.toFixed(1) : "—"}</b><span>skills learned / week</span></div>
+        <div class="stat"><b>${pc.weeksLeft ? "~" + pc.weeksLeft + " wk" : "—"}</b><span>to finish ${gradeName(work)} at this pace</span></div>
+      </div>
+      <div style="overflow-x:auto"><table class="data wide"><thead><tr><th>Grade</th><th>Skills</th><th>🏆 Mastered</th><th>🌟 Learned</th><th>🌱 Started</th><th>Not yet</th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+      <p class="small muted"><b>Reach</b> is how high the placement test could go; <b>working on</b> is where mastery work happens. A skill is <b>learned</b> after passing basic, intermediate and advanced questions, and <b>mastered</b> after spaced reviews (${K.mastery.LADDER.known.join(", ")} days if it was already known; ${K.mastery.LADDER.taught.join(", ")} days if it had to be taught). Up to ${K.mastery.newPerDay()} new skills a day per subject (Settings).</p></div>`;
   }
 
   function csCard(d) {
@@ -1824,6 +1868,8 @@
         <label><input type="checkbox" id="tutortest" ${(st.tutor || {}).inTests !== false ? "checked" : ""}> Allow the tutor during tests. It only explains what a question is asking, and those answers are marked 💬 in the report.</label>
         ${voiceSettingsHTML(st)}
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
+        <label><input type="checkbox" id="mastery" ${st.masteryMode !== false ? "checked" : ""}> 🌱 Mastery mode for Math and Reading: three levels per skill, spaced reviews, monthly placement test</label>
+        <label>New skills per day, per subject <input id="newpd" type="number" min="1" max="6" value="${st.newPerDay || 3}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
 ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devices</h3>
@@ -1953,6 +1999,8 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
       st.practiceCount = Math.max(2, Math.min(6, +$("#plen").value || 3));
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
       st.setupMode = $("#setupm").value;
+      st.masteryMode = $("#mastery").checked;
+      st.newPerDay = Math.max(1, Math.min(6, +$("#newpd").value || 3));
       st.tutor = { enabled: $("#tutoron").checked, inTests: $("#tutortest").checked };
       st.voice = { mode: $("#vmode").value, ai: $("#vai").value, device: $("#vdev").value };
       st.ai.enabled = $("#aion").checked;

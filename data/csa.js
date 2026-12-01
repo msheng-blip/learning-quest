@@ -163,10 +163,18 @@ Question 5 of 5</pre>`,
       ],
       extra: { label: "🏆 Practice challenges (36 so far)", launch: "python" } },
     { id: "studio", icon: "🛠️", name: "Project Studio", color: "#d35400", tagline: "Build your own thing: plan it, test it, ship it, improve it." },
-    { id: "contest", icon: "🏆", name: "Contest Prep", color: "#c0392b", tagline: "Practice for real CS contests.",
-      soon: ["🧩 Bebras-style mock contest (timed, 45 minutes)", "🔢 ACSL Elementary topics: binary, Boolean logic, graphs, prefix/postfix", "💻 Contest Coder: USACO-style story problems with hidden tests"] },
+    { id: "contest", icon: "🏆", name: "Contest Prep", color: "#c0392b", tagline: "Practice for real CS contests: Bebras, ACSL and USACO-style.",
+      units: [
+        { id: "cp1", title: "Bebras-style practice sets", lessons: [L("cp-1-1", "Mixed set A: paths and patterns"), L("cp-1-2", "Mixed set B: sorting and codes"), L("cp-1-3", "Mixed set C: stacks, queues and trees"), L("cp-1-4", "Mixed set D: logic and rules")] },
+        { id: "cp2", title: "ACSL Elementary topics", lessons: [L("cp-2-1", "Number systems: binary, octal, hex"), L("cp-2-2", "Boolean algebra"), L("cp-2-3", "Graph theory"), L("cp-2-4", "Prefix, infix and postfix")] },
+        { id: "cp3", title: "Contest Coder (USACO-style)", lessons: [L("cp-3-1", "Reading a contest problem"), L("cp-3-2", "Simulate it step by step"), L("cp-3-3", "Try every possibility"), L("cp-3-4", "Tricky inputs and edge cases")] },
+      ] },
     { id: "ai", icon: "🧠", name: "AI Lab", color: "#5b4bdb", tagline: "Work with AI like a pro: ask clearly, check its work.",
-      soon: ["✍️ Write instructions an AI can follow exactly", "🔍 Catch the AI's mistakes: find the planted bug", "🤔 When to trust AI, and when not to"] },
+      units: [
+        { id: "ai1", title: "Talking to AI", lessons: [L("ai-1-1", "What AI is (and isn't)"), L("ai-1-2", "Clear instructions: say exactly what you mean"), L("ai-1-3", "Give examples and limits")] },
+        { id: "ai2", title: "Checking AI's work", lessons: [L("ai-2-1", "Find the planted bug"), L("ai-2-2", "Test it before you trust it"), L("ai-2-3", "When AI makes things up")] },
+        { id: "ai3", title: "AI and you", lessons: [L("ai-3-1", "Privacy: what not to share"), L("ai-3-2", "Using AI to learn, not to skip learning")] },
+      ] },
   ];
 
   /* ---------------- 🛠️ Project templates ---------------- */

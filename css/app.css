@@ -551,3 +551,16 @@ input.fillin { font: inherit; font-size: 1.05rem; padding: 8px 10px; border-radi
 }
 
 #stdin.nudge { border-color: #f6c343; box-shadow: 0 0 0 4px rgba(246, 195, 67, .45); }
+
+/* 🌱 mastery */
+.mbar { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; text-align: left; }
+.mbar.small { margin: 2px 0; font-size: .85rem; }
+.mbar .goalbar { position: relative; }
+.mbar .goalbar span { background: var(--brand-2); }
+.mbar .goalbar i { position: absolute; left: 0; top: 0; height: 100%; background: var(--ok); border-radius: 999px; }
+.mout { list-style: none; padding: 0; text-align: left; margin: 12px 0; }
+.mout li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.mout li > span:first-child { font-size: 1.3rem; }
+.stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.stack .m { background: var(--ok); } .stack .l { background: var(--brand-2); } .stack .s { background: #f6c343; }
+tr.now td { background: var(--soft); }

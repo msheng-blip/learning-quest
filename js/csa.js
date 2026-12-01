@@ -135,7 +135,7 @@ K.csa = (function () {
       const ready = units(b).flatMap(u => u.lessons).filter(l => l.steps), done = ready.filter(l => isDone(l.id)).length;
       const open = items().filter(i => i.branch === b.id && i.status === "open").length;
       const meta = b.id === "robot" ? `Level ${K.cs.robotLevel(d)}` : b.id === "studio" ? `${items().filter(i => i.branch === "studio").length} project${items().filter(i => i.branch === "studio").length === 1 ? "" : "s"}`
-        : b.soon ? "Coming soon" : b.launch ? "Ready" : `${done} of ${ready.length} ready lesson${ready.length === 1 ? "" : "s"} done`;
+        : b.soon ? "Coming soon" : b.launch ? "Ready" : !ready.length ? "✍️ Lessons on the way" : `${done} of ${ready.length} ready lesson${ready.length === 1 ? "" : "s"} done`;
       return `<button class="csa-tile${b.soon ? " soon" : ""}" data-branch="${b.id}" style="--c:${b.color}"><span class="ic">${b.icon}</span><b>${K.esc(b.name)}</b>
         <span class="small">${K.esc(b.tagline)}</span><span class="small meta">${meta}${open ? ` · <b>${open} open</b>` : ""}</span></button>`;
     }).join("");
@@ -143,7 +143,7 @@ K.csa = (function () {
     render(`<div class="page csa">
       <header class="kidbar"><button class="btn small ghost" id="home">← Home</button><span class="who">💻 CS Academy</span>
         <span class="csa-rank" title="${K.esc(R.r.about)}">${R.r.icon} ${R.r.name}</span><span class="stars">⭐ ${d.stars}</span></header>
-      <div class="callout small">🧪 <b>Preview:</b> this is a look-and-feel sample. Lessons marked ✨ are ready; the rest show what's coming.</div>
+      <div class="callout small">🧪 <b>Preview:</b> lessons marked ✨ are ready. New lessons are written every night, so the map fills in over the next couple of weeks.</div>
       <section><h3>▶ Pick up where you left off</h3>
         ${recent.length ? `<div class="csa-conts">${recent.map(card).join("")}</div>` : `<p class="muted">Nothing in progress. Start anything below, and you can pause it any time.</p>`}
         ${old.length ? `<details class="small"><summary>Paused a while ago (${old.length})</summary><div class="csa-conts">${old.map(card).join("")}</div></details>` : ""}</section>

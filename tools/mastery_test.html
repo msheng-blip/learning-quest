@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Learning Quest self-test</title>
+<link rel="stylesheet" href="../css/app.css"></head>
+<body>
+<pre id="out">running…</pre>
+<main id="app"></main>
+<script>
+  window.__errors = [];
+  window.addEventListener("error", e => __errors.push("onerror: " + e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno));
+  window.addEventListener("unhandledrejection", e => __errors.push("rejection: " + (e.reason && e.reason.stack || e.reason)));
+  try { localStorage.clear(); } catch (e) {}
+</script>
+<script src="../js/bank.js"></script>
+<script src="../js/config.js"></script>
+<script src="../data/math-g3.js"></script>
+<script src="../data/math-g4.js"></script>
+<script src="../data/math-g5.js"></script>
+<script src="../data/math-g6.js"></script>
+<script src="../data/math-g7.js"></script>
+<script src="../data/ela-g3.js"></script>
+<script src="../data/ela-g4.js"></script>
+<script src="../data/ela-g5.js"></script>
+<script src="../data/ela-g6.js"></script>
+<script src="../data/ela-g7.js"></script>
+<script src="../data/math-g8.js"></script>
+<script src="../data/math-g9.js"></script>
+<script src="../data/ela-g8.js"></script>
+<script src="../data/ela-g9.js"></script>
+<script src="../data/benchmarks-ext.js"></script>
+<script src="../data/writing.js"></script>
+<script src="../data/cs-g3.js"></script>
+<script src="../data/cs-g5.js"></script>
+<script src="../data/cs-g7.js"></script>
+<script src="../data/comp-g3.js"></script>
+<script src="../data/comp-g4.js"></script>
+<script src="../data/comp-g5.js"></script>
+<script src="../data/comp-g6.js"></script>
+<script src="../data/comp-g7.js"></script>
+<script src="../data/cs-python.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/sync.js"></script>
+<script src="../js/voice.js"></script>
+<script src="../js/mastery.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/ai.js"></script>
+<script src="../js/plan.js"></script>
+<script src="../js/writing.js"></script>
+<script src="../js/coach.js"></script>
+<script src="../js/robot.js"></script>
+<script src="../js/cs.js"></script>
+<script src="../js/setup.js"></script>
+<script src="../js/tutor.js"></script>
+<script src="../data/csa.js"></script>
+<script src="../js/csa.js"></script>
+<script src="../js/app.js"></script>
+<script>
+(async function () {
+  const ok = (c, m) => { if (!c) __errors.push("ASSERT: " + m); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const app = document.getElementById("app"), log = [];
+  const click = sel => { const el = app.querySelector(sel); ok(el, "click target " + sel); if (el) el.click(); return el; };
+  const pin = async digits => { for (const d of digits) { click(`.key[data-k="${d}"]`); await sleep(5); } };
+  await sleep(300);
+  click("#gateskip"); await sleep(20);
+  click('.kid-card[data-kid="evie"]'); await sleep(20); await pin("1111"); await sleep(50);
+  if (app.querySelector("#gateoff")) { click("#gateoff"); await sleep(20); await pin("0000"); await sleep(50); }
+  K.state.settings.qTimer = Object.assign(K.state.settings.qTimer || {}, { on: false });
+  const kd = K.app.kd();
+  // a placement test was done today, so the cycle goes to mastery work
+  kd.sessions.push({ id: "t0", subject: "math", status: "done", startedAt: Date.now() - 1000, finishedAt: Date.now(), rounds: [{ kind: "check", grade: 5, responses: [], phase: "next" }] });
+  ok(app.querySelector(".mbar"), "home shows the mastery bar");
+  log.push("home bar: " + app.querySelector(".mbar").textContent.replace(/\s+/g, " ").trim());
+  async function session(right) {
+    click('.subject-card[data-subject="math"]'); await sleep(30);
+    ok(/Today's skills/.test(app.textContent), "intro offers Today's skills");
+    log.push("intro: " + (app.querySelector(".mission p") || {}).textContent);
+    click("#go"); await sleep(60);
+    let q = 0;
+    for (; q < 60; q++) {
+      const sub = app.querySelector("#submit"); if (!sub) break;
+      const s = K.app.kd().sessions.filter(x => x.module === "mastery").pop(), r = s.rounds[0];
+      const it = K.engine.getItem(K.app.kd(), r.current);
+      if (it.type === "mc") { const i = right ? it.answer : (it.answer + 1) % it.choices.length; app.querySelectorAll(".choice")[i].click(); }
+      else if (it.type === "multi") { (right ? it.answer : [((it.answer[0] || 0) + 1) % it.choices.length]).forEach(i => app.querySelectorAll(".choice")[i].click()); }
+      else { const inp = app.querySelector("#numIn"); inp.value = right ? it.answer : "99999"; inp.dispatchEvent(new Event("input")); }
+      await sleep(5); sub.click(); await sleep(230);
+    }
+    return q;
+  }
+  const n1 = await session(true);
+  ok(app.querySelector(".mout"), "results list per-skill outcomes");
+  log.push(`all-right session: ${n1} questions | ` + [...app.querySelectorAll(".mout li")].map(li => li.textContent.replace(/\s+/g, " ").trim()).join(" || "));
+  const sts = K.mastery.states(K.app.kd(), "math");
+  log.push("learned after session: " + Object.values(sts).filter(s => s.status === "learned").map(s => s.std + " (" + s.track + ", next check in " + Math.round((s.due - Date.now()) / 864e5) + "d)").join(", "));
+  click("#go"); await sleep(50);
+  if (app.querySelector("#home")) { click("#home"); await sleep(30); }
+  if (!app.querySelector(".subject-card")) { K.app.home(); await sleep(30); }
+  // second session the same day: the 3-new-per-day limit is used up
+  const p2 = K.mastery.plan(K.app.kd(), "evie", "math");
+  log.push(`same day again: ${p2.fresh.length} new allowed (limit ${K.mastery.newPerDay()}), ${p2.cont.length} to level up, ${p2.reviews.length} reviews`);
+  ok(p2.fresh.length === 0, "new-per-day limit respected");
+  K.state.settings.newPerDay = 6;
+  const n2 = await session(false);
+  log.push(`all-wrong session: ${n2} questions; screen: ` + (app.querySelector("h2") || {}).textContent);
+  ok(/Let's dig into|mistakes/.test(app.textContent), "misses lead to review and lessons");
+  click("#go"); await sleep(50);
+  ok(app.querySelector(".lesson, .teach, .quiz, .review, .card"), "teaching screen shows");
+  log.push("after results: " + (app.querySelector("h2, .rtitle") || {}).textContent);
+  document.getElementById("out").textContent = log.join("\n") + "\n\nERRORS (" + __errors.length + ")\n" + __errors.join("\n") + "\nEND";
+})();
+</script></body></html>

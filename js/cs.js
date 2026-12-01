@@ -17,7 +17,8 @@ K.cs = (function () {
   /* ---------------- progress ---------------- */
   const logs = (kd, kind) => kd.sessions.filter(s => s.cs === kind).flatMap(s => (s.rounds[0] && s.rounds[0].log) || []);
   function robotLevel(kd) { return 1 + Math.max(0, ...logs(kd, "robot").filter(l => l.ok).map(l => l.n)); }
-  function robotStars(kd) { const best = {}; logs(kd, "robot").filter(l => l.ok).forEach(l => { best[l.n] = Math.max(best[l.n] || 0, l.stars || 1); }); return best; }
+  /* stars are re-scored from the blocks used, so a fixed par (e.g. Turns levels before 2026-12) gives the right count */
+  function robotStars(kd) { const best = {}; logs(kd, "robot").filter(l => l.ok).forEach(l => { const st = l.blocks ? K.robot.stars(K.robot.level(l.n), l.blocks) : l.stars || 1; best[l.n] = Math.max(best[l.n] || 0, st, l.stars || 1); }); return best; }
   function pySolved(kd) { return new Set(logs(kd, "python").filter(l => l.ok).map(l => l.id)); }
   function nextPy(kd) { const done = pySolved(kd); return PY().find(c => !done.has(c.id)) || null; }
 
