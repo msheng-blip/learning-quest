@@ -143,7 +143,7 @@ K.logEvent = function (kidId, ev, detail) {
 
 /* Error reporting: every crash, failed sync and failed AI call is queued here and sent to the server
    (it survives going offline). The server's 6-hour check-up groups them and emails the parent. */
-K.APP_VER = "2026.11.30b";
+K.APP_VER = "2026.12.01";
 K.report = function (kind, message, detail) {
   try {
     const q = JSON.parse(localStorage.getItem("kidsLearn.errq") || "[]");

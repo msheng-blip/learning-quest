@@ -110,11 +110,20 @@ async function ttsCall(env, device, b) {
   const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 1800);
   if (!text) return err(400, "text required");
   const speaker = TTS_VOICES.includes(b.voice) ? b.voice : "luna";
+  const key = await sha256(speaker + "|" + text);
+  const hdr = hit => ({ "content-type": "audio/mpeg", "cache-control": "private, max-age=86400", "x-tts-cache": hit ? "hit" : "miss" });
+  // made before (any kid, any device): instant and free
+  const cached = await env.DB.prepare("SELECT audio FROM tts_cache WHERE key = ?").bind(key).first();
+  if (cached) {
+    env.DB.prepare("UPDATE tts_cache SET used_at = ? WHERE key = ?").bind(Date.now(), key).run().catch(() => {});
+    return new Response(cached.audio, { headers: hdr(true) });
+  }
+  if (b.cacheOnly) return new Response(null, { status: 204 });
   const since = new Date(); since.setUTCHours(0, 0, 0, 0);
   const used = await env.DB.prepare("SELECT COALESCE(SUM(input_tokens), 0) AS n FROM ai_usage WHERE family_id = ? AND at > ? AND purpose = 'tts'").bind(FAMILY, since.getTime()).first();
   if (used.n + text.length > (+env.DAILY_TTS_CHARS || 60000)) return err(429, "Today's AI voice limit is reached. Using the computer's voice instead.");
   const log = ok => env.DB.prepare("INSERT INTO ai_usage (family_id, device_id, model, purpose, input_tokens, output_tokens, ok, at) VALUES (?, ?, ?, 'tts', ?, NULL, ?, ?)")
-    .bind(FAMILY, device.id, "aura-2-en", text.length, ok ? 1 : 0, Date.now()).run();
+    .bind(FAMILY, device ? device.id : "routine", "aura-2-en", text.length, ok ? 1 : 0, Date.now()).run();
   let audio;
   try {
     audio = await env.AI.run("@cf/deepgram/aura-2-en", { text, speaker, encoding: "mp3" }, { returnRawResponse: true });
@@ -123,8 +132,12 @@ async function ttsCall(env, device, b) {
     if (!audio.ok) { await log(false); return err(502, "AI voice error: HTTP " + audio.status); }
     audio = audio.body;
   }
-  await log(true);
-  return new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
+  // stream to the device right away, and keep a copy for next time
+  const [toKid, toCache] = audio.tee();
+  const save = new Response(toCache).arrayBuffer().then(buf => env.DB.prepare("INSERT OR REPLACE INTO tts_cache (key, voice, chars, audio, created_at, used_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(key, speaker, text.length, buf, Date.now(), Date.now()).run()).then(() => log(true), () => log(true));
+  if (b._ctx) b._ctx.waitUntil(save);
+  return new Response(toKid, { headers: hdr(false) });
 }
 
 /* ---------------- AI proxy ---------------- */
@@ -161,7 +174,7 @@ async function aiCall(env, device, b) {
 }
 
 /* ---------------- router ---------------- */
-async function route(req, env, url) {
+async function route(req, env, url, ctx) {
   const p = url.pathname.replace(/\/+$/, "");
   const m = req.method;
 
@@ -258,7 +271,7 @@ async function route(req, env, url) {
   }
 
   if (p === "/api/v1/ai/messages" && m === "POST") return aiCall(env, device, await body(req));
-  if (p === "/api/v1/tts" && m === "POST") return ttsCall(env, device, await body(req));
+  if (p === "/api/v1/tts" && m === "POST") return ttsCall(env, device, Object.assign(await body(req), { _ctx: ctx }));
 
   /* ---- parent: devices + AI usage (revoking needs the family PIN again) ---- */
   if (p === "/api/v1/devices" && m === "GET") {
@@ -367,6 +380,11 @@ async function route(req, env, url) {
     const g = +url.searchParams.get("grade") || 5;
     const rows = await env.DB.prepare("SELECT body FROM writing_texts WHERE family_id = ? AND grade BETWEEN ? AND ? ORDER BY created_at DESC LIMIT 40").bind(FAMILY, g - 1, g + 1).all();
     return json({ texts: rows.results.map(r => JSON.parse(r.body)) });
+  }
+  if (p === "/api/v1/csa" && m === "GET") {
+    const rows = await env.DB.prepare("SELECT kind, body FROM csa_content WHERE family_id = ? ORDER BY id LIMIT 500").bind(FAMILY).all();
+    const all = rows.results.map(r => Object.assign(JSON.parse(r.body), { kind: r.kind }));
+    return json({ lessons: all.filter(x => x.kind === "lesson"), projects: all.filter(x => x.kind === "project") });
   }
   if (p === "/api/v1/python" && m === "GET") {
     const rows = await env.DB.prepare("SELECT body FROM py_challenges WHERE family_id = ? ORDER BY level, id LIMIT 300").bind(FAMILY).all();
@@ -503,10 +521,15 @@ async function automation(req, env, url, p, m) {
       const elaLevel = writingLevel(sess, k);
       extra.push({ kidId: k.id, name: k.name,
         writing: { level: elaLevel, target: TARGET.writeTexts, usedTextIds: usedTexts, catalogTexts: textRows.filter(t => Math.abs(t.grade - elaLevel) <= 1) },
-        python: { target: TARGET.pyChallenges, solvedIds: solved, catalogChallenges: pyRows } });
+        python: { target: TARGET.pyChallenges, solvedIds: solved, catalogChallenges: pyRows },
+        csa: (() => { const its = Object.values((prog.csa && prog.csa.items) || {});
+          return { grade: k.grade, done: its.filter(i => i.status === "done").map(i => i.ref), open: its.filter(i => i.status === "open").map(i => i.ref),
+            projects: its.filter(i => i.branch === "studio").map(i => ({ title: i.title, tpl: i.data && i.data.tpl, step: i.step })) }; })() });
     }
     const lessons = (await env.DB.prepare("SELECT subject, skill FROM lessons WHERE family_id = ?").bind(FAMILY).all()).results;
-    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent });
+    const csa = (await env.DB.prepare("SELECT id, kind FROM csa_content WHERE family_id = ?").bind(FAMILY).all()).results;
+    return json({ day: etDay(), targetMinutes: targetMin, minutesPerQuestion: MIN_PER_Q, targets: TARGET, kids: out, kidsExtra: extra, catalogLessons: lessons, recentAiStems: recent,
+      csaCatalog: { lessons: csa.filter(r => r.kind === "lesson").map(r => r.id), projects: csa.filter(r => r.kind === "project").map(r => r.id) } });
   }
 
   if (p === "/api/v1/auto/lessons" && m === "POST") {
@@ -531,6 +554,27 @@ async function automation(req, env, url, p, m) {
     if (saved.length) await env.DB.batch(saved);
     return json({ ok: true, saved: saved.length, rejected });
   }
+  /* CS Academy: lessons for syllabus ids (data/csa.js) and project templates, checked by tools/check_csa.mjs first */
+  if (p === "/api/v1/auto/csa" && m === "POST") {
+    const b = await body(req), saved = [], rejected = [];
+    const KINDS = ["read", "trace", "predict", "fix", "write", "quiz", "mcq", "bits"];
+    for (const l of (Array.isArray(b.lessons) ? b.lessons : []).slice(0, 12)) {
+      const okL = l && /^[a-z]{2}-[\w-]{1,20}$/.test(l.id || "") && l.title && Array.isArray(l.steps) && l.steps.length >= 3 && l.steps.length <= 12
+        && l.steps.every(st => st && KINDS.includes(st.kind) && st.title) && (!l.easy || (Array.isArray(l.easy.steps) && l.easy.steps.every(st => st && KINDS.includes(st.kind))));
+      if (!okL) { rejected.push({ id: l && l.id, why: "needs a syllabus id, title and 3-12 steps of known kinds" }); continue; }
+      saved.push(env.DB.prepare("INSERT OR REPLACE INTO csa_content (id, family_id, kind, branch, body, created_at) VALUES (?, ?, 'lesson', ?, ?, ?)")
+        .bind(l.id, FAMILY, String(l.branch || ""), JSON.stringify(l).slice(0, 60000), Date.now()));
+    }
+    for (const t of (Array.isArray(b.projects) ? b.projects : []).slice(0, 10)) {
+      const okT = t && /^[\w-]{2,30}$/.test(t.id || "") && t.title && t.pitch && ["older", "younger"].includes(t.age) && Array.isArray(t.features) && Array.isArray(t.parts) && Array.isArray(t.tests) && Array.isArray(t.needs);
+      if (!okT) { rejected.push({ id: t && t.id, why: "needs id, age (older|younger), title, pitch, features, parts, tests, needs" }); continue; }
+      saved.push(env.DB.prepare("INSERT OR REPLACE INTO csa_content (id, family_id, kind, branch, body, created_at) VALUES (?, ?, 'project', 'studio', ?, ?)")
+        .bind("tpl-" + t.id, FAMILY, JSON.stringify(t).slice(0, 20000), Date.now()));
+    }
+    if (saved.length) await env.DB.batch(saved);
+    return json({ ok: true, saved: saved.length, rejected });
+  }
+
   if (p === "/api/v1/auto/python" && m === "POST") {
     const b = await body(req), saved = [], rejected = [];
     for (const c of (Array.isArray(b.challenges) ? b.challenges : []).slice(0, 20)) {
@@ -678,6 +722,7 @@ async function checkup(env) {
       env.DB.prepare("DELETE FROM login_codes WHERE expires_at < ?").bind(started - 864e5),
       env.DB.prepare("DELETE FROM auth_attempts WHERE at < ?").bind(started - 30 * 864e5),
       env.DB.prepare("DELETE FROM errors WHERE at < ?").bind(started - 90 * 864e5),
+      env.DB.prepare("DELETE FROM tts_cache WHERE used_at < ?").bind(started - 60 * 864e5),
     ]);
     notes.push(`cleaned ${cleaned.reduce((a, r) => a + (r.meta.changes || 0), 0)} old rows`);
 
@@ -726,10 +771,10 @@ async function checkup(env) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
-    try { return await route(req, env, url); }
+    try { return await route(req, env, url, ctx); }
     catch (e) {
       console.error(e);
       try { await saveErrors(env, [{ source: "server", kind: "api", message: `${req.method} ${url.pathname}: ${e.message || e}`, detail: { stack: String(e.stack || "").slice(0, 1500) } }]); } catch (e2) {}

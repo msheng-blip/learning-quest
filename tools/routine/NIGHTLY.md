@@ -28,7 +28,11 @@ node -e "global.window=global;global.K={};require('./js/bank.js');require('./dat
 `KIDS_BANK.benchmarksFor(subject, grade)`, `KIDS_BANK.benchmark(subject, code)` (description), `KIDS_BANK.lesson(subject, skill)`
 (built-in lesson or undefined), `KIDS_WRITING` (built-in writing tasks), `KIDS_PY` (built-in Python challenges).
 
-**Nightly caps** (the next nights continue if more is needed): 120 questions, 15 lessons, 4 writing tasks, 6 Python challenges.
+**Nightly caps** (the next nights continue if more is needed): 120 questions, 15 lessons, 4 writing tasks, 6 Python challenges,
+4 CS Academy lessons + 2 project ideas (Job 1e).
+
+**Never let any box run dry, for any kid (July/`tester` included).** When a kid runs out of ready questions the app writes
+them live with AI while the kid waits, which takes many seconds per question. Ready content is what keeps the app fast.
 Priorities inside each cap: the box with the biggest deficit first; within it, `recentlyMissed` benchmarks first.
 
 ### 1a. Questions (Math, Reading, CS quiz)
@@ -77,6 +81,43 @@ read input use `input()` with no prompt and 2+ tests with different stdin; funct
 
 Robot puzzles need nothing: levels generate themselves.
 
+### 1e. CS Academy (syllabus lessons and project ideas)
+The CS Academy (`js/csa.js`) is a multi-year Computer Science course. **The syllabus is `data/csa.js`**: branches → units →
+lessons. Lessons with `steps` are built in; lessons without steps are the syllabus still to write. Your job is to write them,
+a few each night, so the course fills in ahead of the kids. `inventory.csaCatalog.lessons` lists what is already written;
+`kidsExtra[].csa` shows each kid's `grade`, `done` and `open` lesson ids and their projects (`tpl` = template id).
+
+**What to write next (max 4 lessons a night):**
+1. Lessons an open project `needs` (see the project templates in `data/csa.js` and in the catalog) that aren't written yet.
+2. Then the next unwritten lessons after each kid's furthest `done` lesson in 🐍 Code Path, going unit by unit (u1 → u9).
+3. Then alternate 🧩 Puzzle Lab and 🔢 Under the Hood, in syllabus order.
+When every syllabus lesson exists, extend the course: new lessons with a new id (`py-5-5`, `uh-3-3`, …) and `"unit": "<unit id>"`
+to add to an existing unit, deepening toward the contest goals in `docs/comp-brief.md` (Bebras-style puzzles, ACSL Elementary
+topics: binary/hex, Boolean logic, graphs, prefix/postfix; later USACO-Bronze-style Python problems).
+
+**Lesson format** (copy the structure of the built-in lessons `py-5-1`, `uh-1-1`, `pz-1` in `data/csa.js`; step kinds and
+fields are documented at the top of that file):
+`{ "id": "<syllabus id>", "branch": "code|puzzles|hood", "title": "...", "steps": [...], "easy": { "steps": [...] } }`
+- **Code Path** (5–8 steps): `read` the mission (tie it to a kid project when you can) → `read` the idea with a small example →
+  `trace` (≤ 14 lines, `notes` per line explaining what happens) → `predict` → `fix` (1–2 bugs, tests) → `write` (tests) →
+  `quiz` (3 questions). One new idea per lesson; only use Python the kid has met in earlier units.
+- **Puzzle Lab** (3–4 `mcq` steps): ORIGINAL story puzzles (never copy Bebras tasks), each with `explain` (the solution, step by
+  step) and `idea` (the real CS concept inside and where it's used in real life). SVG visuals inline are welcome (use the CSS
+  classes `pz-graph`, `edge`, `node`, `w`, `wbg`, `nl` like `pz-1`).
+- **Under the Hood** (4–6 steps): `read` hook → `read` idea → an interactive step (`bits`, `mcq` or `predict`) → `quiz`.
+- **`easy`**: the same lesson for a grade-3 reader (Edison): shorter sentences, smaller numbers, fewer steps (3–5). Required for
+  units 1–5 of Code Path, all of Puzzle Lab and Bits & numbers; optional elsewhere.
+- Tone: warm, short paragraphs, kid examples (games, pets, space, sports). Explain common mistakes. No markdown, HTML only.
+- **Answers must be right.** Solve every puzzle and quiz yourself after writing it. Code is run by the checker.
+
+**Project ideas (max 2 a night)**, until there are about 8 per age group: `{ "id", "age": "older"|"younger", "icon", "title",
+"pitch", "who": [who, wants to, because], "features": [6–8 ideas, small to dream-sized], "parts": [[function_name, its one job]],
+"tests": [[when, it should]], "needs": [syllabus lesson ids] }`. Fun, buildable in Python with text input/output.
+
+- Validate: `node tools/check_csa.mjs csa.json` → must print `ALL GOOD` (it runs every trace, predict, fix and write with
+  python: predictions must equal the real output, bugs must fail, solutions must pass, starters must not).
+- Upload `{ "lessons": [...], "projects": [...] }` to `$BASE/api/v1/auto/csa` (check `saved`; fix and re-send `rejected`).
+
 ## Job 2 — Today's insights (emailed to the parent)
 
 1. `curl -s -H "x-automation-key: $KEY" "$BASE/api/v1/auto/day"` → per kid: minutes vs goal per subject, answers / correct /
@@ -85,7 +126,7 @@ Robot puzzles need nothing: levels generate themselves.
 2. For each kid with any data today: `summary` (3–5 plain sentences for the **parent**: what they worked on, minutes vs goal,
    accuracy, what went well, the one or two benchmarks to watch explained in plain words, focus habits), `tip` (one concrete
    thing for tomorrow), `stats` (numbers used). Plus an `overview` (2–4 sentences: both kids; explain any `problems` in plain
-   words and whether a kid was blocked; say what content you added tonight per box). Honest, specific, no markdown.
+   words and whether a kid was blocked; say what content you added tonight per box, including CS Academy lessons by title). Honest, specific, no markdown.
 3. POST `{ "day", "kids": [{ "kidId", "summary", "tip", "stats" }], "overview", "content": "<one line per box>" }` to
    `$BASE/api/v1/auto/insights` — the server stores it and emails the parent.
 

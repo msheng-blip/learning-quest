@@ -1,0 +1,156 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Learning Quest self-test</title>
+<link rel="stylesheet" href="../css/app.css"></head>
+<body>
+<pre id="out" style="position:fixed;bottom:0;max-height:30vh;overflow:auto;background:#fff;z-index:99">running…</pre>
+<main id="app"></main>
+<script>
+  window.__errors = [];
+  window.addEventListener("error", e => __errors.push("onerror: " + e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno));
+  window.addEventListener("unhandledrejection", e => __errors.push("rejection: " + (e.reason && e.reason.stack || e.reason)));
+  try { localStorage.clear(); } catch (e) {}
+</script>
+<script src="../js/bank.js"></script>
+<script src="../js/config.js"></script>
+<script src="../data/math-g3.js"></script>
+<script src="../data/math-g4.js"></script>
+<script src="../data/math-g5.js"></script>
+<script src="../data/math-g6.js"></script>
+<script src="../data/math-g7.js"></script>
+<script src="../data/ela-g3.js"></script>
+<script src="../data/ela-g4.js"></script>
+<script src="../data/ela-g5.js"></script>
+<script src="../data/ela-g6.js"></script>
+<script src="../data/ela-g7.js"></script>
+<script src="../data/math-g8.js"></script>
+<script src="../data/math-g9.js"></script>
+<script src="../data/ela-g8.js"></script>
+<script src="../data/ela-g9.js"></script>
+<script src="../data/benchmarks-ext.js"></script>
+<script src="../data/writing.js"></script>
+<script src="../data/cs-g3.js"></script>
+<script src="../data/cs-g5.js"></script>
+<script src="../data/cs-g7.js"></script>
+<script src="../data/comp-g3.js"></script>
+<script src="../data/comp-g4.js"></script>
+<script src="../data/comp-g5.js"></script>
+<script src="../data/comp-g6.js"></script>
+<script src="../data/comp-g7.js"></script>
+<script src="../data/cs-python.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/sync.js"></script>
+<script src="../js/voice.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/ai.js"></script>
+<script src="../js/plan.js"></script>
+<script src="../js/writing.js"></script>
+<script src="../js/coach.js"></script>
+<script src="../js/robot.js"></script>
+<script src="../js/cs.js"></script>
+<script src="../js/setup.js"></script>
+<script src="../js/tutor.js"></script>
+<script src="../data/csa.js"></script>
+<script src="../js/csa.js"></script>
+<script src="../js/app.js"></script>
+<script>
+(async function () {
+  const ok = (c, m) => { if (!c) __errors.push("ASSERT: " + m); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const app = document.getElementById("app");
+  const click = sel => { const el = app.querySelector(sel); ok(el, "click target " + sel); if (el) el.click(); return el; };
+  const pin = async digits => { for (const d of digits) { click(`.key[data-k="${d}"]`); await sleep(5); } };
+  const until = async (f, ms = 60000) => { const t = Date.now(); while (Date.now() - t < ms) { if (f()) return true; await sleep(200); } return false; };
+  const shot = location.hash.slice(1);
+  const log = [];
+  await sleep(300);
+  click("#gateskip"); await sleep(20);
+  click('.kid-card[data-kid="tester"]'); await sleep(20);
+  await pin("9999"); await sleep(50);
+  if (app.querySelector("#gateoff")) { click("#gateoff"); await sleep(20); await pin("0000"); await sleep(50); }
+  ok(app.textContent.includes("Open the CS Academy"), "home: CS card says Open the CS Academy for July");
+  click('.subject-card[data-subject="cs"]'); await sleep(30);
+  ok(app.querySelector(".csa-tiles") && app.querySelectorAll(".csa-tile").length === 8, "hub: 8 branch tiles");
+  if (shot === "hub0") return done();
+  // --- Code Path: for loops lesson
+  click('[data-branch="code"]'); await sleep(20);
+  ok(app.querySelectorAll(".csa-unit").length === 9, "code path: 9 units");
+  if (shot === "map") return done();
+  click('[data-lesson="py-5-1"]'); await sleep(20);
+  ok(app.querySelector(".csa-step h2").textContent.includes("mission"), "lesson step 1");
+  click("#next"); await sleep(20); click("#next"); await sleep(20);
+  ok(app.querySelector(".tracer"), "tracer shown");
+  click("#tf");
+  ok(await until(() => /Step 1 of/.test((app.querySelector("#tcount") || {}).textContent || "")), "tracer: python ran, step 1");
+  for (let i = 0; i < 8; i++) { click("#tf"); await sleep(30); }
+  const vars = [...app.querySelectorAll(".tbox")].map(b => b.textContent).join(",");
+  log.push("tracer after 9 steps: " + vars + " | out: " + JSON.stringify(app.querySelector("#tout").textContent) + " | " + app.querySelector("#tnote").textContent);
+  ok(/total/.test(vars) && /n/.test(vars), "tracer shows total and n boxes");
+  if (shot === "trace") return done();
+  click("#next"); await sleep(20);
+  // predict: bet then pick right answer
+  click('[data-bet="2"]'); await sleep(10); click('[data-pick="0"]'); await sleep(10);
+  ok(app.querySelector(".feedback.good"), "predict: right answer wins bet");
+  if (shot === "predict") return done();
+  // pause & switch from the bug hunt
+  click("#next"); await sleep(20);
+  ok(app.querySelector(".bugs"), "fix step shows bugs");
+  // first check the buggy code -> friendly error
+  click("#check"); ok(await until(() => app.querySelector("#res .feedback")), "fix: check finished");
+  log.push("buggy check: " + app.querySelector("#res").textContent.trim().slice(0, 120));
+  ok(/colon/.test(app.querySelector("#res").textContent), "friendly error mentions colon");
+  if (shot === "fix") return done();
+  const ta = app.querySelector("#code"); ta.value = 'for i in range(1, 6):\n    print("Countdown", i)'; ta.dispatchEvent(new Event("input"));
+  click("#check"); ok(await until(() => app.querySelector("#res .feedback.good")), "fix: fixed code passes");
+  click("#pausesw"); await sleep(20);
+  ok(app.querySelector(".csa-cont"), "hub: continue shelf has the paused lesson");
+  log.push("continue: " + app.querySelector(".csa-cont").textContent.replace(/\s+/g, " ").trim());
+  // --- Under the Hood: binary
+  click('[data-branch="hood"]'); await sleep(20); click('[data-lesson="uh-1-1"]'); await sleep(20);
+  click("#next"); await sleep(10); click("#next"); await sleep(10);
+  const press = async n => { const vals = [8, 4, 2, 1]; let r = n; for (let j = 0; j < 4; j++) if (r >= vals[j]) { r -= vals[j]; click(`[data-b="${j}"]`); await sleep(5); } };
+  if (shot === "bits") { click('[data-b="1"]'); await sleep(5); return done(); }
+  for (const t of [5, 12, 7, 15]) await press(t);
+  ok(app.querySelector(".bits + .bits-sum, .feedback.good"), "bits: all targets made");
+  ok(!app.querySelector("#next").disabled, "bits: next enabled");
+  click("#pausesw"); await sleep(20);
+  // --- Puzzle Lab
+  click('[data-branch="puzzles"]'); await sleep(20); click('[data-lesson="pz-1"]'); await sleep(20);
+  if (shot === "puzzle") return done();
+  click('[data-pick="0"]'); await sleep(10); ok(app.querySelector(".feedback.good"), "puzzle 1 right");
+  click("#pausesw"); await sleep(20);
+  ok(app.querySelectorAll(".csa-cont").length >= 3, "hub: 3 things in progress");
+  if (shot === "hub") return done();
+  // --- Project Studio
+  click('[data-branch="studio"]'); await sleep(20);
+  click("#new"); await sleep(20);
+  click('[data-t="quiz"]'); await sleep(20);
+  if (shot === "studio0") return done();
+  click("#next"); await sleep(20);
+  app.querySelectorAll(".story-card .csa-in").forEach((el, j) => { el.value = ["My brother", "learn space facts", "he loves rockets"][j]; el.dispatchEvent(new Event("input")); });
+  click("#next"); await sleep(20);
+  ["0", "1", "2"].forEach(j => { const b = app.querySelector(`[data-f="${j}"][data-b="v1"]`); if (b) b.click(); });
+  await sleep(20);
+  const b4 = app.querySelector('[data-f="4"][data-b="v2"]'); if (b4) b4.click(); await sleep(10);
+  const b7 = app.querySelector('[data-f="7"][data-b="dream"]'); if (b7) b7.click(); await sleep(10);
+  if (shot === "mvp") return done();
+  click("#next"); await sleep(20); click("#next"); await sleep(20); click("#next"); await sleep(20);
+  ok(app.querySelector("[data-need]"), "build step lists needed lessons");
+  if (shot === "build") return done();
+  click('[data-need="py-5-1"]'); await sleep(30);
+  ok(app.querySelector(".csa-step"), "project opened the lesson");
+  // finish the lesson quickly: jump to the last step and finish
+  K.app.kd().csa.items["lesson:py-5-1"].step = 99; click("#pausesw"); await sleep(10);
+  click('[data-open="lesson:py-5-1"]'); await sleep(30);
+  ok(app.querySelector("#proj"), "lesson done screen offers Back to your project");
+  if (shot === "done") return done();
+  click("#proj"); await sleep(20);
+  ok(app.querySelector(".phases"), "back in the project");
+  done();
+  function done() {
+    const kd = K.app.kd();
+    log.push("items: " + Object.keys(kd.csa.items).join(", ") + " | stars " + kd.stars + " | rank " + K.csa.rank().r.name + " xp " + K.csa.xp());
+    document.getElementById("out").textContent = log.join("\n") + "\n\nERRORS (" + __errors.length + ")\n" + __errors.join("\n") + "\nEND";
+    document.getElementById("out").style.display = shot ? "none" : "";
+  }
+})();
+</script></body></html>

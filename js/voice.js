@@ -21,14 +21,23 @@ K.voice = (function () {
   const clean = t => String(t || "").replace(/<[^>]+>/g, " ")
     .replace(/\{\{\s*(-?\d+)?\s*(-?\d+)\/(\d+)\s*\}\}/g, (m, w, n, d) => (w ? w + " and " : "") + n + " over " + d)
     .replace(/\s+/g, " ").trim();
-  function chunks(text, max) {
+  /* Split for fast starts: a short first piece (1-2 sentences) so audio begins within a second, then bigger pieces
+     that are fetched while the previous one plays. */
+  function chunks(text, first = 180, rest = 300) {
+    const sents = text.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [text];
     const out = []; let cur = "";
-    for (const s of text.match(/[^.!?]+[.!?]*\s*|.+$/g) || []) {
-      if (cur && (cur + s).length > max) { out.push(cur.trim()); cur = ""; }
-      cur += s.length > max ? s.slice(0, max) : s;
+    const max = () => out.length ? rest : first;
+    for (let s of sents) {
+      if (cur && (cur + s).length > max()) { out.push(cur.trim()); cur = ""; }
+      while (s.length > max()) {                      // a very long sentence: break at a comma or space
+        const cut = Math.max(s.lastIndexOf(", ", max()), s.lastIndexOf(" ", max()));
+        const at = cut > 40 ? cut + 1 : max();
+        out.push(s.slice(0, at).trim()); s = s.slice(at);
+      }
+      cur += s;
     }
     if (cur.trim()) out.push(cur.trim());
-    return out;
+    return out.filter(Boolean);
   }
 
   /* ---- built-in voices: rank so the natural ones win over the robotic defaults ---- */
@@ -86,25 +95,50 @@ K.voice = (function () {
     if (e.status !== 429 && Date.now() - lastReport > 10 * 60e3) { lastReport = Date.now(); K.report && K.report("ai", "AI voice failed: " + e.message); }
   }
 
-  /* opts: { mode, voice (AI speaker), device (voiceURI) } override settings — used by Preview */
+  const START_WITHIN = 1000;     // ms: if the AI voice isn't ready by then, start with the built-in voice instead
+  const aiActive = (mode, forced) => mode === "ai" && canAI() && (forced || Date.now() > pausedUntil);
+
+  /* opts: { mode, voice (AI speaker), device (voiceURI) } override settings, used by Preview */
   async function speak(text, opts = {}) {
     stop();
     const g = ++gen; speaking = true;
     const c = cfg(), mode = opts.mode || c.mode, voice = opts.voice || c.ai;
-    const parts = chunks(clean(text), 1500);
+    const parts = chunks(clean(text));
     try {
-      for (let i = 0; i < parts.length && g === gen; i++) {
-        if (mode === "ai" && canAI() && (opts.mode || Date.now() > pausedUntil)) {
+      if (aiActive(mode, !!opts.mode) && parts.length) {
+        const first = fetchAudio(parts[0], voice);
+        if (parts[1]) fetchAudio(parts[1], voice).catch(() => {});
+        first.catch(e => noteFail(e));
+        const url = await Promise.race([first.catch(() => null), new Promise(r => setTimeout(() => r(null), START_WITHIN))]);
+        if (g !== gen) return;
+        if (url) {
+          let i = 0;
           try {
-            const cur = fetchAudio(parts[i], voice);
-            if (i + 1 < parts.length) fetchAudio(parts[i + 1], voice).catch(() => {});   // fetch the next part while this one plays
-            await play(await cur, g);
-            continue;
-          } catch (e) { if (g !== gen) break; noteFail(e); }
+            await play(url, g);
+            for (i = 1; i < parts.length && g === gen; i++) {
+              const cur = fetchAudio(parts[i], voice);
+              if (i + 1 < parts.length) fetchAudio(parts[i + 1], voice).catch(() => {});   // next piece loads while this one plays
+              await play(await cur, g);
+            }
+            return;
+          } catch (e) {
+            if (g !== gen) return;
+            noteFail(e);
+            for (; i < parts.length && g === gen; i++) await speakDevice(parts[i], g, opts.device);   // finish with the built-in voice
+            return;
+          }
         }
-        await speakDevice(parts[i], g, opts.device);
+        // not ready in time: read now with the built-in voice (the AI audio keeps loading, so next time is instant)
       }
+      for (let i = 0; i < parts.length && g === gen; i++) await speakDevice(parts[i], g, opts.device);
     } finally { if (g === gen) { speaking = false; audio = null; } }
+  }
+  /* Get the opening of something likely to be read aloud ready ahead of time (passages, tutor replies). */
+  function prefetch(text) {
+    const c = cfg();
+    if (!aiActive(c.mode)) return;
+    const parts = chunks(clean(text));
+    if (parts[0]) fetchAudio(parts[0], c.ai).catch(() => {});
   }
   function stop() {
     gen++; speaking = false;
@@ -113,5 +147,5 @@ K.voice = (function () {
   }
 
   if (SS && SS.addEventListener) SS.addEventListener("voiceschanged", () => {});   // nudges Chrome to load its voice list early
-  return { speak, stop, isSpeaking: () => speaking, supported, canAI, deviceVoices, deviceVoice, AI_VOICES, cfg };
+  return { speak, prefetch, stop, isSpeaking: () => speaking, supported, canAI, deviceVoices, deviceVoice, AI_VOICES, cfg };
 })();

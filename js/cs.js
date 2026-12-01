@@ -220,9 +220,22 @@ K.cs = (function () {
     on("#sol", "click", () => { $("#res").innerHTML = `<div class="explain"><h4>One way to solve it</h4><pre class="code">${K.esc(ch.solution)}</pre>${K.html(ch.explain || "")}</div>`; logEv("py-solution-shown", { s: "cs", id: ch.id }); });
     on("#donepy", "click", () => { finish(sess); A().summary(sess); });
     on("#runpy", "click", async () => {
+      const stdin = needsInput ? $("#stdin").value.replace(/\s+$/, "") : "";
+      const asks = (ta.value.replace(/#.*$/gm, "").match(/\binput\s*\(/g) || []).length;
+      const given = stdin ? stdin.split("\n").length : 0;
+      if (needsInput && asks && given < asks && !/\b(for|while)\b/.test(ta.value)) {
+        // the program will ask for answers the kid hasn't typed yet: say so instead of crashing with EOFError
+        $("#out").textContent = `⌨️ Your program asks for ${asks} answer${asks > 1 ? "s" : ""} with input(). Type ${asks > 1 ? "them" : "it"} in the "Input for ▶ Run" box above${asks > 1 ? ", one per line" : ""}, then press ▶ Run again.`;
+        const box = $("#stdin"); box.focus(); box.classList.add("nudge"); setTimeout(() => box.classList.remove("nudge"), 1500);
+        return;
+      }
       $("#out").textContent = "Running…";
-      const m = await pyCall({ code: ta.value, stdin: needsInput ? $("#stdin").value : "" });
-      $("#out").textContent = m.timeout ? "⏱ Your program ran too long and was stopped. Is there a loop that never ends?" : (m.stdout || "") + (m.error ? "\n❌ " + m.error : "") || "(nothing was printed)";
+      const m = await pyCall({ code: ta.value, stdin });
+      if (!$("#out")) return;
+      const eof = m.error && /EOFError/.test(m.error);
+      $("#out").textContent = m.timeout ? "⏱ Your program ran too long and was stopped. Is there a loop that never ends?"
+        : eof ? (m.stdout || "") + "\n⌨️ Your program asked for more answers than you typed. Add another line in the \"Input for ▶ Run\" box, then press ▶ Run again."
+        : (m.stdout || "") + (m.error ? "\n❌ " + m.error : "") || "(nothing was printed)";
     });
     on("#check", "click", async () => {
       $("#check").disabled = true; $("#res").innerHTML = `<p class="muted">Checking…</p>`;
@@ -259,5 +272,5 @@ K.cs = (function () {
     on("#home", "click", A().home);
   }
 
-  return { run, summary, newSession, robotLevel, robotStars, pySolved, nextPy, challenges: PY };
+  return { run, summary, newSession, robotLevel, robotStars, pySolved, nextPy, challenges: PY, pyCall, warmPython: getWorker, pyReady: () => wready };
 })();

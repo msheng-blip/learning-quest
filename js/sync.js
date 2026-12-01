@@ -152,13 +152,17 @@ K.sync = (function () {
       local.log = (local.log || []).concat(remote.log.filter(e => !seen.has(e.t + e.ev + (e.dev || "")))).sort((a, b) => a.t - b.t).slice(-6000);
     }
     ["aiItems", "aiPassages", "aiLessons", "aiSetups", "chats", "aiWriting"].forEach(k => { local[k] = Object.assign({}, remote[k] || {}, local[k] || {}); });
+    if (remote.csa && remote.csa.items) {                 // CS Academy: newest copy of each item wins
+      local.csa = local.csa || { items: {} }; local.csa.items = local.csa.items || {};
+      for (const [id, it] of Object.entries(remote.csa.items)) if (!local.csa.items[id] || (local.csa.items[id].updatedAt || 0) < (it.updatedAt || 0)) local.csa.items[id] = it;
+    }
     local.reviews = local.reviews || {};
     for (const [k, r] of Object.entries(remote.reviews || {})) if (!local.reviews[k] || (local.reviews[k].at || 0) < (r.at || 0)) local.reviews[k] = r;
   }
   function recomputeStars(kd) {
     K.migrateStars(kd);
     if (K.migrateWriting) K.migrateWriting(kd);
-    kd.stars = kd.sessions.reduce((a, s) => a + (s.stars || 0), 0);
+    kd.stars = kd.sessions.reduce((a, s) => a + (s.stars || 0), 0) + Object.values((kd.csa && kd.csa.items) || {}).reduce((a, i) => a + (i.stars || 0), 0);
   }
   const kidFile = id => `progress-${id}.json`;
 

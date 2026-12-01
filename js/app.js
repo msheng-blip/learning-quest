@@ -9,7 +9,7 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { clearInterval(UI.mockIv); K.plan.clearTimer(); K.voice.stop(); if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { clearInterval(UI.mockIv); K.plan.clearTimer(); K.voice.stop(); if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); prefetchPage(); }
   /* Leave session screens: stop counting active time. */
   function idle() { K.plan.setWork(null); UI.sessNow = null; }
   const logEv = (ev, d) => K.logEvent(UI.kidId, ev, d);
@@ -237,11 +237,12 @@
         <span class="meta small">${t.goal ? (t.met ? `✅ Today's goal done! (${t.min} min)` : `Today: <b>${t.min}</b> of ${t.goal} min`) : `As time permits${t.min ? ` · ${t.min} min today` : ""}`}</span>
         <span class="meta">${cyc ? `<b class="pill">${act ? "▶ " : ""}${ds.icon} ${act ? "Continue" : "Next"}: ${K.esc(ds.label)}</b>` : act ? `<b class="pill">▶ Continue (${gradeName(act.rounds[act.roundIdx].grade)})</b>` : "Start a new mission"}</span>
         ${s.levels ? `<span class="meta small">Level: ${K.levelName(sid, K.state.settings.autoLevel === false ? kid().subjects[sid].start : E.kidLevel(d, UI.kidId, sid))} · ${strong} skills strong${needs ? ` · ${needs} to work on` : ""}</span>` : ""}
+        ${sid === "cs" && K.csa.enabledFor(k) ? `<span class="meta"><b class="pill">🏫 Open the CS Academy</b></span>` : ""}
         ${sid === "cs" ? `<span class="meta small">🤖 Robot level ${K.cs.robotLevel(d)} · 🐍 ${K.cs.pySolved(d).size} challenges solved</span>` : ""}
         ${sid === "write" ? `<span class="meta small">${K.writing.history(d).length} answers written</span>` : ""}</button>
         ${sid === "comp" ? contestCountdown() : ""}
         ${sid === "comp" && !act ? `<div class="cs-quick">${Object.entries(K.MOCKS).map(([mk, M]) => `<button class="btn small" data-mock="${mk}" title="${K.esc(M.note)}">${M.icon} ${K.esc(M.name)}</button>`).join("")}</div>` : ""}
-        ${sid === "cs" && !act ? `<div class="cs-quick"><button class="btn small" data-csgo="robot">🤖 Robots</button><button class="btn small" data-csgo="test">🧠 Quiz</button><button class="btn small" data-csgo="python">🐍 Python</button></div>` : ""}
+        ${sid === "cs" && !act && !K.csa.enabledFor(k) ? `<div class="cs-quick"><button class="btn small" data-csgo="robot">🤖 Robots</button><button class="btn small" data-csgo="test">🧠 Quiz</button><button class="btn small" data-csgo="python">🐍 Python</button></div>` : ""}
         ${!act && !cyc && E.trainingSkills(d, UI.kidId, sid).length ? `<button class="btn train-btn" data-train="${sid}" style="--c:${s.color}">${due ? `🔁 ${due} review${due > 1 ? "s" : ""} due · ` : ""}🎯 Train my weak spots</button>` : ""}
       </div>`;
     }).join("");
@@ -255,7 +256,7 @@
     </div>`);
     on("#logout", "click", () => { logEv("logout"); login(); });
     on("[data-cal]", "click", e => { UI.calOff = +e.currentTarget.dataset.cal; home(); });
-    on(".subject-card", "click", e => openSubject(e.currentTarget.dataset.subject));
+    on(".subject-card", "click", e => { const sid = e.currentTarget.dataset.subject; if (sid === "cs" && K.csa.enabledFor(k)) return K.csa.hub(); openSubject(sid); });
     on("[data-write]", "click", () => startWriting());
     on("[data-csgo]", "click", e => startModule("cs", { kind: e.currentTarget.dataset.csgo, subject: "cs" }));
     on("[data-mock]", "click", e => startMock(e.currentTarget.dataset.mock));
@@ -1063,12 +1064,16 @@
 
   /* ================= Read aloud ================= */
   function speakBtn() { return K.voice.supported() ? `<button class="btn small ghost" id="speak" title="Read aloud" aria-label="Read aloud">🔊</button>` : ""; }
+  function pageText() {
+    return [...app.querySelectorAll(".passage, .stem, .choices, .lesson, .ex-problem, .ex-steps li:not(.hidden), .ex-answer:not(.hidden), .feedback, .why, .explain:not(.hidden), .callout")]
+      .filter(el => !el.closest(".hidden") && !(el.parentElement && el.parentElement.closest(".lesson, .feedback")))
+      .map(el => el.innerText.replace(/\s+/g, " ").trim()).filter(Boolean).join(". ");
+  }
+  /* lessons and explanations: have the opening audio ready before the kid presses 🔊 */
+  function prefetchPage() { clearTimeout(UI.pfT); UI.pfT = setTimeout(() => { if (app.querySelector(".lesson, .explain:not(.hidden), .feedback") && app.querySelector("#speak")) K.voice.prefetch(pageText()); }, 300); }
   function speakPage() {
     if (K.voice.isSpeaking()) return K.voice.stop();
-    const parts = [...app.querySelectorAll(".passage, .stem, .choices, .lesson, .ex-problem, .ex-steps li:not(.hidden), .ex-answer:not(.hidden), .feedback, .why, .explain:not(.hidden), .callout")]
-      .filter(el => !el.closest(".hidden") && !(el.parentElement && el.parentElement.closest(".lesson, .feedback")))
-      .map(el => el.innerText.replace(/\s+/g, " ").trim()).filter(Boolean);
-    K.voice.speak(parts.join(". "));
+    K.voice.speak(pageText());
   }
   app.addEventListener("click", e => { if (e.target.closest && e.target.closest("#speak")) speakPage(); });
   app.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("refsheet") && e.target.open) logEv("conversion-chart", { s: UI.sessNow && UI.sessNow.subject }); }, true);
@@ -1964,7 +1969,7 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
   }
 
   /* helpers for screens that live in other files (js/cs.js) */
-  K.app = { render, on, $, $$, toast, ask, home, run, summary, logEv, kd, kid, speakBtn, pauseBtn, bindPause, moduleIntro };
+  K.app = { render, on, $, $$, toast, ask, home, run, summary, logEv, kd, kid, speakBtn, pauseBtn, bindPause, moduleIntro, startModule };
 
   /* ================= boot ================= */
   K.state = K.loadState();

@@ -51,7 +51,7 @@ K.tutor = (function () {
       // the API conversation must start with the kid; the local opener is folded into the context
       const reply = await K.ai.chat(Object.assign({}, ctxNow, { context: ctxNow.context + `\n\n(Your first message, already shown to the student: "${ctxNow.opener}")` }), convo.msgs.slice(-20));
       convo.msgs.push({ r: "t", t: String(reply).trim(), at: Date.now() });
-      if (voiceTurn) say(reply);
+      if (voiceTurn) say(reply); else K.voice.prefetch(reply);
     } catch (e) {
       convo.msgs.push({ r: "t", t: "Oops — I couldn't think just now (" + (e.message || "error") + "). Try again in a moment.", at: Date.now(), err: true });
     }
