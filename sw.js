@@ -1,5 +1,5 @@
 /* Offline cache (only active when served over https). Bump VERSION after changing files. */
-const VERSION = "lq-v18";
+const VERSION = "lq-v19";
 const FILES = [
   "./", "index.html", "css/app.css", "icon.svg", "manifest.webmanifest",
   "js/bank.js", "js/config.js", "js/store.js", "js/sync.js", "js/voice.js", "js/mastery.js", "js/engine.js", "js/ai.js", "js/plan.js", "js/writing.js", "js/coach.js", "js/robot.js", "js/cs.js", "js/pyworker.js", "js/setup.js", "js/tutor.js", "data/csa.js", "js/csa.js", "js/app.js",

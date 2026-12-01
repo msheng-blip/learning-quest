@@ -59,6 +59,11 @@ K.mastery = (function () {
           st.due = r.at;
         } else st.wrongEver = true;
       }
+      // test-out: right on a placement/check-up test and never missed -> known; only the confirmation checks remain
+      if (r.correct && !r.task && r.phase === "test" && st.status === "started" && !st.wrongEver) {
+        learn(st, r.at, "known"); st.testedOut = true;
+        continue;
+      }
       if (st.status === "started" || st.status === "relearn") {
         updatePassed(st);
         if (st.passed[3]) {
@@ -68,7 +73,31 @@ K.mastery = (function () {
       }
     }
     for (const st of Object.values(out)) { if (st.status === "relearn") st.status = "started"; updatePassed(st); }
+    if (subject === "ela") carryDown(out, responses(kd, subject));
     return out;
+  }
+  function learn(st, at, track) { st.status = "learned"; st.track = track; st.stage = 0; st.learnedAt = at; st.due = at + LADDER[track][0] * DAY; }
+  /* Reading benchmarks are the same skill at every grade (ELA.7.R.1.1 is ELA.5.R.1.1 with harder text): a right answer
+     on a test at a higher grade, with no miss on that skill at or below that grade, makes the lower grades' version known. */
+  function carryDown(out, resps) {
+    const fam = std => std.replace(/^ELA\.\d+\./, "");
+    const missAt = {};                                   // family -> lowest grade with a miss
+    resps.forEach(r => { if (!r.correct) { const f = fam(r.standard); missAt[f] = Math.min(missAt[f] || 99, r.grade); } });
+    for (const r of resps) {
+      if (!r.correct || r.task || r.phase !== "test") continue;
+      const f = fam(r.standard);
+      if ((missAt[f] || 99) <= r.grade) continue;
+      for (let g = 3; g < r.grade; g++) {
+        const std = `ELA.${g}.${f}`;
+        if (!B().benchmarksFor("ela", g).includes(std)) continue;
+        const st = out[std];
+        if (!st) {
+          out[std] = { std, grade: g, hist: { 1: [], 2: [], 3: [] }, passed: [true, true, true, true], wrongEver: false, status: "started", track: null, stage: 0,
+            due: null, learnedAt: null, masteredAt: null, first: r.at, last: r.at, n: 0, c: 0, rv: {}, carried: r.standard };
+          learn(out[std], r.at, "known");
+        } else if (st.status === "started" && !st.wrongEver) { learn(st, r.at, "known"); st.carried = r.standard; }
+      }
+    }
   }
   function relearn(st, at) { st.status = "relearn"; st.track = "taught"; st.stage = 0; st.due = null; st.passed[3] = false; st.hist[3] = []; st.wrongEver = true; }
   function updatePassed(st) {
@@ -104,7 +133,8 @@ K.mastery = (function () {
     }
     return Math.min(9, max);
   }
-  const startedToday = (sts) => Object.values(sts).filter(st => dayKey(st.first) === dayKey(Date.now())).length;
+  /* the daily limit paces TEACHING: skills first met today that turned out to need teaching (aced checks are free) */
+  const startedToday = (sts) => Object.values(sts).filter(st => dayKey(st.first) === dayKey(Date.now()) && st.status === "started").length;
 
   /* ---------- today's plan ---------- */
   function plan(kd, kidId, subject) {
@@ -116,11 +146,12 @@ K.mastery = (function () {
     const cont = Object.values(sts).filter(st => st.status === "started" && st.grade >= enrolled(kidId, subject) && st.grade <= g)
       .sort((a, b) => a.grade - b.grade || a.last - b.last).map(st => st.std).filter(s => !reviews.includes(s)).slice(0, 3);
     const room = Math.max(0, newPerDay() - startedToday(sts));
-    const fresh = B().benchmarksFor(subject, g).filter(b => !sts[b] && pool(kd, subject, b).length)
-      .sort((a, b) => (focus.includes(b) - focus.includes(a))).slice(0, room);
+    // check a few more than the room left: the ones she aces don't count toward today's teaching limit
+    const fresh = room ? B().benchmarksFor(subject, g).filter(b => !sts[b] && pool(kd, subject, b).length)
+      .sort((a, b) => (focus.includes(b) - focus.includes(a))).slice(0, room + 3) : [];
     const mixed = Object.values(sts).filter(st => (st.status === "learned" || st.status === "mastered") && !reviews.includes(st.std))
       .sort(() => Math.random() - 0.5).slice(0, 2).map(st => st.std);
-    return { grade: g, reviews, cont, fresh, mixed, empty: !reviews.length && !cont.length && !fresh.length };
+    return { grade: g, reviews, cont, fresh, mixed, room, empty: !reviews.length && !cont.length && !fresh.length };
   }
 
   /* ---------- the session round ---------- */
@@ -133,7 +164,7 @@ K.mastery = (function () {
     p.cont.forEach(std => tasks.push({ std, type: "level", asked: [] }));
     p.fresh.forEach(std => tasks.push({ std, type: "pretest", lvl: 2, asked: [], seq: [] }));
     p.mixed.forEach(std => tasks.push({ std, type: "mixed", asked: [] }));
-    return { tasks, idx: 0, grade: p.grade, teach: [] };
+    return { tasks, idx: 0, grade: p.grade, teach: [], room: p.room };
   }
   /* estimated questions left (for the progress bar) */
   const estimate = m => m.tasks.slice(m.idx).reduce((a, t) => a + ({ review: 2, level: 2, pretest: 6, mixed: 1 }[t.type] - (t.asked || []).length), 0);
@@ -179,6 +210,8 @@ K.mastery = (function () {
     const m = round.m, sts = states(kd, sess.subject), used = new Set(sess.usedItems);
     for (let guard = 0; guard < 40 && m.idx < m.tasks.length; guard++) {
       const t = m.tasks[m.idx];
+      // enough skills to teach today already: don't start more new checks (keeps a hard day short)
+      if (t.type === "pretest" && !t.asked.length && m.room != null && m.tasks.filter(x => x.type === "pretest" && x.out === "teach").length >= m.room) { m.idx++; continue; }
       const L = nextLevel(kd, sess.subject, t, sts);
       if (L == null) { m.idx++; continue; }
       const cands = pool(kd, sess.subject, t.std).filter(i => !used.has(i.id));

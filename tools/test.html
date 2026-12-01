@@ -176,10 +176,15 @@
       return codes.map(c => { const it = { id: "ai-t" + (made++), ai: true, subject, grade, skill: c.split(".").slice(0, 4).join("."), standard: c, difficulty: 2, type: "numeric", stem: "1+0=?", answer: "1", explain: "1" }; kd.aiItems[it.id] = it; return it.id; });
     };
     const kd = K.kidData(K.state, "edison"); kd.sessions = []; kd.aiItems = {};
+    const ecfg = K.state.settings.kids.find(k => k.id === "edison").subjects.math, startWas = ecfg.start;
+    ecfg.start = 7;                                   // start high so the 2-grade cap still reaches grades 8-9
     const sess = E.newSession(kd, "edison", "math"); const round = sess.rounds[0];
     let id, q = 0; while ((id = await E.nextQuestion(sess, kd)) && q++ < 200) { const it = E.getItem(kd, id); E.answerQuiz(sess, kd, answerFor(it, it.grade <= 8 ? Math.random() < 0.95 : false)); }
     const top = Math.max(...round.ex.strands.flatMap(st => st.passed));
     ok(top >= 8, "explorer climbed into grade 8 (now from the verified bank), top=" + top);
+    ok(round.ex.strands.every(st => st.passed.every(g => g <= st.start + 4)), "placement never passes more than 4 grades above an area's start");
+    ok(round.ex.strands.every(st => st.passed.every(g => g < st.start || round.responses.filter(r => r.strand === st.code && r.grade === g).length >= 4 || g === st.start - 1)), "each passed grade had at least 4 questions");
+    ecfg.start = startWas;
     ok(round.responses.some(r => r.grade >= 8 && !String(r.itemId).startsWith("ai-")), "grade 8+ questions come from the bank, not written mid-test");
     log.push("grade 8-9 questions written on the fly: " + made + " (only for areas with < 4 bank questions)");
     log.push("grade 8-9 explorer: " + round.ex.strands.map(st => `${st.code} passed[${st.passed}] fail@${st.failedAt || "-"}`).join(" | ") + ` (${made} generated)`);

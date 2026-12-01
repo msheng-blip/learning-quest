@@ -98,7 +98,7 @@
   // second session the same day: the 3-new-per-day limit is used up
   const p2 = K.mastery.plan(K.app.kd(), "evie", "math");
   log.push(`same day again: ${p2.fresh.length} new allowed (limit ${K.mastery.newPerDay()}), ${p2.cont.length} to level up, ${p2.reviews.length} reviews`);
-  ok(p2.fresh.length === 0, "new-per-day limit respected");
+  ok(p2.fresh.length > 0, "aced checks do not use up the daily teaching limit");
   K.state.settings.newPerDay = 6;
   const n2 = await session(false);
   log.push(`all-wrong session: ${n2} questions; screen: ` + (app.querySelector("h2") || {}).textContent);

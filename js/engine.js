@@ -382,8 +382,11 @@ K.engine = (function () {
 
   /* ======================= EXPLORER TEST =======================
      No fixed length. Each area ("strand") climbs grade by grade until it finds the point of failure:
-       pass a grade:  2 right with no misses, or 3 right with 1 miss  -> move up a grade
-       fail a grade:  2 misses                                          -> failure point found
+       pass a grade:  4-7 questions with at most 1 wrong, and at least one right at every level (basic,
+                      intermediate, advanced) the grade has questions for -> move up a grade
+       fail a grade:  a 2nd miss at that grade                          -> failure point found
+       reading:       a passage block (~6 questions) with at most 1 wrong, every level asked answered right once
+       cap:           at most 4 grades above where the area started, per test (the 1-miss bar is strict) 
        (if the very first grade fails, check one grade lower once to find the floor)
      Math strands: NSO, FR, AR, M, GR, DP (one question per benchmark, least-used first).
      Reading: passage blocks (pass >= 80%, fail < 60%, else another passage), plus a vocabulary strand. */
@@ -490,7 +493,9 @@ K.engine = (function () {
         round.responses.forEach(r => { askedStd[r.standard] = (askedStd[r.standard] || 0) + 1; });
         const weight = std => (askedStd[std] || 0) - (isFocusStd(sess, std) ? 0.5 : 0) + Math.random() * 0.4;
         const stds = [...new Set(pool.map(i => i.standard))].map(x => [x, weight(x)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
-        const target = st.right > st.wrong ? 3 : st.wrong > st.right ? 1 : 2;
+        // aim at a level not yet answered right at this grade: intermediate, then advanced, then basic
+        const lv = st.lv || {}, has = L => pool.some(i => (i.difficulty || 2) === L);
+        const target = [2, 3, 1].find(L => !lv[L] && has(L)) || (st.right > st.wrong ? 3 : 2);
         const it = pickFrom(pool.filter(i => i.standard === stds[0]), target, kd, used, sess) || pickFrom(pool, target, kd, used, sess);
         if (it) return it.id;
       }
@@ -504,7 +509,8 @@ K.engine = (function () {
         catch (e) { console.warn("AI generation failed", e); K.lastAiError = e.message; }
       }
       // ran out of questions for this strand at this grade
-      if (st.right > st.wrong && !st.passed.includes(st.grade)) st.passed.push(st.grade);
+      const okLv = Object.keys(st.seenLv || {}).every(k => (st.lv || {})[k]);
+      if (st.right + st.wrong >= 3 && st.wrong <= 1 && okLv && !st.passed.includes(st.grade)) st.passed.push(st.grade);
       st.done = true;
     }
     return null;
@@ -513,14 +519,14 @@ K.engine = (function () {
   function climbStrand(sess, st, ex) {
     const g = st.grade + 1;
     if (st.failedAt && g >= st.failedAt) { st.done = true; return; }   // was checking the floor; now confirmed
-    if (g > ex.max || !hasContent(sess.subject, g, st.code, kdOf(sess))) { st.done = true; return; }
-    st.grade = g; st.right = 0; st.wrong = 0;
+    if (g > ex.max || g > st.start + 4 || !hasContent(sess.subject, g, st.code, kdOf(sess))) { st.done = true; return; }
+    st.grade = g; st.right = 0; st.wrong = 0; st.lv = {};
   }
 
   function failStrand(sess, st) {
     const below = st.grade - 1;
     if (st.grade === st.start && !st.floorChecked && below >= MIN_GRADE && hasContent(sess.subject, below, st.code, kdOf(sess)) && !st.passed.includes(below)) {
-      st.floorChecked = true; st.failedAt = st.grade; st.grade = below; st.right = 0; st.wrong = 0;
+      st.floorChecked = true; st.failedAt = st.grade; st.grade = below; st.right = 0; st.wrong = 0; st.lv = {};
       return;
     }
     if (st.failedAt == null || st.grade < st.failedAt) st.failedAt = st.grade;
@@ -533,6 +539,10 @@ K.engine = (function () {
     resp.strand = st.code;
     st.asked++;
     if (!resp.correct) st.missed.push(resp.standard);
+    st.lv = st.lv || {}; st.seenLv = st.seenLv || {};
+    const L = resp.difficulty || 2;
+    st.seenLv[L] = true;
+    if (resp.correct) st.lv[L] = (st.lv[L] || 0) + 1;
     if (st.code === "READ") {
       if (round.queue.length) return;            // judge a passage block once it is finished
       const block = round.responses.filter(r => (st.block || []).includes(r.itemId));
@@ -540,14 +550,19 @@ K.engine = (function () {
       st.wrong += block.filter(r => !r.correct).length;
       st.blocks = (st.blocks || 0) + 1;
       const acc = st.right / Math.max(1, st.right + st.wrong);
-      if (acc >= 0.8) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
-      else if (acc < 0.6) failStrand(sess, st);
-      else if (st.blocks >= 2) { if (acc >= 0.7) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); } else failStrand(sess, st); }
+      const allLevels = Object.keys(st.seenLv).every(k => st.lv[k]);     // a right answer at every level asked
+      const blockWrong = block.filter(r => !r.correct).length;
+      if (blockWrong <= 1 && allLevels) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
+      else if (blockWrong >= 2 || st.blocks >= 2) failStrand(sess, st);
       return;
     }
     if (resp.correct) st.right++; else st.wrong++;
-    if ((st.right >= 2 && st.wrong === 0) || (st.right >= 3 && st.wrong <= 1)) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
-    else if (st.wrong >= 2) failStrand(sess, st);
+    const n = st.right + st.wrong, MAXQ = 7;
+    const pool = strandItems(sess.subject, st.grade, st.code, kdOf(sess));
+    const need = [1, 2, 3].filter(x => pool.some(i => (i.difficulty || 2) === x));   // levels this grade has questions for
+    const allLevels = need.every(x => st.lv[x]);
+    if (n >= 4 && st.wrong <= 1 && allLevels) { st.passed.push(st.grade); climbStrand(sess, st, round.ex); }
+    else if (st.wrong >= 2 || n >= MAXQ) failStrand(sess, st);              // a 2nd miss ends the climb here
   }
 
   /* ---------- explorer parts: each sitting is at most partMinutes of active time ---------- */
