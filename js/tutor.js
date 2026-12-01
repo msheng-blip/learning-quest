@@ -9,16 +9,11 @@ K.tutor = (function () {
   function close() {
     if (panel) panel.remove();
     panel = null;
-    try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+    K.voice.stop();
   }
   const isOpen = () => !!panel;
 
-  function say(text) {
-    const ss = window.speechSynthesis; if (!ss) return;
-    ss.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, " ").replace(/\{\{\s*(-?\d+)?\s*(-?\d+)\/(\d+)\s*\}\}/g, (m, w, n, d) => (w ? w + " and " : "") + n + " over " + d));
-    u.rate = 0.95; ss.speak(u);
-  }
+  const say = text => K.voice.speak(text);
 
   function save() {
     const kd = ctxNow.kd;
@@ -33,7 +28,7 @@ K.tutor = (function () {
 
   function msgHTML(m, i) {
     if (m.r === "k") return `<div class="tmsg kid">${K.esc(m.t)}</div>`;
-    return `<div class="tmsg bot">${K.html(String(m.t).replace(/\n/g, "<br>"), true)}${"speechSynthesis" in window ? ` <button class="tsay" data-say="${i}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
+    return `<div class="tmsg bot">${K.html(String(m.t).replace(/\n/g, "<br>"), true)}${K.voice.supported() ? ` <button class="tsay" data-say="${i}" aria-label="Read aloud">🔊</button>` : ""}</div>`;
   }
   function draw() {
     if (!panel) return;

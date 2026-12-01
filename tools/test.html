@@ -39,6 +39,7 @@
 <script src="../data/cs-python.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/sync.js"></script>
+<script src="../js/voice.js"></script>
 <script src="../js/engine.js"></script>
 <script src="../js/ai.js"></script>
 <script src="../js/plan.js"></script>
@@ -317,7 +318,7 @@
     document.querySelector(".tutor .tchip").click();
     await sleep(30);
     ok(seen && seen.hist.length === 1 && seen.hist[0].t === "Where do I start?" && seen.hist[0].r === "k", "tutor: sends kid message to model");
-    ok(document.querySelectorAll(".tutor .tmsg.tutor").length === 2, "tutor: reply shown");
+    ok(document.querySelectorAll(".tutor .tmsg.bot").length === 2, "tutor: reply shown");
     const cv = Object.values(kdC.chats)[0];
     ok(cv && cv.msgs.length === 2 && cv.key === "k1", "tutor: conversation saved for parent");
     K.tutor.close(); ok(!document.querySelector(".tutor"), "tutor: closes");

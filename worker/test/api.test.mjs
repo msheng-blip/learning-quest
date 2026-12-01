@@ -106,3 +106,10 @@ test("bad document keys and bodies are refused", async () => {
   const r = await fetch(BASE + "/api/v1/docs/settings", { method: "PUT", headers: { authorization: "Bearer " + a.token }, body: "not json" });
   assert.equal(r.status, 400);
 });
+
+test("read-aloud voice: needs sign-in and text (no paid AI call)", async () => {
+  assert.equal((await call("tts", { method: "POST", body: { text: "hi" } })).status, 401);
+  const { token } = await signIn("TTS test device");
+  const r = await call("tts", { method: "POST", token, body: { text: "   " } });
+  assert.equal(r.status, 400);
+});

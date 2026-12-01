@@ -19,8 +19,12 @@ database_name = "learning-quest"
 database_id = "03afb9e7-07e8-4f42-ad06-b379f1b8dafd"
 migrations_dir = "migrations"
 
+[ai]
+binding = "AI"                  # Workers AI: natural read-aloud voice (Deepgram Aura-2, ~$0.03 per 1,000 characters)
+
 [vars]
 DAILY_AI_CALLS = "300"          # server-side cap on AI calls per day (on top of the Anthropic spend limit)
+DAILY_TTS_CHARS = "60000"       # cap on AI-voice characters per day (~$1.80 max)
 ALLOWED_MODELS = "claude-sonnet-5-5,claude-haiku-5-5,claude-opus-5-5"
 
 # Every 6 hours (UTC): check-up — cleans up, checks data, emails a digest of new problems.

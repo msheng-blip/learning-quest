@@ -100,12 +100,39 @@ async function writeDoc(env, key, text, baseVersion, deviceId) {
   return { version: next };
 }
 
+/* ---------------- Read-aloud voice (Workers AI text-to-speech) ----------------
+   Own daily cap in characters (DAILY_TTS_CHARS), separate from the AI-call cap. Returns audio/mpeg. */
+const TTS_VOICES = ["luna", "asteria", "athena", "aurora", "callista", "cora", "delia", "hera", "iris", "juno", "minerva", "ophelia", "phoebe", "thalia", "vesta",
+  "apollo", "arcas", "atlas", "draco", "hermes", "hyperion", "janus", "jupiter", "mars", "neptune", "odysseus", "orion", "orpheus", "pluto", "saturn", "zeus",
+  "amalthea", "andromeda", "aries", "cordelia", "electra", "harmonia", "helena", "pandora", "theia"];
+async function ttsCall(env, device, b) {
+  if (!env.AI) return err(503, "AI voice isn't set up on the server.");
+  const text = String(b.text || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+  if (!text) return err(400, "text required");
+  const speaker = TTS_VOICES.includes(b.voice) ? b.voice : "luna";
+  const since = new Date(); since.setUTCHours(0, 0, 0, 0);
+  const used = await env.DB.prepare("SELECT COALESCE(SUM(input_tokens), 0) AS n FROM ai_usage WHERE family_id = ? AND at > ? AND purpose = 'tts'").bind(FAMILY, since.getTime()).first();
+  if (used.n + text.length > (+env.DAILY_TTS_CHARS || 60000)) return err(429, "Today's AI voice limit is reached. Using the computer's voice instead.");
+  const log = ok => env.DB.prepare("INSERT INTO ai_usage (family_id, device_id, model, purpose, input_tokens, output_tokens, ok, at) VALUES (?, ?, ?, 'tts', ?, NULL, ?, ?)")
+    .bind(FAMILY, device.id, "aura-2-en", text.length, ok ? 1 : 0, Date.now()).run();
+  let audio;
+  try {
+    audio = await env.AI.run("@cf/deepgram/aura-2-en", { text, speaker, encoding: "mp3" }, { returnRawResponse: true });
+  } catch (e) { await log(false); return err(502, "AI voice error: " + (e.message || e)); }
+  if (audio instanceof Response) {
+    if (!audio.ok) { await log(false); return err(502, "AI voice error: HTTP " + audio.status); }
+    audio = audio.body;
+  }
+  await log(true);
+  return new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
+}
+
 /* ---------------- AI proxy ---------------- */
 async function aiCall(env, device, b) {
   const allowed = String(env.ALLOWED_MODELS || "").split(",").map(s => s.trim()).filter(Boolean);
   const model = allowed.includes(b.model) ? b.model : allowed[0];
   const since = new Date(); since.setUTCHours(0, 0, 0, 0);
-  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM ai_usage WHERE family_id = ? AND at > ?").bind(FAMILY, since.getTime()).first();
+  const used = await env.DB.prepare("SELECT COUNT(*) AS n FROM ai_usage WHERE family_id = ? AND at > ? AND purpose != 'tts'").bind(FAMILY, since.getTime()).first();
   if (used.n >= (+env.DAILY_AI_CALLS || 300)) return err(429, "Today's AI limit is reached. It resets tomorrow.");
   if (!Array.isArray(b.messages) || !b.messages.length) return err(400, "messages required");
   const params = {
@@ -231,6 +258,7 @@ async function route(req, env, url) {
   }
 
   if (p === "/api/v1/ai/messages" && m === "POST") return aiCall(env, device, await body(req));
+  if (p === "/api/v1/tts" && m === "POST") return ttsCall(env, device, await body(req));
 
   /* ---- parent: devices + AI usage (revoking needs the family PIN again) ---- */
   if (p === "/api/v1/devices" && m === "GET") {

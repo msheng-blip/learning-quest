@@ -9,7 +9,7 @@
   const $ = s => app.querySelector(s);
   const $$ = s => [...app.querySelectorAll(s)];
   const on = (sel, ev, fn) => $$(sel).forEach(el => el.addEventListener(ev, fn));
-  function render(html) { clearInterval(UI.mockIv); K.plan.clearTimer(); try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {} if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
+  function render(html) { clearInterval(UI.mockIv); K.plan.clearTimer(); K.voice.stop(); if (K.tutor) K.tutor.close(); UI.chatCtx = null; app.innerHTML = html; window.scrollTo(0, 0); }
   /* Leave session screens: stop counting active time. */
   function idle() { K.plan.setWork(null); UI.sessNow = null; }
   const logEv = (ev, d) => K.logEvent(UI.kidId, ev, d);
@@ -1062,17 +1062,13 @@
   }
 
   /* ================= Read aloud ================= */
-  function speakBtn() { return "speechSynthesis" in window ? `<button class="btn small ghost" id="speak" title="Read aloud" aria-label="Read aloud">🔊</button>` : ""; }
+  function speakBtn() { return K.voice.supported() ? `<button class="btn small ghost" id="speak" title="Read aloud" aria-label="Read aloud">🔊</button>` : ""; }
   function speakPage() {
-    const ss = window.speechSynthesis;
-    if (!ss) return;
-    if (ss.speaking) { ss.cancel(); return; }
+    if (K.voice.isSpeaking()) return K.voice.stop();
     const parts = [...app.querySelectorAll(".passage, .stem, .choices, .lesson, .ex-problem, .ex-steps li:not(.hidden), .ex-answer:not(.hidden), .feedback, .why, .explain:not(.hidden), .callout")]
       .filter(el => !el.closest(".hidden") && !(el.parentElement && el.parentElement.closest(".lesson, .feedback")))
       .map(el => el.innerText.replace(/\s+/g, " ").trim()).filter(Boolean);
-    const u = new SpeechSynthesisUtterance(parts.join(". "));
-    u.rate = 0.95;
-    ss.speak(u);
+    K.voice.speak(parts.join(". "));
   }
   app.addEventListener("click", e => { if (e.target.closest && e.target.closest("#speak")) speakPage(); });
   app.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("refsheet") && e.target.open) logEv("conversion-chart", { s: UI.sessNow && UI.sessNow.subject }); }, true);
@@ -1745,6 +1741,32 @@
     } catch (e) {}
   }
 
+  /* 🔊 Read-aloud voice settings (shared by every device; a device without the chosen built-in voice uses its best one) */
+  function voiceSettingsHTML(st) {
+    const v = K.voice.cfg(), ai = K.voice.canAI();
+    return `<div class="voiceset"><label>🔊 Read-aloud voice <select id="vmode">
+        <option value="ai" ${v.mode === "ai" ? "selected" : ""}>AI voice — sounds like a real person${ai ? "" : " (needs the Learning Quest server)"}</option>
+        <option value="device" ${v.mode === "device" ? "selected" : ""}>This computer's built-in voice (free, works offline)</option></select></label>
+      <label>AI voice <select id="vai">${K.voice.AI_VOICES.map(([id, name]) => `<option value="${id}" ${v.ai === id ? "selected" : ""}>${K.esc(name)}</option>`).join("")}</select></label>
+      <label>Built-in voice <select id="vdev"><option value="">Automatic — the most natural one available</option></select></label>
+      <p class="small muted">The built-in voice is also the backup when the AI voice can't be reached. The AI voice costs about $0.03 per 1,000 characters read (capped at about $1.80 a day).</p>
+      <button type="button" class="btn small" id="vprev">▶ Preview</button></div>`;
+  }
+  function bindVoiceSettings() {
+    const fill = () => {
+      const sel = $("#vdev"); if (!sel) return;
+      const want = K.voice.cfg().device, cur = sel.value || want;
+      sel.innerHTML = `<option value="">Automatic — the most natural one available${K.voice.deviceVoice("") ? ` (${K.esc(K.voice.deviceVoice("").name)})` : ""}</option>` +
+        K.voice.deviceVoices().map(x => `<option value="${K.esc(x.voiceURI)}" ${x.voiceURI === cur ? "selected" : ""}>${K.esc(x.name)}</option>`).join("");
+    };
+    fill();
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = fill;
+    on("#vprev", "click", () => {
+      if (K.voice.isSpeaking()) return K.voice.stop();
+      K.voice.speak("Hi! I'm your reading buddy. Let's figure out this problem together, one step at a time.", { mode: $("#vmode").value, voice: $("#vai").value, device: $("#vdev").value });
+    });
+  }
+
   function settings() {
     const st = K.state.settings;
     const gradeOpts = (v, lo = 1, hi = 8) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map(g => `<option ${g === +v ? "selected" : ""}>${g}</option>`).join("");
@@ -1795,6 +1817,7 @@
         <label>📝 “Set it up first” on math word problems <select id="setupm"><option value="all" ${(st.setupMode || "all") === "all" ? "selected" : ""}>During tests and practice</option><option value="practice" ${st.setupMode === "practice" ? "selected" : ""}>Practice only</option><option value="off" ${st.setupMode === "off" ? "selected" : ""}>Off</option></select></label>
         <label><input type="checkbox" id="tutoron" ${(st.tutor || {}).enabled !== false ? "checked" : ""}> 💬 Tutor chat on questions and lessons (needs AI turned on)</label>
         <label><input type="checkbox" id="tutortest" ${(st.tutor || {}).inTests !== false ? "checked" : ""}> Allow the tutor during tests. It only explains what a question is asking, and those answers are marked 💬 in the report.</label>
+        ${voiceSettingsHTML(st)}
         <label>Practice questions per missed skill <input id="plen" type="number" min="2" max="6" value="${st.practiceCount}"></label>
         <label>After 2 challenge grades, keep climbing while score ≥ <input id="keep" type="number" min="50" max="100" value="${Math.round(st.keepClimbingAt * 100)}">%</label>
       </div>
@@ -1926,11 +1949,13 @@ ${K.sync.mode() === "api" ? `      <div class="card"><h3>☁️ Cloud &amp; devi
       st.keepClimbingAt = Math.max(0.5, Math.min(1, (+$("#keep").value || 80) / 100));
       st.setupMode = $("#setupm").value;
       st.tutor = { enabled: $("#tutoron").checked, inTests: $("#tutortest").checked };
+      st.voice = { mode: $("#vmode").value, ai: $("#vai").value, device: $("#vdev").value };
       st.ai.enabled = $("#aion").checked;
       if ($("#aikey")) st.ai.apiKey = $("#aikey").value.trim();
       st.ai.model = $("#aimodel").value.trim() || "claude-sonnet-5-5";
       st.ai.quickModel = $("#aiquick").value.trim() || "claude-haiku-5-5";
     }
+    bindVoiceSettings();
     on("#save", "click", () => {
       const bad = st.kids.length && [...app.querySelectorAll('[data-f="pin"]')].some(i => !/^\d{4}$/.test(i.value)) || !/^\d{4}$/.test($("#ppin").value);
       if (bad) return toast("PINs must be exactly 4 digits.");
