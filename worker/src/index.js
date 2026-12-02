@@ -129,7 +129,12 @@ async function ttsCall(env, device, b) {
     audio = await env.AI.run("@cf/deepgram/aura-2-en", { text, speaker, encoding: "mp3" }, { returnRawResponse: true });
   } catch (e) { await log(false); return err(502, "AI voice error: " + (e.message || e)); }
   if (audio instanceof Response) {
-    if (!audio.ok) { await log(false); return err(502, "AI voice error: HTTP " + audio.status); }
+    if (!audio.ok) {
+      await log(false);
+      // upstream rate limit: answer 429 so devices back off (built-in voice for 30 min) instead of retrying every 2 min
+      if (audio.status === 429) return err(429, "The AI voice is busy. Using the computer's voice for a while.");
+      return err(502, "AI voice error: HTTP " + audio.status);
+    }
     audio = audio.body;
   }
   // stream to the device right away, and keep a copy for next time
