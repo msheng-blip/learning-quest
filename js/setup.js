@@ -226,7 +226,12 @@ K.setup = (function () {
           v = evalTokens(implicit(toks));
         }
         if (v == null) { msg.innerHTML = "That isn't a complete number sentence yet — check your operations and parentheses."; return; }
-        const usedAll = st.uses.every(u => toks.some(t => t.k === "n" && t.s === u));
+        // Every number the problem needs must appear (compared by value, so 42.5 = 42.50). A different but equivalent
+        // build also passes: e.g. 42.50 × 0.06 with a typed 0.06 instead of the tiles 6 ÷ 100 — as long as it uses at
+        // least as many numbers as the model setup and never just types the final answer.
+        const nTok = toks.filter(t => t.k === "n");
+        const usedAll = st.uses.every(u => nTok.some(t => same(t.v, K.parseNum(u))))
+          || (nTok.length >= Math.max(2, st.uses.length) && !nTok.some(t => same(t.v, target(item))));
         if (same(v, target(item)) && usedAll) { card.querySelector(".build-expr").classList.add("right"); return finish(tries ? "retry" : "first"); }
         tries++;
         if (same(v, target(item))) msg.innerHTML = "That makes the right number, but it skips some of the numbers the problem needs. Show every step!";
