@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --bg: #f6f4ff;
+  --bg: #ffffff;
   --card: #ffffff;
   --ink: #23213a;
   --muted: #6c6889;
@@ -24,7 +24,7 @@
   --paper-line: #f1e8c8;
   --soft: #efecff;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (min-width: 99999px) { /* auto dark mode disabled: app is always white */
   :root:not([data-theme="light"]) {
     --bg: #17152a; --card: #232039; --ink: #ece9ff; --muted: #a7a2c9; --line: #3a3657;
     --ok-bg: #173d2a; --bad-bg: #4a1f24; --warn-bg: #43361a; --info-bg: #1c3050;

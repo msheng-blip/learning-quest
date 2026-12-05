@@ -343,7 +343,7 @@ K.plan = (function () {
     if (qt.modal) qt.modal.remove();
     qt = null;
   }
-  /* After `sec` seconds: "Still working?" with [15 more seconds] [Cancel]. Cancel is chosen automatically after 10 s. */
+  /* After `sec` seconds: "Still working?" with [45 more seconds] [Cancel]. Cancel is chosen automatically after 10 s. */
   function startTimer(sec, onTimeout, itemId) {
     clearTimer();
     K.qShownAt = Date.now(); K.qShownItem = itemId || null;
@@ -379,13 +379,13 @@ K.plan = (function () {
       o.className = "modal timer-modal";
       o.innerHTML = `<div class="card"><div class="big-emoji">⏰</div><h3>Still working on this one?</h3>
         <p class="muted small">Cancel moves on (it counts as not answered).</p>
-        <div class="row"><button class="btn primary" data-more>15 more seconds</button><button class="btn ghost" data-cancel>Cancel (<span>${left}</span>)</button></div></div>`;
+        <div class="row"><button class="btn primary" data-more>45 more seconds</button><button class="btn ghost" data-cancel>Cancel (<span>${left}</span>)</button></div></div>`;
       document.body.appendChild(o);
       me.modal = o;
       const close = () => { clearInterval(me.iv); o.remove(); me.modal = null; };
       const cancel = () => { close(); if (qt === me) { qt = null; onTimeout(); } };
       me.iv = setInterval(() => { left--; const sp = o.querySelector("[data-cancel] span"); if (sp) sp.textContent = left; if (left <= 0) cancel(); }, 1000);
-      o.querySelector("[data-more]").addEventListener("click", () => { close(); arm(15); });
+      o.querySelector("[data-more]").addEventListener("click", () => { close(); arm(45); });
       o.querySelector("[data-cancel]").addEventListener("click", cancel);
     }
     arm(sec);
